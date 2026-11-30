@@ -51,6 +51,16 @@ const BACK_LABELS = ['back', 'volver', 'retour', 'indietro', 'zurück', 'terug',
 function isPlatformBackControl(control) {
     if (!control) return false
     if (control.matches('[data-back-button="true"]')) return true
+    // A real link with a real destination is navigation, not a back
+    // control — let it go where it points. Without this guard, the
+    // games' "Back to Games" links to the games hub were hijacked into
+    // window.history.back() by the arrow-icon rule below, which throws
+    // a visitor who opened a game directly clean off the site.
+    // (Owner-reported fault, fixed 2026-11-30.)
+    if (control.tagName === 'A') {
+        const href = control.getAttribute('href')
+        if (href && !href.startsWith('#') && !href.toLowerCase().startsWith('javascript:')) return false
+    }
     if (control.querySelector('.lucide-arrow-left')) return true
 
     const text = (control.textContent || '').trim().toLowerCase().replace(/\s+/g, ' ')
