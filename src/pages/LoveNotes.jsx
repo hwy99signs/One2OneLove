@@ -787,7 +787,16 @@ export default function LoveNotes() {
   const loadPrivateNote = async (note) => {
     const result=await apiRequest('/api/love-note-library/item?lang='+encodeURIComponent(currentLanguage)+'&id='+encodeURIComponent(note.id));
     return personalizeNote(result.note);
-  };  const [selectedCategory, setSelectedCategory] = useState('all');
+  };
+  const openLibraryNote = async (note, send=false) => {
+    try {
+      const full = await loadPrivateNote(note);
+      if (send) setSendModalNote(full); else setSelectedNote(full);
+    } catch (e) {
+      toast.error(e?.message || 'Unable to open Love Note.');
+    }
+  };
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedSubject, setSelectedSubject] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedNote, setSelectedNote] = useState(null);
