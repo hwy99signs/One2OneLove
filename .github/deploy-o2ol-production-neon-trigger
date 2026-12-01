@@ -35,3 +35,6 @@ requested_by_owner=2026-12-01
 promotion=o2ol_back_to_games_fix_retry1
 source_commit=183ead2b
 requested_by_owner=2026-12-01
+promotion=o2ol_love_notes_open_fix
+source_commit=a3f86e9d
+requested_by_owner=2026-12-01
