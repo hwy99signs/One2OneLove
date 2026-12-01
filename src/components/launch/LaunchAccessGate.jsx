@@ -2,6 +2,8 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import QuickAccountGate from '@/components/launch/QuickAccountGate.jsx';
+import PrivateSpaceNotice from '@/components/launch/PrivateSpaceNotice.jsx';
+import { isGuestOpenRoute } from '@/lib/guestAccessPolicy';
 
 // Site locked behind sign-up (owner decision, 2026-10-11): guests may open
 // only the entry pages (sign in / sign up / invite / recovery / admin entry)
@@ -15,7 +17,7 @@ export const PUBLIC_INFORMATION_ROUTES = new Set([
   '/aboutus', '/signin', '/login', '/signup', '/forgotpassword',
   '/helpcenter', '/contactus', '/privacypolicy', '/termsofservice', '/reviews', '/suggestions',
   '/invite', '/professionals', '/professionalsignup', '/therapistsignup', '/influencersignup',
-  '/adminaccess',
+  '/adminaccess', '/catalog',
 ]);
 
 // View-only routes (owner, 2026-10-11): guests may OPEN and SCROLL these
@@ -24,6 +26,9 @@ export const PUBLIC_INFORMATION_ROUTES = new Set([
 // tap and opens the sign-up panel instead. Members are unaffected.
 export const VIEW_ONLY_ROUTES = new Set(['/', '/home']);
 
+// Each guest feature route stays at its ORIGINAL page URL. While signed out,
+// only a safe, title-only view of that specific feature is mounted.
+// Members keep their original feature components and navigation.
 const KNOWN_APP_ROUTES = new Set([
   '/',
   '/aboutus',
@@ -137,8 +142,24 @@ export default function LaunchAccessGate({ pathname, children }) {
   const isStandaloneMyMatchIQ = route === '/mymatchiq' || route.startsWith('/mymatchiq/');
   const isPublic=PUBLIC_INFORMATION_ROUTES.has(route) || !isKnown || isStandaloneMyMatchIQ;
   const isViewOnly=VIEW_ONLY_ROUTES.has(route);
+  // Launch guest policy (owner 2026-11-01): only routes in GUEST_OPEN_ROUTES
+  // open without an account. Never admin/account/payment/private routes, and
+  // server-side ownership, verification, entitlement and Credit rules still apply.
+  const openAccess = isGuestOpenRoute(route);
+  const paidRoute = new Set(['/credit','/sendcredits','/aicontentcreator','/amora','/relationshipcoach','/mymatchiq/credits']).has(route);
+  // Private member-owned records and person-to-person interactions require a verified identity.
+  // This is an account privacy boundary, never a public signup marketing gate.
+  const privateRoute = new Set([
+    '/chat','/chatrooms','/chatroom','/community','/communities','/findfriends','/friendrequests',
+    '/memorylane','/sharedjournals','/relationshipmilestones','/relationshipgoals',
+    '/anniversarytracker','/couplescalendar','/couplesdashboard','/couplesprofile',
+    '/profile','/dashboard','/analytics','/admin','/tokensystemdashboard',
+    '/credit','/sendcredits','/payment-success','/paymentsuccess','/verifyphone',
+  ]).has(route) || route.startsWith('/admin/');
+  // Owner-approved open access: free components render directly in prelaunch.
+  const previewGuestBrowse = openAccess && !privateRoute && !paidRoute;
 
-  if(isLoading && !isPublic){
+  if(isLoading && (!isPublic && !previewGuestBrowse)){
     const language=preferredLanguage();
     return <div className="flex min-h-[55vh] items-center justify-center bg-white">
       <div className="text-center">
@@ -149,7 +170,9 @@ export default function LaunchAccessGate({ pathname, children }) {
   }
 
   if(!isAuthenticated || !user){
-    return (isPublic || isViewOnly) ? children : <QuickAccountGate intendedPath={pathname||'/'} />;
+    if(previewGuestBrowse) return children;
+    if(privateRoute && !paidRoute) return <PrivateSpaceNotice path={pathname||'/'} />;
+    return (isPublic || isViewOnly || previewGuestBrowse) ? children : <QuickAccountGate intendedPath={pathname||'/'} />;
   }
 
   // Registered Free is the site access identity. Feature-specific APIs/components
@@ -166,7 +189,7 @@ export default function LaunchAccessGate({ pathname, children }) {
   const phoneRequired = user?.phone_verification_required === true;
   const phoneVerified = user?.phoneNumberVerified === true || user?.phone_number_verified === true;
   const isAdmin = String(user?.role || '').toLowerCase() === 'admin';
-  if (phoneRequired && !phoneVerified && !isAdmin && isKnown && !isPublic && route !== '/verifyphone') {
+  if (phoneRequired && !phoneVerified && !isAdmin && isKnown && !isPublic && route !== '/verifyphone' && (!openAccess || privateRoute || paidRoute)) {
     return <Navigate to={`/VerifyPhone?redirect=${encodeURIComponent(pathname || '/')}`} replace />;
   }
 

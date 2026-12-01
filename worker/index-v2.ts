@@ -13,6 +13,7 @@ import { handleLoveNoteLibraryRequest } from './love-note-library';
 import { handleDateIdeaLibraryRequest } from './date-idea-library';
 import { handleBillingPlanChangeRequest } from './billing-plan-change';
 import { handleLaunchAuthRequest } from './launch-auth';
+import { handleInviteRequest } from './invites';
 import { handleProfessionalSignup } from './professional-signup';
 import { handleSpecialProfileRequest } from './onboarding';
 import { handleMemberOnboarding } from './member-onboarding';
@@ -34,6 +35,7 @@ import { handleBillingRequest } from './billing';
 import { handleEngagementRequest } from './engagement';
 import { handleReviewsRequest } from './reviews';
 import { handleConsentsRequest } from './consents';
+import { saveConsentGate } from './save-consent-gate';
 import { handleContestsRequest } from './contests';
 import { handleAiRequest } from './ai';
 import { handleMyMatchIQAiRequest } from './mymatchiq-ai';
@@ -54,6 +56,7 @@ import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
 import { handleStudioMediaRequest } from './studio-media';
+import { handleRelationshipArticleRequest } from './article-library';
 import { handleO2OLTokenRequest } from './o2ol-tokens';
 import { handleTwilioMessagingWebhook } from './twilio-webhooks';
 import { handleTikTokRequest } from './tiktok';
@@ -265,6 +268,11 @@ async function handleFetchV2(request, env, ctx) {
       url.hostname = 'one2onelove.com';
       return Response.redirect(url.toString(), 308);
     }
+    // Terms + Disclaimer acceptance is required before any member save/send.
+    {
+      const blocked = await saveConsentGate(request, env, url);
+      if (blocked) return blocked;
+    }
     // Preview-only external delivery guard: never place live payments, SMS, AI or posts.
     if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true' && request.method !== 'GET' &&
         (/^\/api\/(phone-verification|tiktok|ai|mymatchiq\/bianca|sms|twilio|billing)(\/|$)/.test(url.pathname) ||
@@ -294,6 +302,10 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/health') {
       return withDatabaseHealth(request, env, (req, bindings) => baseWorker.fetch(req, bindings));
+    }
+
+    if (url.pathname === '/api/articles/detail') {
+      return handleRelationshipArticleRequest(request,env,url);
     }
 
     if (url.pathname.startsWith('/studio-media/') || url.pathname.startsWith('/api/studio/')) {
@@ -362,6 +374,11 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname.startsWith('/api/love-note-library')) {
       return handleLoveNoteLibraryRequest(request,env,url);
+    }
+
+    if(url.pathname.startsWith('/api/invites/') || url.pathname.startsWith('/api/admin/invites/')) {
+      const inviteResponse=await handleInviteRequest(request,env,url);
+      if(inviteResponse)return inviteResponse;
     }
 
     const identityGate = await enforceLaunchIdentity(request, env, url);

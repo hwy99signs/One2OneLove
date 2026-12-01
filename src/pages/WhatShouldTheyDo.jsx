@@ -10,6 +10,8 @@ import rawQuestionsFr from "@/data/whatShouldTheyDoQuestions.fr.json";
 import rawQuestionsIt from "@/data/whatShouldTheyDoQuestions.it.json";
 import rawQuestionsDe from "@/data/whatShouldTheyDoQuestions.de.json";
 import { useLanguage } from "@/Layout";
+import InviteButton from "@/components/invites/InviteButton";
+import EndOfRoundInvite from "@/components/invites/EndOfRoundInvite";
 
 const CATEGORY = {
   "communication": { label: "Communication", icon: "💬", a: "#1d4ed8", b: "#60a5fa", soft: "#eff6ff" },
@@ -392,15 +394,16 @@ export default function WhatShouldTheyDo() {
       {browserOpen && <QuestionBrowser questions={QUESTIONS} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} currentLanguage={currentLanguage} />}
 
       <div className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-7">
+        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-7">
           <Link to="/CooperativeGames" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-black text-[#17345f] hover:bg-slate-100">
             <ArrowLeft className="h-5 w-5" /> {t.relationshipGames}
           </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setBrowserOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-black text-[#17345f]">
+          <div className="grid w-full grid-cols-1 gap-2 min-[480px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+            <button type="button" onClick={() => setBrowserOpen(true)} className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl bg-slate-100 px-3 text-center text-sm font-black text-[#17345f]">
               <Search className="h-4 w-4" /> {t.questions}
             </button>
-            <Link to="/Suggestions" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1976f3] px-4 text-sm font-black text-white">
+            <InviteButton game="what_should_they_do" className="w-full sm:w-auto"/>
+            <Link to="/Suggestions" className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl bg-[#1976f3] px-3 text-center text-sm font-black text-white">
               <Send className="h-4 w-4" /> {t.suggestQuestion}
             </Link>
           </div>
@@ -491,6 +494,7 @@ export default function WhatShouldTheyDo() {
                     : t.choice(userResult?.percentage, top?.percentage)}
                 </p>
               </div>
+              <EndOfRoundInvite game="what_should_they_do" finished={submitted}/>
               <button type="button" onClick={nextQuestion} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#102f60] px-5 font-black text-white">
                 {t.anotherQuestion} <ArrowRight className="h-5 w-5" />
               </button>

@@ -1239,11 +1239,9 @@ async function loveNotes(db) {
   const [statusCounts, recent, sent, schedulers] = await Promise.all([
     db.query(`SELECT COALESCE(status,'unknown') AS status,count(*)::int AS count FROM public.scheduled_love_notes GROUP BY 1 ORDER BY count DESC,status ASC`),
     db.query(`
-      SELECT n.id,n.user_id,u.email,u.username,n.note_title,n.scheduled_date,n.scheduled_time,n.scheduled_timezone,
-             n.delivery_method,n.note_language,n.status,n.attempts,n.last_attempt_at,n.sent_at,n.failure_reason,
-             CASE WHEN n.recipient_phone IS NULL THEN NULL WHEN length(n.recipient_phone)<=4 THEN '••••' ELSE '••••'||right(n.recipient_phone,4) END AS recipient_phone_masked,
-             n.created_at,n.updated_at
-        FROM public.scheduled_love_notes n LEFT JOIN public.users u ON u.id=n.user_id
+      SELECT n.id,n.scheduled_date,n.scheduled_time,n.delivery_method,
+             n.note_language,n.status,n.sent_at,n.created_at
+        FROM public.scheduled_love_notes n
        ORDER BY n.created_at DESC LIMIT 100`),
     db.query(`SELECT count(*)::int AS total,count(*) FILTER (WHERE sent_date>=now()-interval '7 days')::int AS sent_7d,count(*) FILTER (WHERE sent_date>=now()-interval '30 days')::int AS sent_30d FROM public.sent_love_notes`),
     db.query(`
@@ -1255,6 +1253,106 @@ async function loveNotes(db) {
         FROM public.scheduled_love_notes`),
   ]);
   return { statusCounts: statusCounts.rows, recent: recent.rows, sent: sent.rows[0] || {}, schedulers: schedulers.rows[0] || {} };
+}
+
+
+/**
+ * Anonymous-free message intelligence. Aggregate PRIVATE contents in SQL;
+ * never select, serialize, log or render any message body or recipient.
+ * Repeated text is grouped by an internal fingerprint used only within
+ * each query; the fingerprint itself is not returned to clients.
+ */
+async function messageIntelligence(db) {
+  const sentCte = `WITH sent AS (
+    SELECT 'Direct Chat'::text AS feature,m.sender_id AS user_id,NULL::text AS anonymous_id,
+           m.created_at AS sent_at,char_length(coalesce(m.content,'')) AS chars,
+           md5(btrim(coalesce(m.content,''))) AS signature
+    FROM public.messages m WHERE COALESCE(m.is_deleted,false)=false
+    UNION ALL
+    SELECT 'Chat Rooms',m.user_id,NULL::text,m.created_at,char_length(coalesce(m.content,'')),
+           md5(btrim(coalesce(m.content,'')))
+    FROM public.chat_room_messages m WHERE COALESCE(m.is_deleted,false)=false
+    UNION ALL
+    SELECT 'Love Notes',n.user_id,NULL::text,coalesce(n.sent_date,n.created_at),
+           char_length(coalesce(n.note_content,'')),md5(btrim(coalesce(n.note_content,'')))
+    FROM public.sent_love_notes n
+    UNION ALL
+    SELECT CASE lower(coalesce(c.product,'')) WHEN 'bianca' THEN 'Bianca AI'
+           WHEN 'amora' THEN 'Amora AI' ELSE 'AI Coach' END,
+           m.user_id,NULL::text,m.created_at,char_length(coalesce(m.content,'')),
+           md5(btrim(coalesce(m.content,'')))
+    FROM public.ai_coach_messages m
+    LEFT JOIN public.ai_coach_conversations c ON c.id=m.conversation_id
+    WHERE m.role='user'
+    UNION ALL
+    SELECT 'Support Chat',c.user_id,c.visitor_id,m.created_at,
+           char_length(coalesce(m.content,'')),md5(btrim(coalesce(m.content,'')))
+    FROM public.support_chat_messages m
+    LEFT JOIN public.support_chat_conversations c ON c.id=m.conversation_id
+    WHERE m.role='user'
+  )`;
+  const [channels, totals, commonMessages, memberFrequency] = await Promise.all([
+    db.query(`${sentCte}
+      SELECT s.feature,count(*)::int AS messages_30d,
+             count(*) FILTER (WHERE s.sent_at>=now()-interval '7 days')::int AS messages_7d,
+             count(DISTINCT s.user_id)::int AS members,
+             count(DISTINCT s.anonymous_id) FILTER (WHERE s.user_id IS NULL)::int AS anonymous_sessions,
+             coalesce(round(avg(s.chars)::numeric,1),0) AS avg_characters,
+             coalesce(round(avg(s.chars/5.0)::numeric,1),0) AS estimated_words
+      FROM sent s LEFT JOIN neon_auth."user" au ON au.id=s.user_id
+      WHERE s.sent_at>=now()-interval '30 days' AND coalesce(au.role,'user')<>'admin'
+      GROUP BY s.feature ORDER BY messages_30d DESC,s.feature ASC`),
+    db.query(`${sentCte}
+      SELECT count(*)::int AS sent_30d,
+             count(*) FILTER (WHERE s.sent_at>=now()-interval '7 days')::int AS sent_7d,
+             count(DISTINCT s.user_id)::int AS members,
+             coalesce(round(avg(s.chars)::numeric,1),0) AS avg_characters,
+             (SELECT count(*)::int FROM public.scheduled_love_notes
+               WHERE created_at>=now()-interval '30 days') AS queued_love_notes_30d
+      FROM sent s LEFT JOIN neon_auth."user" au ON au.id=s.user_id
+      WHERE s.sent_at>=now()-interval '30 days' AND coalesce(au.role,'user')<>'admin'`),
+    db.query(`${sentCte}, repeated AS (
+      SELECT s.feature,s.signature,count(*)::int AS sends,
+             count(DISTINCT s.user_id)::int AS members,
+             round(avg(s.chars)::numeric,1) AS avg_characters
+      FROM sent s LEFT JOIN neon_auth."user" au ON au.id=s.user_id
+      WHERE s.sent_at>=now()-interval '30 days' AND s.chars>0
+        AND coalesce(au.role,'user')<>'admin'
+      GROUP BY s.feature,s.signature HAVING count(*)>=2
+    )
+    SELECT row_number() OVER (ORDER BY sends DESC,feature ASC)::int AS frequency_rank,
+           feature,sends,members,avg_characters
+    FROM repeated ORDER BY frequency_rank LIMIT 10`),
+    db.query(`${sentCte}, member_usage AS (
+      SELECT e.user_id,e.feature,e.event_type,e.created_at AS at
+      FROM public.interaction_events e
+      WHERE e.user_id IS NOT NULL AND e.created_at>=now()-interval '30 days'
+        AND e.feature IS NOT NULL AND e.event_type IN ('click','page_view','action')
+      UNION ALL
+      SELECT s.user_id,s.feature,'message_sent'::text,s.sent_at
+      FROM sent s WHERE s.user_id IS NOT NULL AND s.sent_at>=now()-interval '30 days'
+    )
+    SELECT m.user_id::text AS member_id,
+           coalesce(nullif(u.username,''),'Member '||left(m.user_id::text,8)) AS member,
+           m.feature,
+           count(*) FILTER (WHERE m.event_type='page_view')::int AS opens,
+           count(*) FILTER (WHERE m.event_type='click')::int AS clicks,
+           count(*) FILTER (WHERE m.event_type='action')::int AS actions,
+           count(*) FILTER (WHERE m.event_type='message_sent')::int AS messages,
+           count(DISTINCT (m.at AT TIME ZONE 'America/Chicago')::date)::int AS active_days,
+           count(*)::int AS events_30d
+    FROM member_usage m
+    LEFT JOIN public.users u ON u.id=m.user_id
+    LEFT JOIN neon_auth."user" a ON a.id=m.user_id
+    WHERE coalesce(a.role,'user')<>'admin'
+    GROUP BY m.user_id,u.username,m.feature
+    ORDER BY events_30d DESC,m.feature ASC
+    LIMIT 100`),
+  ]);
+  return { windowDays:30, totals:totals.rows[0]||{},
+           channels:channels.rows, repeatedMessages:commonMessages.rows,
+           memberFrequency:memberFrequency.rows,
+           privacy:'Content, message titles, contact identifiers, recipients and text fingerprints never leave the database.' };
 }
 
 async function clickAnalytics(db, env) {
@@ -1272,11 +1370,12 @@ async function clickAnalytics(db, env) {
       summary:empty,
       topRoutes:[],
       topFeatures:[],
+      recentEvents:[],
     };
   }
 
   const baseline = analyticsBaselineDate(env);
-  const [summary, routes, features] = await Promise.all([
+  const [summary, routes, features, recentEvents] = await Promise.all([
     db.query(`
       WITH ${SWEEP_CTES}
       SELECT
@@ -1330,14 +1429,28 @@ async function clickAnalytics(db, env) {
        ORDER BY clicks DESC,feature ASC
        LIMIT 15
     `,[baseline]),
+    db.query(`
+      WITH ${SWEEP_CTES}
+      SELECT e.created_at,e.event_type,e.route,e.feature,e.actor_type,e.access_type,
+             e.control_type,e.control_key,e.destination,e.language,e.traffic_source,
+             left(e.visitor_id,12) AS visitor_hint
+        FROM public.interaction_events e
+        LEFT JOIN neon_auth."user" a ON a.id=e.user_id
+        ${VISITOR_LINK_JOINS_SQL}
+       WHERE e.created_at>=GREATEST($1::timestamptz,now()-interval '30 days')
+         AND ${EVENT_ACTOR_COUNTABLE_SQL} ${VISITOR_LINK_COUNTABLE_SQL}${SWEEP_EVENT_FILTER}
+       ORDER BY e.created_at DESC
+       LIMIT 100
+    `,[baseline]),
   ]);
 
   return {
     liveTracking:true,
-    trackingMessage:'All normal UI clicks are recorded for anonymous Open House visitors, registered users without a paid subscription, and subscribed members. Administrator activity is excluded.',
+    trackingMessage:'Clicks, page views, navigation and meaningful game actions are tracked when delivered. Privacy tools and connectivity may prevent some events; admin and test traffic is excluded.',
     summary:{ ...empty,...(summary.rows[0] || {}) },
     topRoutes:routes.rows,
     topFeatures:features.rows,
+    recentEvents:recentEvents.rows,
   };
 }
 
@@ -1636,10 +1749,10 @@ async function ageRanges(db) {
 async function dashboard(db, env, registryRangeDays = 30) {
   await ensureChatModerationSchema(db);
   await ensureO2OLShowVotingSchema(db);
-  const [summary,userRows,applicationRows,moderationRows,billingData,loveNoteData,featureData,clickData,topFeatureData,chatRoomData,systemData,visitorData,supportData,ageRangeData] = await Promise.all([
-    overview(db),members(db),applications(db),moderation(db),billing(db),loveNotes(db),featureUsage(db,env),clickAnalytics(db,env),topFeatureActivity(db,env),chatRoomAnalytics(db),system(db),visitorRegistry(db,registryRangeDays,env),supportFeedback(db),ageRanges(db),
+  const [summary,userRows,applicationRows,moderationRows,billingData,loveNoteData,featureData,clickData,topFeatureData,chatRoomData,systemData,visitorData,supportData,ageRangeData,messageStats] = await Promise.all([
+    overview(db),members(db),applications(db),moderation(db),billing(db),loveNotes(db),featureUsage(db,env),clickAnalytics(db,env),topFeatureActivity(db,env),chatRoomAnalytics(db),system(db),visitorRegistry(db,registryRangeDays,env),supportFeedback(db),ageRanges(db),messageIntelligence(db),
   ]);
-  return { summary,members:userRows,applications:applicationRows,moderation:moderationRows,billing:billingData,loveNotes:loveNoteData,featureUsage:featureData,clickAnalytics:clickData,topFeatureActivity:topFeatureData,chatRoom:chatRoomData,system:systemData,visitorRegistry:visitorData,supportFeedback:supportData,ageRanges:ageRangeData };
+  return { summary,members:userRows,applications:applicationRows,moderation:moderationRows,billing:billingData,loveNotes:loveNoteData,featureUsage:featureData,clickAnalytics:clickData,topFeatureActivity:topFeatureData,chatRoom:chatRoomData,system:systemData,visitorRegistry:visitorData,supportFeedback:supportData,ageRanges:ageRangeData,messageIntelligence:messageStats };
 }
 
 function reportKeyMatches(provided, expected) {

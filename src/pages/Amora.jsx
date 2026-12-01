@@ -3,6 +3,7 @@ import {ArrowLeft,Coins,HeartHandshake,Loader2,MessageCircle,Plus,Send,Trash2} f
 import {Link} from 'react-router-dom';
 import {useAuth} from '@/contexts/AuthContext';
 import {useLanguage} from '@/Layout';
+
 import {createCoachConversation,deleteCoachConversation,listCoachConversations,listCoachMessages,sendCoachMessage} from '@/lib/aiService';
 import {getTokenWallet,isTokensRequiredError,tokenRequiredDetails} from '@/lib/tokenService';
 
@@ -30,7 +31,7 @@ export default function Amora(){
   let cancelled=false;(async()=>{try{const [list,wallet]=await Promise.all([listCoachConversations(),getTokenWallet()]);if(cancelled)return;setConversations(list);setBalance(Number(wallet?.wallet?.balance||0));if(list[0])setActiveId(v=>v||list[0].id);}catch(e){if(!cancelled)setError(e?.message||'Unable to load Amora.');}})();return()=>{cancelled=true};
  },[isAuthenticated]);
  useEffect(()=>{if(!activeId||!isAuthenticated)return;listCoachMessages(activeId).then(setMessages).catch(handleError);},[activeId,isAuthenticated]);
- useEffect(()=>bottomRef.current?.scrollIntoView({behavior:'smooth'}),[messages]);
+ useEffect(()=>{ bottomRef.current?.scrollIntoView({behavior:'smooth'}); },[messages]);
 
  async function newChat(){setLoading(true);setError('');setTokenPrompt(null);try{const c=await createCoachConversation();setConversations(v=>[c,...v]);setActiveId(c.id);setMessages([]);}catch(e){handleError(e);}finally{setLoading(false);}}
  async function send(){const text=draft.trim();if(!text||loading)return;setLoading(true);setDraft('');setError('');setTokenPrompt(null);try{let id=activeId;if(!id){const c=await createCoachConversation();setConversations(v=>[c,...v]);id=c.id;setActiveId(id);}const result=await sendCoachMessage(id,text,responseLength);setMessages(v=>[...v,result.userMessage,result.message]);if(result?.tokens?.balance!=null)setBalance(Number(result.tokens.balance));else await refreshWallet();}catch(e){setDraft(text);handleError(e);}finally{setLoading(false);}}
@@ -41,7 +42,7 @@ export default function Amora(){
    <img src="/assets/amora-relationship-coach-official.webp" alt="Amora" className="mx-auto w-56 rounded-3xl border border-white/15 shadow-xl"/>
    <p className="mt-6 text-xs font-black uppercase tracking-[.22em] text-rose-200">{t.eyebrow}</p><h1 className="mt-2 text-4xl font-black">{t.title}</h1><p className="mx-auto mt-4 max-w-2xl text-white/75">{t.intro}</p>
    <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-amber-200/20 bg-amber-950/25 p-4 text-sm leading-6 text-amber-50"><Coins className="mx-auto mb-2 h-5 w-5"/>{t.tokenNote}</div>
-   <div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/SignIn?source=amora" className="rounded-full border border-white/30 bg-white/10 px-6 py-3 font-black">{t.signIn}</Link><Link to="/SignUp?source=amora&type=individual" className="rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-6 py-3 font-black">{t.create}</Link></div>
+   {<div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/SignIn?source=amora" className="rounded-full border border-white/30 bg-white/10 px-6 py-3 font-black">{t.signIn}</Link><Link to="/SignUp?source=amora&type=individual" className="rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-6 py-3 font-black">{t.create}</Link></div>}
   </section>
  </main>;
 

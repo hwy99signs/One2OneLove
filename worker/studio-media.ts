@@ -1,3 +1,4 @@
+import { guestBrowseEnabled } from './guest-access-policy.js';
 // @ts-nocheck
 import { Client } from 'pg';
 import { isO2OLPromoFreeFeature } from '../src/lib/o2olFreePromo2026';
@@ -13,8 +14,9 @@ const EPISODES=[
     chatRoom:'studio-who-pays-for-the-first-date',
     posterPath:null,
     releasedAt:'2026-10-09T22:00:00.000Z',
-    unlockFeatureCode:'studio_episode_unlock',
-    unlockPriceCents:100,
+    // Owner-approved: both published O2OL Studio videos are free forever.
+    // Keep prior Credit unlock history intact; this media itself is public.
+    freeForever:true,
   },
   {
     id:'season-1-episode-1',
@@ -25,6 +27,7 @@ const EPISODES=[
     path:'/studio-media/season-1-episode-1.mp4',
     chatRoom:'studio-who-should-apologize-first',
     posterPath:'/assets/o2ol-studio-bianca-card.webp',
+    freeForever:true,
     releasedAt:'2026-10-03T00:00:00.000Z',
   },
 ];
@@ -58,7 +61,7 @@ async function sessionUser(request,env){
   const session=payload?.session??payload?.data?.session??null;
   return user?.id&&user?.emailVerified===true&&session?user:null;
 }
-async function verifiedFreeMember(request,env){
+export async function verifiedFreeMember(request,env){
   const user=await sessionUser(request,env);
   if(!user?.id)return false;
   if(!env.HYPERDRIVE?.connectionString)return false;
@@ -106,12 +109,17 @@ async function accessState(request,env,episode){
   const member=await verifiedFreeMember(request,env).catch(()=>false);
   const availableAt=publicAvailableAt(episode);
   const paywalled=Boolean(episode.unlockPriceCents);
-  // Paywalled episodes never open to the public for free — the Credit
-  // unlock is the only door (owner call, 2026-10-09).
-  const publicAvailable=!paywalled&&Date.now()>=availableAt.getTime();
+  // Studio episodes explicitly marked freeForever have no login, paywall,
+  // replay delay or expiration. Other future paid episodes keep their gates.
+  const publicAvailable=episode.freeForever===true||(!paywalled&&Date.now()>=availableAt.getTime());
   const {unlocked,isAdmin}=await unlockState(request,env,episode).catch(()=>({unlocked:false,isAdmin:false}));
   const promoAccess=paywalled&&member&&isO2OLPromoFreeFeature(episode.unlockFeatureCode);
-  const canWatch=paywalled?(unlocked||isAdmin||promoAccess):(member||publicAvailable);
+  // Public catalog rule (owner 2026-10-31): guests may see episode titles
+  // but may never stream the underlying media, even after its former replay date.
+  // Episode 1 stays free for verified members; paid Studio terms are unchanged.
+  const openPreview=guestBrowseEnabled(env);
+  const publicPromo=openPreview&&paywalled&&isO2OLPromoFreeFeature(episode.unlockFeatureCode);
+  const canWatch=episode.freeForever===true || (paywalled?(unlocked||isAdmin||promoAccess||publicPromo):(member||(openPreview&&publicAvailable)));
   return {
     member,
     publicAvailable,
@@ -119,7 +127,8 @@ async function accessState(request,env,episode){
     unlocked,
     promoAccess,
     isAdmin,
-    unlockPriceCents:promoAccess?0:(episode.unlockPriceCents||null),
+    unlockPriceCents:episode.freeForever===true?0:((promoAccess||publicPromo)?0:(episode.unlockPriceCents||null)),
+    freeForever:episode.freeForever===true,
     publicAvailableAt:availableAt.toISOString(),
     releasedAt:episode.releasedAt,
   };
@@ -163,6 +172,7 @@ export async function handleStudioMediaRequest(request,env,url){
         releasedAt:episode.releasedAt,publicAvailableAt:access.publicAvailableAt,
         publicAvailable:access.publicAvailable,memberAvailable:access.member,
         unlockPriceCents:access.unlockPriceCents,unlocked:access.unlocked,
+        freeForever:access.freeForever,
         canWatch:access.canWatch&&mediaReady,mediaReady,
         mediaPath:access.canWatch&&mediaReady?episode.path:null,
         chatRoom:episode.chatRoom,
@@ -181,7 +191,7 @@ export async function handleStudioMediaRequest(request,env,url){
     return error(
       episode.unlockPriceCents
         ? 'This episode is a $1 Credit unlock. Sign in and unlock it in O2OL Studio to watch — Episode 1 is always free.'
-        : 'Create a free verified One2OneLove account to watch this episode now. The public replay opens seven days after release.',
+        : 'Create a free verified One2OneLove account to watch this episode. Browsing the Studio catalog is public.',
       403,
       {'x-o2ol-public-available-at':access.publicAvailableAt},
     );
@@ -203,7 +213,7 @@ export async function handleStudioMediaRequest(request,env,url){
   headers.set('cache-control',access.member||access.unlocked||access.isAdmin?'private, max-age=300':'public, max-age=3600');
   headers.set('etag',head.httpEtag);
   headers.set('x-content-type-options','nosniff');
-  headers.set('x-o2ol-access',access.isAdmin?'admin':access.unlocked?'credit-unlock':access.member?'free-member':'public-replay');
+  headers.set('x-o2ol-access',access.freeForever?'public-free-forever':access.isAdmin?'admin':access.unlocked?'credit-unlock':access.member?'free-member':'public-replay');
 
   if(request.method==='HEAD'){
     headers.set('content-length',String(head.size));

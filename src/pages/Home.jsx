@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from './Layout';
+import { useAuth } from '@/contexts/AuthContext';
 import { isO2OLPromoFreeFeature } from '@/lib/o2olFreePromo2026';
+import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 
 const FOUNDING_STRIP_COPY = {
   en:{eyebrow:'FOUNDING MEMBER GIVEAWAY',body1:'The first 100 signups with a username, email and password get $10 in Game Credit AND 2 FREE Love Note sends.',body2:'The next 100 signups get $5 in Game Credit AND 1 FREE Love Note send.',monthly:'The first 100 also get $10 in Game Credit every month for 6 months.',future:'Future perks will also be awarded to these Founding Members.',requirements:'To claim: an email on your profile, a verified phone number, and at least $5 Credit in your account.',cta:'Join Free'},
@@ -40,27 +42,13 @@ const STUDIO_COPY = {
   de:{eyebrow:'O2OL STUDIO SHOW',season:'Staffel 1 • Folge 1',title:'Wer sollte sich zuerst entschuldigen?',body:'Sieh dir Folge 1 KOSTENLOS an — das O2OL-Studio-Gespräch, das die Staffel eröffnete — und betrachte eine echte Beziehungsfrage aus mehreren Perspektiven.',watch:'Folge 1 Ansehen'}
 };
 
-// Homepage Studio feature (owner directive, 2026-10-10): the homepage
-// leads with the NEWEST episode. Season 1 Episode 2 is the feature; its
-// playback stays behind the $1 Credit unlock in the Studio (the homepage
-// never streams it). Episode 1 moves under the Past Episodes tab and
-// stays free.
+// Both published O2OL Studio episodes are FREE FOREVER, with no account required.
 const STUDIO_E2_COPY = {
-  en:{eyebrow:'O2OL STUDIO SHOW',badge:'NEW EPISODE',season:'Season 1 • Episode 2',title:'Who Pays for the First Date?',body:'The newest O2OL Studio conversation is here. Unlock Episode 2 once with $1 Credit and watch it anytime — no subscription, ever.',watch:'Unlock Episode 2 — $1',lockNote:'$1 Credit unlock • Watch anytime'},
-  es:{eyebrow:'O2OL STUDIO SHOW',badge:'NUEVO EPISODIO',season:'Temporada 1 • Episodio 2',title:'¿Quién paga en la primera cita?',body:'La conversación más nueva de O2OL Studio ya está aquí. Desbloquea el Episodio 2 una vez con $1 de Crédito y míralo cuando quieras — sin suscripción, nunca.',watch:'Desbloquear Episodio 2 — $1',lockNote:'Desbloqueo con $1 de Crédito • Míralo cuando quieras'},
-  fr:{eyebrow:'O2OL STUDIO SHOW',badge:'NOUVEL ÉPISODE',season:'Saison 1 • Épisode 2',title:'Qui paie au premier rendez-vous ?',body:'La toute nouvelle conversation O2OL Studio est arrivée. Débloquez l’Épisode 2 une fois avec 1 $ de Crédit et regardez-le quand vous voulez — sans abonnement, jamais.',watch:'Débloquer l’Épisode 2 — $1',lockNote:'Déblocage avec 1 $ de Crédit • À regarder à tout moment'},
-  it:{eyebrow:'O2OL STUDIO SHOW',badge:'NUOVO EPISODIO',season:'Stagione 1 • Episodio 2',title:'Chi paga al primo appuntamento?',body:'La conversazione più nuova di O2OL Studio è qui. Sblocca l’Episodio 2 una volta con $1 di Credito e guardalo quando vuoi — senza abbonamento, mai.',watch:'Sblocca Episodio 2 — $1',lockNote:'Sblocco con $1 di Credito • Guardalo quando vuoi'},
-  de:{eyebrow:'O2OL STUDIO SHOW',badge:'NEUE FOLGE',season:'Staffel 1 • Folge 2',title:'Wer zahlt beim ersten Date?',body:'Das neueste O2OL-Studio-Gespräch ist da. Schalte Folge 2 einmal mit $1 Credit frei und sieh sie dir jederzeit an — kein Abo, niemals.',watch:'Folge 2 Freischalten — $1',lockNote:'$1 Credit Freischaltung • Jederzeit ansehen'}
-};
-
-// Episode 2 is free for verified members while the non-game promotion runs.
-// Its original paid messaging automatically returns after the promotion ends.
-const STUDIO_E2_PROMO_COPY = {
-  en:{body:'Episode 2 is FREE for verified members through Dec 31, 2026. Enjoy the latest O2OL Studio conversation without a Credit charge.',watch:'Watch Episode 2'},
-  es:{body:'El Episodio 2 es GRATIS para miembros verificados hasta el 31 de diciembre de 2026, sin cobrar Crédito.',watch:'Ver Episodio 2'},
-  fr:{body:'L’Épisode 2 est GRATUIT pour les membres vérifiés jusqu’au 31 décembre 2026, sans débit de Crédit.',watch:'Voir l’Épisode 2'},
-  it:{body:'L’Episodio 2 è GRATIS per i membri verificati fino al 31 dicembre 2026, senza addebiti di Credito.',watch:'Guarda Episodio 2'},
-  de:{body:'Folge 2 ist für bestätigte Mitglieder bis zum 31. Dezember 2026 KOSTENLOS, ohne Credit-Abzug.',watch:'Folge 2 Ansehen'},
+  en:{eyebrow:'O2OL STUDIO SHOW',badge:'NEW EPISODE',season:'Season 1 • Episode 2',title:'Who Pays for the First Date?',body:'Watch the latest O2OL Studio conversation FREE FOREVER. No signup or Credit required.',watch:'Watch Episode 2 FREE',lockNote:'FREE FOREVER • Watch anytime'},
+  es:{eyebrow:'O2OL STUDIO SHOW',badge:'NUEVO EPISODIO',season:'Temporada 1 • Episodio 2',title:'¿Quién paga en la primera cita?',body:'Mira la última conversación de O2OL Studio GRATIS PARA SIEMPRE. Sin registro ni Crédito.',watch:'Ver Episodio 2 GRATIS',lockNote:'GRATIS PARA SIEMPRE • Míralo cuando quieras'},
+  fr:{eyebrow:'O2OL STUDIO SHOW',badge:'NOUVEL ÉPISODE',season:'Saison 1 • Épisode 2',title:'Qui paie au premier rendez-vous ?',body:'Regardez le dernier épisode O2OL Studio GRATUITEMENT POUR TOUJOURS, sans inscription ni Crédit.',watch:'Voir l’Épisode 2 GRATUITEMENT',lockNote:'GRATUIT POUR TOUJOURS • À voir à tout moment'},
+  it:{eyebrow:'O2OL STUDIO SHOW',badge:'NUOVO EPISODIO',season:'Stagione 1 • Episodio 2',title:'Chi paga al primo appuntamento?',body:'Guarda l’ultimo episodio O2OL Studio GRATIS PER SEMPRE, senza registrazione né Credito.',watch:'Guarda Episodio 2 GRATIS',lockNote:'GRATIS PER SEMPRE • Guarda quando vuoi'},
+  de:{eyebrow:'O2OL STUDIO SHOW',badge:'NEUE FOLGE',season:'Staffel 1 • Folge 2',title:'Wer zahlt beim ersten Date?',body:'Sieh die neueste O2OL-Studio-Folge FÜR IMMER KOSTENLOS – ohne Anmeldung oder Credit.',watch:'Folge 2 GRATIS ansehen',lockNote:'FÜR IMMER KOSTENLOS • Jederzeit ansehen'}
 };
 const HOME_PROMO_TOOL_CODES = {
   MemoryLane:'memories_unlock',
@@ -118,11 +106,11 @@ const TOOLS = [
 export default function Home() {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
+  const { isAuthenticated } = useAuth();
   const t = COPY[currentLanguage] || COPY.en;
   const matchIQLabel = MYMATCHIQ_LABELS[currentLanguage] || MYMATCHIQ_LABELS.en;
   const studio = STUDIO_COPY[currentLanguage] || STUDIO_COPY.en;
-  const studioEpisodeFree = isO2OLPromoFreeFeature('studio_episode_unlock');
-  const studioE2 = { ...(STUDIO_E2_COPY[currentLanguage] || STUDIO_E2_COPY.en), ...(studioEpisodeFree ? (STUDIO_E2_PROMO_COPY[currentLanguage] || STUDIO_E2_PROMO_COPY.en) : {}) };
+  const studioE2 = STUDIO_E2_COPY[currentLanguage] || STUDIO_E2_COPY.en;
   const studioTabs = STUDIO_TABS_COPY[currentLanguage] || STUDIO_TABS_COPY.en;
   const [studioTab, setStudioTab] = useState('new');
   const amora = AMORA_COPY[currentLanguage] || AMORA_COPY.en;
@@ -173,6 +161,7 @@ export default function Home() {
           <p className="mx-auto mt-5 max-w-5xl text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
           <p className="mt-7 text-xl font-black text-yellow-300 drop-shadow md:text-2xl">{t.langs}</p>
 
+          {!isAuthenticated && <button type="button" onClick={() => navigate('/Catalog')} className="mx-auto mt-7 block rounded-full border-2 border-white/70 bg-yellow-300 px-7 py-3 text-lg font-black text-indigo-950 shadow-xl hover:bg-yellow-200">Browse all feature titles & categories</button>}
           <div className="mx-auto mt-7 grid w-[70%] max-w-[33.6rem] grid-cols-1 gap-4 md:grid-cols-2">
             <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
             <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
@@ -272,7 +261,7 @@ export default function Home() {
               <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-blue-600 px-3.5 py-1.5 text-[0.68rem] font-black uppercase tracking-[0.18em] text-white shadow-lg sm:text-xs">{studioE2.badge}</span>
               <div className="mt-4 text-[0.7rem] font-black uppercase tracking-[0.22em] text-cyan-200 sm:text-sm">{studioE2.season}</div>
               <div className="mt-3 max-w-4xl text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">{studioE2.title}</div>
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-wide text-white/90 sm:text-sm">{!studioEpisodeFree && <span aria-hidden="true">🔒</span>}{studioE2.lockNote}</div>
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-wide text-white/90 sm:text-sm">{studioE2.lockNote}</div>
             </div>
             <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-5 py-4 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
@@ -300,7 +289,7 @@ export default function Home() {
           ) : (
           <div className="mt-6 w-full overflow-hidden rounded-3xl border border-fuchsia-300/35 bg-slate-950 text-white shadow-2xl">
             <div className="aspect-[16/9] w-full overflow-hidden bg-black">
-              <video
+              {!isAuthenticated ? <button type="button" onClick={() => navigate(isGuestBrowseEnabled()?'/O2OLStudio?episode=season-1-episode-1':'/Catalog?feature=studio')} className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-950 p-6 text-center font-black text-white"><span className="text-5xl">🎬</span><span className="text-xl sm:text-3xl">{studio.title}</span><span className="rounded-full bg-fuchsia-600 px-5 py-3 text-sm">Browse Studio Episodes</span></button> : <video
                 data-home-studio-video="season-1-episode-1"
                 aria-label="O2OL Studio Season 1 Episode 1 — Who Should Apologize First?"
                 className="h-full w-full bg-black object-contain"
@@ -310,7 +299,7 @@ export default function Home() {
                 src={`${STUDIO_VIDEO}#t=0.1`}
               >
                 Your browser does not support HTML5 video.
-              </video>
+              </video>}
             </div>
             <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-5 py-4 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">

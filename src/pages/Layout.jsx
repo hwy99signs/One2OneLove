@@ -1,5 +1,7 @@
 
 import { isO2OLFreePromoActive, isO2OLPromoFreeFeature, freePromoMessage } from '@/lib/o2olFreePromo2026';
+import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
+
 import React, { useState, createContext, useContext, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -20,7 +22,7 @@ import {
 function MenuFeatureIndicator({ featureCode }) {
   // Owner order (2026-10-31): no FREE badges on user-facing tabs/menus.
   // Accessible features show no tag; the paid lock returns after the promo.
-  const free = featureCode === 'premium_game_session' || isO2OLPromoFreeFeature(featureCode);
+  const free = ['premium_game_session', 'studio_episode_unlock', 'podcast_episode_unlock'].includes(featureCode) || isO2OLPromoFreeFeature(featureCode);
   return free
     ? null
     : <span className="ml-auto" aria-label="Locked">🔒</span>;
@@ -72,6 +74,7 @@ const SHARE_COPY = {
   de:{ share:'Diese Seite teilen', copied:'Link kopiert', text:'Schau dir diese One2OneLove-Seite an.' },
 };
 
+const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo']);
 const SHARE_EXCLUDED_ROUTES = new Set([
   '/admin','/adminaccess','/profile','/dashboard','/subscription','/payment-success',
   '/verifyphone','/signin','/login','/signup','/forgotpassword',
@@ -147,6 +150,7 @@ function LanguageProvider({ children }) {
   return (
     <LanguageContext.Provider value={{ currentLanguage, changeLanguage }}>
       {children}
+      <SaveConsentDialog />
     </LanguageContext.Provider>
   );
 }
@@ -220,7 +224,9 @@ function LanguageContent({ children, currentPageName }) {
   };
 
   const normalizedShareRoute = String(location.pathname || '/').toLowerCase().replace(/\/$/,'') || '/';
-  const showPageShare = !SHARE_EXCLUDED_ROUTES.has(normalizedShareRoute);
+  // Pages with their own Invite button already share; the floating share
+  // button overlapped it (launch fix 2026-11-01).
+  const showPageShare = !SHARE_EXCLUDED_ROUTES.has(normalizedShareRoute) && !OWN_INVITE_ROUTES.has(normalizedShareRoute);
   const isMyMatchIQPage = normalizedShareRoute === '/mymatchiq' || normalizedShareRoute.startsWith('/mymatchiq/');
   // Homepage only ('/' and its '/Home' alias): the header widens to carry
   // the Click-to-Vote row under the locked header row (owner, 2026-10-10).
@@ -521,16 +527,16 @@ function LanguageContent({ children, currentPageName }) {
               <>
                 <Link to={isMyMatchIQPage ? '/MyMatchIQ/Invite' : createPageUrl("Invite")} className={mmiqHeaderButton('from-emerald-400 to-cyan-600')}>{t.nav.invite}</Link>
                 <button data-guest-allow onClick={handleSignIn} aria-label={`${t.nav.signIn} — navigation`} className={mmiqHeaderButton('from-blue-500 to-indigo-700')}>{t.nav.signIn}</button>
-                <button data-guest-allow onClick={handleSignUp} className={isMyMatchIQPage ? mmiqHeaderButton('from-rose-500 to-fuchsia-600') : 'text-yellow-300 text-xl hover:text-yellow-100'}>{t.nav.signUp}</button>
+                {<button data-guest-allow onClick={handleSignUp} className={isMyMatchIQPage ? mmiqHeaderButton('from-rose-500 to-fuchsia-600') : 'text-yellow-300 text-xl hover:text-yellow-100'}>{t.nav.signUp}</button>}
               </>
             )}
 
             <div className="relative">
               <Select value={currentLanguage} onValueChange={changeLanguage}>
-                <SelectTrigger className={isMyMatchIQPage ? 'h-auto w-32 rounded-full border border-white/25 bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-2 text-sm font-black text-white shadow-[0_5px_15px_rgba(15,4,42,0.35)] 2xl:w-36 2xl:px-3.5' : 'w-32 rounded-xl bg-white/15 border border-white/25 px-3 py-2.5 text-yellow-300 h-auto font-bold text-base 2xl:w-36 2xl:px-4 2xl:py-3 2xl:text-lg'}>
+                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={isMyMatchIQPage ? 'h-auto w-32 rounded-full border border-white/25 bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-2 text-sm font-black text-white shadow-[0_5px_15px_rgba(15,4,42,0.35)] 2xl:w-36 2xl:px-3.5' : 'w-32 rounded-xl bg-white/15 border border-white/25 px-3 py-2.5 text-yellow-300 h-auto font-bold text-base 2xl:w-36 2xl:px-4 2xl:py-3 2xl:text-lg'}>
                   <SelectValue placeholder={t.nav.language} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent data-guest-allow>
                   <SelectItem value="en">US English</SelectItem>
                   <SelectItem value="es">{currentLanguage === 'en' ? 'ES Spanish' : 'ES Español'}</SelectItem>
                   <SelectItem value="fr">{currentLanguage === 'en' ? 'FR French' : 'FR Français'}</SelectItem>
@@ -544,10 +550,10 @@ function LanguageContent({ children, currentPageName }) {
           {/* Mobile header controls */}
           <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden">
             <Select value={currentLanguage} onValueChange={changeLanguage}>
-              <SelectTrigger aria-label={t.nav.language} className="w-[76px] sm:w-[112px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
+              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-[76px] sm:w-[112px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
                 <SelectValue placeholder={t.nav.language} />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent data-guest-allow>
                 <SelectItem value="en">EN English</SelectItem>
                 <SelectItem value="es">ES Español</SelectItem>
                 <SelectItem value="fr">FR Français</SelectItem>
@@ -732,7 +738,7 @@ function LanguageContent({ children, currentPageName }) {
                 </Link>
                 {!isAuthenticated && (
                   <>
-                    <button
+                    {<button
                       data-guest-allow
                       onClick={() => {
                         handleSignUp();
@@ -742,7 +748,7 @@ function LanguageContent({ children, currentPageName }) {
                     >
                       <UserPlus className="w-4 h-4" />
                       {t.nav.signUp}
-                    </button>
+                    </button>}
                     <button
                       data-guest-allow
                       aria-label={`${t.nav.signIn} — navigation`}

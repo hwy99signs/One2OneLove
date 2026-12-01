@@ -45,7 +45,7 @@ const translations = {
   },
 };
 
-export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', freeAccount = true, foundingIntent = false }) {
+export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', freeAccount = true, foundingIntent = false, returnTo = null }) {
   const { currentLanguage } = useLanguage();
   const navigate = useNavigate();
   const t = translations[currentLanguage] || translations.en;
@@ -127,6 +127,8 @@ export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', f
     termsVersion: TERMS_VERSION,
     privacyPolicyAcknowledged: true,
     age18Confirmed: true,
+    // The full Terms (read to the end) include Section 18, Disclaimers.
+    termsDisclaimerAccepted: Boolean(termsAcceptedAt),
     ageRange: formData.ageRange || null,
     selectedPlan,
     freeAccount,
@@ -167,6 +169,7 @@ export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', f
         selectedPlan,
         freeAccount,
         ageRange:formData.ageRange,
+        termsDisclaimerAccepted:Boolean(termsAcceptedAt),
       });
       if (result?.success && result.emailVerificationRequired) {
         setSuccessEmail(formData.email.trim().toLowerCase());
@@ -242,7 +245,7 @@ export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', f
               </Button>
             </>
           ) : (
-            <Button type="button" onClick={() => navigate(foundingIntent ? '/SignIn?redirect=%2FTokens' : createPageUrl('SignIn'))} className="w-full bg-gradient-to-r from-pink-500 to-purple-600 py-6 text-white">{t.signIn}</Button>
+            <Button type="button" onClick={() => navigate(returnTo ? '/SignIn?redirect=' + encodeURIComponent(returnTo) : foundingIntent ? '/SignIn?redirect=%2FTokens' : createPageUrl('SignIn'))} className="w-full bg-gradient-to-r from-pink-500 to-purple-600 py-6 text-white">{t.signIn}</Button>
           )}
         </CardContent>
       </Card>

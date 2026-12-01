@@ -1,4 +1,5 @@
 import { apiRequest } from './apiClient';
+import { readAttribution, clearAttribution } from './inviteService';
 
 export async function getLaunchSignupReadiness() {
   try {
@@ -33,6 +34,7 @@ export async function registerLaunchUser({
   marketingEmailOptIn = false,
   visitorId = null,
   ageRange = null,
+  termsDisclaimerAccepted = false,
 }) {
   try {
     const payload = await apiRequest('/api/launch-signup', {
@@ -54,6 +56,8 @@ export async function registerLaunchUser({
         marketingEmailOptIn,
         visitorId,
         ageRange,
+        termsDisclaimerAccepted: termsDisclaimerAccepted === true,
+        inviteAttribution:readAttribution(),
       },
     });
 
@@ -95,8 +99,9 @@ export async function verifyLaunchEmail(email, otp, signupContext = null) {
   try {
     const payload = await apiRequest('/api/launch-signup/verify', {
       method: 'POST',
-      body: { email, otp, ...(signupContext ? { signupContext } : {}) },
+      body: { email, otp, ...(signupContext ? { signupContext:{...signupContext,inviteAttribution:readAttribution()} } : {}) },
     });
+    if(payload?.verified === true)clearAttribution();
     return {
       success: payload?.verified === true,
       profileReady: payload?.profileReady !== false,
@@ -116,6 +121,7 @@ export async function registerQuickUser({
   visitorId = null,
   preferredLanguage = 'en',
   ageRange = null,
+  termsDisclaimerAccepted = false,
 }) {
   return registerLaunchUser({
     name: username,
@@ -134,5 +140,6 @@ export async function registerQuickUser({
     marketingEmailOptIn,
     visitorId,
     ageRange,
+    termsDisclaimerAccepted,
   });
 }

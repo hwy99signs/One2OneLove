@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Layout from './Layout.jsx';
 import Home from './Home';
+import PublicCatalog from './PublicCatalog';
 import AboutUs from './AboutUs';
 import SignIn from './SignIn';
 import SignUp from './SignUp';
@@ -16,6 +17,7 @@ import LoveLanguageQuiz from './LoveLanguageQuiz';
 import DateIdeas from './DateIdeas';
 import Profile from './Profile';
 import Invite from './Invite';
+import InviteLanding from './InviteLanding';
 import PodcastsSupport from './PodcastsSupport';
 import ArticlesSupport from './ArticlesSupport';
 import RelationshipQuizzes from './RelationshipQuizzes';
@@ -76,12 +78,11 @@ import NotFound from './NotFound';
 import FeatureUnavailable from './FeatureUnavailable';
 import AIContentCreator from './AIContentCreator';
 import LaunchAccessGate from '@/components/launch/LaunchAccessGate.jsx';
-import GuestHomepageGate from '@/components/launch/GuestHomepageGate.jsx';
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { trackPageView } from '@/lib/interactionAnalytics';
 
 const PAGES = {
-  Home, AboutUs, SignIn, SignUp, AdminAccess, Admin, Analytics, TokenSystemDashboard, Amora, MemoryLane, LoveNotes, SendCredits, CoupleSupport,
+  Home, PublicCatalog, AboutUs, SignIn, SignUp, AdminAccess, Admin, Analytics, TokenSystemDashboard, Amora, MemoryLane, LoveNotes, SendCredits, CoupleSupport,
   LoveLanguageQuiz, DateIdeas, Profile, Invite, PodcastsSupport, ArticlesSupport, RelationshipQuizzes,
   AnniversaryTracker, ForgotPassword, Dashboard, RelationshipMilestones, RelationshipGoals,
   CommunicationPractice, CouplesProfile, CoupleActivities, CooperativeGames, Pests, PoolPingPong, IThoughtSo, Scrabluko, WhatShouldTheyDo, ScratchGame, LikeMinded, SharedJournals, CouplesDashboard,
@@ -114,11 +115,11 @@ function PagesContent() {
 
   return (
     <Layout currentPageName={currentPage}>
-      <GuestHomepageGate pathname={location.pathname} />
       <LaunchAccessGate pathname={location.pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/Home" element={<Home />} />
+          <Route path="/Catalog" element={<PublicCatalog />} />
           <Route path="/AboutUs" element={<AboutUs />} />
           <Route path="/About" element={<AboutUs />} />
           <Route path="/SignIn" element={<SignIn />} />
@@ -137,6 +138,7 @@ function PagesContent() {
           <Route path="/DateIdeas" element={<DateIdeas />} />
           <Route path="/Profile" element={<Profile />} />
           <Route path="/Invite" element={<Invite />} />
+          <Route path="/i/:code" element={<InviteLanding />} />
           <Route path="/PodcastsSupport" element={<PodcastsSupport />} />
           <Route path="/Podcasts" element={<PodcastsSupport />} />
           <Route path="/Podcast" element={<PodcastsSupport />} />

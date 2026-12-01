@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/Layout";
+import InviteSignupBanner from "@/components/invites/InviteSignupBanner";
 import LaunchRegularUserForm from "@/components/signup/LaunchRegularUserForm";
 
 const COPY = {
@@ -57,25 +58,34 @@ export default function SignUp() {
   const t = COPY[currentLanguage] || COPY.en;
   const signupType = String(searchParams.get("type") || "").toLowerCase();
   const foundingIntent = searchParams.get("founding") === "1";
+  const requestedReturn = searchParams.get("return") || searchParams.get("redirect");
+  const safeReturn = requestedReturn?.startsWith("/") && !requestedReturn.startsWith("//") &&
+    !Array.from(requestedReturn).some(ch => [10, 13, 92].includes(ch.charCodeAt(0)))
+      ? requestedReturn : null;
+  const returnQuery = safeReturn ? "&return=" + encodeURIComponent(safeReturn) : "";
+  const signUpSelection = "/SignUp?" + (foundingIntent ? "founding=1" : "type=choose") + returnQuery;
 
   if (signupType === "individual") {
     return (
       <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 px-4 py-12">
+        <InviteSignupBanner/>
         <LaunchRegularUserForm
           selectedPlan="Free"
           freeAccount
           foundingIntent={foundingIntent}
-          onBack={() => navigate(foundingIntent ? "/SignUp?founding=1" : "/SignUp")}
+          returnTo={safeReturn}
+          onBack={() => navigate(signUpSelection)}
         />
       </div>
     );
   }
 
-  const chooseIndividual = () => navigate(foundingIntent ? "/SignUp?type=individual&founding=1" : "/SignUp?type=individual");
-  const chooseProfessional = () => navigate("/ProfessionalSignup?account=free");
+  const chooseIndividual = () => navigate("/SignUp?type=individual" + (foundingIntent ? "&founding=1" : "") + returnQuery);
+  const chooseProfessional = () => navigate("/ProfessionalSignup?account=free" + returnQuery);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
+      <InviteSignupBanner/>
       <div className="mx-auto max-w-5xl">
         <Button variant="ghost" onClick={() => navigate("/Home")} className="mb-8 text-gray-600">
           <ArrowLeft className="mr-2 h-5 w-5" />{t.back}
