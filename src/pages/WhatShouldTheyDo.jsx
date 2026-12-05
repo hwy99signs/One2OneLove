@@ -414,12 +414,12 @@ export default function WhatShouldTheyDo() {
         <img src="/game-cards/card-what-should.jpg" alt="game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         <div className="mb-6 flex items-start justify-between gap-5">
           <div>
-            <h1 className="text-4xl font-black uppercase leading-[.9] tracking-[-.05em] text-[#102f60] sm:text-6xl lg:text-7xl">
-              {t.titleA} <span className="block text-[#ff176b]">{t.titleB}</span>
+            <h1 className="text-4xl font-black uppercase leading-[.9] tracking-[-.05em] text-white sm:text-6xl lg:text-7xl">
+              {t.titleA} <span className="block text-[#ff85b4]">{t.titleB}</span>
             </h1>
-            <p className="mt-3 text-sm font-bold text-slate-500 sm:text-lg">{t.subtitle}</p>
+            <p className="mt-3 text-sm font-bold text-slate-200 sm:text-lg">{t.subtitle}</p>
           </div>
-          <div className="hidden border-l pl-6 text-base font-black leading-7 text-slate-500 sm:block">
+          <div className="hidden border-l border-white/30 pl-6 text-base font-black leading-7 text-slate-200 sm:block">
             <div>{t.realPeople}</div><div>{t.realDilemmas}</div><div>{t.realOpinions}</div>
             <div className="mt-2 h-1 w-16 -rotate-3 rounded-full bg-[#ff176b]" />
           </div>

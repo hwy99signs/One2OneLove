@@ -261,7 +261,7 @@ export default function HelpCenter() {
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="mb-6">
           {selectedCategory || selectedArticle ? (
-            <button onClick={handleBack} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
+            <button data-local-back="true" onClick={handleBack} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
               <ArrowLeft size={20} className="mr-2" />
               {t.back}
             </button>
@@ -273,7 +273,7 @@ export default function HelpCenter() {
           )}
         </div>
 
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+        <motion.div initial={false} className="text-center mb-12">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mb-6 shadow-xl">
             <HelpCircle className="w-10 h-10 text-white" />
           </div>

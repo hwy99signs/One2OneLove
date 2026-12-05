@@ -1,3 +1,4 @@
+import StudioVideo from '@/components/StudioVideo.jsx';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Film, MessageCircle, PlayCircle, Sparkles, Clock } from 'lucide-react';
@@ -80,6 +81,8 @@ export default function O2OLStudio(){
   useEffect(()=>{
     let active=true;
     setVideoUnavailable(false);
+    setLoading(true);
+    setEpisode(null);
     fetch('/api/studio/episodes',{credentials:'include'})
       .then(async res=>{const data=await res.json();if(!res.ok)throw new Error(data?.error?.message||'Unable to load Studio access.');return data;})
       .then(data=>{
@@ -115,17 +118,18 @@ export default function O2OLStudio(){
             {loading ? (
               <div className="flex aspect-video items-center justify-center bg-black text-white/60">Checking Studio access…</div>
             ) : episode?.canWatch && !videoUnavailable ? (
-              <video
+              <StudioVideo
+                key={episode.id}
                 className="aspect-video w-full bg-black"
                 controls
                 playsInline
-                preload="auto"
+                preload="metadata"
                 poster={episode.posterPath||undefined}
                 src={episode.mediaPath?episode.mediaPath+'#t=0.1':undefined}
                 onError={()=>setVideoUnavailable(true)}
               >
                 Your browser does not support HTML5 video.
-              </video>
+              </StudioVideo>
             ) : episode && !episode.publicAvailable && !episode.memberAvailable ? (
               <div className="flex aspect-video items-center justify-center bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.35),transparent_45%),#030712] p-8 text-center">
                 <div className="max-w-xl">

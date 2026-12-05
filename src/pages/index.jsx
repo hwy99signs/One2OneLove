@@ -72,6 +72,13 @@ function _getCurrentPage(url) {
   return pageName || 'Home';
 }
 
+// Retired account/payment features remain retired. These aliases only
+// resolve existing public pages and preserve shared query/hash values.
+function PublicAlias({ to }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
+}
+
 function PagesContent() {
   const location = useLocation();
   const currentPage = _getCurrentPage(location.pathname);
@@ -147,6 +154,10 @@ function PagesContent() {
           <Route path="/CouplesDashboard" element={<RetiredFeature variant="accounts" />} />
           <Route path="/CouplesCalendar" element={<CouplesCalendar />} />
           <Route path="/LGBTQSupport" element={<LGBTQSupport />} />
+          <Route path="/FeatureList" element={<PublicAlias to="/FeaturePricing" />} />
+          <Route path="/faq" element={<PublicAlias to="/HelpCenter" />} />
+          <Route path="/Contact" element={<PublicAlias to="/ContactUs" />} />
+          <Route path="/Scratch" element={<PublicAlias to="/ScratchGame" />} />
           <Route path="/HelpCenter" element={<HelpCenter />} />
           <Route path="/ContactUs" element={<ContactUs />} />
           <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />
