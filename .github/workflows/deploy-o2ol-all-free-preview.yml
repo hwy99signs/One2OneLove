@@ -86,3 +86,14 @@ jobs:
 
           echo "ALL_FREE_PREVIEW_VERIFIED=yes"
           echo "ALL_FREE_PREVIEW_URL=$PREVIEW_URL"
+
+      - name: Browser verify Studio playback (isolated synthetic media)
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright-core
+          CHROME_BIN="$(command -v google-chrome-stable || command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          command -v ffmpeg
+          ffmpeg -hide_banner -loglevel error -f lavfi -i 'color=c=blue:s=160x90:r=15' -f lavfi -i 'sine=frequency=440:sample_rate=48000' -t 20 -c:v libvpx -c:a libopus -y /tmp/o2ol-studio-test.webm
+          CHROME_BIN="$CHROME_BIN" STUDIO_FIXTURE=/tmp/o2ol-studio-test.webm node qa/o2ol-studio-playback-prelaunch.mjs
