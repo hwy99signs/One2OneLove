@@ -8,7 +8,7 @@ import { isO2OLPromoFreeFeature } from '@/lib/o2olFreePromo2026';
 import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 
 const LOGO = '/assets/o2ol-approved-logo.png';
-const HERO = '/assets/o2ol-hero.png';
+const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-hero-display.webp' : '/assets/o2ol-hero.png';
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
 const OPEN_HOUSE_COPY = {
   en:{eyebrow:'LIMITED-TIME ONE2ONELOVE OPEN HOUSE',title:'Explore One2OneLove FREE',body:'No account is required to browse. Look around first; create an account only when you want to save, post, or use protected member features.',explore:'Explore Free Tools',studio:'Watch O2OL Studio'},
@@ -132,7 +132,7 @@ export default function Home() {
       {/* Click-to-Vote moved into the widened site header (owner
           directive, 2026-10-10) — Layout renders it as an outlined row
           under the header row on the homepage. */}
-      <section className="relative flex min-h-[900px] items-end justify-center bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
+      <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
         <div className="absolute inset-0 bg-black/10"/>
         <div className="relative z-10 mx-auto max-w-5xl px-6 pb-8 pt-8 text-center text-white">
           <h1 className="text-4xl font-black leading-tight drop-shadow md:text-5xl lg:text-6xl">{t.h1}</h1>
@@ -183,7 +183,7 @@ export default function Home() {
           <p className="mx-auto mt-3 max-w-5xl text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
           <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full max-w-5xl overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
             <div className="flex items-center justify-center bg-[#16070f] p-4">
-              <img src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[170px] rounded-2xl shadow-lg" />
+              <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[170px] rounded-2xl shadow-lg" />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-8">
               <div className="text-xs font-black uppercase tracking-[.2em] text-rose-600">{amora.eyebrow}</div>

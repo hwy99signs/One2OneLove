@@ -371,21 +371,9 @@ function LanguageContent({ children, currentPageName }) {
           font-family: var(--font-comic);
         }
 
-        @keyframes o2ol-marquee {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-100%);
-          }
-        }
-
         .o2ol-announcement-track {
-          display: inline-flex;
+          display: block;
           max-width: 100%;
-          flex-wrap: wrap;
-          justify-content: center;
-          column-gap: .5rem;
           text-align: center;
           white-space: normal;
           overflow-wrap: anywhere;
@@ -408,7 +396,9 @@ function LanguageContent({ children, currentPageName }) {
         <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative h-[96px] flex items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
           <Link to={createPageUrl("Home")} className="w-[168px] sm:w-[190px] 2xl:w-[220px] h-[88px] shrink-0 hover:opacity-90 transition-opacity flex items-center">
             <img 
-              src={'/assets/o2ol-header-logo.png'}
+              src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-header-logo-display.webp' : '/assets/o2ol-header-logo.png'}
+              fetchPriority="high"
+              decoding="async"
               alt={'One2One Love Logo'}
               width="220"
               height="88"
@@ -635,7 +625,7 @@ function LanguageContent({ children, currentPageName }) {
           <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-10">
             <div className="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_1fr_1fr] gap-12">
               <div>
-                <img src="/assets/o2ol-approved-logo.png" alt="One2OneLove" className="h-28 w-auto" />
+                <img loading="lazy" decoding="async" src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-approved-logo-display.webp' : '/assets/o2ol-approved-logo.png'} alt="One2OneLove" className="h-28 w-auto" />
                 <div className="text-lg mt-2">{fT.loveGrow}</div>
                 <div className="flex gap-4 mt-5 text-2xl">
                   <a href="https://www.tiktok.com/@one2onelove.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><TiktokIcon /></a>

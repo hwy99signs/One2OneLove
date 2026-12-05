@@ -1,58 +1,59 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import Layout from './Layout.jsx';
 import Home from './Home';
-import PublicCatalog from './PublicCatalog';
-import AboutUs from './AboutUs';
-import AdminAccess from './AdminAccess';
-import Admin from './Admin';
-import Analytics from './Analytics';
 import AdminMfaGate from '@/components/admin/AdminMfaGate.jsx';
-import MemoryLane from './MemoryLane';
-import LoveNotes from './LoveNotes';
-import CoupleSupport from './CoupleSupport';
-import LoveLanguageQuiz from './LoveLanguageQuiz';
-import DateIdeas from './DateIdeas';
-import PodcastsSupport from './PodcastsSupport';
-import ArticlesSupport from './ArticlesSupport';
-import RelationshipQuizzes from './RelationshipQuizzes';
-import AnniversaryTracker from './AnniversaryTracker';
-import RelationshipMilestones from './RelationshipMilestones';
-import RelationshipGoals from './RelationshipGoals';
-import CommunicationPractice from './CommunicationPractice';
-import CoupleActivities from './CoupleActivities';
-import CooperativeGames from './CooperativeGames';
-import Pests from './Pests';
-import PoolPingPong from './PoolPingPong';
-import IThoughtSo from './IThoughtSo';
-import Scrabluko from './Scrabluko';
-import WhatShouldTheyDo from './WhatShouldTheyDo';
-import GlobalWhatShouldTheyDoPreview from '@/features/whatShouldTheyDo/WhatShouldTheyDoGame';
-import ScratchGame from './ScratchGame';
-import LikeMinded from './LikeMinded';
-import SharedJournals from './SharedJournals';
-import CouplesCalendar from './CouplesCalendar';
-import LGBTQSupport from './LGBTQSupport';
-import HelpCenter from './HelpCenter';
-import ContactUs from './ContactUs';
-import PrivacyPolicy from './PrivacyPolicy';
-import TermsOfService from './TermsOfService';
-import Reviews from './Reviews';
-import Suggestions from './Suggestions';
-import Chat from './Chat';
-import TokenSystemDashboard from './TokenSystemDashboard';
-import Professionals from './Professionals';
-import FeaturePricing from './FeaturePricing';
 import PaidGameSessionGate from '@/components/pricing/PaidGameSessionGate';
-import ExternalMyMatchIQRedirect from './ExternalMyMatchIQRedirect';
-import O2OLStudio from './O2OLStudio';
-import O2OLStudioEpisodes from './O2OLStudioEpisodes';
-import TikTokPost from './TikTokPost';
 import NotFound from './NotFound';
 import FeatureUnavailable from './FeatureUnavailable';
 import RetiredFeature from './RetiredFeature';
 import LaunchAccessGate from '@/components/launch/LaunchAccessGate.jsx';
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { trackPageView } from '@/lib/interactionAnalytics';
+
+const PublicCatalog = lazy(() => import('./PublicCatalog'));
+const AboutUs = lazy(() => import('./AboutUs'));
+const AdminAccess = lazy(() => import('./AdminAccess'));
+const Admin = lazy(() => import('./Admin'));
+const Analytics = lazy(() => import('./Analytics'));
+const MemoryLane = lazy(() => import('./MemoryLane'));
+const LoveNotes = lazy(() => import('./LoveNotes'));
+const CoupleSupport = lazy(() => import('./CoupleSupport'));
+const LoveLanguageQuiz = lazy(() => import('./LoveLanguageQuiz'));
+const DateIdeas = lazy(() => import('./DateIdeas'));
+const PodcastsSupport = lazy(() => import('./PodcastsSupport'));
+const ArticlesSupport = lazy(() => import('./ArticlesSupport'));
+const RelationshipQuizzes = lazy(() => import('./RelationshipQuizzes'));
+const AnniversaryTracker = lazy(() => import('./AnniversaryTracker'));
+const RelationshipMilestones = lazy(() => import('./RelationshipMilestones'));
+const RelationshipGoals = lazy(() => import('./RelationshipGoals'));
+const CommunicationPractice = lazy(() => import('./CommunicationPractice'));
+const CoupleActivities = lazy(() => import('./CoupleActivities'));
+const CooperativeGames = lazy(() => import('./CooperativeGames'));
+const Pests = lazy(() => import('./Pests'));
+const PoolPingPong = lazy(() => import('./PoolPingPong'));
+const IThoughtSo = lazy(() => import('./IThoughtSo'));
+const Scrabluko = lazy(() => import('./Scrabluko'));
+const WhatShouldTheyDo = lazy(() => import('./WhatShouldTheyDo'));
+const GlobalWhatShouldTheyDoPreview = lazy(() => import('@/features/whatShouldTheyDo/WhatShouldTheyDoGame'));
+const ScratchGame = lazy(() => import('./ScratchGame'));
+const LikeMinded = lazy(() => import('./LikeMinded'));
+const SharedJournals = lazy(() => import('./SharedJournals'));
+const CouplesCalendar = lazy(() => import('./CouplesCalendar'));
+const LGBTQSupport = lazy(() => import('./LGBTQSupport'));
+const HelpCenter = lazy(() => import('./HelpCenter'));
+const ContactUs = lazy(() => import('./ContactUs'));
+const PrivacyPolicy = lazy(() => import('./PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./TermsOfService'));
+const Reviews = lazy(() => import('./Reviews'));
+const Suggestions = lazy(() => import('./Suggestions'));
+const Chat = lazy(() => import('./Chat'));
+const TokenSystemDashboard = lazy(() => import('./TokenSystemDashboard'));
+const Professionals = lazy(() => import('./Professionals'));
+const FeaturePricing = lazy(() => import('./FeaturePricing'));
+const ExternalMyMatchIQRedirect = lazy(() => import('./ExternalMyMatchIQRedirect'));
+const O2OLStudio = lazy(() => import('./O2OLStudio'));
+const O2OLStudioEpisodes = lazy(() => import('./O2OLStudioEpisodes'));
+const TikTokPost = lazy(() => import('./TikTokPost'));
 
 const PAGES = {
   Home, PublicCatalog, AboutUs, AdminAccess, Admin, Analytics, TokenSystemDashboard, MemoryLane, LoveNotes, CoupleSupport,
@@ -96,6 +97,7 @@ function PagesContent() {
   return (
     <Layout currentPageName={currentPage}>
       <LaunchAccessGate pathname={location.pathname}>
+        <Suspense fallback={<div role="status" className="min-h-[40vh] grid place-items-center text-slate-700">Loading…</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/Home" element={<Home />} />
@@ -214,6 +216,7 @@ function PagesContent() {
           <Route path="/Blog" element={<Navigate to="/ArticlesSupport" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </LaunchAccessGate>
     </Layout>
   );
