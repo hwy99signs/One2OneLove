@@ -70,7 +70,7 @@ try {
     await page.locator('a[href="/O2OLStudio?episode=season-1-episode-2"]').first().click();
     await count(1); await assertStopped();
     await play(0); await remember();
-    await page.locator('header a[href="/Home"]').first().click();
+    await page.locator('header a[href="/home" i]').first().click();
     await page.waitForURL(/\/Home(?:[?#]|$)/i);
     await assertStopped();
     console.log(viewport.width+'px: PASS episode list -> player -> Home, old media paused and clock stopped');
