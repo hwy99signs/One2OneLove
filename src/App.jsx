@@ -1,7 +1,6 @@
 import './App.css'
 import Pages from "@/pages/index.jsx"
-import Admin from "@/pages/Admin.jsx"
-import Analytics from "@/pages/Analytics.jsx"
+import { lazy, Suspense } from 'react'
 import DateIdeasPlanAccess from "@/components/dateideas/DateIdeasPlanAccess.jsx"
 import ProfileLaunchFixes from "@/components/profile/ProfileLaunchFixes.jsx"
 import LaunchSurfaceCleanup from "@/components/launch/LaunchSurfaceCleanup.jsx"
@@ -14,6 +13,10 @@ import { Toaster as SonnerToaster } from "sonner"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { BrowserRouter } from "react-router-dom"
 import { AuthProvider } from "@/contexts/AuthContext"
+
+const Admin = lazy(() => import('@/pages/Admin.jsx'))
+const Analytics = lazy(() => import('@/pages/Analytics.jsx'))
+const adminLoading = <div role="status" className="p-8 text-center">Loading…</div>
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -38,11 +41,11 @@ function App() {
       <AuthProvider>
         {isAdminRoute ? (
           <BrowserRouter>
-            <AdminMfaGate><Admin /></AdminMfaGate>
+            <AdminMfaGate><Suspense fallback={adminLoading}><Admin /></Suspense></AdminMfaGate>
           </BrowserRouter>
         ) : isAnalyticsRoute ? (
           <BrowserRouter>
-            <AdminMfaGate><Analytics /></AdminMfaGate>
+            <AdminMfaGate><Suspense fallback={adminLoading}><Analytics /></Suspense></AdminMfaGate>
           </BrowserRouter>
         ) : (
           <>

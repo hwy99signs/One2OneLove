@@ -71,7 +71,7 @@ const SHARE_COPY = {
   de:{ share:'Diese Seite teilen', copied:'Link kopiert', text:'Schau dir diese One2OneLove-Seite an.' },
 };
 
-const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo']);
+const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo','/games']);
 const SHARE_EXCLUDED_ROUTES = new Set([
   '/admin','/adminaccess','/profile','/dashboard','/subscription','/payment-success',
   '/verifyphone','/signin','/login','/signup','/forgotpassword',
@@ -371,27 +371,20 @@ function LanguageContent({ children, currentPageName }) {
           font-family: var(--font-comic);
         }
 
-        @keyframes o2ol-marquee {
-          0% {
-            transform: translateX(100vw);
-          }
-          100% {
-            transform: translateX(-100%);
-          }
-        }
-
         .o2ol-announcement-track {
-          display: inline-flex;
-          min-width: max-content;
-          animation: o2ol-marquee 20s linear infinite;
-          will-change: transform;
+          display: block;
+          max-width: 100%;
+          text-align: center;
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
+        /* Keep the announcement fully readable on narrow screens and on first paint. */
       `}</style>
 
       {/* Top Announcement Bar */}
       {t.announcement && location.pathname.toLowerCase() !== '/subscription' && (
-        <div className="relative w-full max-w-[100vw] overflow-hidden bg-indigo-950 py-2 text-white" style={{ contain: 'layout paint' }}>
-          <div className="o2ol-announcement-track whitespace-nowrap text-lg md:text-xl font-medium tracking-wide" style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}>
+        <div className="relative w-full bg-indigo-950 px-3 py-2 text-center text-white">
+          <div className="o2ol-announcement-track text-sm md:text-lg font-medium tracking-wide" style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}>
             <span className="font-extrabold text-yellow-400 uppercase tracking-widest text-sm mr-3">{({en:'100% FREE',es:'100% GRATIS',fr:'100 % GRATUIT',it:'100% GRATIS',de:'100 % KOSTENLOS'}[currentLanguage] || '100% FREE')}</span>
             <span className="text-white/90">{freePromoMessage(currentLanguage)}</span>
           </div>
@@ -403,7 +396,9 @@ function LanguageContent({ children, currentPageName }) {
         <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative h-[96px] flex items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
           <Link to={createPageUrl("Home")} className="w-[168px] sm:w-[190px] 2xl:w-[220px] h-[88px] shrink-0 hover:opacity-90 transition-opacity flex items-center">
             <img 
-              src={'/assets/o2ol-header-logo.png'}
+              src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-header-logo-display.webp' : '/assets/o2ol-header-logo.png'}
+              fetchPriority="high"
+              decoding="async"
               alt={'One2One Love Logo'}
               width="220"
               height="88"
@@ -602,8 +597,8 @@ function LanguageContent({ children, currentPageName }) {
 
       {/* Shareable page promotion */}
       {showPageShare && (
-        <div className="pointer-events-none relative z-30 mx-auto h-0 w-full max-w-[1400px] px-4 sm:px-6">
-          <div className="pointer-events-auto absolute right-4 top-3 sm:right-6">
+        <div className="relative z-30 mx-auto flex w-full max-w-[1400px] justify-end px-4 py-2 sm:px-6">
+          <div>
             <button
               type="button"
               onClick={shareCurrentPage}
@@ -630,7 +625,7 @@ function LanguageContent({ children, currentPageName }) {
           <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-10">
             <div className="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_1fr_1fr] gap-12">
               <div>
-                <img src="/assets/o2ol-approved-logo.png" alt="One2OneLove" className="h-28 w-auto" />
+                <img loading="lazy" decoding="async" src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-approved-logo-display.webp' : '/assets/o2ol-approved-logo.png'} alt="One2OneLove" className="h-28 w-auto" />
                 <div className="text-lg mt-2">{fT.loveGrow}</div>
                 <div className="flex gap-4 mt-5 text-2xl">
                   <a href="https://www.tiktok.com/@one2onelove.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><TiktokIcon /></a>
@@ -640,7 +635,7 @@ function LanguageContent({ children, currentPageName }) {
                   <a href="https://www.pinterest.com/One2onelovers" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><PinterestIcon /></a>
                 </div>
               </div>
-              <div><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature List</FooterLink></div>
+              <div><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature List</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
               <div><h4 className="text-xl font-black mb-4">{fT.company}</h4><FooterLink guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink><a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="block text-left py-1 hover:text-yellow-200">MyMatchIQ</a></div>
             </div>
             <div className="max-w-7xl mx-auto border-t border-white/25 mt-8 pt-4 text-center text-sm">{fT.copyright}</div>

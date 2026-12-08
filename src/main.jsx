@@ -50,6 +50,8 @@ const BACK_LABELS = ['back', 'volver', 'retour', 'indietro', 'zurück', 'terug',
 
 function isPlatformBackControl(control) {
     if (!control) return false
+    // Help Center manages its own article/category navigation.
+    if (control.hasAttribute('data-local-back')) return false
     if (control.matches('[data-back-button="true"]')) return true
     // A real link with a real destination is navigation, not a back
     // control — let it go where it points. Without this guard, the
