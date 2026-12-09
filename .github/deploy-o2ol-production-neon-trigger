@@ -41,3 +41,6 @@ requested_by_owner=2026-12-01
 promotion=o2ol_prelaunch_fix_set_20261208
 source_commit=79dba64c
 requested_by_owner=2026-12-08
+promotion=o2ol_help_alias_fix
+source_commit=53a942b3
+requested_by_owner=2026-12-09
