@@ -158,6 +158,7 @@ function PagesContent() {
           <Route path="/LGBTQSupport" element={<LGBTQSupport />} />
           <Route path="/FeatureList" element={<PublicAlias to="/FeaturePricing" />} />
           <Route path="/faq" element={<PublicAlias to="/HelpCenter" />} />
+          <Route path="/Help" element={<PublicAlias to="/HelpCenter" />} />
           <Route path="/Contact" element={<PublicAlias to="/ContactUs" />} />
           <Route path="/Scratch" element={<PublicAlias to="/ScratchGame" />} />
           <Route path="/HelpCenter" element={<HelpCenter />} />
