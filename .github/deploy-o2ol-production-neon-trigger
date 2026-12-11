@@ -44,3 +44,7 @@ requested_by_owner=2026-12-08
 promotion=o2ol_help_alias_fix
 source_commit=53a942b3
 requested_by_owner=2026-12-09
+
+promotion=o2ol_studio_hard_stop_fix
+source_commit=1d2ae81a
+requested_by_owner=2026-12-11
