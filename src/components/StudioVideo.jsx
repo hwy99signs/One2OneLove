@@ -6,8 +6,36 @@ const players = new Set();
 let activePlayer = null;
 
 function pausePlayer(media) {
-  media.pause();
+  try { media.pause(); } catch { /* element already gone */ }
   if (activePlayer === media) activePlayer = null;
+}
+
+function stopAllPlayers() {
+  for (const media of players) pausePlayer(media);
+}
+
+// Stop every Studio player the moment the URL changes — before React
+// re-renders or unmounts anything — so no audio can trail into the next
+// page while the old page is still being torn down.
+let lastHref = typeof window !== 'undefined' ? window.location.href : '';
+if (typeof window !== 'undefined' && !window.__o2olStudioNavGuard) {
+  window.__o2olStudioNavGuard = true;
+  for (const method of ['pushState', 'replaceState']) {
+    const original = window.history[method];
+    window.history[method] = function (...args) {
+      const result = original.apply(this, args);
+      if (window.location.href !== lastHref) {
+        lastHref = window.location.href;
+        stopAllPlayers();
+      }
+      return result;
+    };
+  }
+  window.addEventListener('popstate', () => {
+    lastHref = window.location.href;
+    stopAllPlayers();
+  });
+  window.addEventListener('hashchange', stopAllPlayers);
 }
 
 export default function StudioVideo({ onPlay, ...props }) {
@@ -36,7 +64,14 @@ export default function StudioVideo({ onPlay, ...props }) {
       media.removeEventListener('playing', claimPlayback);
       window.removeEventListener('pagehide', stop);
       players.delete(media);
-      stop();
+      // Hard stop on unmount: pause, then detach the source so a removed
+      // element cannot keep decoding audio in the background.
+      pausePlayer(media);
+      try {
+        media.removeAttribute('src');
+        media.querySelectorAll('source').forEach((s) => s.remove());
+        media.load();
+      } catch { /* element already gone */ }
     };
   }, []);
 
