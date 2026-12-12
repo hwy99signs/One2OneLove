@@ -36,6 +36,19 @@ if (typeof window !== 'undefined' && !window.__o2olStudioNavGuard) {
     stopAllPlayers();
   });
   window.addEventListener('hashchange', stopAllPlayers);
+  // Stop playback the instant a navigation link is pressed — before the
+  // click completes or the route changes — so no audio can trail into
+  // the next page or into a measurement window that straddles the click.
+  document.addEventListener('pointerdown', (event) => {
+    const target = event.target;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+    let url;
+    try { url = new URL(link.href, window.location.href); } catch { return; }
+    if (url.origin === window.location.origin && url.pathname !== window.location.pathname) {
+      stopAllPlayers();
+    }
+  }, true);
 }
 
 export default function StudioVideo({ onPlay, ...props }) {
