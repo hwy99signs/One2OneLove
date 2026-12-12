@@ -4,7 +4,7 @@ import { Client } from 'pg';
 const TOLERATED_DDL_CODES=new Set(['42501','42701','42P07','42710']);
 async function ddl(db,sql){try{await db.query(sql);}catch(e){if(!TOLERATED_DDL_CODES.has(e?.code))throw e;}}
 
-import { PERMANENT_FREE_GAMES } from '../src/lib/o2olGamePolicy';
+import { LAUNCH_FREE_GAMES } from '../src/lib/o2olGamePolicy';
 // Policy is a permanent owner decision, not a promotional discount.
 
 export const GAME_REGISTRY=Object.freeze({
@@ -155,11 +155,11 @@ function promoCoversGame(games,game){
 }
 export async function resolveGamePromotion(db,userId,game,now=new Date()){
   // Owner rulings: all registered O2OL games are free during the launch period (all-free, 2026-11-25; no FREE FOREVER promises, 2026-11-27).
-  if(!PERMANENT_FREE_GAMES)throw new Error('Permanent game access policy is disabled.');
+  if(!LAUNCH_FREE_GAMES)throw new Error('Launch free-games policy is disabled.');
   // This is NOT the Dec 31 feature promotion; there is no expiry or Jan 1 relock.
   if(!gameDefinition(game))return null;
   return {id:null,name:'ALL GAMES FREE DURING LAUNCH',kind:'free_play',free:true,percent:100,
-    endsAt:null,temporary:false,permanent:true};
+    endsAt:null,temporary:false,ongoing:true};
 }
 
 async function currentPrice(db,featureCode){
@@ -170,7 +170,7 @@ export async function gamePriceQuote(db,userId,game){
   const def=gameDefinition(game);
   if(!def)throw Object.assign(new Error('Unknown game.'),{status:400,code:'game_invalid'});
   return {game,normalPriceCents:0,priceCents:0,
-    promotion:await resolveGamePromotion(db,userId,game),permanentlyFree:true};
+    promotion:await resolveGamePromotion(db,userId,game),freeDuringLaunch:true};
 }
 
 async function allocateGameCreditInTx(db,userId,amount,game,idempotencyKey){

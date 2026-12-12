@@ -5,7 +5,7 @@
 // The historical export names are kept so existing imports keep working;
 // every price is now FREE / 0.
 export const FEATURE_PRICING = [
-  { code:'free_core', category:'Free social core', feature:'Account / Membership Access', free:'Create and maintain an O2OL account if you want one. No account is required to use the site, and there is no subscription.', paid:'None.', priceLabel:'FREE', cents:0 },
+  { code:'free_core', category:'Free social core', feature:'Account / Membership Access', free:'Accounts are not being created during the launch period. No account is required to use the site, and there is no subscription.', paid:'None.', priceLabel:'FREE', cents:0 },
   { code:'profile_photos', category:'Free social core', feature:'Profile Photos', free:'Upload and use profile photos.', paid:'None.', priceLabel:'FREE', cents:0 },
   { code:'chat_presence', category:'Free social core', feature:'Chat Presence', free:'Online/presence indicators and normal chat presence.', paid:'None.', priceLabel:'FREE', cents:0 },
   { code:'community_chat', category:'Free social core', feature:'Chat Rooms & Community Chat', free:'Participate as a guest with a display name, or as a member. Subject to safety rules.', paid:'None.', priceLabel:'FREE', cents:0 },

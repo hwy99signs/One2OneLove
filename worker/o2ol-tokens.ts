@@ -5,7 +5,7 @@ import { CREDIT_CONFIG } from './credit-config';
 import { ensureCreditSchema } from './love-note-credit';
 import { gameCreditWallet } from './game-economy';
 import { isO2OLPromoFreeFeature, isO2OLPermanentlyFreeMediaFeature } from '../src/lib/o2olFreePromo2026';
-import { isO2OLPermanentFreeGameFeature } from '../src/lib/o2olGamePolicy';
+import { isO2OLLaunchFreeGameFeature } from '../src/lib/o2olGamePolicy';
 
 const HEADERS = {
   'content-type':'application/json; charset=utf-8',
@@ -168,7 +168,7 @@ export async function reserveTokenCharge(db,userId,featureCode,{idempotencyKey,m
   if(!key)throw Object.assign(new Error('A token idempotency key is required.'),{status:400,code:'idempotency_required'});
   // The permanent games ruling takes precedence over old paid idempotency records
   // and requires no wallet, promo window or database write.
-  if(isO2OLPermanentlyFreeMediaFeature(featureCode) || isO2OLPermanentFreeGameFeature(featureCode)){
+  if(isO2OLPermanentlyFreeMediaFeature(featureCode) || isO2OLLaunchFreeGameFeature(featureCode)){
     return {id:null,user_id:userId,feature_code:featureCode,tokens:0,status:'consumed',idempotency_key:key,balance_after:null,free:true,permanent:true};
   }
   await db.query('BEGIN');

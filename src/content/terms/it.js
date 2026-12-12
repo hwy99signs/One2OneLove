@@ -1,11 +1,11 @@
 export default [
   [
     "1. Idoneità — Adulti di 18 anni o più",
-    "One2OneLove è destinato esclusivamente ad adulti di almeno 18 anni. Creando un account, dichiari di avere almeno 18 anni e di essere legalmente in grado di accettare i presenti Termini. One2OneLove non è destinato a bambini o minori di 18 anni."
+    "One2OneLove è destinato esclusivamente ad adulti di almeno 18 anni. Utilizzando One2OneLove, dichiari di avere almeno 18 anni e di essere legalmente in grado di accettare i presenti Termini. One2OneLove non è destinato a bambini o minori di 18 anni."
   ],
   [
     "2. Accettazione dei presenti Termini",
-    "Creando un account, accedendo o utilizzando One2OneLove, accetti i presenti Termini di Servizio e riconosci la nostra Informativa sulla Privacy. Se non sei d’accordo, non creare un account e non utilizzare la piattaforma."
+    "Accedendo o utilizzando One2OneLove, accetti i presenti Termini di Servizio e riconosci la nostra Informativa sulla Privacy. Se non sei d’accordo, non utilizzare la piattaforma."
   ],
   [
     "3. Cos’è One2OneLove",
@@ -13,7 +13,7 @@ export default [
   ],
   [
     "4. Account e sicurezza dell’account",
-    "Sei responsabile di fornire informazioni accurate, mantenere riservate le tue credenziali e di tutte le attività svolte tramite il tuo account. Non condividere la password e non consentire ad altri di accedere al tuo account senza autorizzazione. Informa tempestivamente One2OneLove se ritieni che il tuo account sia stato compromesso."
+    "La creazione di account non è disponibile durante il periodo di lancio e non serve alcun account per usare One2OneLove. Se hai un account, sei responsabile di fornire informazioni accurate, mantenere riservate le tue credenziali e di tutte le attività svolte tramite il tuo account. Non condividere la password e non consentire ad altri di accedere al tuo account senza autorizzazione. Informa tempestivamente One2OneLove se ritieni che il tuo account sia stato compromesso."
   ],
   [
     "5. Informazioni personali e relazionali",
@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Accesso Gratuito e Membri Fondatori",
-    "One2OneLove è una piattaforma relazionale gratuita. Ogni funzione è gratuita per tutti e non servono account, carta di pagamento o acquisti per usarla. I visitatori possono esplorare e usare come ospiti strumenti, giochi, Studio, podcast, Note d’Amore, Idee per Appuntamenti, sale chat e funzioni personali; le funzioni personali degli ospiti si salvano nel browser del visitatore. Un account One2OneLove è facoltativo e gratuito e serve ai membri per conservare informazioni salvate e identità su più dispositivi. Numeri e badge di Membro Fondatore restano riservati come riconoscimento storico."
+    "One2OneLove è una piattaforma relazionale gratuita. Ogni funzione è gratuita per tutti e non servono account, carta di pagamento o acquisti per usarla. I visitatori possono esplorare e usare come ospiti strumenti, giochi, Studio, podcast, Note d’Amore, Idee per Appuntamenti, sale chat e funzioni personali; le funzioni personali degli ospiti si salvano nel browser del visitatore. La creazione di account non è disponibile durante il periodo di lancio e non serve alcun account per usare qualsiasi funzione; i membri che hanno già un account conservano informazioni salvate e identità su più dispositivi. Numeri e badge di Membro Fondatore restano riservati come riconoscimento storico."
   ],
   [
     "22. Nessun Credito e Nessun Costo a Consumo",

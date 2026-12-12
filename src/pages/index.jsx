@@ -94,6 +94,25 @@ function PagesContent() {
     trackPageView(location.pathname);
   }, [location.pathname]);
 
+  // Keep the browser tab title on the current page. Fresh loads get their
+  // title from the server, but in-app navigation must not leave the previous
+  // page's title behind (e.g. the Studio title staying on Home).
+  useEffect(() => {
+    const path = location.pathname.toLowerCase();
+    let title = 'One 2 One Love';
+    if (path === '/' || path === '/home') title = 'One2OneLove';
+    else if (path.startsWith('/o2olstudio') || path.startsWith('/studio')) title = 'O2OL Studio Show | One2OneLove';
+    else if (path.startsWith('/lovenotes')) title = 'Love Notes | One2OneLove';
+    else if (path.startsWith('/dateideas')) title = 'Date Ideas | One2OneLove';
+    else if (path.startsWith('/podcasts')) title = 'Podcasts | One2OneLove';
+    else if (path.startsWith('/professionals')) title = 'Therapists & Professionals | One2OneLove';
+    else if (path.startsWith('/termsofservice') || path.startsWith('/terms')) title = 'Terms of Service | One2OneLove';
+    else if (path.startsWith('/privacypolicy') || path.startsWith('/privacy')) title = 'Privacy Policy | One2OneLove';
+    else if (path.startsWith('/helpcenter') || path.startsWith('/help')) title = 'Help Center | One2OneLove';
+    else if (path.startsWith('/cooperativegames') || path.startsWith('/games')) title = 'Games | One2OneLove';
+    document.title = title;
+  }, [location.pathname]);
+
   return (
     <Layout currentPageName={currentPage}>
       <LaunchAccessGate pathname={location.pathname}>

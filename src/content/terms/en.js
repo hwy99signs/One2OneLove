@@ -1,11 +1,11 @@
 export default [
   [
     "1. Eligibility — Adults 18 and Older",
-    "One2OneLove is intended only for adults age 18 or older. By creating an account, you represent that you are at least 18 years old and legally able to enter into these Terms. One2OneLove is not intended for children or minors under the age of 18."
+    "One2OneLove is intended only for adults age 18 or older. By using One2OneLove, you represent that you are at least 18 years old and legally able to enter into these Terms. One2OneLove is not intended for children or minors under the age of 18."
   ],
   [
     "2. Acceptance of These Terms",
-    "By creating an account, accessing, or using One2OneLove, you agree to these Terms of Service and acknowledge our Privacy Policy. If you do not agree, do not create an account or use the platform."
+    "By accessing or using One2OneLove, you agree to these Terms of Service and acknowledge our Privacy Policy. If you do not agree, do not use the platform."
   ],
   [
     "3. What One2OneLove Is",
@@ -13,7 +13,7 @@ export default [
   ],
   [
     "4. Accounts and Account Security",
-    "You are responsible for providing accurate account information, maintaining the confidentiality of your login credentials, and all activity conducted through your account. Do not share your password or allow another person to access your account without authorization. Notify One2OneLove promptly if you believe your account has been compromised."
+    "Account creation is not available during the launch period, and no account is needed to use One2OneLove. If you have an account, you are responsible for providing accurate account information, maintaining the confidentiality of your login credentials, and all activity conducted through your account. Do not share your password or allow another person to access your account without authorization. Notify One2OneLove promptly if you believe your account has been compromised."
   ],
   [
     "5. Relationship and Personal Information",
@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Free Access and Founding Members",
-    "One2OneLove is a free relationship platform. Every feature is free for everyone, and no account, payment card, or purchase is required to use it. Visitors may browse and use the tools, games, Studio, podcasts, Love Notes, Date Ideas, chat rooms, and personal features as guests; personal guest features save in the visitor's own browser. A One2OneLove account is optional and free, and exists so members can keep their own saved information and identity across devices. Founding Member numbers and badges remain reserved as historical recognition."
+    "One2OneLove is a free relationship platform. Every feature is free for everyone, and no account, payment card, or purchase is required to use it. Visitors may browse and use the tools, games, Studio, podcasts, Love Notes, Date Ideas, chat rooms, and personal features as guests; personal guest features save in the visitor's own browser. Account creation is not available during the launch period, and no account is required to use any feature; members who already have accounts keep their own saved information and identity across devices. Founding Member numbers and badges remain reserved as historical recognition."
   ],
   [
     "22. No Credit and No Usage-Based Charges",

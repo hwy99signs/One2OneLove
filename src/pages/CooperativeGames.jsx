@@ -108,7 +108,7 @@ export default function CooperativeGames() {
 
   const { user } = useAuth();
   const freeMemberAccess = Boolean(user?.id);
-  const permanentFreeGames = true;
+  const launchFreeGames = true;
 
   const { data: gameCatalog = [] } = useQuery({
     queryKey: ['gameCatalog', user?.id],
@@ -181,7 +181,7 @@ export default function CooperativeGames() {
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">{t.subtitle}</p>
         </motion.div>
 
-        {permanentFreeGames && (
+        {launchFreeGames && (
           <div className="mb-10 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-pink-600 px-6 py-4 text-center text-lg font-black text-white shadow-lg">
             🎉 {t.freeBanner}
           </div>

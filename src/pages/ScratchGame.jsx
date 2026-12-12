@@ -55,7 +55,7 @@ export default function ScratchGame(){
         <h2 className="mb-2 text-xl font-black">{t.howTitle}</h2><p className="text-sm leading-7 text-white/90">{t.howTo}</p>
       </section>
       {displayedGameUrl
-        ? <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15"><iframe title="LOVE SCRATCH GAME" src={displayedGameUrl} className="w-full border-0" style={{height:'min(60vh, 720px)',minHeight:'520px'}} allow="fullscreen"/></div>
+        ? <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15"><iframe title="LOVE SCRATCH GAME" src={displayedGameUrl} className="w-full border-0" style={{height:'min(78vh, 920px)',minHeight:'620px'}} allow="fullscreen"/></div>
         : <div className="p-8 text-center text-white sm:p-12">
             <div className="mx-auto w-fit rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-800">{t.forever}</div>
             <h1 className="mt-4 text-3xl font-black">{t.title}</h1>

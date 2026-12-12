@@ -1,11 +1,11 @@
 export default [
   [
     "1. Teilnahmeberechtigung — Erwachsene ab 18 Jahren",
-    "One2OneLove ist ausschließlich für Erwachsene ab 18 Jahren bestimmt. Mit der Erstellung eines Kontos erklären Sie, dass Sie mindestens 18 Jahre alt und rechtlich in der Lage sind, diesen Bedingungen zuzustimmen. One2OneLove ist nicht für Kinder oder Minderjährige unter 18 Jahren bestimmt."
+    "One2OneLove ist ausschließlich für Erwachsene ab 18 Jahren bestimmt. Mit der Nutzung von One2OneLove erklären Sie, dass Sie mindestens 18 Jahre alt und rechtlich in der Lage sind, diesen Bedingungen zuzustimmen. One2OneLove ist nicht für Kinder oder Minderjährige unter 18 Jahren bestimmt."
   ],
   [
     "2. Zustimmung zu diesen Bedingungen",
-    "Durch die Erstellung eines Kontos, den Zugriff auf One2OneLove oder dessen Nutzung stimmen Sie diesen Nutzungsbedingungen zu und erkennen unsere Datenschutzrichtlinie an. Wenn Sie nicht zustimmen, erstellen Sie kein Konto und nutzen Sie die Plattform nicht."
+    "Durch den Zugriff auf One2OneLove oder dessen Nutzung stimmen Sie diesen Nutzungsbedingungen zu und erkennen unsere Datenschutzrichtlinie an. Wenn Sie nicht zustimmen, nutzen Sie die Plattform nicht."
   ],
   [
     "3. Was One2OneLove ist",
@@ -13,7 +13,7 @@ export default [
   ],
   [
     "4. Konten und Kontosicherheit",
-    "Sie sind dafür verantwortlich, richtige Kontoinformationen anzugeben, Ihre Zugangsdaten vertraulich zu behandeln und für alle Aktivitäten über Ihr Konto. Teilen Sie Ihr Passwort nicht und gestatten Sie keiner anderen Person unbefugten Zugriff. Informieren Sie One2OneLove umgehend, wenn Sie glauben, dass Ihr Konto kompromittiert wurde."
+    "Die Kontoerstellung ist während der Startphase nicht verfügbar, und zur Nutzung von One2OneLove ist kein Konto erforderlich. Wenn Sie ein Konto haben, sind Sie dafür verantwortlich, richtige Kontoinformationen anzugeben, Ihre Zugangsdaten vertraulich zu behandeln und für alle Aktivitäten über Ihr Konto. Teilen Sie Ihr Passwort nicht und gestatten Sie keiner anderen Person unbefugten Zugriff. Informieren Sie One2OneLove umgehend, wenn Sie glauben, dass Ihr Konto kompromittiert wurde."
   ],
   [
     "5. Persönliche und Beziehungsinformationen",
@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Kostenloser Zugang und Gründungsmitglieder",
-    "One2OneLove ist eine kostenlose Beziehungsplattform. Jede Funktion ist für alle kostenlos, und zur Nutzung sind weder Konto noch Zahlungskarte noch Kauf erforderlich. Besucher können Tools, Spiele, Studio, Podcasts, Liebesbotschaften, Date-Ideen, Chaträume und persönliche Funktionen als Gäste ansehen und nutzen; persönliche Gästefunktionen werden im eigenen Browser des Besuchers gespeichert. Ein One2OneLove-Konto ist optional und kostenlos und dient dazu, dass Mitglieder ihre gespeicherten Informationen und ihre Identität geräteübergreifend behalten. Nummern und Abzeichen von Gründungsmitgliedern bleiben als historische Anerkennung reserviert."
+    "One2OneLove ist eine kostenlose Beziehungsplattform. Jede Funktion ist für alle kostenlos, und zur Nutzung sind weder Konto noch Zahlungskarte noch Kauf erforderlich. Besucher können Tools, Spiele, Studio, Podcasts, Liebesbotschaften, Date-Ideen, Chaträume und persönliche Funktionen als Gäste ansehen und nutzen; persönliche Gästefunktionen werden im eigenen Browser des Besuchers gespeichert. Die Kontoerstellung ist während der Startphase nicht verfügbar, und für keine Funktion ist ein Konto erforderlich; Mitglieder, die bereits ein Konto haben, behalten ihre gespeicherten Informationen und ihre Identität geräteübergreifend. Nummern und Abzeichen von Gründungsmitgliedern bleiben als historische Anerkennung reserviert."
   ],
   [
     "22. Kein Credit und Keine Nutzungsbasierten Gebühren",

@@ -54,8 +54,8 @@ export function isO2OLPromoFreeFeature(featureCode, now = new Date()) {
 
 // Studio/podcast media features stay free under the current-shows-free ruling.
 // Games have their separate free-games rule in o2olGamePolicy.js.
-export const O2OL_PERMANENT_FREE_MEDIA_FEATURES = Object.freeze(['studio_episode_unlock','podcast_episode_unlock']);
-const permanentFreeMediaSet = new Set(O2OL_PERMANENT_FREE_MEDIA_FEATURES);
-export function isO2OLPermanentlyFreeMediaFeature(featureCode) {
-  return permanentFreeMediaSet.has(String(featureCode||''));
+export const O2OL_LAUNCH_FREE_MEDIA_FEATURES = Object.freeze(['studio_episode_unlock','podcast_episode_unlock']);
+const launchFreeMediaSet = new Set(O2OL_LAUNCH_FREE_MEDIA_FEATURES);
+export function isO2OLLaunchFreeMediaFeature(featureCode) {
+  return launchFreeMediaSet.has(String(featureCode||''));
 }
