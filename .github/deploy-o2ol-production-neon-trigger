@@ -54,3 +54,6 @@ source_commit=1d756c25
 requested_by_owner=2026-12-12
 promotion=five-fault-cleanup-2026-12-12, source_commit=a80e82e6, requested_by_owner=2026-12-12
 promotion=five-fault-cleanup-fix2-2026-12-12, source_commit=dc8137ef, requested_by_owner=2026-12-12
+promotion=wording-titles-grammar-2026-12-13
+source_commit=68025ef2473da807549bd341959f1ec602b879fd
+requested_by_owner=2026-12-13
