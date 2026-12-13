@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Acceso Gratuito y Miembros Fundadores",
-    "One2OneLove es una plataforma de relaciones gratuita. Todas las funciones son gratis para todos y no se necesita cuenta, tarjeta de pago ni compra para usarla. Los visitantes pueden explorar y usar como invitados las herramientas, juegos, Studio, podcasts, Notas de Amor, Ideas de Citas, salas de chat y funciones personales; las funciones personales de invitado se guardan en el propio navegador del visitante. La creación de cuentas no está disponible durante el período de lanzamiento y no se necesita una cuenta para usar ninguna función; los miembros que ya tienen cuentas conservan su información guardada e identidad entre dispositivos. Los números e insignias de Miembro Fundador permanecen reservados como reconocimiento histórico."
+    "One2OneLove es una plataforma de relaciones gratuita. Todas las funciones son gratis para todos y durante el período de lanzamiento no se necesita cuenta, tarjeta de pago ni compra para usarla. Los visitantes pueden explorar y usar como invitados las herramientas, juegos, Studio, podcasts, Notas de Amor, Ideas de Citas, salas de chat y funciones personales; las funciones personales de invitado se guardan en el propio navegador del visitante. La creación de cuentas no está disponible durante el período de lanzamiento y no se necesita una cuenta para usar ninguna función; los miembros que ya tienen cuentas conservan su información guardada e identidad entre dispositivos. Los números e insignias de Miembro Fundador permanecen reservados como reconocimiento histórico."
   ],
   [
     "22. Sin Crédito y Sin Cargos por Uso",
@@ -93,7 +93,7 @@ export default [
   ],
   [
     "24. Sin Compras; Transacciones Históricas",
-    "One2OneLove ya no vende nada: no hay compras, suscripciones, paquetes de Crédito, Recarga Automática ni pagos, y la plataforma nunca solicita datos de tarjeta de pago. Los registros de transacciones realizadas antes de este cambio pueden conservarse con fines contables, fiscales, de prevención de fraude y de soporte. Los reembolsos, contracargos y disputas de pago de esas transacciones históricas se rigen por la ley aplicable y los términos mostrados al momento de la compra. Los registros históricos Premiere, Exclusive, de prueba o Fundadores pueden conservarse con fines contables, de insignia o de conciliación; esos nombres de nivel anteriores no conceden ni restringen el acceso a ninguna función actual, porque toda función actual es gratuita."
+    "One2OneLove ya no vende nada: no hay compras, suscripciones, paquetes de Crédito, Recarga Automática ni pagos, y la plataforma no solicita datos de tarjeta de pago durante el período de lanzamiento. Los registros de transacciones realizadas antes de este cambio pueden conservarse con fines contables, fiscales, de prevención de fraude y de soporte. Los reembolsos, contracargos y disputas de pago de esas transacciones históricas se rigen por la ley aplicable y los términos mostrados al momento de la compra. Los registros históricos Premiere, Exclusive, de prueba o Fundadores pueden conservarse con fines contables, de insignia o de conciliación; esos nombres de nivel anteriores no conceden ni restringen el acceso a ninguna función actual, porque toda función actual es gratuita."
   ],
   [
     "25. Cambios en estos Términos",

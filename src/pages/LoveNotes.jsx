@@ -47,7 +47,7 @@ const translations = {
     send: "Send",
     showing: "Showing",
     subjectsAria: "Love note subjects",
-    loveNotes: "love notes",
+    loveNotes: "love notes", loveNote: "love note",
     matching: "matching",
     noNotesFound: "No love notes found",
     tryDifferent: "Try a different search or category",
@@ -170,7 +170,7 @@ const translations = {
     send: "Enviar",
     showing: "Mostrando",
     subjectsAria: "Temas de notas de amor",
-    loveNotes: "notas de amor",
+    loveNotes: "notas de amor", loveNote: "nota de amor",
     matching: "coincidentes",
     noNotesFound: "No se encontraron notas de amor",
     tryDifferent: "Prueba una búsqueda o categoría diferente",
@@ -293,7 +293,7 @@ const translations = {
     send: "Envoyer",
     showing: "Affichage de",
     subjectsAria: "Thèmes des notes d’amour",
-    loveNotes: "notes d'amour",
+    loveNotes: "notes d'amour", loveNote: "note d'amour",
     matching: "correspondant",
     noNotesFound: "Aucune note d'amour trouvée",
     tryDifferent: "Essayez une recherche ou catégorie différente",
@@ -416,7 +416,7 @@ const translations = {
     send: "Invia",
     showing: "Mostrando",
     subjectsAria: "Argomenti delle note d’amore",
-    loveNotes: "note d'amore",
+    loveNotes: "note d'amore", loveNote: "nota d'amore",
     matching: "corrispondenti",
     noNotesFound: "Nessuna nota d'amore trovata",
     tryDifferent: "Prova una ricerca o categoria diversa",
@@ -539,7 +539,7 @@ const translations = {
     send: "Senden",
     showing: "Zeige",
     subjectsAria: "Themen der Liebesbotschaften",
-    loveNotes: "liebesbotschaften",
+    loveNotes: "liebesbotschaften", loveNote: "Liebesbotschaft",
     matching: "passend",
     noNotesFound: "Keine Liebesbotschaften gefunden",
     tryDifferent: "Versuche eine andere Suche oder Kategorie",
@@ -1272,7 +1272,7 @@ export default function LoveNotes() {
 
         <div className="text-center mb-8">
           <p className="text-gray-600">
-            {t.showing} <span className="font-bold text-pink-600">{displayedNotes.length}</span> {t.loveNotes}
+            {t.showing} <span className="font-bold text-pink-600">{displayedNotes.length}</span> {displayedNotes.length === 1 ? t.loveNote : t.loveNotes}
             {searchQuery && (
               <span> {t.matching} "<span className="font-semibold">{searchQuery}</span>"</span>
             )}

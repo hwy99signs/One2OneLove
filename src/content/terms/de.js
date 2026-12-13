@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Kostenloser Zugang und Gründungsmitglieder",
-    "One2OneLove ist eine kostenlose Beziehungsplattform. Jede Funktion ist für alle kostenlos, und zur Nutzung sind weder Konto noch Zahlungskarte noch Kauf erforderlich. Besucher können Tools, Spiele, Studio, Podcasts, Liebesbotschaften, Date-Ideen, Chaträume und persönliche Funktionen als Gäste ansehen und nutzen; persönliche Gästefunktionen werden im eigenen Browser des Besuchers gespeichert. Die Kontoerstellung ist während der Startphase nicht verfügbar, und für keine Funktion ist ein Konto erforderlich; Mitglieder, die bereits ein Konto haben, behalten ihre gespeicherten Informationen und ihre Identität geräteübergreifend. Nummern und Abzeichen von Gründungsmitgliedern bleiben als historische Anerkennung reserviert."
+    "One2OneLove ist eine kostenlose Beziehungsplattform. Jede Funktion ist für alle kostenlos, und während der Startphase sind zur Nutzung weder Konto noch Zahlungskarte noch Kauf erforderlich. Besucher können Tools, Spiele, Studio, Podcasts, Liebesbotschaften, Date-Ideen, Chaträume und persönliche Funktionen als Gäste ansehen und nutzen; persönliche Gästefunktionen werden im eigenen Browser des Besuchers gespeichert. Die Kontoerstellung ist während der Startphase nicht verfügbar, und für keine Funktion ist ein Konto erforderlich; Mitglieder, die bereits ein Konto haben, behalten ihre gespeicherten Informationen und ihre Identität geräteübergreifend. Nummern und Abzeichen von Gründungsmitgliedern bleiben als historische Anerkennung reserviert."
   ],
   [
     "22. Kein Credit und Keine Nutzungsbasierten Gebühren",
@@ -93,7 +93,7 @@ export default [
   ],
   [
     "24. Keine Käufe; Historische Transaktionen",
-    "One2OneLove verkauft nichts mehr: Es gibt keine Käufe, Abonnements, Credit-Pakete, keine automatische Aufladung und keine Kaufabwicklung, und die Plattform fragt niemals nach Zahlungskartendaten. Datensätze von Transaktionen vor dieser Änderung können für Buchhaltung, Steuern, Betrugsprävention und Support aufbewahrt werden. Rückerstattungen, Rückbuchungen und Zahlungsstreitigkeiten für diese historischen Transaktionen richten sich nach anwendbarem Recht und den beim Kauf angezeigten Bedingungen. Historische Premiere-, Exclusive-, Test- oder Gründungsdatensätze können für Buchhaltung, Abzeichen oder Abgleich aufbewahrt werden; diese früheren Tarifnamen gewähren oder beschränken den Zugang zu keiner aktuellen Funktion, weil jede aktuelle Funktion kostenlos ist."
+    "One2OneLove verkauft nichts mehr: Es gibt keine Käufe, Abonnements, Credit-Pakete, keine automatische Aufladung und keine Kaufabwicklung, und die Plattform fragt während der Startphase nicht nach Zahlungskartendaten. Datensätze von Transaktionen vor dieser Änderung können für Buchhaltung, Steuern, Betrugsprävention und Support aufbewahrt werden. Rückerstattungen, Rückbuchungen und Zahlungsstreitigkeiten für diese historischen Transaktionen richten sich nach anwendbarem Recht und den beim Kauf angezeigten Bedingungen. Historische Premiere-, Exclusive-, Test- oder Gründungsdatensätze können für Buchhaltung, Abzeichen oder Abgleich aufbewahrt werden; diese früheren Tarifnamen gewähren oder beschränken den Zugang zu keiner aktuellen Funktion, weil jede aktuelle Funktion kostenlos ist."
   ],
   [
     "25. Änderungen dieser Bedingungen",

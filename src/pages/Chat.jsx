@@ -93,7 +93,7 @@ const lgbtqCopy = {
 const copy = {
   en: {
     title: 'One2OneLove Chat Rooms', subtitle: 'Real conversations about love, dating, marriage and relationships.', back: 'Back',
-    online: 'active now', messages: 'messages', choose: 'Choose a conversation', loading: 'Loading conversations…',
+    online: 'active now', messages: 'messages', message: 'message', choose: 'Choose a conversation', loading: 'Loading conversations…',
     empty: 'The conversation starter is above. Be the first to answer and get this room talking.', placeholder: 'Share your thoughts respectfully…', send: 'Send',
     signIn: 'Sign in to join the conversation', readOnly: 'You are chatting as a guest — no account needed. Pick a display name and join in.', guestName: 'Your display name', guestNamePlaceholder: 'e.g. Alex', featuredBadgeOpen: '💯 Voting closed · Results saved', featuredBadgeClosed: '💯 Voting closed · Results saved', moreVoting: 'Keep on the lookout for more votings.', resultsTitle: 'Latest Click-to-Vote results', votesWord: 'votes', noVotes: 'No votes yet — be the first on the homepage.', voteHome: 'Vote on the homepage', nextResults: 'Next',
     guidelines: 'Respect the room', guidelinesBody: 'Be kind. No harassment, threats, hate speech, explicit sexual content, personal attacks, or sharing someone else’s private information.',
@@ -111,7 +111,7 @@ const copy = {
   },
   es: {
     title: 'Salas de Chat One2OneLove', subtitle: 'Conversaciones reales sobre amor, citas, matrimonio y relaciones.', back: 'Volver',
-    online: 'activos ahora', messages: 'mensajes', choose: 'Elige una conversación', loading: 'Cargando conversaciones…',
+    online: 'activos ahora', messages: 'mensajes', message: 'mensaje', choose: 'Elige una conversación', loading: 'Cargando conversaciones…',
     empty: 'El tema para conversar está arriba. Sé la primera persona en responder y dar vida a esta sala.', placeholder: 'Comparte tus ideas con respeto…', send: 'Enviar',
     signIn: 'Inicia sesión para participar', readOnly: 'Estás chateando como invitado — no necesitas una cuenta. Elige un nombre para mostrar y participa.', guestName: 'Tu nombre para mostrar', guestNamePlaceholder: 'ej. Alex', featuredBadgeOpen: '💯 Votación cerrada · Resultados guardados', featuredBadgeClosed: '💯 Votación cerrada · Resultados guardados', moreVoting: 'Mantente atento a más votaciones.', resultsTitle: 'Últimos resultados de Vota con un clic', votesWord: 'votos', noVotes: 'Aún no hay votos — sé el primero en la página principal.', voteHome: 'Vota en la página principal', nextResults: 'Siguiente',
     guidelines: 'Respeta la sala', guidelinesBody: 'Sé amable. No se permite acoso, amenazas, odio, contenido sexual explícito, ataques personales ni compartir información privada de otra persona.',
@@ -129,7 +129,7 @@ const copy = {
   },
   fr: {
     title: 'Salons One2OneLove', subtitle: 'De vraies conversations sur l’amour, les rencontres, le mariage et les relations.', back: 'Retour',
-    online: 'actifs maintenant', messages: 'messages', choose: 'Choisissez une conversation', loading: 'Chargement des conversations…',
+    online: 'actifs maintenant', messages: 'messages', message: 'message', choose: 'Choisissez une conversation', loading: 'Chargement des conversations…',
     empty: 'Aucun message pour le moment. Lancez la conversation.', placeholder: 'Partagez vos pensées avec respect…', send: 'Envoyer',
     signIn: 'Connectez-vous pour participer', readOnly: 'Vous discutez en tant qu’invité — aucun compte nécessaire. Choisissez un nom d’affichage et participez.', guestName: 'Votre nom d’affichage', guestNamePlaceholder: 'ex. Alex', featuredBadgeOpen: '💯 Vote terminé · Résultats enregistrés', featuredBadgeClosed: '💯 Vote terminé · Résultats enregistrés', moreVoting: 'Restez à l’affût des prochains votes.', resultsTitle: 'Derniers résultats du Vote en un clic', votesWord: 'votes', noVotes: 'Aucun vote pour l’instant — soyez le premier sur la page d’accueil.', voteHome: 'Votez sur la page d’accueil', nextResults: 'Suivant',
     guidelines: 'Respectez le salon', guidelinesBody: 'Soyez bienveillant. Pas de harcèlement, menaces, haine, contenu sexuel explicite, attaques personnelles ou partage d’informations privées d’autrui.',
@@ -147,7 +147,7 @@ const copy = {
   },
   it: {
     title: 'Stanze Chat One2OneLove', subtitle: 'Conversazioni vere su amore, incontri, matrimonio e relazioni.', back: 'Indietro',
-    online: 'attivi ora', messages: 'messaggi', choose: 'Scegli una conversazione', loading: 'Caricamento conversazioni…',
+    online: 'attivi ora', messages: 'messaggi', message: 'messaggio', choose: 'Scegli una conversazione', loading: 'Caricamento conversazioni…',
     empty: 'Lo spunto di conversazione è qui sopra. Sii la prima persona a rispondere e ad animare la stanza.', placeholder: 'Condividi i tuoi pensieri con rispetto…', send: 'Invia',
     signIn: 'Accedi per partecipare', readOnly: 'Stai chattando come ospite — nessun account necessario. Scegli un nome visualizzato e partecipa.', guestName: 'Il tuo nome visualizzato', guestNamePlaceholder: 'es. Alex', featuredBadgeOpen: '💯 Votazione chiusa · Risultati salvati', featuredBadgeClosed: '💯 Votazione chiusa · Risultati salvati', moreVoting: 'Tieni d’occhio le prossime votazioni.', resultsTitle: 'Ultimi risultati di Vota con un clic', votesWord: 'voti', noVotes: 'Ancora nessun voto — sii il primo dalla pagina principale.', voteHome: 'Vota dalla pagina principale', nextResults: 'Avanti',
     guidelines: 'Rispetta la stanza', guidelinesBody: 'Sii gentile. Niente molestie, minacce, odio, contenuti sessuali espliciti, attacchi personali o condivisione di informazioni private altrui.',
@@ -165,7 +165,7 @@ const copy = {
   },
   de: {
     title: 'One2OneLove Chaträume', subtitle: 'Echte Gespräche über Liebe, Dating, Ehe und Beziehungen.', back: 'Zurück',
-    online: 'jetzt aktiv', messages: 'Nachrichten', choose: 'Wähle ein Gespräch', loading: 'Gespräche werden geladen…',
+    online: 'jetzt aktiv', messages: 'Nachrichten', message: 'Nachricht', choose: 'Wähle ein Gespräch', loading: 'Gespräche werden geladen…',
     empty: 'Der Gesprächsimpuls steht oben. Sei die erste Person, die antwortet und den Raum ins Gespräch bringt.', placeholder: 'Teile deine Gedanken respektvoll…', send: 'Senden',
     signIn: 'Melde dich an, um mitzuschreiben', readOnly: 'Du chattest als Gast — kein Konto nötig. Wähle einen Anzeigenamen und mach mit.', guestName: 'Dein Anzeigename', guestNamePlaceholder: 'z. B. Alex', featuredBadgeOpen: '💯 Abstimmung geschlossen · Ergebnisse gespeichert', featuredBadgeClosed: '💯 Abstimmung geschlossen · Ergebnisse gespeichert', moreVoting: 'Halte Ausschau nach weiteren Abstimmungen.', resultsTitle: 'Neueste Ergebnisse der Klick-Abstimmung', votesWord: 'Stimmen', noVotes: 'Noch keine Stimmen — gib die erste auf der Startseite ab.', voteHome: 'Auf der Startseite abstimmen', nextResults: 'Weiter',
     guidelines: 'Respektiere den Raum', guidelinesBody: 'Sei freundlich. Keine Belästigung, Drohungen, Hassrede, explizit sexuelle Inhalte, persönlichen Angriffe oder Weitergabe privater Informationen anderer.',
@@ -512,7 +512,7 @@ export default function Chat() {
                     <button key={room.id} type="button" onClick={() => { userPickedRoomRef.current = true; setSelectedRoomId(room.id); }} className={`w-full rounded-2xl border p-4 text-left transition ${featured ? `border-amber-400 bg-gradient-to-br from-[#5c0e1a] via-[#7f1d2d] to-[#5c0e1a] shadow-md r100-glow ${active ? 'ring-2 ring-amber-300' : 'hover:border-amber-300'}` : active ? 'border-purple-300 bg-purple-50 shadow-sm' : 'border-slate-200 bg-white hover:border-purple-200 hover:bg-purple-50/40'}`}>
                       <div className="flex items-start gap-3"><span className="text-2xl">{room.icon || '💬'}</span><div className="min-w-0 flex-1"><p className={featured ? 'font-extrabold text-[#f7f2e7]' : 'font-extrabold text-slate-900'}>{label[0]}</p><p className={featured ? 'mt-1 text-xs leading-5 text-[#f7f2e7]/75' : 'mt-1 line-clamp-2 text-xs leading-5 text-slate-500'}>{label[1]}</p></div></div>
                       {featuredBadge && <div className="mt-3"><span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-[#5c0e1a] shadow-sm">{featuredBadge}</span></div>}
-                      <div className={featured ? 'mt-3 flex gap-3 text-xs font-semibold text-[#f7f2e7]/75' : 'mt-3 flex gap-3 text-xs font-semibold text-slate-500'}><span className="inline-flex items-center gap-1"><Users size={14}/>{room.online_count} {t.online}</span><span>{room.message_count} {t.messages}</span></div>
+                      <div className={featured ? 'mt-3 flex gap-3 text-xs font-semibold text-[#f7f2e7]/75' : 'mt-3 flex gap-3 text-xs font-semibold text-slate-500'}><span className="inline-flex items-center gap-1"><Users size={14}/>{room.online_count} {t.online}</span><span>{room.message_count} {room.message_count === 1 ? t.message : t.messages}</span></div>
                     </button>
                   );
                 })}
