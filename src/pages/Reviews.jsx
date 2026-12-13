@@ -12,7 +12,7 @@ const locales = { en: "en-US", es: "es-ES", fr: "fr-FR", it: "it-IT", de: "de-DE
 const translations = {
   en: {
     title: "Reviews",
-    subtitle: "Read real reviews shared by One2OneLove members.",
+    subtitle: "Read real reviews shared by One2OneLove visitors.",
     back: "Back",
     averageRating: "Average Rating",
     totalReviews: "Total Reviews",
@@ -25,7 +25,7 @@ const translations = {
   },
   es: {
     title: "Reseñas",
-    subtitle: "Lee reseñas reales compartidas por miembros de One2OneLove.",
+    subtitle: "Lee reseñas reales compartidas por visitantes de One2OneLove.",
     back: "Volver",
     averageRating: "Calificación Promedio",
     totalReviews: "Total de Reseñas",
@@ -38,7 +38,7 @@ const translations = {
   },
   fr: {
     title: "Avis",
-    subtitle: "Lisez de vrais avis partagés par les membres de One2OneLove.",
+    subtitle: "Lisez de vrais avis partagés par les visiteurs de One2OneLove.",
     back: "Retour",
     averageRating: "Note Moyenne",
     totalReviews: "Total des Avis",
@@ -51,7 +51,7 @@ const translations = {
   },
   it: {
     title: "Recensioni",
-    subtitle: "Leggi recensioni reali condivise dai membri di One2OneLove.",
+    subtitle: "Leggi recensioni reali condivise dai visitatori di One2OneLove.",
     back: "Indietro",
     averageRating: "Valutazione Media",
     totalReviews: "Totale Recensioni",
@@ -64,7 +64,7 @@ const translations = {
   },
   de: {
     title: "Bewertungen",
-    subtitle: "Lesen Sie echte Bewertungen von One2OneLove-Mitgliedern.",
+    subtitle: "Lesen Sie echte Bewertungen von One2OneLove-Besuchern.",
     back: "Zurück",
     averageRating: "Durchschnittliche Bewertung",
     totalReviews: "Gesamtbewertungen",

@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Accesso Gratuito e Membri Fondatori",
-    "One2OneLove è una piattaforma relazionale gratuita. Ogni funzione è gratuita per tutti e non servono account, carta di pagamento o acquisti per usarla. I visitatori possono esplorare e usare come ospiti strumenti, giochi, Studio, podcast, Note d’Amore, Idee per Appuntamenti, sale chat e funzioni personali; le funzioni personali degli ospiti si salvano nel browser del visitatore. La creazione di account non è disponibile durante il periodo di lancio e non serve alcun account per usare qualsiasi funzione; i membri che hanno già un account conservano informazioni salvate e identità su più dispositivi. Numeri e badge di Membro Fondatore restano riservati come riconoscimento storico."
+    "One2OneLove è una piattaforma relazionale gratuita. Ogni funzione è gratuita per tutti e durante il periodo di lancio non servono account, carta di pagamento o acquisti per usarla. I visitatori possono esplorare e usare come ospiti strumenti, giochi, Studio, podcast, Note d’Amore, Idee per Appuntamenti, sale chat e funzioni personali; le funzioni personali degli ospiti si salvano nel browser del visitatore. La creazione di account non è disponibile durante il periodo di lancio e non serve alcun account per usare qualsiasi funzione; i membri che hanno già un account conservano informazioni salvate e identità su più dispositivi. Numeri e badge di Membro Fondatore restano riservati come riconoscimento storico."
   ],
   [
     "22. Nessun Credito e Nessun Costo a Consumo",
@@ -93,7 +93,7 @@ export default [
   ],
   [
     "24. Nessun Acquisto; Transazioni Storiche",
-    "One2OneLove non vende più nulla: non ci sono acquisti, abbonamenti, pacchetti di Credito, Ricarica Automatica né pagamenti, e la piattaforma non richiede mai dati di carte di pagamento. I registri delle transazioni effettuate prima di questo cambiamento possono essere conservati per contabilità, imposte, prevenzione delle frodi e supporto. Rimborsi, storni e controversie di pagamento per quelle transazioni storiche sono regolati dalla legge applicabile e dai termini mostrati al momento dell’acquisto. I registri storici Premiere, Exclusive, di prova o Fondatore possono essere conservati per contabilità, badge o riconciliazione; tali vecchi nomi di livello non concedono né limitano l’accesso ad alcuna funzione attuale, perché ogni funzione attuale è gratuita."
+    "One2OneLove non vende più nulla: non ci sono acquisti, abbonamenti, pacchetti di Credito, Ricarica Automatica né pagamenti, e la piattaforma non richiede dati di carte di pagamento durante il periodo di lancio. I registri delle transazioni effettuate prima di questo cambiamento possono essere conservati per contabilità, imposte, prevenzione delle frodi e supporto. Rimborsi, storni e controversie di pagamento per quelle transazioni storiche sono regolati dalla legge applicabile e dai termini mostrati al momento dell’acquisto. I registri storici Premiere, Exclusive, di prova o Fondatore possono essere conservati per contabilità, badge o riconciliazione; tali vecchi nomi di livello non concedono né limitano l’accesso ad alcuna funzione attuale, perché ogni funzione attuale è gratuita."
   ],
   [
     "25. Modifiche ai presenti Termini",
