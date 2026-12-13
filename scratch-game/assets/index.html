@@ -522,7 +522,7 @@ function deckSize(name){
     crossPromo.textContent=item.footer || "";
 
     const dp=pileCenter(deck), cw=activeCard.offsetWidth,ch=activeCard.offsetHeight;
-    activeCard.style.transition="none";activeCard.style.zIndex="3";
+    activeCard.style.transition="none";activeCard.style.zIndex="3";const cpPiles2=document.querySelector(".centerPiles");if(cpPiles2)cpPiles2.style.zIndex="30";
     activeCard.style.left=(dp.x-cw/2)+"px";
     activeCard.style.top=(dp.y-ch/2)+"px";
     activeCard.style.transform="scale(.55) rotate(-5deg)";
@@ -537,12 +537,13 @@ function deckSize(name){
       activeCard.style.left=t.x+"px";
       activeCard.style.top=t.y+"px";
       activeCard.style.transform="scale(1) rotate(0deg)";
-      setTimeout(()=>{activeCard.style.zIndex="";cardState="scratching";},520);
+      setTimeout(()=>{activeCard.style.zIndex="";if(cpPiles2)cpPiles2.style.zIndex="";cardState="scratching";},520);
     }));
   }
   function paintScratch(){
     questionEl.classList.remove("scrollable");
     questionEl.scrollTop=0;
+    questionEl.style.fontSize="";
     questionEl.style.pointerEvents="";
     scratchCanvas.style.pointerEvents="auto";
     // Use untransformed layout dimensions. getBoundingClientRect() shrinks while the card
@@ -621,6 +622,10 @@ function deckSize(name){
       if(questionEl.scrollHeight > questionEl.clientHeight + 3){
         questionEl.classList.add("scrollable");
         questionEl.scrollTop=0;
+        let fs=parseFloat(getComputedStyle(questionEl).fontSize)||15;
+        while(questionEl.scrollHeight > questionEl.clientHeight + 3 && fs>11){ fs-=0.5; questionEl.style.fontSize=fs+"px"; }
+        if(questionEl.scrollHeight <= questionEl.clientHeight + 3){ questionEl.classList.remove("scrollable"); }
+        questionEl.scrollTop=0;
         requestAnimationFrame(()=>{questionEl.scrollTop=0;});
         setTimeout(()=>{questionEl.scrollTop=0;},150);
       }
@@ -647,13 +652,13 @@ function deckSize(name){
   }
   function nextCard(){
     if(cardState!=="revealed")return;
-    cardState="moving";nextBtn.classList.remove("show");activeCard.style.zIndex="3";
+    cardState="moving";nextBtn.classList.remove("show");activeCard.style.zIndex="3";const cpPiles=document.querySelector(".centerPiles");if(cpPiles)cpPiles.style.zIndex="30";
     const up=pileCenter(usedPile), cw=activeCard.offsetWidth,ch=activeCard.offsetHeight;
     activeCard.style.left=(up.x-cw/2)+"px";activeCard.style.top=(up.y-ch/2)+"px";activeCard.style.transform="scale(.48) rotate(5deg)";
     setTimeout(()=>{
       const played=queue.shift();addUsedMini(played.q,played.cat);
       if(played) window.O2OLAnalytics?.track("next_card",{playerCount,relationship:selectedRelationship,category:played.cat,cardId:played.id});
-      activeCard.classList.remove("show");activeCard.style.transform="scale(1)";activeCard.style.zIndex="";cardState="idle";
+      activeCard.classList.remove("show");activeCard.style.transform="scale(1)";activeCard.style.zIndex="";if(cpPiles)cpPiles.style.zIndex="";cardState="idle";
 
       const playedCount=getDeckHistory(selectedRelationship,category).record.seen.length;
       if(playedCount >= deckSize(category)){
