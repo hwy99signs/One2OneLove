@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Kostenloser Zugang und Gründungsmitglieder",
-    "One2OneLove ist eine kostenlose Beziehungsplattform. Jede Funktion ist für alle kostenlos, und während der Startphase sind zur Nutzung weder Konto noch Zahlungskarte noch Kauf erforderlich. Besucher können Tools, Spiele, Studio, Podcasts, Liebesbotschaften, Date-Ideen, Chaträume und persönliche Funktionen als Gäste ansehen und nutzen; persönliche Gästefunktionen werden im eigenen Browser des Besuchers gespeichert. Die Kontoerstellung ist während der Startphase nicht verfügbar, und für keine Funktion ist ein Konto erforderlich; Mitglieder, die bereits ein Konto haben, behalten ihre gespeicherten Informationen und ihre Identität geräteübergreifend. Nummern und Abzeichen von Gründungsmitgliedern bleiben als historische Anerkennung reserviert."
+    "One2OneLove ist eine kostenlose Beziehungsplattform während unserer Startphase. Jede Funktion ist für alle kostenlos, und während der Startphase sind zur Nutzung weder Konto noch Zahlungskarte noch Kauf erforderlich. Besucher können Tools, Spiele, Studio, Podcasts, Liebesbotschaften, Date-Ideen, Chaträume und persönliche Funktionen als Gäste ansehen und nutzen; persönliche Gästefunktionen werden im eigenen Browser des Besuchers gespeichert. Die Kontoerstellung ist während der Startphase nicht verfügbar, und für keine Funktion ist ein Konto erforderlich; Mitglieder, die bereits ein Konto haben, behalten ihre gespeicherten Informationen und ihre Identität geräteübergreifend. Nummern und Abzeichen von Gründungsmitgliedern bleiben als historische Anerkennung reserviert."
   ],
   [
     "22. Kein Credit und Keine Nutzungsbasierten Gebühren",

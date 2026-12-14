@@ -18,7 +18,7 @@ const translations = {
     totalReviews: "Total Reviews",
     leaveReview: "Leave a Review",
     noReviewsTitle: "No reviews yet",
-    noReviewsBody: "There are no published reviews yet. Be the first member to share your experience.",
+    noReviewsBody: "There are no published reviews yet. Be the first visitor to share your experience.",
     loading: "Loading reviews...",
     unavailable: "Reviews are temporarily unavailable. Please try again later.",
     ratingOutOfFive: "{rating} out of 5 stars"
@@ -31,7 +31,7 @@ const translations = {
     totalReviews: "Total de Reseñas",
     leaveReview: "Dejar una Reseña",
     noReviewsTitle: "Aún no hay reseñas",
-    noReviewsBody: "Todavía no hay reseñas publicadas. Sé el primer miembro en compartir tu experiencia.",
+    noReviewsBody: "Todavía no hay reseñas publicadas. Sé el primer visitante en compartir tu experiencia.",
     loading: "Cargando reseñas...",
     unavailable: "Las reseñas no están disponibles temporalmente. Inténtalo de nuevo más tarde.",
     ratingOutOfFive: "{rating} de 5 estrellas"
@@ -44,7 +44,7 @@ const translations = {
     totalReviews: "Total des Avis",
     leaveReview: "Laisser un Avis",
     noReviewsTitle: "Aucun avis pour le moment",
-    noReviewsBody: "Aucun avis n'a encore été publié. Soyez le premier membre à partager votre expérience.",
+    noReviewsBody: "Aucun avis n'a encore été publié. Soyez le premier visiteur à partager votre expérience.",
     loading: "Chargement des avis...",
     unavailable: "Les avis sont temporairement indisponibles. Veuillez réessayer plus tard.",
     ratingOutOfFive: "{rating} sur 5 étoiles"
@@ -57,7 +57,7 @@ const translations = {
     totalReviews: "Totale Recensioni",
     leaveReview: "Lascia una Recensione",
     noReviewsTitle: "Nessuna recensione",
-    noReviewsBody: "Non ci sono ancora recensioni pubblicate. Sii il primo membro a condividere la tua esperienza.",
+    noReviewsBody: "Non ci sono ancora recensioni pubblicate. Sii il primo visitatore a condividere la tua esperienza.",
     loading: "Caricamento recensioni...",
     unavailable: "Le recensioni non sono temporaneamente disponibili. Riprova più tardi.",
     ratingOutOfFive: "{rating} su 5 stelle"
@@ -70,7 +70,7 @@ const translations = {
     totalReviews: "Gesamtbewertungen",
     leaveReview: "Bewertung Abgeben",
     noReviewsTitle: "Noch keine Bewertungen",
-    noReviewsBody: "Es wurden noch keine Bewertungen veröffentlicht. Teilen Sie als erstes Mitglied Ihre Erfahrung.",
+    noReviewsBody: "Es wurden noch keine Bewertungen veröffentlicht. Teilen Sie als erster Besucher Ihre Erfahrung.",
     loading: "Bewertungen werden geladen...",
     unavailable: "Bewertungen sind vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
     ratingOutOfFive: "{rating} von 5 Sternen"

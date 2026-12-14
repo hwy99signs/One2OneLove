@@ -81,7 +81,7 @@ export default [
   ],
   [
     "21. Acceso Gratuito y Miembros Fundadores",
-    "One2OneLove es una plataforma de relaciones gratuita. Todas las funciones son gratis para todos y durante el período de lanzamiento no se necesita cuenta, tarjeta de pago ni compra para usarla. Los visitantes pueden explorar y usar como invitados las herramientas, juegos, Studio, podcasts, Notas de Amor, Ideas de Citas, salas de chat y funciones personales; las funciones personales de invitado se guardan en el propio navegador del visitante. La creación de cuentas no está disponible durante el período de lanzamiento y no se necesita una cuenta para usar ninguna función; los miembros que ya tienen cuentas conservan su información guardada e identidad entre dispositivos. Los números e insignias de Miembro Fundador permanecen reservados como reconocimiento histórico."
+    "One2OneLove es una plataforma de relaciones gratuita durante nuestro período de lanzamiento. Todas las funciones son gratis para todos y durante el período de lanzamiento no se necesita cuenta, tarjeta de pago ni compra para usarla. Los visitantes pueden explorar y usar como invitados las herramientas, juegos, Studio, podcasts, Notas de Amor, Ideas de Citas, salas de chat y funciones personales; las funciones personales de invitado se guardan en el propio navegador del visitante. La creación de cuentas no está disponible durante el período de lanzamiento y no se necesita una cuenta para usar ninguna función; los miembros que ya tienen cuentas conservan su información guardada e identidad entre dispositivos. Los números e insignias de Miembro Fundador permanecen reservados como reconocimiento histórico."
   ],
   [
     "22. Sin Crédito y Sin Cargos por Uso",

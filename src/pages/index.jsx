@@ -109,6 +109,9 @@ function PagesContent() {
     else if (path.startsWith('/termsofservice') || path.startsWith('/terms')) title = 'Terms of Service | One2OneLove';
     else if (path.startsWith('/privacypolicy') || path.startsWith('/privacy')) title = 'Privacy Policy | One2OneLove';
     else if (path.startsWith('/helpcenter') || path.startsWith('/help')) title = 'Help Center | One2OneLove';
+    else if (path.startsWith('/signup')) title = 'Sign Up | One2OneLove';
+    else if (path.startsWith('/amora')) title = 'Amora | One2OneLove';
+    else if (path.startsWith('/aicontentcreator')) title = 'AI Content Creator | One2OneLove';
     else if (path.startsWith('/cooperativegames')) title = 'Games | One2OneLove';
     else if (path.startsWith('/whatshouldtheydo')) title = 'What Should They Do? | One2OneLove';
     else if (path.startsWith('/scrabluko')) title = 'Scrabluko | One2OneLove';

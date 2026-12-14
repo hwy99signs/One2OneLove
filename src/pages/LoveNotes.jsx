@@ -21,11 +21,11 @@ import { apiRequest } from "@/lib/apiClient";
 
 
 const FREE_CARD_COPY = {
-  en: 'Free — tap to read the full note.',
-  es: 'Gratis — toca para leer la nota completa.',
-  fr: 'Gratuit — touchez pour lire la note entière.',
-  it: 'Gratis — tocca per leggere la nota completa.',
-  de: 'Kostenlos — tippe, um die ganze Botschaft zu lesen.',
+  en: 'Free during launch — tap to read the full note.',
+  es: 'Gratis durante el lanzamiento — toca para leer la nota completa.',
+  fr: 'Gratuit pendant le lancement — touchez pour lire la note entière.',
+  it: 'Gratis durante il lancio — tocca per leggere la nota completa.',
+  de: 'In der Startphase kostenlos — tippe, um die ganze Botschaft zu lesen.',
 };
 
 const LOVE_NOTE_MAX_CHARACTERS = 171;
