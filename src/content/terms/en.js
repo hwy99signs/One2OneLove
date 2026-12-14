@@ -81,11 +81,11 @@ export default [
   ],
   [
     "21. Free Access and Founding Members",
-    "One2OneLove is a free relationship platform. Every feature is free for everyone, and during the launch period no account, payment card, or purchase is required to use it. Visitors may browse and use the tools, games, Studio, podcasts, Love Notes, Date Ideas, chat rooms, and personal features as guests; personal guest features save in the visitor's own browser. Account creation is not available during the launch period, and no account is required to use any feature; members who already have accounts keep their own saved information and identity across devices. Founding Member numbers and badges remain reserved as historical recognition."
+    "One2OneLove is a free relationship platform during our launch period. Every feature is free for everyone, and during the launch period no account, payment card, or purchase is required to use it. Visitors may browse and use the tools, games, Studio, podcasts, Love Notes, Date Ideas, chat rooms, and personal features as guests; personal guest features save in the visitor's own browser. Account creation is not available during the launch period, and no account is required to use any feature; Member accounts are switched off during the launch period. Founding Member numbers and badges remain reserved as historical recognition."
   ],
   [
     "22. No Credit and No Usage-Based Charges",
-    "One2OneLove has retired Credit, wallets, and every usage-based charge. Nothing on the platform is metered and nothing can be bought. Features that cost money on every use — AI chat replies, the AI Content Creator, AI-generated Love Notes and reports, and One2OneLove-delivered SMS — have been retired and are no longer offered. All One2OneLove games are free for everyone during our launch period, including guests, with no per-play charges. Sharing through your own apps is free."
+    "One2OneLove has retired Credit, wallets, and every usage-based charge. Nothing on the platform is metered and nothing can be bought. Features that cost money on every use — AI chat replies, the AI Content Creator, AI-generated Love Notes and reports, and One2OneLove-delivered SMS — have been retired and are no longer offered. All One2OneLove games are free for everyone during our launch period, including guests, with no per-play charges. Sharing through your own apps is free during the launch period."
   ],
   [
     "23. Game Credits",
@@ -93,7 +93,7 @@ export default [
   ],
   [
     "24. No Purchases; Historical Transactions",
-    "One2OneLove no longer sells anything: there are no purchases, subscriptions, Credit packages, Auto-Replenish, or checkout, and the platform does not ask for payment-card information during the launch period. Records of transactions made before this change may be retained for accounting, tax, fraud-prevention, and support purposes. Refunds, chargebacks, and payment disputes for those historical transactions are handled according to applicable law and the terms shown at the time of purchase. Historical Premiere, Exclusive, trial, or Founding records may remain for accounting, badge, or reconciliation purposes; those legacy tier names do not grant or restrict access to any current feature, because every current feature is free."
+    "One2OneLove no longer sells anything: there are no purchases, subscriptions, Credit packages, Auto-Replenish, or checkout, and the platform does not ask for payment-card information during the launch period. Records of transactions made before this change may be retained for accounting, tax, fraud-prevention, and support purposes. Refunds, chargebacks, and payment disputes for those historical transactions are handled according to applicable law and the terms shown at the time of purchase. Historical Premiere, Exclusive, trial, or Founding records may remain for accounting, badge, or reconciliation purposes; those legacy tier names do not grant or restrict access to any current feature, because every current feature is free during the launch period."
   ],
   [
     "25. Changes to These Terms",
