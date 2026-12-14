@@ -57,3 +57,6 @@ promotion=five-fault-cleanup-fix2-2026-12-12, source_commit=dc8137ef, requested_
 promotion=wording-titles-grammar-2026-12-13
 source_commit=68025ef2473da807549bd341959f1ec602b879fd
 requested_by_owner=2026-12-13
+promotion=wording-round2-2026-12-14
+source_commit=e8403f53a1d99a85176b0e96ea85fd10d92f3ffc
+requested_by_owner=2026-12-14
