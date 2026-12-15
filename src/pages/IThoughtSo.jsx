@@ -29,7 +29,6 @@ export default function IThoughtSo() {
           </Link>
           <InviteButton game="i_thought_so" className="w-full sm:w-auto"/>
         </div>
-        <img src="/game-cards/card-i-thought-so.jpg" alt="I Thought So! game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
           <iframe title="I Thought So!" src="/games-src/i-thought-so.html" onLoad={(event) => {
             // Display-only correction for the embedded legacy footer; game logic unchanged.
