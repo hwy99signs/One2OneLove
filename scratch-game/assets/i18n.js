@@ -167,13 +167,13 @@
     sel.addEventListener('change',()=>setLanguage(sel.value));
     const style=document.createElement('style');
     style.textContent=`
-      #o2olLanguagePicker{position:fixed;left:10px;top:10px;z-index:12000;font-family:Arial,Helvetica,sans-serif}
+      #o2olLanguagePicker{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));z-index:12000;font-family:Arial,Helvetica,sans-serif}
       #o2olLanguagePicker select{background:rgba(255,255,255,.97);color:#0a3f72;border:1px solid #bfd0db;border-radius:999px;padding:8px 30px 8px 11px;font-weight:800;box-shadow:0 4px 14px #0002}
       html[lang="es"] .player.active:after{content:"TU TURNO"}
       html[lang="fr"] .player.active:after{content:"À TON TOUR"}
       html[lang="it"] .player.active:after{content:"TOCCA A TE"}
       html[lang="de"] .player.active:after{content:"DU BIST DRAN"}
-      @media(max-width:600px){#o2olLanguagePicker{left:6px;top:6px}#o2olLanguagePicker select{max-width:126px;padding:7px 24px 7px 9px;font-size:12px}}
+      @media(max-width:600px){#o2olLanguagePicker{left:max(6px,env(safe-area-inset-left,0px));top:max(6px,env(safe-area-inset-top,0px))}#o2olLanguagePicker select{max-width:126px;padding:7px 24px 7px 9px;font-size:12px}}
     `;
     document.head.appendChild(style);
     document.body.appendChild(wrap);
