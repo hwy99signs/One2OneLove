@@ -60,3 +60,6 @@ requested_by_owner=2026-12-13
 promotion=wording-round2-2026-12-14
 source_commit=e8403f53a1d99a85176b0e96ea85fd10d92f3ffc
 requested_by_owner=2026-12-14
+promotion=fix-round3-2026-12-15
+source_commit=b3048f6099766714cffa58fd1e19d8d0becb5118
+requested_by_owner=2026-12-15
