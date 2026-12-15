@@ -51,7 +51,7 @@
     padding: 5px 14px; cursor: pointer;
   }
   #resetBtn:active { transform: scale(0.96); }
-  #field { position: fixed; inset: 0; z-index: 3; }
+  #field { position: fixed; inset: 0 0 26px 0; z-index: 3; }
   #antWrap {
     position: absolute; left: 0; top: 0;
     width: 46px; height: 46px;          /* forgiving touch area */
@@ -148,9 +148,9 @@
   #gameLogo { width: min(330px, 80vw); height: auto; display: block; margin: 2px auto 8px; }
   #menuFooter { margin-top: 26px; font-size: 12px; color: #6f6647; text-shadow: 0 1px 6px rgba(255,250,235,0.9); }
   #playFooter {
-    position: fixed; left: 0; right: 0; bottom: 6px; z-index: 4;
+    position: fixed; left: 0; right: 0; bottom: 0; height: 26px; line-height: 26px; z-index: 4;
     text-align: center; font-size: 10.5px; color: rgba(255,255,255,0.92);
-    text-shadow: 0 1px 3px rgba(0,0,0,0.65); pointer-events: none;
+    background: #2e2a20; pointer-events: none;
   }
 </style>
 </head>
