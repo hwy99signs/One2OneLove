@@ -461,7 +461,7 @@ export default function AnniversaryTracker() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-5xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -474,7 +474,7 @@ export default function AnniversaryTracker() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </motion.div>
@@ -719,7 +719,7 @@ export default function AnniversaryTracker() {
           <h2 className="text-4xl font-bold mb-4">
             {t.celebrationIdeas}
           </h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+          <p className="text-xl mb-8 opacity-90 max-w-[1400px] mx-auto">
             {t.celebrationSubtitle}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">

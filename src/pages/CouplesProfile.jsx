@@ -143,7 +143,7 @@ export default function CouplesProfile() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1400px]">
         <Link to={createPageUrl('Home')} className="mb-6 inline-flex items-center rounded-xl px-4 py-2 text-gray-600 hover:bg-purple-50 hover:text-purple-600"><ArrowLeft size={20} className="mr-2"/>{t.back}</Link>
 
         <div className="mb-10 text-center"><div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-xl"><Users size={39}/></div><h1 className="text-4xl font-black text-gray-900 md:text-5xl">{t.title}</h1><p className="mt-2 text-xl text-gray-600">{t.subtitle}</p></div>

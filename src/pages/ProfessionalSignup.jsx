@@ -81,15 +81,15 @@ export default function ProfessionalSignup() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         <Button variant="ghost" onClick={() => navigate("/SignUp")} className="mb-8 text-gray-600">
           <ArrowLeft className="w-5 h-5 mr-2" />{t.back}
         </Button>
 
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
-          <p className="mt-5 max-w-4xl mx-auto rounded-2xl bg-white/80 border border-purple-100 p-4 text-gray-700 shadow-sm">{t.note}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
+          <p className="mt-5 max-w-[1400px] mx-auto rounded-2xl bg-white/80 border border-purple-100 p-4 text-gray-700 shadow-sm">{t.note}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">

@@ -177,7 +177,7 @@ function QuestionBrowser({ questions, onClose, onSelect, t }) {
 
   return (
     <div className="fixed inset-0 z-[90] overflow-y-auto bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6">
-      <div className="mx-auto max-w-4xl rounded-3xl bg-white shadow-2xl">
+      <div className="mx-auto max-w-[1400px] rounded-3xl bg-white shadow-2xl">
         <div className="sticky top-0 z-10 rounded-t-3xl border-b bg-white px-4 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -339,7 +339,7 @@ export default function WorldWhatSayYou() {
       )}
 
       <div className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-7">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-stretch gap-3 px-3 sm:px-5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <Link to="/CooperativeGames" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-black text-[#0b2a5b] hover:bg-slate-100">
             <ArrowLeft className="h-5 w-5" /> {t.relationshipGames}
           </Link>
@@ -352,7 +352,7 @@ export default function WorldWhatSayYou() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-7 lg:py-9">
+      <main className="mx-auto max-w-[1400px] px-3 sm:px-5 py-6 lg:py-9">
         <img src="/game-cards/card-world-what-say-you.jpg" alt="World What Say You game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         <div className="mb-6">
           <h1 className="text-4xl font-black uppercase leading-[.9] tracking-[-.03em] text-white sm:text-6xl lg:text-7xl">
@@ -386,7 +386,7 @@ export default function WorldWhatSayYou() {
                 {questionIndex + 1}/{questions.length}
               </div>
               <div className="relative p-5 sm:p-8">
-                <p className="max-w-4xl text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[2.75rem]">{question.question}</p>
+                <p className="max-w-[1400px] text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[2.75rem]">{question.question}</p>
               </div>
             </section>
 
@@ -428,7 +428,7 @@ export default function WorldWhatSayYou() {
           </div>
         ) : (
           <div className="grid gap-5">
-            <section className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-5 shadow-lg sm:p-7">
+            <section className="mx-auto w-full max-w-[1400px] rounded-3xl bg-white p-5 shadow-lg sm:p-7">
               <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-black uppercase tracking-wide text-white" style={{ background: theme.a }}>
                 {theme.icon} {question.category.replace(/-/g, " ")}
               </div>
@@ -534,7 +534,7 @@ export default function WorldWhatSayYou() {
                     {t.seeAll} <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-1 max-w-4xl font-black text-[#0b2a5b]">{questions[(questionIndex + 1) % questions.length].question}</p>
+                <p className="mt-1 max-w-[1400px] font-black text-[#0b2a5b]">{questions[(questionIndex + 1) % questions.length].question}</p>
               </div>
               <button type="button" onClick={nextQuestion} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-black text-[#0b2a5b]">
                 {t.open} <ChevronRight className="h-4 w-4" />

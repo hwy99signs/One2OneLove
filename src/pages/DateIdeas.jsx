@@ -451,7 +451,7 @@ export default function DateIdeas() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
             to={createPageUrl("Home")}
@@ -471,7 +471,7 @@ export default function DateIdeas() {
             <Heart className="w-10 h-10 text-white fill-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
         <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">

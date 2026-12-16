@@ -243,7 +243,7 @@ export default function RegularUserForm({ onBack }) {
 
   return (
     <>
-    <Card className="max-w-2xl mx-auto shadow-2xl">
+    <Card className="max-w-[1400px] mx-auto shadow-2xl">
       <CardHeader>
         <button
           onClick={onBack}

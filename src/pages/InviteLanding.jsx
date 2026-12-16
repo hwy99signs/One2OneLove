@@ -35,7 +35,7 @@ export default function InviteLanding(){
  },[loading,invite?.valid,code,game.key,source]);
  const tracked=event=>logInviteEvent({code:invite?.valid&&validInviteCode(code)?code:null,game:game.key,surface:'invite_landing',event}).catch(()=>{});
  return <main className="min-h-[76vh] bg-gradient-to-br from-pink-50 via-white to-purple-50 px-4 py-12 text-slate-900">
-  <div className="mx-auto max-w-2xl rounded-3xl border border-pink-200 bg-white p-7 text-center shadow-xl sm:p-10">
+  <div className="mx-auto max-w-[1400px] rounded-3xl border border-pink-200 bg-white p-7 text-center shadow-xl sm:p-10">
    <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-pink-100"><Heart size={32} className="fill-pink-500 text-pink-600"/></div>
    <h1 className="mt-5 text-3xl font-black sm:text-4xl">{t.title}</h1>
    <p className="mt-4 text-lg text-slate-600">{loading?t.loading:invite?.valid&&invite.inviterFirstName?t.invited(invite.inviterFirstName,game.label):t.generic}</p>

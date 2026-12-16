@@ -49,12 +49,12 @@ export default function CoachingConsentGate({children,source='coaching_gate',exi
   }
 
   if(status==='error'){
-    return <main className="min-h-[70vh] grid place-items-center bg-[#09040c] px-4 text-white"><section className="max-w-lg rounded-3xl border border-red-300/20 bg-red-950/25 p-7 text-center"><AlertTriangle className="mx-auto h-7 w-7 text-red-200"/><h1 className="mt-3 text-xl font-black">Coaching agreement unavailable</h1><p className="mt-3 text-sm text-white/70">{error}</p><button onClick={leave} className="mt-6 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-black">Go back</button></section></main>;
+    return <main className="min-h-[70vh] grid place-items-center bg-[#09040c] px-4 text-white"><section className="max-w-[1400px] rounded-3xl border border-red-300/20 bg-red-950/25 p-7 text-center"><AlertTriangle className="mx-auto h-7 w-7 text-red-200"/><h1 className="mt-3 text-xl font-black">Coaching agreement unavailable</h1><p className="mt-3 text-sm text-white/70">{error}</p><button onClick={leave} className="mt-6 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-black">Go back</button></section></main>;
   }
 
   const copy=consent?.copy||{};
   return <main className="min-h-[85vh] bg-[#09040c] px-4 py-8 text-white">
-    <section className="mx-auto max-w-2xl overflow-hidden rounded-[2rem] border border-fuchsia-200/20 bg-[#16091d] shadow-2xl">
+    <section className="mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] border border-fuchsia-200/20 bg-[#16091d] shadow-2xl">
       <div className="flex items-start justify-between border-b border-white/10 p-5 sm:p-7">
         <div className="pr-4"><div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[.18em] text-fuchsia-200"><ShieldCheck className="h-4 w-4"/>One2OneLove coaching agreement</div><h1 className="mt-2 text-2xl font-black sm:text-3xl">{copy.title||'Before you chat with Amora'}</h1></div>
         <button onClick={leave} aria-label="Close coaching agreement" className="rounded-full border border-white/10 bg-white/5 p-2 text-white/70 hover:bg-white/10"><X className="h-5 w-5"/></button>

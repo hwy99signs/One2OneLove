@@ -45,7 +45,7 @@ export default function HeroSection({ stats }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/30" />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-3 sm:px-5 text-center">
         <div className="flex justify-center mb-6">
           <img 
             src="/assets/o2ol-approved-logo.png" 
@@ -63,16 +63,16 @@ export default function HeroSection({ stats }) {
           {t.hero.slogan}
         </p>
         
-        <p className="text-xl sm:text-2xl md:text-3xl text-white mb-4 font-medium drop-shadow-lg max-w-4xl mx-auto leading-relaxed">
+        <p className="text-xl sm:text-2xl md:text-3xl text-white mb-4 font-medium drop-shadow-lg max-w-[1400px] mx-auto leading-relaxed">
           {t.hero.subtitle}
         </p>
         
-        <p className="text-lg sm:text-xl text-white/95 mb-10 drop-shadow-lg max-w-3xl mx-auto">
+        <p className="text-lg sm:text-xl text-white/95 mb-10 drop-shadow-lg max-w-[1400px] mx-auto">
           {t.hero.description}
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-col items-center gap-4 max-w-2xl mx-auto mb-12">
+        <div className="flex flex-col items-center gap-4 max-w-[1400px] mx-auto mb-12">
           <div className="flex flex-wrap items-center justify-center gap-4 w-full">
             <Link to={createPageUrl("LoveLanguageQuiz")}>
               <Button 

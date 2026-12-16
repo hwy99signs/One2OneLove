@@ -136,7 +136,7 @@ export default function Reviews() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -149,7 +149,7 @@ export default function Reviews() {
             <Heart className="w-10 h-10 text-white fill-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-7">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto mb-7">{t.subtitle}</p>
           <Link to={createPageUrl("LeaveReview")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold shadow-lg hover:shadow-xl transition-all">
             <PenLine size={19} />{t.leaveReview}
           </Link>
@@ -161,11 +161,11 @@ export default function Reviews() {
             <span>{t.loading}</span>
           </div>
         ) : loadError ? (
-          <Card className="max-w-3xl mx-auto shadow-lg">
+          <Card className="max-w-[1400px] mx-auto shadow-lg">
             <CardContent className="p-8 text-center text-gray-700">{t.unavailable}</CardContent>
           </Card>
         ) : reviews.length === 0 ? (
-          <Card className="max-w-3xl mx-auto shadow-xl border-2 border-purple-100">
+          <Card className="max-w-[1400px] mx-auto shadow-xl border-2 border-purple-100">
             <CardContent className="p-10 text-center">
               <Quote className="w-12 h-12 text-purple-300 mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-gray-900 mb-3">{t.noReviewsTitle}</h2>
@@ -177,7 +177,7 @@ export default function Reviews() {
           </Card>
         ) : (
           <>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="max-w-4xl mx-auto mb-12">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="max-w-[1400px] mx-auto mb-12">
               <Card className="shadow-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white">
                 <CardContent className="p-8 text-center">
                   <div className="flex justify-center mb-4">
@@ -192,7 +192,7 @@ export default function Reviews() {
               </Card>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1400px] mx-auto">
               {reviews.map((review, index) => {
                 const country = formatCountry(review.country, currentLanguage);
                 const location = [review.city, country].filter(Boolean).join(", ");

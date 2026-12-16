@@ -156,7 +156,7 @@ export default function QuickAccountGate({ intendedPath='/' }) {
   };
 
   return <div className="min-h-[72vh] bg-gradient-to-b from-rose-50 via-white to-purple-50 px-4 py-10">
-    <div className="mx-auto max-w-md rounded-3xl border border-rose-100 bg-white p-7 shadow-xl">
+    <div className="mx-auto max-w-[1400px] rounded-3xl border border-rose-100 bg-white p-7 shadow-xl">
       <div className="mb-6 text-center">
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
           {verifyEmail?<Mail className="h-6 w-6"/>:<User className="h-6 w-6"/>}

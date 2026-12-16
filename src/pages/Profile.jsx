@@ -1269,7 +1269,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 py-12 px-4">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         {/* The orange tab (owner design, 2026-10-12): bright orange
             against the purple, impossible to politely ignore, at the
             top of every member's page while their profile is

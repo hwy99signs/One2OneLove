@@ -116,13 +116,13 @@ export default function GuestFeaturePreview({pathname}){
  },[selected]);
  const Icon=theme.icon;
  return <main data-guest-feature-page={route} className="min-h-[75vh] bg-gradient-to-br from-white via-rose-50/60 to-blue-50 px-4 py-9 text-slate-900 sm:px-6">
-  <div className="mx-auto max-w-6xl">
+  <div className="mx-auto max-w-[1400px]">
    <Link to="/Home" className="mb-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600 hover:text-indigo-700"><ArrowLeft className="h-4 w-4"/>{t.back}</Link>
    <header className={`rounded-3xl bg-gradient-to-r ${theme.tone} p-6 text-white shadow-xl sm:p-10`}>
     <div className="flex items-start gap-4"><div className="rounded-2xl bg-white/20 p-3"><Icon className="h-7 w-7"/></div><div>
       <p className="text-xs font-extrabold uppercase tracking-[.16em] text-white/70">{pageCategory}</p>
       <h1 className="mt-2 text-3xl font-black sm:text-5xl">{activeTitle}</h1>
-      <p className="mt-4 max-w-3xl text-base text-white/90">{type==='feature'||singleGame?t.browse:theme.subtitle}</p>
+      <p className="mt-4 max-w-[1400px] text-base text-white/90">{type==='feature'||singleGame?t.browse:theme.subtitle}</p>
     </div></div>
     <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
       <button type="button" data-feature-header-signup onClick={()=>openAccountPage('SignUp')} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-white/15 px-4 py-3 text-center text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:justify-start">

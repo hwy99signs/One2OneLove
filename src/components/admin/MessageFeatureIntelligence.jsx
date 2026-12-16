@@ -16,7 +16,7 @@ export default function MessageFeatureIntelligence({data,onRefresh,refreshing=fa
   return <section data-admin-message-intelligence className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="message-intelligence-title">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><h3 id="message-intelligence-title" className="text-xl font-black text-slate-900">Message & Feature Intelligence</h3>
-        <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600">Rolling 30 days. Understand which feature sent messages, quantity, usage frequency and average length. Message text, titles, recipient details and content fingerprints are never displayed.</p>
+        <p className="mt-1 max-w-[1400px] text-sm leading-6 text-slate-600">Rolling 30 days. Understand which feature sent messages, quantity, usage frequency and average length. Message text, titles, recipient details and content fingerprints are never displayed.</p>
       </div>
       <button type="button" onClick={onRefresh} disabled={refreshing} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-black text-slate-800 hover:bg-slate-50 disabled:opacity-50">{refreshing?'Refreshing…':'Refresh'}</button>
     </div>

@@ -121,7 +121,7 @@ export default function AboutUs() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -129,7 +129,7 @@ export default function AboutUs() {
           </Link>
         </div>
 
-        <div className="text-center max-w-5xl mx-auto py-8">
+        <div className="text-center max-w-[1400px] mx-auto py-8">
           <Heart className="w-16 h-16 mx-auto text-pink-500 fill-pink-500 mb-5" />
           <h1 className="text-5xl font-bold text-gray-900 mb-3">{t.title}</h1>
           <p className="text-xl font-bold text-purple-600 mb-6">{t.subtitle}</p>
@@ -141,7 +141,7 @@ export default function AboutUs() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto mt-10">
+        <div className="grid lg:grid-cols-2 gap-8 max-w-[1400px] mx-auto mt-10">
           <section className="bg-white rounded-3xl p-8 shadow-xl">
             <Target className="w-10 h-10 text-purple-600 mb-4" />
             <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.missionTitle}</h2>
@@ -154,7 +154,7 @@ export default function AboutUs() {
           </section>
         </div>
 
-        <section className="max-w-6xl mx-auto mt-12">
+        <section className="max-w-[1400px] mx-auto mt-12">
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-8">{t.valuesTitle}</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {t.values.map((value, index) => {
@@ -170,7 +170,7 @@ export default function AboutUs() {
           </div>
         </section>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto mt-12">
+        <div className="grid lg:grid-cols-2 gap-8 max-w-[1400px] mx-auto mt-12">
           <section className="bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-3xl p-8 shadow-xl">
             <Sparkles className="w-10 h-10 mb-4" />
             <h2 className="text-3xl font-bold mb-4">{t.aiTitle}</h2>
@@ -183,15 +183,15 @@ export default function AboutUs() {
           </section>
         </div>
 
-        <section className="max-w-6xl mx-auto mt-12 bg-amber-50 border border-amber-200 rounded-3xl p-8 shadow-sm">
+        <section className="max-w-[1400px] mx-auto mt-12 bg-amber-50 border border-amber-200 rounded-3xl p-8 shadow-sm">
           <Shield className="w-10 h-10 text-amber-700 mb-4" />
           <h2 className="text-3xl font-bold text-amber-950 mb-4">{t.emergencyTitle}</h2>
           <p className="text-amber-950 leading-relaxed text-lg">{t.emergency}</p>
         </section>
 
-        <section className="max-w-6xl mx-auto mt-12 bg-white rounded-3xl p-8 shadow-xl text-center">
+        <section className="max-w-[1400px] mx-auto mt-12 bg-white rounded-3xl p-8 shadow-xl text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.feedbackTitle}</h2>
-          <p className="text-gray-700 leading-relaxed text-lg max-w-4xl mx-auto mb-8">{t.feedback}</p>
+          <p className="text-gray-700 leading-relaxed text-lg max-w-[1400px] mx-auto mb-8">{t.feedback}</p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to={createPageUrl("ContactUs")} className="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold">{t.contact}</Link>
             {/* No Sign Up button: the platform has no accounts (2026-11-25). */}
