@@ -5,12 +5,11 @@ import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
 import React, { useState, createContext, useContext, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Heart, Home, ChevronDown, User, LogIn, LogOut, Users, UserPlus, Menu, X, Sparkles, Target, Code, Rainbow, UserCheck, Gift, MessageCircle, Bell, Gamepad2, Share2, Copy } from "lucide-react";
+import { Heart, Home, ChevronDown, User, LogIn, LogOut, Users, UserPlus, Menu, X, Sparkles, Target, Code, Rainbow, UserCheck, Gift, MessageCircle, Bell, Gamepad2, Share2, Copy, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { getMyConversations } from "@/lib/chatService";
-import ClickToVoteCard from "@/components/voting/ClickToVoteCard";
 import {
   Select,
   SelectContent,
@@ -27,37 +26,37 @@ function MenuFeatureIndicator() {
 
 const translations = {
   en: {
-    nav: { home: "Home", action: "Action", profile: "Profile", signIn: "Sign In", signUp: "Sign Up", invite: "Invite", community: "Community", lgbtq: "LGBTQ+ Support", developer: "Dev", requests: "Requests", chat: "Chat", signOut: "Sign Out", language:"Language", openMenu:"Open navigation menu", closeMenu:"Close navigation menu" },
+    nav: { home: "Home", browseCatalog: "Browse all feature titles & categories", action: "Action", profile: "Profile", signIn: "Sign In", signUp: "Sign Up", invite: "Invite", community: "Community", lgbtq: "LGBTQ+ Support", developer: "Dev", requests: "Requests", chat: "Chat", signOut: "Sign Out", language:"Language", openMenu:"Open navigation menu", closeMenu:"Close navigation menu" },
     actionMenu: { sendLoveNote: "Send A Love Note", coupleSupport: "Relationship Support", lgbtqSupport: "LGBTQ+ Support", relationshipQuizzes: "Relationship Quizzes", relationshipMilestones: "Milestones & Anniversaries", relationshipGoals: "Relationship Goals", dateIdeas: "Date Ideas", memoryLane: "Memory Lane", games: "Games", community: "Community & Chat Rooms", studio: "O2OL Studio", journals: "Journals", calendar: "Calendar" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   },
   es: {
-    nav: { home: "Inicio", action: "Acción", profile: "Perfil", signIn: "Iniciar Sesión", signUp: "Registrarse", invite: "Invitar", community: "Comunidad", lgbtq: "Apoyo LGBTQ+", developer: "Dev", requests: "Solicitudes", chat: "Chat", signOut: "Cerrar Sesión", language:"Idioma", openMenu:"Abrir menú de navegación", closeMenu:"Cerrar menú de navegación" },
+    nav: { home: "Inicio", browseCatalog: "Ver todos los títulos y categorías", action: "Acción", profile: "Perfil", signIn: "Iniciar Sesión", signUp: "Registrarse", invite: "Invitar", community: "Comunidad", lgbtq: "Apoyo LGBTQ+", developer: "Dev", requests: "Solicitudes", chat: "Chat", signOut: "Cerrar Sesión", language:"Idioma", openMenu:"Abrir menú de navegación", closeMenu:"Cerrar menú de navegación" },
     actionMenu: { sendLoveNote: "Enviar una Nota de Amor", coupleSupport: "Apoyo para Relaciones", lgbtqSupport: "Apoyo LGBTQ+", relationshipQuizzes: "Cuestionarios de Relaciones", relationshipMilestones: "Hitos y Aniversarios", relationshipGoals: "Metas de Relación", dateIdeas: "Ideas para Citas", memoryLane: "Carril de Recuerdos", games: "Juegos", community: "Comunidad y Salas de Chat", studio: "Estudio O2OL", journals: "Diarios", calendar: "Calendario" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   },
   fr: {
-    nav: { home: "Accueil", action: "Action", profile: "Profil", signIn: "Se Connecter", signUp: "S'inscrire", invite: "Inviter", community: "Communauté", lgbtq: "Soutien LGBTQ+", developer: "Dev", requests: "Demandes", chat: "Chat", signOut: "Se Déconnecter", language:"Langue", openMenu:"Ouvrir le menu de navigation", closeMenu:"Fermer le menu de navigation" },
+    nav: { home: "Accueil", browseCatalog: "Parcourir tous les titres et catégories", action: "Action", profile: "Profil", signIn: "Se Connecter", signUp: "S'inscrire", invite: "Inviter", community: "Communauté", lgbtq: "Soutien LGBTQ+", developer: "Dev", requests: "Demandes", chat: "Chat", signOut: "Se Déconnecter", language:"Langue", openMenu:"Ouvrir le menu de navigation", closeMenu:"Fermer le menu de navigation" },
     actionMenu: { sendLoveNote: "Envoyer une Note d'Amour", coupleSupport: "Soutien aux Relations", lgbtqSupport: "Soutien LGBTQ+", relationshipQuizzes: "Quiz sur les Relations", relationshipMilestones: "Jalons et Anniversaires", relationshipGoals: "Objectifs de Relation", dateIdeas: "Idées de Rendez-vous", memoryLane: "Allée des Souvenirs", games: "Jeux", community: "Communauté et Salons de Discussion", studio: "Studio O2OL", journals: "Journaux", calendar: "Calendrier" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   },
   it: {
-    nav: { home: "Home", action: "Azione", profile: "Profilo", signIn: "Accedi", signUp: "Iscriviti", invite: "Invita", community: "Comunità", lgbtq: "Supporto LGBTQ+", developer: "Dev", requests: "Richieste", chat: "Chat", signOut: "Esci", language:"Lingua", openMenu:"Apri menu di navigazione", closeMenu:"Chiudi menu di navigazione" },
+    nav: { home: "Home", browseCatalog: "Sfoglia tutti i titoli e le categorie", action: "Azione", profile: "Profilo", signIn: "Accedi", signUp: "Iscriviti", invite: "Invita", community: "Comunità", lgbtq: "Supporto LGBTQ+", developer: "Dev", requests: "Richieste", chat: "Chat", signOut: "Esci", language:"Lingua", openMenu:"Apri menu di navigazione", closeMenu:"Chiudi menu di navigazione" },
     actionMenu: { sendLoveNote: "Invia una Nota d'Amore", coupleSupport: "Supporto per Relazioni", lgbtqSupport: "Supporto LGBTQ+", relationshipQuizzes: "Quiz sulle Relazioni", relationshipMilestones: "Traguardi e Anniversari", relationshipGoals: "Obiettivi di Relazione", dateIdeas: "Idee per Appuntamenti", memoryLane: "Viale dei Ricordi", games: "Giochi", community: "Community e Stanze di Chat", studio: "Studio O2OL", journals: "Diari", calendar: "Calendario" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   },
   de: {
-    nav: { home: "Startseite", action: "Aktion", profile: "Profil", signIn: "Anmelden", signUp: "Registrieren", invite: "Einladen", community: "Gemeinschaft", lgbtq: "LGBTQ+ Unterstützung", developer: "Dev", requests: "Anfragen", chat: "Chat", signOut: "Abmelden", language:"Sprache", openMenu:"Navigationsmenü öffnen", closeMenu:"Navigationsmenü schließen" },
+    nav: { home: "Startseite", browseCatalog: "Alle Titel und Kategorien durchsuchen", action: "Aktion", profile: "Profil", signIn: "Anmelden", signUp: "Registrieren", invite: "Einladen", community: "Gemeinschaft", lgbtq: "LGBTQ+ Unterstützung", developer: "Dev", requests: "Anfragen", chat: "Chat", signOut: "Abmelden", language:"Sprache", openMenu:"Navigationsmenü öffnen", closeMenu:"Navigationsmenü schließen" },
     actionMenu: { sendLoveNote: "Eine Liebesbotschaft Senden", coupleSupport: "Beziehungsunterstützung", lgbtqSupport: "LGBTQ+ Unterstützung", relationshipQuizzes: "Beziehungsquiz", relationshipMilestones: "Meilensteine & Jahrestage", relationshipGoals: "Beziehungsziele", dateIdeas: "Date-Ideen", memoryLane: "Erinnerungsgasse", games: "Spiele", community: "Community & Chaträume", studio: "O2OL Studio", journals: "Tagebücher", calendar: "Kalender" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   },
   nl: {
-    nav: { home: "Home", action: "Actie", profile: "Profil", signIn: "Inloggen", signUp: "Aanmelden", invite: "Uitnodigen", community: "Gemeenschap", lgbtq: "LGBTQ+ Ondersteuning", developer: "Dev", requests: "Verzoeken", chat: "Chat", signOut: "Uitloggen" },
+    nav: { home: "Home", browseCatalog: "Blader door alle titels en categorieën", action: "Actie", profile: "Profil", signIn: "Inloggen", signUp: "Aanmelden", invite: "Uitnodigen", community: "Gemeenschap", lgbtq: "LGBTQ+ Ondersteuning", developer: "Dev", requests: "Verzoeken", chat: "Chat", signOut: "Uitloggen" },
     actionMenu: { sendLoveNote: "Stuur een Liefdebriefje", coupleSupport: "Relatie Ondersteuning", lgbtqSupport: "LGBTQ+ Ondersteuning", relationshipQuizzes: "Relatie Quizzen", relationshipMilestones: "Mijlpalen & Jubilea", relationshipGoals: "Relatie Doelen", dateIdeas: "Date Ideeën", memoryLane: "Herinnerings Laan", games: "Spellen", community: "Community & Chatrooms", studio: "O2OL Studio", journals: "Dagboeken", calendar: "Kalender" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   },
   pt: {
-    nav: { home: "Início", action: "Ação", profile: "Perfil", signIn: "Entrar", signUp: "Inscrever-se", invite: "Convidar", community: "Comunidade", lgbtq: "Apoio LGBTQ+", developer: "Dev", requests: "Solicitações", chat: "Chat", signOut: "Sair" },
+    nav: { home: "Início", browseCatalog: "Ver todos os títulos e categorias", action: "Ação", profile: "Perfil", signIn: "Entrar", signUp: "Inscrever-se", invite: "Convidar", community: "Comunidade", lgbtq: "Apoio LGBTQ+", developer: "Dev", requests: "Solicitações", chat: "Chat", signOut: "Sair" },
     actionMenu: { sendLoveNote: "Enviar uma Nota de Amor", coupleSupport: "Apoio para Relacionamentos", lgbtqSupport: "Apoio LGBTQ+", relationshipQuizzes: "Questionários de Relacionamento", relationshipMilestones: "Marcos e Aniversários", relationshipGoals: "Metas de Relacionamento", dateIdeas: "Ideas de Encontros", memoryLane: "Alameda das Memórias", games: "Jogos", community: "Comunidade e Salas de Bate-papo", studio: "Estúdio O2OL", journals: "Diários", calendar: "Calendário" },
     announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
   }
@@ -216,9 +215,6 @@ function LanguageContent({ children, currentPageName }) {
   // Pages with their own Invite button already share; the floating share
   // button overlapped it (launch fix 2026-11-01).
   const showPageShare = !SHARE_EXCLUDED_ROUTES.has(normalizedShareRoute) && !OWN_INVITE_ROUTES.has(normalizedShareRoute);
-  // Homepage only ('/' and its '/Home' alias): the header widens to carry
-  // the Click-to-Vote row under the locked header row (owner, 2026-10-10).
-  const isHomeRoute = normalizedShareRoute === '/' || normalizedShareRoute === '/home';
 
 
 
@@ -469,6 +465,22 @@ function LanguageContent({ children, currentPageName }) {
                 </SelectContent>
               </Select>
             </div>
+            {/* Share button, desktop (owner directive, 2026-12-16):
+                in line on the header bar beside the language selector
+                (on mobile it stacks above the menu button at the far
+                right edge). The floating row under the header is gone. */}
+            {showPageShare && (
+              <button
+                type="button"
+                onClick={shareCurrentPage}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+                title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+              >
+                {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                <span>{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
+              </button>
+            )}
           </nav>
           
           {/* Mobile header controls */}
@@ -485,6 +497,24 @@ function LanguageContent({ children, currentPageName }) {
                 <SelectItem value="de">DE Deutsch</SelectItem>
               </SelectContent>
             </Select>
+            {/* Far-right stack (owner directive, 2026-12-16, final
+                placement): the share button sits in the absolute
+                top-right corner of the header bar, with the menu
+                button directly below it. It used to float on its own
+                row under the header. */}
+            <div className="flex flex-col items-center gap-1">
+            {showPageShare && (
+              <button
+                type="button"
+                onClick={shareCurrentPage}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+                title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+              >
+                {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                <span className="hidden sm:inline">{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
+              </button>
+            )}
             <button
               ref={mobileMenuButtonRef}
               type="button"
@@ -506,6 +536,7 @@ function LanguageContent({ children, currentPageName }) {
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
+            </div>
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
@@ -523,6 +554,18 @@ function LanguageContent({ children, currentPageName }) {
                 >
                   <Home className="w-4 h-4" />
                   {t.nav.home}
+                </Link>
+
+                {/* Browse-all entry point — moved here from the hero
+                    (owner directive, 2026-12-16): the big yellow hero
+                    button was too big; it lives in the menu now. */}
+                <Link
+                  to={createPageUrl("Catalog")}
+                  className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                  {t.nav.browseCatalog}
                 </Link>
 
                 {/* Action Dropdown for Mobile */}
@@ -586,32 +629,17 @@ function LanguageContent({ children, currentPageName }) {
           </div>
         </div>
 
-        {/* Click-to-Vote row (owner directive, 2026-10-10): on the
-            homepage the header widens — the header row above stays
-            locked exactly as-is, and the voting renders as its own
-            outlined band directly beneath it, inside the header block. */}
-        {isHomeRoute && (
-          <ClickToVoteCard language={currentLanguage} />
-        )}
+        {/* Click-to-Vote no longer renders in the header (owner
+            directive, 2026-12-16): on a phone the card filled the
+            entire first screen. Home.jsx now renders it below the
+            hero, so the heading greets people first. The header row
+            above stays locked exactly as-is. */}
       </header>
 
-      {/* Shareable page promotion */}
-      {showPageShare && (
-        <div className="relative z-30 mx-auto flex w-full max-w-[1400px] justify-end px-4 py-2 sm:px-6">
-          <div>
-            <button
-              type="button"
-              onClick={shareCurrentPage}
-              className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/95 px-3.5 py-2 text-sm font-black text-purple-700 shadow-md backdrop-blur transition hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-lg"
-              aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
-              title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
-            >
-              {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-              <span className="hidden sm:inline">{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
-            </button>
-          </div>
-        </div>
-      )}
+      {/* The floating share row that used to sit here was removed
+          (owner directive, 2026-12-16): the share button now lives on
+          the header bar itself, stacked above the menu button at the
+          far right edge. */}
 
       {/* Main Content */}
       <main>{children}</main>
