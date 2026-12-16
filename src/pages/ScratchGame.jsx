@@ -56,7 +56,7 @@ export default function ScratchGame(){
       </section>
       {displayedGameUrl
         ? <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15"><iframe title="LOVE SCRATCH GAME" src={displayedGameUrl} className="w-full border-0" style={{height:'min(78vh, 920px)',minHeight:'620px'}} allow="fullscreen"/></div>
-        : <div className="p-8 text-center text-white sm:p-12">
+        : <div className="p-6 text-center text-white sm:p-8">
             <div className="mx-auto w-fit rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-800">{t.forever}</div>
             <h1 className="mt-4 text-3xl font-black">{t.title}</h1>
             <p className="mx-auto mt-3 max-w-[1400px] text-white/80">{t.free}</p>

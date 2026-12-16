@@ -103,7 +103,7 @@ export default function SignUp() {
         <div className="grid gap-7 md:grid-cols-2">
           <Card className="border-2 border-transparent shadow-xl transition-shadow hover:border-pink-200 hover:shadow-2xl">
             <CardContent className="flex h-full flex-col p-8">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-lg"><UserRound className="h-8 w-8" /></div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-lg"><UserRound className="h-8 w-8" /></div>
               <h2 className="mb-3 text-3xl font-black text-gray-900">{t.individual}</h2>
               <p className="mb-7 flex-1 leading-relaxed text-gray-600">{t.individualBody}</p>
               <Button onClick={chooseIndividual} aria-label={t.individual} className="w-full bg-gradient-to-r from-pink-500 to-rose-600 py-6 font-bold text-white">{t.continue}</Button>
@@ -112,7 +112,7 @@ export default function SignUp() {
 
           <Card className="border-2 border-transparent shadow-xl transition-shadow hover:border-purple-200 hover:shadow-2xl">
             <CardContent className="flex h-full flex-col p-8">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg"><BriefcaseBusiness className="h-8 w-8" /></div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg"><BriefcaseBusiness className="h-8 w-8" /></div>
               <h2 className="mb-3 text-3xl font-black text-gray-900">{t.professional}</h2>
               <p className="mb-7 flex-1 leading-relaxed text-gray-600">{t.professionalBody}</p>
               <Button onClick={chooseProfessional} aria-label={t.professional} className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 py-6 font-bold text-white">{t.continue}</Button>

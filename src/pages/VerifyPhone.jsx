@@ -229,7 +229,7 @@ export default function VerifyPhone() {
       <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
         <Card className="mx-auto max-w-xl shadow-2xl">
           <CardContent className="p-8 text-center">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
+            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100">
               <CheckCircle2 className="h-9 w-9 text-emerald-600" />
             </div>
             <h1 className="mb-3 text-3xl font-bold text-gray-900">{t.bonusTitle}</h1>
@@ -257,7 +257,7 @@ export default function VerifyPhone() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
       <Card className="mx-auto max-w-xl shadow-2xl">
         <CardContent className="p-8">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100">
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100">
             {phase === 'code' ? <MessageSquareText className="h-9 w-9 text-purple-600" /> : <Phone className="h-9 w-9 text-purple-600" />}
           </div>
           <h1 className="mb-3 text-center text-3xl font-bold text-gray-900">{t.title}</h1>
