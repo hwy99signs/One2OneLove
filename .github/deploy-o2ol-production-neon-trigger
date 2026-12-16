@@ -66,3 +66,6 @@ requested_by_owner=2026-12-15
 promotion=games-layout-fixes-2026-12-15
 source_commit=1f11dd76704b631b876448328cef12bde61e0008
 requested_by_owner=2026-12-15
+promotion=o2ol-games-apps-20261215
+source_commit=d3c6737ddbca213bc641ac44a84616ec5b74e824
+requested_by_owner=2026-12-15
