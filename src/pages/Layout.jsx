@@ -627,7 +627,7 @@ function LanguageContent({ children, currentPageName }) {
             </div>
           </section>
           <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white py-10">
-            <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 grid md:grid-cols-[1.3fr_1fr_1fr] gap-12">
+            <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 px-3 sm:px-5 md:flex-row md:justify-between">
               <div>
                 <img loading="lazy" decoding="async" src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-approved-logo-display.webp' : '/assets/o2ol-approved-logo.png'} alt="One2OneLove" className="h-28 w-auto" />
                 <div className="text-lg mt-2">{fT.loveGrow}</div>

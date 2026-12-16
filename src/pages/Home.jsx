@@ -199,7 +199,7 @@ export default function Home() {
           — retargeted 2026-12-16 from the /games-apps/ download list
           on the owner's order. */}
       <section className="mx-auto w-full max-w-[1400px] px-3 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
-        <div className="grid items-stretch gap-3 lg:grid-cols-2">
+        <div className="grid items-start gap-3 lg:grid-cols-2">
           <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
             <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
             <p className="mx-auto mt-1 text-center text-sm font-semibold leading-snug text-[#f7f2e7]/85 sm:text-base">{gamesCopy.line}</p>
@@ -225,7 +225,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5">
           <h2 className="text-center text-3xl font-black md:text-4xl">🌍 {t.allInclusive} 🌍</h2>
           <p className="mx-auto mt-3 w-full text-center text-lg md:text-xl">{t.inclusiveBody}</p>
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
+          <div className="mt-7 grid items-start gap-5 md:grid-cols-3">
             <Info icon="🌐" title={t.forEveryone} body={t.forEveryoneBody}/>
             <Info icon="♥" title={t.practical} body={t.practicalBody}/>
             <Info icon="♡" title={t.respectful} body={t.respectfulBody}/>
@@ -254,7 +254,7 @@ export default function Home() {
           </button>
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map(([icon,labelKey,page,gradient,status],index) => (
-              <button key={page} data-feature-status={toolIsFree(page,status) ? 'free' : status} data-analytics-id={`home-tool-${String(page).toLowerCase()}`} data-analytics-destination={`/${page}`} onClick={() => { setSelectedTool(index); go(page); }} className={`relative min-h-[86px] rounded-2xl bg-gradient-to-r ${gradient} px-5 text-xl font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] ${index===selectedTool?'ring-4 ring-rose-400 ring-offset-2':''}`}>
+              <button key={page} data-feature-status={toolIsFree(page,status) ? 'free' : status} data-analytics-id={`home-tool-${String(page).toLowerCase()}`} data-analytics-destination={`/${page}`} onClick={() => { setSelectedTool(index); go(page); }} className={`relative rounded-2xl bg-gradient-to-r ${gradient} px-5 py-3 text-xl font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] ${index===selectedTool?'ring-4 ring-rose-400 ring-offset-2':''}`}>
                 {status === 'locked' && !toolIsFree(page,status) && <span aria-label="Locked" className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-amber-300 text-sm text-amber-950 shadow">🔒</span>}
                 <span>{icon} {(t.toolLabels[labelKey] || COPY.en.toolLabels[labelKey])}</span>
               </button>
@@ -271,13 +271,14 @@ export default function Home() {
           </div>
           {studioTab === 'new' ? (
           <div className="mt-6 w-full overflow-hidden rounded-3xl border border-fuchsia-300/35 bg-slate-950 text-white shadow-2xl">
-            {/* Height is aspect-driven but floored by min-h + py: on narrow
-                screens the 16/9 box alone is shorter than the stacked
-                badge/season/title/note content and overflow-hidden clipped
-                the NEW EPISODE badge at the top (owner report 2026-10-31).
-                The floor lets the hero grow so the badge always sits fully
-                inside the card; wide screens keep the 16/9 poster shape. */}
-            <div className="relative flex aspect-[16/9] min-h-[300px] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 px-6 py-8 text-center">
+            {/* Height is content-driven (owner no-wasted-space pass,
+                2026-12-16): the old aspect-[16/9] box left ~150px empty
+                above and ~200px below the centered badge/title content
+                at desktop width. The panel now fits its content with
+                normal py-8 padding; because height comes from the
+                content itself, the stacked badge can never be clipped
+                by the box (the 2026-10-31 concern) on narrow screens. */}
+            <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 px-6 py-8 text-center">
               <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-blue-600 px-3.5 py-1.5 text-[0.68rem] font-black uppercase tracking-[0.18em] text-white shadow-lg sm:text-xs">{studioE2.badge}</span>
               <div className="mt-4 text-[0.7rem] font-black uppercase tracking-[0.22em] text-cyan-200 sm:text-sm">{studioE2.season}</div>
               <div className="mt-3 max-w-[1400px] text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">{studioE2.title}</div>

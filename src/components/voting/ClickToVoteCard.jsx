@@ -257,12 +257,15 @@ export default function ClickToVoteCard({ language = 'en', embedded = false }) {
   // title, the question across the full width, the A-D choices in a
   // two-column grid filling the width, and the comment box + Next
   // Question tab sharing the row beneath. No spacer flanks, no dead
-  // gaps. `embedded` drops the standalone page container so the card
-  // fills its grid cell; standalone use keeps the standard locked
-  // container. Presentation only — every handler, the copy tables,
-  // and the i18n wiring above are unchanged.
-  const sectionClass = embedded ? 'h-full w-full' : 'mx-auto w-full max-w-[1400px] px-3 pb-3 sm:px-5';
-  const cardClass = `w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#a23be6_0%,#c630ca_55%,#db2a6e_100%)] px-3 py-1.5 shadow-md sm:px-4${embedded ? ' flex h-full flex-col' : ''}`;
+  // gaps. `embedded` drops the standalone page container; the home
+  // row is top-aligned (items-start) so this card takes its own
+  // natural height beside the Games card instead of stretching to
+  // match it and leaving empty gradient below the content (owner
+  // no-wasted-space pass, 2026-12-16). Standalone use keeps the
+  // standard locked container. Presentation only — every handler,
+  // the copy tables, and the i18n wiring above are unchanged.
+  const sectionClass = embedded ? 'w-full' : 'mx-auto w-full max-w-[1400px] px-3 pb-3 sm:px-5';
+  const cardClass = `w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#a23be6_0%,#c630ca_55%,#db2a6e_100%)] px-3 py-1.5 shadow-md sm:px-4${embedded ? ' flex flex-col' : ''}`;
   if (loading) {
     return (
       <section className={sectionClass} aria-label={t.title}>
