@@ -27,7 +27,7 @@ const translations = {
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Scratch, reveal, and talk through meaningful questions together.",
     whatShouldName: "What Should They Do?",
-    whatShouldDesc: "Vote on real-life relationship dilemmas, then see how other people answered.",
+    whatShouldDesc: "Vote on real-life relationship dilemmas, then see how other people answered.", globalVotingName: "Global Voting", globalVotingDesc: "The country-by-country voting game — vote on relationship dilemmas and see how the world answers.",
     likeMindedName: "Like Minded?",
     likeMindedDesc: "Answer privately, lock your choice, reveal together, and see where you naturally align.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Finish the sentence, then guess how everyone else finished it. 2–6 players on one device, 800 questions in 11 categories, plus your own.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Tilt your phone or swipe to roll the 8-ball into the open pocket. Dodge the outer holes, build your streak, and beat the clock in 60-Second Challenge mode only.", publicAccess:"NO ACCOUNT",freeAccess:"FREE DURING LAUNCH",tokenAccess:"CREDIT", pestsName:"PEST'S", pestsDesc:"The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms — in Speeds up mode, it gets faster with every catch.", scrablukoName:"Scrabluko", scrablukoDesc:"Scrabble letters, crossword clues, sudoku calm. Build words, solve the clue, keep your cool.", catBrain:"Brain & Puzzle", catArcade:"Arcade & Quick Play", freeBanner:"FREE DURING LAUNCH! All One2OneLove games are free during our launch period — no Credit charges."
   },
@@ -44,7 +44,7 @@ const translations = {
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Rasquen, revelen y conversen juntos sobre preguntas significativas.",
     whatShouldName: "¿Qué Deberían Hacer?",
-    whatShouldDesc: "Vota en dilemas reales de relaciones y luego mira cómo respondieron otras personas.",
+    whatShouldDesc: "Vota en dilemas reales de relaciones y luego mira cómo respondieron otras personas.", globalVotingName: "Votación Global", globalVotingDesc: "El juego de votación país por país: vota en dilemas de pareja y mira cómo responde el mundo.",
     likeMindedName: "¿Piensan Igual?",
     likeMindedDesc: "Respondan en privado, bloqueen su elección, revelen juntos y descubran dónde coinciden.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Completa la frase y adivina cómo la completaron los demás. De 2 a 6 jugadores en un solo dispositivo, 800 preguntas en 11 categorías y las tuyas propias.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Inclina el teléfono o desliza para llevar la bola 8 al hoyo abierto. Esquiva los hoyos exteriores y suma rachas; solo hay contrarreloj en el modo Desafío de 60 segundos.", publicAccess:"SIN CUENTA",freeAccess:"GRATIS DURANTE EL LANZAMIENTO",tokenAccess:"CRÉDITO", pestsName:"PEST'S", pestsDesc:"¡La pequeña plaga anda suelta! Persigue a la hormiga, la mosca y el mosquito por cocinas, porches y dormitorios: en el modo «Speeds up» se acelera con cada captura.", scrablukoName:"Scrabluko", scrablukoDesc:"Letras de Scrabble, pistas de crucigrama, calma de sudoku. Forma palabras, resuelve la pista, mantén la calma.", catBrain:"Mente y lógica", catArcade:"Arcade y juego rápido", freeBanner:"¡GRATIS DURANTE EL LANZAMIENTO! Todos los juegos de One2OneLove son gratis durante el lanzamiento, sin cobros de Crédito."
   },
@@ -61,7 +61,7 @@ const translations = {
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Grattez, révélez et échangez ensemble autour de questions significatives.",
     whatShouldName: "Que Devraient-Ils Faire ?",
-    whatShouldDesc: "Votez sur des dilemmes relationnels réels, puis découvrez les réponses des autres.",
+    whatShouldDesc: "Votez sur des dilemmes relationnels réels, puis découvrez les réponses des autres.", globalVotingName: "Vote Mondial", globalVotingDesc: "Le jeu de vote pays par pays : votez sur des dilemmes de couple et voyez comment le monde répond.",
     likeMindedName: "Même Longueur d’Onde ?",
     likeMindedDesc: "Répondez en privé, verrouillez, révélez ensemble et découvrez vos points d’accord.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Complétez la phrase, puis devinez comment les autres l’ont complétée. De 2 à 6 joueurs sur un seul appareil, 800 questions en 11 catégories, plus les vôtres.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Inclinez le téléphone ou glissez pour envoyer la boule 8 dans le trou ouvert. Évitez les trous extérieurs et enchaînez les séries ; le chrono ne compte qu'en mode Défi de 60 secondes.", publicAccess:"SANS COMPTE",freeAccess:"GRATUIT PENDANT LE LANCEMENT",tokenAccess:"CRÉDIT", pestsName:"PEST'S", pestsDesc:"Le petit nuisible est en liberté ! Poursuivez la fourmi, la mouche et le moustique dans les cuisines, les vérandas et les chambres — en mode « Speeds up », il accélère à chaque prise.", scrablukoName:"Scrabluko", scrablukoDesc:"Lettres de Scrabble, indices de mots croisés, calme du sudoku. Formez des mots, résolvez l'indice, gardez votre sang-froid.", catBrain:"Cerveau et casse-tête", catArcade:"Arcade et jeu rapide", freeBanner:"GRATUITS PENDANT LE LANCEMENT ! Tous les jeux One2OneLove sont gratuits pendant le lancement, sans débit de Crédit."
   },
@@ -78,7 +78,7 @@ const translations = {
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Grattate, scoprite e parlate insieme di domande significative.",
     whatShouldName: "Cosa Dovrebbero Fare?",
-    whatShouldDesc: "Vota su dilemmi relazionali realistici e poi scopri come hanno risposto gli altri.",
+    whatShouldDesc: "Vota su dilemmi relazionali realistici e poi scopri come hanno risposto gli altri.", globalVotingName: "Voto Globale", globalVotingDesc: "Il gioco di voto paese per paese: vota sui dilemmi di coppia e scopri come risponde il mondo.",
     likeMindedName: "Sulla Stessa Lunghezza d’Onda?",
     likeMindedDesc: "Rispondete in privato, bloccate, rivelate insieme e scoprite dove siete allineati.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Completa la frase, poi indovina come l’hanno completata gli altri. Da 2 a 6 giocatori su un solo dispositivo, 800 domande in 11 categorie, più le tue.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Inclina il telefono o scorri per mandare la palla 8 nella buca aperta. Evita le buche esterne e crea serie; la corsa contro il tempo è solo nella Sfida da 60 secondi.", publicAccess:"SENZA ACCOUNT",freeAccess:"GRATIS DURANTE IL LANCIO",tokenAccess:"CREDITO", pestsName:"PEST'S", pestsDesc:"Il piccolo insetto è in libertà! Insegui la formica, la mosca e la zanzara tra cucine, verande e camere da letto: in modalità «Speeds up» accelera a ogni cattura.", scrablukoName:"Scrabluko", scrablukoDesc:"Lettere dello Scarabeo, indizi da cruciverba, calma da sudoku. Componi parole, risolvi l'indizio, mantieni la calma.", catBrain:"Mente e rompicapi", catArcade:"Arcade e gioco veloce", freeBanner:"GRATIS DURANTE IL LANCIO! Tutti i giochi One2OneLove sono gratis durante il lancio, senza addebiti di Credito."
   },
@@ -95,7 +95,7 @@ const translations = {
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Rubbeln, aufdecken und gemeinsam über bedeutungsvolle Fragen sprechen.",
     whatShouldName: "Was Sollten Sie Tun?",
-    whatShouldDesc: "Stimme über realistische Beziehungsdilemmata ab und sieh danach, wie andere geantwortet haben.",
+    whatShouldDesc: "Stimme über realistische Beziehungsdilemmata ab und sieh danach, wie andere geantwortet haben.", globalVotingName: "Globale Abstimmung", globalVotingDesc: "Das Abstimmungsspiel Land für Land: Stimme über Beziehungsdilemmata ab und sieh, wie die Welt antwortet.",
     likeMindedName: "Gleich Gesinnt?",
     likeMindedDesc: "Antwortet privat, sperrt eure Wahl, deckt gemeinsam auf und entdeckt eure Übereinstimmungen.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Vervollständige den Satz und rate, wie die anderen ihn vervollständigt haben. 2–6 Spieler an einem Gerät, 800 Fragen in 11 Kategorien plus eigene.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Neige dein Handy oder wische, um die 8er-Kugel ins offene Loch zu rollen. Weiche den äußeren Löchern aus und baue Serien auf; gegen die Uhr spielst du nur im 60-Sekunden-Challenge-Modus.", publicAccess:"OHNE KONTO",freeAccess:"IN DER STARTPHASE KOSTENLOS",tokenAccess:"CREDIT", pestsName:"PEST'S", pestsDesc:"Der kleine Plagegeist ist los! Jage die Ameise, die Fliege und die Mücke durch Küchen, Veranden und Schlafzimmer — im Modus „Speeds up“ wird er mit jedem Fang schneller.", scrablukoName:"Scrabluko", scrablukoDesc:"Scrabble-Buchstaben, Kreuzworträtsel-Hinweise, Sudoku-Ruhe. Bilde Wörter, löse den Hinweis, bleib gelassen.", catBrain:"Kopf & Puzzle", catArcade:"Arcade & schnelles Spiel", freeBanner:"IN DER STARTPHASE KOSTENLOS! Alle One2OneLove-Spiele sind in der Startphase kostenlos, ohne Credit-Abzug."
   }
@@ -145,6 +145,7 @@ export default function CooperativeGames() {
     { id:'like_minded', image:'/game-cards/card-like-minded.jpg', name:t.likeMindedName, description:t.likeMindedDesc, type:'connection', difficulty:'easy-to-deep', icon:'🧠', link:'LikeMinded', ...gamePrice('like_minded'), playLabel:t.startGame, accessLabel:gamePrice('like_minded').free?null:t.tokenAccess, category:'brain' },
     { id:'scrabluko', image:'/game-cards/card-scrabluko.jpg', name:t.scrablukoName, description:t.scrablukoDesc, type:'word', difficulty:'easy-to-difficult', icon:'🔤', link:'Scrabluko', ...gamePrice('scrabluko'), playLabel:t.startGame, accessLabel:gamePrice('scrabluko').free?null:t.tokenAccess, category:'brain' },
     { id:'what_should_they_do', image:'/game-cards/card-what-should.jpg', name:t.whatShouldName, description:t.whatShouldDesc, type:'social-voting', difficulty:'easy', icon:'🗳️', link:'WhatShouldTheyDo', ...gamePrice('what_should_they_do'), playLabel:t.startGame, accessLabel:gamePrice('what_should_they_do').free?null:t.tokenAccess, category:'brain' },
+    { id:'global_voting', image:'/game-cards/card-global-voting.jpg', name:t.globalVotingName, description:t.globalVotingDesc, type:'social-voting', difficulty:'easy', icon:'🗳️', href:'/WhatShouldTheyDoGlobalPreview', ...gamePrice('global_voting'), playLabel:t.startGame, accessLabel:gamePrice('global_voting').free?null:t.tokenAccess, category:'brain' },
     { id:'scratch', image:'/game-cards/card-love-scratch.jpg', name:t.scratchName, description:t.scratchDesc, type:'conversation', difficulty:'easy', icon:'💗', link:'ScratchGame', ...gamePrice('scratch'), playLabel:t.startGame, accessLabel:gamePrice('scratch').free?null:t.tokenAccess, category:'arcade' },
     { id:'pests', image:'/game-cards/card-pests.jpg', name:t.pestsName, description:t.pestsDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🐜', link:'Pests', ...gamePrice('pests'), playLabel:t.startGame, accessLabel:gamePrice('pests').free?null:t.tokenAccess, category:'arcade' },
     { id:'pool_ping_pong', image:'/game-cards/card-pool-ping-pong.jpg', name:t.poolPingPongName, description:t.poolPingPongDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🎱', link:'PoolPingPong', ...gamePrice('pool_ping_pong'), playLabel:t.startGame, accessLabel:gamePrice('pool_ping_pong').free?null:t.tokenAccess, category:'arcade' },
@@ -187,11 +188,10 @@ export default function CooperativeGames() {
           </div>
         )}
 
-        <div className="mb-8 rounded-2xl border border-emerald-300 bg-white p-5 text-center shadow-sm">
-          <div className="font-black text-emerald-900">🗳️ Global Voting — Prelaunch Preview</div>
-          <p className="mt-1 text-sm text-slate-600">Test the staged country-by-country voting game separately from the current What Should They Do? experience.</p>
-          <Link to="/WhatShouldTheyDoGlobalPreview" className="mt-3 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white hover:bg-emerald-700">Open Global Voting Preview</Link>
-        </div>
+        {/* Global Voting used to sit here as a plain preview box
+            (owner, 2026-12-16: "I don't like how that card looks
+            among the other games") — it is now a real game card in
+            the grid below, with its own card art. */}
 
         {games.length > 0 && (
           <div className="grid grid-cols-3 gap-4 mb-12">
