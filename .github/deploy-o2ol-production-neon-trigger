@@ -97,3 +97,6 @@ requested_by_owner=2026-12-16
 promotion=o2ol-width-lock-20261216
 source_commit=efaf2b0bc7f53f970ef7eaf78af82033b32bda18
 requested_by_owner=2026-12-16
+promotion=o2ol-games-card-retarget-20261216
+source_commit=088d25023b72fe5f6c8bf00f660c3fe0187debbb
+requested_by_owner=2026-12-16
