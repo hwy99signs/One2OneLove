@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import { useLanguage } from "@/Layout";
 import InviteButton from "@/components/invites/InviteButton";
+import ReportProblem from "@/components/games/ReportProblem";
 
 const copy = {
   en: { back: "Back to Games" },
@@ -21,6 +22,7 @@ export default function IThoughtSo() {
 
   return (
     <div className="min-h-screen" style={{backgroundColor:'#3a2a05'}}>
+      <ReportProblem game="i-thought-so" gameLabel="I Thought So!" />
       <div className="max-w-[1500px] mx-auto px-3 md:px-5 py-4">
         <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link to={createPageUrl("CooperativeGames")} className="inline-flex min-h-11 items-center self-start font-semibold text-white/85 hover:text-white">

@@ -13,6 +13,7 @@ import { useLanguage } from "@/Layout";
 import { apiRequest } from "@/lib/apiClient";
 import { getVisitorId } from "@/lib/whatShouldTheyDo";
 import InviteButton from "@/components/invites/InviteButton";
+import ReportProblem from "@/components/games/ReportProblem";
 
 const CATEGORY = {
   "communication": { label: "Communication", icon: "💬", a: "#1d4ed8", b: "#60a5fa", soft: "#eff6ff" },
@@ -483,6 +484,7 @@ export default function WhatShouldTheyDo() {
 
   return (
     <div className="min-h-screen bg-[#2e1020] text-slate-900">
+      <ReportProblem game="what-should-they-do" gameLabel="What Should They Do?" />
       {browserOpen && <QuestionBrowser questions={QUESTIONS} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} currentLanguage={currentLanguage} />}
 
       <div className="border-b bg-white">

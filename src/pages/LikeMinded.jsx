@@ -9,6 +9,7 @@ import { useLanguage } from './Layout';
 import { useAuth } from '@/contexts/AuthContext';
 import { createPageUrl } from '@/utils';
 import InviteButton from '@/components/invites/InviteButton';
+import ReportProblem from '@/components/games/ReportProblem';
 import {getMyInvite,logInviteEvent,saveAttribution} from '@/lib/inviteService';
 import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 
@@ -656,6 +657,7 @@ export default function LikeMinded() {
 
   const modeHeader = (
     <>
+      <ReportProblem game="like-minded" gameLabel="Like Minded?" />
       <div className="mx-auto mb-4 flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <button onClick={goHome} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-950"><ArrowLeft className="h-4 w-4" /> {t.back}</button>
         <div className="rounded-full bg-slate-900 px-3 py-1.5 text-xs font-black tracking-wide text-white">LIKE MINDED?</div>
@@ -863,6 +865,7 @@ export default function LikeMinded() {
 
   return withPremiumDialog(
     <div className="min-h-screen bg-[#07112f] text-white">
+      <ReportProblem game="like-minded" gameLabel="Like Minded?" />
       <section className="relative flex flex-col overflow-hidden bg-[#07112f]">
         <div className="relative px-4 pb-2 pt-16">
           <Link

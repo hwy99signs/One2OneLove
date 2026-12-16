@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { createPageUrl } from "@/utils";
 import { useLanguage } from "@/Layout";
 import InviteButton from "@/components/invites/InviteButton";
+import ReportProblem from "@/components/games/ReportProblem";
 import { apiRequest } from "@/lib/apiClient";
 import { useAuth } from "@/contexts/AuthContext";
 import { hasFullMemberAccess } from "@/lib/openHouseAccess";
@@ -43,6 +44,7 @@ export default function ScratchGame(){
     finally{setBusy(false);}
   };
   return <div className="min-h-screen" style={{backgroundColor:'#2b0813'}}>
+    <ReportProblem game="scratch" gameLabel="Scratch Game" />
     <div className="max-w-[1500px] mx-auto px-3 md:px-5 py-4">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Link to={createPageUrl('CooperativeGames')} className="inline-flex items-center font-semibold text-white/85 hover:text-white"><ArrowLeft className="mr-2 h-4 w-4"/>{t.back}</Link>
