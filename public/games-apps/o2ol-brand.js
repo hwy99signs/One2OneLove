@@ -164,8 +164,109 @@ var O2OL_MORE_URL = 'https://one2onelove.com/games-apps/';
     }
   }
 
+  /* ---------- "Report a problem" tab (owner order 2026-12-16) ----------
+     Small tab on every game's main page. Opens a short form (game name
+     prefilled) and POSTs to the One2OneLove report endpoint, which emails
+     the report to the O2OL tech support inbox Muse monitors. In game
+     mode the tab lives inside the menu/start container (like the credit
+     line) so it never covers gameplay; on install pages it is a small
+     fixed pill in the bottom-right corner. */
+  var REPORT_LABELS = { 'scrabluko': 'SCRABLUKO', 'pests': "PEST'S", 'i-thought-so': 'I Thought So!', 'pool-ping-pong': 'Pool Ping Pong' };
+  var REPORT_URL = 'https://one2onelove.com/api/report-problem';
+  function reportVisitorId() {
+    try {
+      var id = localStorage.getItem('o2ol_wstd_visitor_id');
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'visitor-' + Date.now() + '-' + Math.random().toString(36).slice(2, 14);
+        localStorage.setItem('o2ol_wstd_visitor_id', id);
+      }
+      return id;
+    } catch (e) { return 'visitor-' + Date.now() + '-000000000000'; }
+  }
+  function showReportPanel() {
+    if (document.getElementById('o2olReportOverlay')) return;
+    var label = REPORT_LABELS[GAME] || GAME;
+    var overlay = document.createElement('div');
+    overlay.id = 'o2olReportOverlay';
+    overlay.setAttribute('style', 'position:fixed;inset:0;background:rgba(17,24,39,.88);z-index:99997;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,sans-serif');
+    overlay.innerHTML = '<div style="background:#ffffff;border-radius:18px;max-width:420px;width:100%;padding:24px 22px;color:#111827;max-height:92vh;overflow:auto">' +
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">' +
+      '<div><h2 style="margin:0;font-size:20px;color:#17345f">Report a problem</h2>' +
+      '<p style="margin:4px 0 0;font-size:14px;color:#6b7280;font-weight:600">Game: ' + label + '</p></div>' +
+      '<button id="o2olReportClose" aria-label="Close" style="background:#f3f4f6;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer;color:#4b5563;flex:none">×</button></div>' +
+      '<div id="o2olReportForm">' +
+      '<label style="display:block;margin-top:16px;font-size:14px;font-weight:700;color:#17345f">What went wrong?</label>' +
+      '<textarea id="o2olReportMessage" rows="4" maxlength="2000" placeholder="Tell us what happened…" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit"></textarea>' +
+      '<label style="display:block;margin-top:12px;font-size:14px;font-weight:700;color:#17345f">Your email (optional, if you want a reply)</label>' +
+      '<input id="o2olReportEmail" type="email" maxlength="320" placeholder="you@example.com" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit">' +
+      '<p id="o2olReportError" style="display:none;margin:12px 0 0;background:#fef2f2;color:#b91c1c;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600"></p>' +
+      '<button id="o2olReportSend" style="margin-top:16px;background:#102f60;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;width:100%">Send report</button>' +
+      '</div>' +
+      '<div id="o2olReportDone" style="display:none;text-align:center;padding:22px 0 8px">' +
+      '<p style="margin:0;font-size:16px;font-weight:700;color:#17345f">Thank you — your report was sent to our tech support team.</p>' +
+      '<button id="o2olReportDoneBtn" style="margin-top:18px;background:#102f60;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;width:100%">Close</button>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    function close() { overlay.remove(); }
+    overlay.querySelector('#o2olReportClose').addEventListener('click', close);
+    overlay.querySelector('#o2olReportDoneBtn').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    overlay.querySelector('#o2olReportSend').addEventListener('click', function () {
+      var msg = overlay.querySelector('#o2olReportMessage').value.trim();
+      var email = overlay.querySelector('#o2olReportEmail').value.trim();
+      var err = overlay.querySelector('#o2olReportError');
+      var btn = overlay.querySelector('#o2olReportSend');
+      function fail(text) { err.textContent = text; err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Send report'; }
+      if (msg.length < 10) { fail('Please describe the problem (at least 10 characters).'); return; }
+      btn.disabled = true; btn.textContent = 'Sending…'; err.style.display = 'none';
+      fetch(REPORT_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ game: GAME, message: msg, email: email || undefined, visitorId: reportVisitorId(), pageUrl: location.href })
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (payload) {
+          if (!r.ok || !payload || !payload.ok) throw new Error((payload && payload.error && payload.error.message) || 'Your report could not be sent. Please try again.');
+          overlay.querySelector('#o2olReportForm').style.display = 'none';
+          overlay.querySelector('#o2olReportDone').style.display = 'block';
+        });
+      }).catch(function (e) { fail(e.message || 'Your report could not be sent. Please try again.'); });
+    });
+  }
+  function addReportTab() {
+    if (!REPORT_LABELS[GAME]) return;
+    var tab = document.createElement('button');
+    tab.type = 'button';
+    tab.textContent = 'Report a problem';
+    tab.addEventListener('click', showReportPanel);
+    var pill = 'z-index:9000;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;color:#fff;background:rgba(17,24,39,.8);padding:6px 11px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+    if (MODE === 'game') {
+      var container = null;
+      if (ANCHOR) {
+        if (ANCHOR.indexOf('btn:') === 0) {
+          var b = document.querySelector(ANCHOR.slice(4));
+          if (b) { container = b; while (container.parentElement && container.parentElement !== document.body) container = container.parentElement; }
+        } else {
+          container = document.querySelector(ANCHOR);
+        }
+      }
+      if (container) {
+        if (window.getComputedStyle(container).position === 'static') container.style.position = 'relative';
+        tab.setAttribute('style', 'position:absolute;top:8px;right:10px;' + pill);
+        container.appendChild(tab);
+      } else {
+        tab.setAttribute('style', 'position:fixed;top:10px;right:10px;' + pill);
+        document.body.appendChild(tab);
+        document.addEventListener('pointerdown', function (e) { if (e.target !== tab) tab.remove(); }, { once: true });
+      }
+    } else {
+      tab.setAttribute('style', 'position:fixed;right:10px;bottom:10px;' + pill);
+      document.body.appendChild(tab);
+    }
+  }
+
   function boot() {
     addCredit();
+    addReportTab();
     if (!disclaimerAccepted()) showDisclaimer(function () { showSplash(); });
     else showSplash();
   }
