@@ -167,10 +167,13 @@ var O2OL_MORE_URL = 'https://one2onelove.com/games-apps/';
   /* ---------- "Report a problem" tab (owner order 2026-12-16) ----------
      Small tab on every game's main page. Opens a short form (game name
      prefilled) and POSTs to the One2OneLove report endpoint, which emails
-     the report to the O2OL tech support inbox Muse monitors. In game
-     mode the tab lives inside the menu/start container (like the credit
-     line) so it never covers gameplay; on install pages it is a small
-     fixed pill in the bottom-right corner. */
+     the report to the O2OL tech support inbox Muse monitors. Placement
+     (owner standard, fixed 2026-12-16): the tab renders IN FLOW as its
+     own right-aligned row — at the top of the menu/start container in
+     game mode, at the top of the page on install pages — so it can never
+     touch or cover any control at any scroll position. A fixed
+     bottom-right pill failed the live phone-width visual pass on
+     Scrabluko (it covered the setup dropdowns and the START button). */
   var REPORT_LABELS = { 'scrabluko': 'SCRABLUKO', 'pests': "PEST'S", 'i-thought-so': 'I Thought So!', 'pool-ping-pong': 'Pool Ping Pong' };
   var REPORT_URL = 'https://one2onelove.com/api/report-problem';
   function reportVisitorId() {
@@ -250,17 +253,27 @@ var O2OL_MORE_URL = 'https://one2onelove.com/games-apps/';
         }
       }
       if (container) {
-        if (window.getComputedStyle(container).position === 'static') container.style.position = 'relative';
-        tab.setAttribute('style', 'position:absolute;top:8px;right:10px;' + pill);
-        container.appendChild(tab);
+        // In-flow row at the top of the menu/start container: the tab takes
+        // its own space, clear of every menu control.
+        tab.setAttribute('style', pill);
+        var row = document.createElement('div');
+        row.setAttribute('style', 'display:flex;justify-content:flex-end;padding:8px 10px 0;');
+        row.appendChild(tab);
+        container.insertBefore(row, container.firstChild);
       } else {
-        tab.setAttribute('style', 'position:fixed;top:10px;right:10px;' + pill);
+        // No menu container: transient fixed tab with safe edge offsets;
+        // it removes itself the moment play starts (first tap elsewhere).
+        tab.setAttribute('style', 'position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;' + pill);
         document.body.appendChild(tab);
         document.addEventListener('pointerdown', function (e) { if (e.target !== tab) tab.remove(); }, { once: true });
       }
     } else {
-      tab.setAttribute('style', 'position:fixed;right:10px;bottom:10px;' + pill);
-      document.body.appendChild(tab);
+      // Install page: in-flow row at the very top of the page.
+      tab.setAttribute('style', pill);
+      var lrow = document.createElement('div');
+      lrow.setAttribute('style', 'display:flex;justify-content:flex-end;padding:10px 12px 0;');
+      lrow.appendChild(tab);
+      document.body.insertBefore(lrow, document.body.firstChild);
     }
   }
 

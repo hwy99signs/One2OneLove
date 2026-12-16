@@ -16,11 +16,11 @@ const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
 // download list at /games-apps/. Copy follows the site's 5-language
 // system; free wording stays launch-scoped.
 const GAMES_SHOWCASE_COPY = {
-  en:{heading:'Games', line:'Our game apps are free during launch — tap any game to see them all and download.'},
-  es:{heading:'Juegos', line:'Nuestros juegos son gratis durante el lanzamiento — toca un juego para verlos todos y descargarlos.'},
-  fr:{heading:'Jeux', line:'Nos jeux sont gratuits pendant le lancement — touchez un jeu pour tous les voir et les télécharger.'},
-  it:{heading:'Giochi', line:'I nostri giochi sono gratuiti durante il lancio — tocca un gioco per vederli e scaricarli tutti.'},
-  de:{heading:'Spiele', line:'Unsere Spiele sind während der Startphase kostenlos — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
+  en:{heading:'Games', line:'Our game apps — tap any game to see them all and download.'},
+  es:{heading:'Juegos', line:'Nuestros juegos — toca un juego para verlos todos y descargarlos.'},
+  fr:{heading:'Jeux', line:'Nos jeux — touchez un jeu pour tous les voir et les télécharger.'},
+  it:{heading:'Giochi', line:'I nostri giochi — tocca un gioco per vederli e scaricarli tutti.'},
+  de:{heading:'Spiele', line:'Unsere Spiele — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
 };
 const GAMES_SHOWCASE_TILES = [
   { name:'Scrabluko', art:'/game-cards/card-scrabluko.jpg' },
@@ -34,28 +34,28 @@ const GAMES_SHOWCASE_TILES = [
 const GAMES_LIST_URL = 'https://one2onelove.com/games-apps/';
 
 const AMORA_COPY = {
-  en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is now 100% free during our launch period: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s free during launch',token:'AI CHAT RETIRED — EVERYTHING ELSE IS FREE DURING LAUNCH'},
-  es:{eyebrow:'CONOCE A AMORA',title:'Tu Coach de Relaciones One2OneLove',body:'El chat con IA de Amora se retiró: costaba dinero en cada mensaje. Todo lo demás en One2OneLove ahora es 100% gratis durante nuestro período de lanzamiento: herramientas, juegos, Studio, podcasts y salas de chat, sin registro, sin tarjeta y sin Crédito.',cta:'Ver qué es gratis en el lanzamiento',token:'CHAT CON IA RETIRADO — TODO LO DEMÁS ES GRATIS DURANTE EL LANZAMIENTO'},
-  fr:{eyebrow:'DÉCOUVREZ AMORA',title:'Votre Coach Relationnelle One2OneLove',body:'Le chat IA d\'Amora a été retiré — il coûtait de l\'argent à chaque message. Tout le reste sur One2OneLove est gratuit pendant notre période de lancement : outils, jeux, Studio, podcasts et salons de discussion, sans inscription, sans carte et sans Crédit.',cta:'Voir ce qui est gratuit pendant le lancement',token:'CHAT IA RETIRÉ — TOUT LE RESTE EST GRATUIT PENDANT LE LANCEMENT'},
-  it:{eyebrow:'CONOSCI AMORA',title:'La Tua Coach Relazionale One2OneLove',body:'La chat IA di Amora è stata ritirata: costava denaro a ogni messaggio. Tutto il resto su One2OneLove ora è gratuito durante il nostro periodo di lancio: strumenti, giochi, Studio, podcast e sale chat, senza registrazione, senza carta e senza Credito.',cta:'Vedi cosa è gratis durante il lancio',token:'CHAT IA RITIRATA — TUTTO IL RESTO È GRATIS DURANTE IL LANCIO'},
-  de:{eyebrow:'LERNE AMORA KENNEN',title:'Deine One2OneLove Beziehungscoachin',body:'Amoras KI-Chat wurde eingestellt — er kostete bei jeder Nachricht Geld. Alles andere auf One2OneLove ist während unserer Startphase 100 % kostenlos: Tools, Spiele, Studio, Podcasts und Chaträume — ohne Anmeldung, ohne Karte und ohne Credit.',cta:'Sieh, was in der Startphase kostenlos ist',token:'KI-CHAT EINGESTELLT — ALLES ANDERE IST IN DER STARTPHASE KOSTENLOS'}
+  en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is open to everyone: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s included',token:'AI CHAT RETIRED — EVERYTHING ELSE IS OPEN TO EVERYONE'},
+  es:{eyebrow:'CONOCE A AMORA',title:'Tu Coach de Relaciones One2OneLove',body:'El chat con IA de Amora se retiró: costaba dinero en cada mensaje. Todo lo demás en One2OneLove está abierto a todos: herramientas, juegos, Studio, podcasts y salas de chat, sin registro, sin tarjeta y sin Crédito.',cta:'Ver todo lo que está incluido',token:'CHAT CON IA RETIRADO — TODO LO DEMÁS ESTÁ ABIERTO A TODOS'},
+  fr:{eyebrow:'DÉCOUVREZ AMORA',title:'Votre Coach Relationnelle One2OneLove',body:'Le chat IA d\'Amora a été retiré — il coûtait de l\'argent à chaque message. Tout le reste sur One2OneLove est ouvert à tous : outils, jeux, Studio, podcasts et salons de discussion, sans inscription, sans carte et sans Crédit.',cta:'Voir tout ce qui est inclus',token:'CHAT IA RETIRÉ — TOUT LE RESTE EST OUVERT À TOUS'},
+  it:{eyebrow:'CONOSCI AMORA',title:'La Tua Coach Relazionale One2OneLove',body:'La chat IA di Amora è stata ritirata: costava denaro a ogni messaggio. Tutto il resto su One2OneLove è aperto a tutti: strumenti, giochi, Studio, podcast e sale chat, senza registrazione, senza carta e senza Credito.',cta:'Vedi tutto ciò che è incluso',token:'CHAT IA RITIRATA — TUTTO IL RESTO È APERTO A TUTTI'},
+  de:{eyebrow:'LERNE AMORA KENNEN',title:'Deine One2OneLove Beziehungscoachin',body:'Amoras KI-Chat wurde eingestellt — er kostete bei jeder Nachricht Geld. Alles andere auf One2OneLove ist für alle offen: Tools, Spiele, Studio, Podcasts und Chaträume — ohne Anmeldung, ohne Karte und ohne Credit.',cta:'Sieh dir an, was alles enthalten ist',token:'KI-CHAT EINGESTELLT — ALLES ANDERE IST FÜR ALLE OFFEN'}
 };
 
 const STUDIO_COPY = {
-  en:{eyebrow:'O2OL STUDIO SHOW',season:'Season 1 • Episode 1',title:'Who Should Apologize First?',body:'Watch Episode 1 FREE DURING LAUNCH — the O2OL Studio conversation that opened the season — and explore a real relationship question from more than one point of view.',watch:'Watch Episode 1'},
-  es:{eyebrow:'O2OL STUDIO SHOW',season:'Temporada 1 • Episodio 1',title:'¿Quién debería disculparse primero?',body:'Mira el Episodio 1 GRATIS DURANTE EL LANZAMIENTO — la conversación de O2OL Studio que abrió la temporada — y explora una pregunta real de relación desde más de un punto de vista.',watch:'Ver Episodio 1'},
-  fr:{eyebrow:'O2OL STUDIO SHOW',season:'Saison 1 • Épisode 1',title:'Qui devrait s’excuser en premier ?',body:'Regardez l’Épisode 1 GRATUITEMENT PENDANT LE LANCEMENT — la conversation O2OL Studio qui a ouvert la saison — et explorez une vraie question relationnelle sous plusieurs angles.',watch:'Voir l’Épisode 1'},
-  it:{eyebrow:'O2OL STUDIO SHOW',season:'Stagione 1 • Episodio 1',title:'Chi dovrebbe scusarsi per primo?',body:'Guarda l’Episodio 1 GRATIS DURANTE IL LANCIO — la conversazione di O2OL Studio che ha aperto la stagione — ed esplora una vera domanda relazionale da più punti di vista.',watch:'Guarda Episodio 1'},
-  de:{eyebrow:'O2OL STUDIO SHOW',season:'Staffel 1 • Folge 1',title:'Wer sollte sich zuerst entschuldigen?',body:'Sieh dir Folge 1 IN DER STARTPHASE KOSTENLOS an — das O2OL-Studio-Gespräch, das die Staffel eröffnete — und betrachte eine echte Beziehungsfrage aus mehreren Perspektiven.',watch:'Folge 1 Ansehen'}
+  en:{eyebrow:'O2OL STUDIO SHOW',season:'Season 1 • Episode 1',title:'Who Should Apologize First?',body:'Watch Episode 1 — the O2OL Studio conversation that opened the season — and explore a real relationship question from more than one point of view.',watch:'Watch Episode 1'},
+  es:{eyebrow:'O2OL STUDIO SHOW',season:'Temporada 1 • Episodio 1',title:'¿Quién debería disculparse primero?',body:'Mira el Episodio 1 — la conversación de O2OL Studio que abrió la temporada — y explora una pregunta real de relación desde más de un punto de vista.',watch:'Ver Episodio 1'},
+  fr:{eyebrow:'O2OL STUDIO SHOW',season:'Saison 1 • Épisode 1',title:'Qui devrait s’excuser en premier ?',body:'Regardez l’Épisode 1 — la conversation O2OL Studio qui a ouvert la saison — et explorez une vraie question relationnelle sous plusieurs angles.',watch:'Voir l’Épisode 1'},
+  it:{eyebrow:'O2OL STUDIO SHOW',season:'Stagione 1 • Episodio 1',title:'Chi dovrebbe scusarsi per primo?',body:'Guarda l’Episodio 1 — la conversazione di O2OL Studio che ha aperto la stagione — ed esplora una vera domanda relazionale da più punti di vista.',watch:'Guarda Episodio 1'},
+  de:{eyebrow:'O2OL STUDIO SHOW',season:'Staffel 1 • Folge 1',title:'Wer sollte sich zuerst entschuldigen?',body:'Sieh dir Folge 1 an — das O2OL-Studio-Gespräch, das die Staffel eröffnete — und betrachte eine echte Beziehungsfrage aus mehreren Perspektiven.',watch:'Folge 1 Ansehen'}
 };
 
 // Both published O2OL Studio episodes are FREE DURING LAUNCH, with no account required.
 const STUDIO_E2_COPY = {
-  en:{eyebrow:'O2OL STUDIO SHOW',badge:'NEW EPISODE',season:'Season 1 • Episode 2',title:'Who Pays for the First Date?',body:'Watch the latest O2OL Studio conversation FREE DURING LAUNCH. No signup or Credit required.',watch:'Watch Episode 2 — FREE DURING LAUNCH',lockNote:'FREE DURING LAUNCH • Watch anytime'},
-  es:{eyebrow:'O2OL STUDIO SHOW',badge:'NUEVO EPISODIO',season:'Temporada 1 • Episodio 2',title:'¿Quién paga en la primera cita?',body:'Mira la última conversación de O2OL Studio GRATIS DURANTE EL LANZAMIENTO. Sin registro ni Crédito.',watch:'Ver Episodio 2 — GRATIS DURANTE EL LANZAMIENTO',lockNote:'GRATIS DURANTE EL LANZAMIENTO • Míralo cuando quieras'},
-  fr:{eyebrow:'O2OL STUDIO SHOW',badge:'NOUVEL ÉPISODE',season:'Saison 1 • Épisode 2',title:'Qui paie au premier rendez-vous ?',body:'Regardez le dernier épisode O2OL Studio GRATUITEMENT PENDANT LE LANCEMENT, sans inscription ni Crédit.',watch:'Voir l’Épisode 2 — GRATUIT PENDANT LE LANCEMENT',lockNote:'GRATUIT PENDANT LE LANCEMENT • À voir à tout moment'},
-  it:{eyebrow:'O2OL STUDIO SHOW',badge:'NUOVO EPISODIO',season:'Stagione 1 • Episodio 2',title:'Chi paga al primo appuntamento?',body:'Guarda l’ultimo episodio O2OL Studio GRATIS DURANTE IL LANCIO, senza registrazione né Credito.',watch:'Guarda Episodio 2 — GRATIS DURANTE IL LANCIO',lockNote:'GRATIS DURANTE IL LANCIO • Guarda quando vuoi'},
-  de:{eyebrow:'O2OL STUDIO SHOW',badge:'NEUE FOLGE',season:'Staffel 1 • Folge 2',title:'Wer zahlt beim ersten Date?',body:'Sieh die neueste O2OL-Studio-Folge KOSTENLOS IN DER STARTPHASE – ohne Anmeldung oder Credit.',watch:'Folge 2 ansehen — IN DER STARTPHASE GRATIS',lockNote:'KOSTENLOS IN DER STARTPHASE • Jederzeit ansehen'}
+  en:{eyebrow:'O2OL STUDIO SHOW',badge:'NEW EPISODE',season:'Season 1 • Episode 2',title:'Who Pays for the First Date?',body:'Watch the latest O2OL Studio conversation. No signup or Credit required.',watch:'Watch Episode 2',lockNote:'Watch anytime'},
+  es:{eyebrow:'O2OL STUDIO SHOW',badge:'NUEVO EPISODIO',season:'Temporada 1 • Episodio 2',title:'¿Quién paga en la primera cita?',body:'Mira la última conversación de O2OL Studio. Sin registro ni Crédito.',watch:'Ver Episodio 2',lockNote:'Míralo cuando quieras'},
+  fr:{eyebrow:'O2OL STUDIO SHOW',badge:'NOUVEL ÉPISODE',season:'Saison 1 • Épisode 2',title:'Qui paie au premier rendez-vous ?',body:'Regardez le dernier épisode O2OL Studio, sans inscription ni Crédit.',watch:'Voir l’Épisode 2',lockNote:'À voir à tout moment'},
+  it:{eyebrow:'O2OL STUDIO SHOW',badge:'NUOVO EPISODIO',season:'Stagione 1 • Episodio 2',title:'Chi paga al primo appuntamento?',body:'Guarda l’ultimo episodio O2OL Studio, senza registrazione né Credito.',watch:'Guarda Episodio 2',lockNote:'Guarda quando vuoi'},
+  de:{eyebrow:'O2OL STUDIO SHOW',badge:'NEUE FOLGE',season:'Staffel 1 • Folge 2',title:'Wer zahlt beim ersten Date?',body:'Sieh die neueste O2OL-Studio-Folge – ohne Anmeldung oder Credit.',watch:'Folge 2 ansehen',lockNote:'Jederzeit ansehen'}
 };
 const HOME_PROMO_TOOL_CODES = {
   MemoryLane:'memories_unlock',

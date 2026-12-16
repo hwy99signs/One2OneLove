@@ -72,3 +72,16 @@ requested_by_owner=2026-12-15
 promotion=o2ol-games-apps-swfix-20261215
 source_commit=b921b5aeaf5c903a6d943c2f788e0676ae3ffc31
 requested_by_owner=2026-12-15
+promotion=o2ol-wstd-voting-and-report-tabs-20261216
+source_commit=c0be1b453e46c4f21ff2caecbe10df7e705bb4e2
+requested_by_owner=2026-12-16
+
+promotion=report-problem-pill-placement-fix-20261216
+source_commit=31df20d8
+requested_by_owner=2026-12-16
+promotion=o2ol-home-games-card-20261216
+source_commit=2a54c2e7
+requested_by_owner=2026-12-16
+promotion=remove-open-house-notices-20261216
+source_commit=28b406af593f0eb1dd6f8fa1fdc4ccc8e70fd3da
+requested_by_owner=2026-12-16
