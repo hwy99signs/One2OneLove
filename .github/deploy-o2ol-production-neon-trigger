@@ -106,3 +106,6 @@ requested_by_owner=2026-12-16
 promotion=o2ol-home-nospace-20261216
 source_commit=28823d9417ada2bef8a1bcc2e72a2af3d9d6094b
 requested_by_owner=2026-12-16
+promotion=o2ol-sitewide-nospace-20261216
+source_commit=ece444ec
+requested_by_owner=2026-12-16
