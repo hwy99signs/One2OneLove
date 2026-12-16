@@ -1,4 +1,5 @@
 import StudioVideo from '@/components/StudioVideo.jsx';
+import ClickToVoteCard from '@/components/voting/ClickToVoteCard';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -10,6 +11,27 @@ import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 const LOGO = '/assets/o2ol-approved-logo.png';
 const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-hero-display.webp' : '/assets/o2ol-hero.png';
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
+// Games showcase card (owner directive, 2026-12-16): directly under the
+// hero, the games greet the visitor; every tile links to the games
+// download list at /games-apps/. Copy follows the site's 5-language
+// system; free wording stays launch-scoped.
+const GAMES_SHOWCASE_COPY = {
+  en:{heading:'Games', line:'Our game apps are free during launch — tap any game to see them all and download.'},
+  es:{heading:'Juegos', line:'Nuestros juegos son gratis durante el lanzamiento — toca un juego para verlos todos y descargarlos.'},
+  fr:{heading:'Jeux', line:'Nos jeux sont gratuits pendant le lancement — touchez un jeu pour tous les voir et les télécharger.'},
+  it:{heading:'Giochi', line:'I nostri giochi sono gratuiti durante il lancio — tocca un gioco per vederli e scaricarli tutti.'},
+  de:{heading:'Spiele', line:'Unsere Spiele sind während der Startphase kostenlos — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
+};
+const GAMES_SHOWCASE_TILES = [
+  { name:'Scrabluko', art:'/game-cards/card-scrabluko.jpg' },
+  { name:'Love Scratch', art:'/game-cards/card-love-scratch.jpg' },
+  { name:'I Thought So!', art:'/game-cards/card-i-thought-so.jpg' },
+  { name:'Pool Ping Pong', art:'/game-cards/card-pool-ping-pong.jpg' },
+  { name:"PEST'S", art:'/game-cards/card-pests.jpg' },
+  { name:'What Should They Do?', art:'/game-cards/card-what-should.jpg' },
+  { name:'Like Minded?', art:'/game-cards/card-like-minded.jpg' },
+];
+const GAMES_LIST_URL = 'https://one2onelove.com/games-apps/';
 const OPEN_HOUSE_COPY = {
   en:{eyebrow:'LIMITED-TIME ONE2ONELOVE OPEN HOUSE',title:'Explore One2OneLove FREE',body:'No account is required to browse. Look around first; create an account only when you want to save, post, or use protected member features.',explore:'Explore Free Tools',studio:'Watch O2OL Studio'},
   es:{eyebrow:'JORNADA DE PUERTAS ABIERTAS ONE2ONELOVE — TIEMPO LIMITADO',title:'Explora One2OneLove GRATIS',body:'No necesitas una cuenta para navegar. Explora primero; crea una cuenta solo cuando quieras guardar, publicar o usar funciones protegidas para miembros.',explore:'Ver Herramientas Gratis',studio:'Ver O2OL Studio'},
@@ -97,6 +119,7 @@ const TOOLS = [
 export default function Home() {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
+  const gamesCopy = GAMES_SHOWCASE_COPY[currentLanguage] || GAMES_SHOWCASE_COPY.en;
   const { isAuthenticated } = useAuth();
   const t = COPY[currentLanguage] || COPY.en;
   const studio = STUDIO_COPY[currentLanguage] || STUDIO_COPY.en;
@@ -129,9 +152,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
-      {/* Click-to-Vote moved into the widened site header (owner
-          directive, 2026-10-10) — Layout renders it as an outlined row
-          under the header row on the homepage. */}
+      {/* Home top order (owner directive, 2026-12-16): the hero
+          heading greets people first, then the games showcase card,
+          then Click-to-Vote. The voting card used to render inside
+          the site header and filled the whole first phone screen. */}
       <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
         <div className="absolute inset-0 bg-black/10"/>
         <div className="relative z-10 mx-auto max-w-5xl px-6 pb-8 pt-8 text-center text-white">
@@ -141,7 +165,10 @@ export default function Home() {
           <p className="mx-auto mt-5 max-w-5xl text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
           <p className="mt-7 text-xl font-black text-yellow-300 drop-shadow md:text-2xl">{t.langs}</p>
 
-          {!isAuthenticated && <button type="button" onClick={() => navigate('/Catalog')} className="mx-auto mt-7 block rounded-full border-2 border-white/70 bg-yellow-300 px-7 py-3 text-lg font-black text-indigo-950 shadow-xl hover:bg-yellow-200">Browse all feature titles & categories</button>}
+          {/* Hero carries NO Browse button (owner directive,
+              2026-12-16): "Browse all feature titles & categories"
+              moved to the dropdown menu in Layout (t.nav.browseCatalog
+              → /Catalog). */}
           <div className="mx-auto mt-7 grid w-[70%] max-w-[33.6rem] grid-cols-1 gap-4 md:grid-cols-2">
             <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
             <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
@@ -158,6 +185,31 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      {/* Games showcase (owner directive, 2026-12-16): a compact card
+          under the hero showing the actual games with their card art.
+          Every tile links to the games download list — tapping any
+          game takes the visitor to the list, never deep into a game. */}
+      <section className="mx-auto w-full max-w-[1400px] px-3 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
+        <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
+          <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
+          <p className="mx-auto mt-1 max-w-3xl text-center text-sm font-semibold leading-snug text-[#f7f2e7]/85 sm:text-base">{gamesCopy.line}</p>
+          <div className="mt-3 flex gap-3 overflow-x-auto pb-1 lg:justify-between">
+            {GAMES_SHOWCASE_TILES.map((game) => (
+              <a key={game.name} href={GAMES_LIST_URL} className="group w-24 shrink-0 sm:w-28" aria-label={game.name}>
+                <img src={game.art} alt={game.name} loading="lazy" className="h-28 w-24 rounded-lg border-2 border-white/70 object-cover shadow transition group-hover:brightness-110 sm:h-32 sm:w-28" />
+                <span className="mt-1 block text-center text-[13px] font-bold leading-tight text-[#f7f2e7]">{game.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Click-to-Vote (owner directive, 2026-12-16): below the games
+          card — out of the header, heading greets first. */}
+      <div className="pt-3">
+        <ClickToVoteCard language={currentLanguage} />
+      </div>
 
       {/* Founding Member Giveaway strip RETIRED 2026-11-25 (owner ruling:
           "no credit prizes or offers"). The strip component and its copy
