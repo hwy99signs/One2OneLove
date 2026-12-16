@@ -13,7 +13,6 @@ import { useLanguage } from "@/Layout";
 import { apiRequest } from "@/lib/apiClient";
 import { getVisitorId } from "@/lib/whatShouldTheyDo";
 import InviteButton from "@/components/invites/InviteButton";
-import EndOfRoundInvite from "@/components/invites/EndOfRoundInvite";
 
 const CATEGORY = {
   "communication": { label: "Communication", icon: "💬", a: "#1d4ed8", b: "#60a5fa", soft: "#eff6ff" },
@@ -583,13 +582,13 @@ export default function WhatShouldTheyDo() {
               </div>
               <div className="mt-4 rounded-2xl bg-slate-50 p-4">
                 <div className="flex items-center gap-2 text-sm font-black text-[#17345f]"><Sparkles className="h-4 w-4 text-amber-500" /> {t.result}</div>
-                <p className="mt-1 text-sm font-semibold text-slate-600">
+                <p className="mt-2 text-lg font-black leading-snug text-[#17345f]">
                   {userResult?.id === top?.id
                     ? t.popular(userResult?.percentage)
                     : t.choice(userResult?.percentage, top?.percentage)}
                 </p>
               </div>
-              <EndOfRoundInvite game="what_should_they_do" finished={submitted}/>
+{/* Challenge box hidden by owner order 2026-12-16: the challenge function does not work, so the element stays off the result screen until it does. */}
               <button type="button" onClick={nextQuestion} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#102f60] px-5 font-black text-white">
                 {t.anotherQuestion} <ArrowRight className="h-5 w-5" />
               </button>
