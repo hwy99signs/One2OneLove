@@ -23,6 +23,7 @@ const translations = {
     featured: "Featured Games",
     allGames: "All Games",
     startGame: "Start Game",
+    download: "Download",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Scratch, reveal, and talk through meaningful questions together.",
     whatShouldName: "What Should They Do?",
@@ -42,6 +43,7 @@ const translations = {
     featured: "Juegos Destacados",
     allGames: "Todos los Juegos",
     startGame: "Iniciar Juego",
+    download: "Descargar",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Rasquen, revelen y conversen juntos sobre preguntas significativas.",
     whatShouldName: "¿Qué Deberían Hacer?",
@@ -61,6 +63,7 @@ const translations = {
     featured: "Jeux en Vedette",
     allGames: "Tous les Jeux",
     startGame: "Commencer",
+    download: "Télécharger",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Grattez, révélez et échangez ensemble autour de questions significatives.",
     whatShouldName: "Que Devraient-Ils Faire ?",
@@ -80,6 +83,7 @@ const translations = {
     featured: "Giochi in Evidenza",
     allGames: "Tutti i Giochi",
     startGame: "Inizia Gioco",
+    download: "Scarica",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Grattate, scoprite e parlate insieme di domande significative.",
     whatShouldName: "Cosa Dovrebbero Fare?",
@@ -99,6 +103,7 @@ const translations = {
     featured: "Empfohlene Spiele",
     allGames: "Alle Spiele",
     startGame: "Spiel Starten",
+    download: "Herunterladen",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Rubbeln, aufdecken und gemeinsam über bedeutungsvolle Fragen sprechen.",
     whatShouldName: "Was Sollten Sie Tun?",
@@ -149,15 +154,20 @@ export default function CooperativeGames() {
     enabled: freeMemberAccess
   });
 
+  // Download buttons (owner directive, 2026-12-16): every game card
+  // carries a Download button next to its Play action. Packaged apps
+  // go to their own /games-apps/<slug>/ page, Love Scratch to its
+  // installable app, and the web-only games to the download index.
+  const APPS_INDEX_URL = 'https://one2onelove.com/games-apps/';
   const availableGames = [
-    { id:'like_minded', image:'/game-cards/card-like-minded.jpg', name:t.likeMindedName, description:t.likeMindedDesc, type:'connection', difficulty:'easy-to-deep', icon:'🧠', link:'LikeMinded', ...gamePrice('like_minded'), playLabel:t.startGame, accessLabel:gamePrice('like_minded').free?null:t.tokenAccess, category:'brain' },
-    { id:'scrabluko', image:'/game-cards/card-scrabluko.jpg', name:t.scrablukoName, description:t.scrablukoDesc, type:'word', difficulty:'easy-to-difficult', icon:'🔤', link:'Scrabluko', ...gamePrice('scrabluko'), playLabel:t.startGame, accessLabel:gamePrice('scrabluko').free?null:t.tokenAccess, category:'brain' },
-    { id:'what_should_they_do', image:'/game-cards/card-what-should.jpg', name:t.whatShouldName, description:t.whatShouldDesc, type:'social-voting', difficulty:'easy', icon:'🗳️', link:'WhatShouldTheyDo', ...gamePrice('what_should_they_do'), playLabel:t.startGame, accessLabel:gamePrice('what_should_they_do').free?null:t.tokenAccess, category:'brain' },
-    { id:'world_what_say_you', image:'/game-cards/card-world-what-say-you.jpg', imageAspect:'1310 / 1200', name:t.worldName, description:t.worldDesc, type:'social-voting', difficulty:'easy', icon:'🌍', link:'WorldWhatSayYou', ...gamePrice('world_what_say_you'), playLabel:t.startGame, accessLabel:gamePrice('world_what_say_you').free?null:t.tokenAccess, category:'brain' },
-    { id:'scratch', image:'/game-cards/card-love-scratch.jpg', name:t.scratchName, description:t.scratchDesc, type:'conversation', difficulty:'easy', icon:'💗', link:'ScratchGame', ...gamePrice('scratch'), playLabel:t.startGame, accessLabel:gamePrice('scratch').free?null:t.tokenAccess, category:'arcade' },
-    { id:'pests', image:'/game-cards/card-pests.jpg', name:t.pestsName, description:t.pestsDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🐜', link:'Pests', ...gamePrice('pests'), playLabel:t.startGame, accessLabel:gamePrice('pests').free?null:t.tokenAccess, category:'arcade' },
-    { id:'pool_ping_pong', image:'/game-cards/card-pool-ping-pong.jpg', name:t.poolPingPongName, description:t.poolPingPongDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🎱', link:'PoolPingPong', ...gamePrice('pool_ping_pong'), playLabel:t.startGame, accessLabel:gamePrice('pool_ping_pong').free?null:t.tokenAccess, category:'arcade' },
-    { id:'i_thought_so', image:'/game-cards/card-i-thought-so.jpg', name:t.iThoughtSoName, description:t.iThoughtSoDesc, type:'social-guessing', difficulty:'easy', icon:'💡', link:'IThoughtSo', ...gamePrice('i_thought_so'), playLabel:t.startGame, accessLabel:gamePrice('i_thought_so').free?null:t.tokenAccess, category:'brain' }
+    { id:'like_minded', image:'/game-cards/card-like-minded.jpg', name:t.likeMindedName, description:t.likeMindedDesc, type:'connection', difficulty:'easy-to-deep', icon:'🧠', link:'LikeMinded', ...gamePrice('like_minded'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:APPS_INDEX_URL, accessLabel:gamePrice('like_minded').free?null:t.tokenAccess, category:'brain' },
+    { id:'scrabluko', image:'/game-cards/card-scrabluko.jpg', name:t.scrablukoName, description:t.scrablukoDesc, type:'word', difficulty:'easy-to-difficult', icon:'🔤', link:'Scrabluko', ...gamePrice('scrabluko'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/scrabluko/', accessLabel:gamePrice('scrabluko').free?null:t.tokenAccess, category:'brain' },
+    { id:'what_should_they_do', image:'/game-cards/card-what-should.jpg', name:t.whatShouldName, description:t.whatShouldDesc, type:'social-voting', difficulty:'easy', icon:'🗳️', link:'WhatShouldTheyDo', ...gamePrice('what_should_they_do'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:APPS_INDEX_URL, accessLabel:gamePrice('what_should_they_do').free?null:t.tokenAccess, category:'brain' },
+    { id:'world_what_say_you', image:'/game-cards/card-world-what-say-you.jpg', imageAspect:'1310 / 1200', name:t.worldName, description:t.worldDesc, type:'social-voting', difficulty:'easy', icon:'🌍', link:'WorldWhatSayYou', ...gamePrice('world_what_say_you'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:APPS_INDEX_URL, accessLabel:gamePrice('world_what_say_you').free?null:t.tokenAccess, category:'brain' },
+    { id:'scratch', image:'/game-cards/card-love-scratch.jpg', name:t.scratchName, description:t.scratchDesc, type:'conversation', difficulty:'easy', icon:'💗', link:'ScratchGame', ...gamePrice('scratch'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://play.one2onelove.com', accessLabel:gamePrice('scratch').free?null:t.tokenAccess, category:'arcade' },
+    { id:'pests', image:'/game-cards/card-pests.jpg', name:t.pestsName, description:t.pestsDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🐜', link:'Pests', ...gamePrice('pests'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/pests/', accessLabel:gamePrice('pests').free?null:t.tokenAccess, category:'arcade' },
+    { id:'pool_ping_pong', image:'/game-cards/card-pool-ping-pong.jpg', name:t.poolPingPongName, description:t.poolPingPongDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🎱', link:'PoolPingPong', ...gamePrice('pool_ping_pong'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/pool-ping-pong/', accessLabel:gamePrice('pool_ping_pong').free?null:t.tokenAccess, category:'arcade' },
+    { id:'i_thought_so', image:'/game-cards/card-i-thought-so.jpg', name:t.iThoughtSoName, description:t.iThoughtSoDesc, type:'social-guessing', difficulty:'easy', icon:'💡', link:'IThoughtSo', ...gamePrice('i_thought_so'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/i-thought-so/', accessLabel:gamePrice('i_thought_so').free?null:t.tokenAccess, category:'brain' }
   ];
 
   const stats = {
