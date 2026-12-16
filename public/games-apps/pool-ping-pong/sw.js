@@ -1,8 +1,7 @@
-var CACHE = 'o2ol-pool-ping-pong-v2';
+var CACHE = 'o2ol-pool-ping-pong-v3';
 var ASSETS = [
   "./",
-  "./index.html",
-  "./game.html",
+  "./game",
   "./manifest.webmanifest",
   "../o2ol-brand.js",
   "../o2ol-logo.png",

@@ -2,7 +2,7 @@
   "name": "PEST'S \u2014 One2OneLove",
   "short_name": "PEST'S",
   "description": "The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms \u2014 in Speeds Up mode, it gets faster with every catch.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

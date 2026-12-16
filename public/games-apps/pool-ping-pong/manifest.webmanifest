@@ -2,7 +2,7 @@
   "name": "Pool Ping Pong \u2014 One2OneLove",
   "short_name": "Pool Ping Pong",
   "description": "Tilt your phone or swipe to roll the 8-ball into the open pocket. Dodge the outer holes, build your streak, and beat the clock in 60-Second Challenge mode.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

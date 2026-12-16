@@ -405,10 +405,13 @@ jobs:
             jq -e 'all(.stories[]?; (has("user_id") | not) and (has("moderation_notes") | not) and (has("moderated_by") | not))' /tmp/stories.json >/dev/null
             check_json "$BASE/api/contests/leaderboard?type=monthly_love_notes&period=2026-09&limit=1" 200 /tmp/contest.json
             jq -e 'all(.participants[]?; (has("user_email") | not) and (has("email") | not))' /tmp/contest.json >/dev/null
-            check_json "$BASE/api/memories" 401 /tmp/memories.json
+            check_json "$BASE/api/memories" 410 /tmp/memories.json
+            jq -e '.error.code == "feature_retired"' /tmp/memories.json >/dev/null
             check_json "$BASE/api/consents/adult-sensitive" 401 /tmp/consent.json
-            check_json "$BASE/api/phone-verification/send" 401 /tmp/phone-send.json
-            check_json "$BASE/api/phone-verification/verify" 401 /tmp/phone-verify.json
+            check_json "$BASE/api/phone-verification/send" 410 /tmp/phone-send.json
+            jq -e '.error.code == "feature_retired"' /tmp/phone-send.json >/dev/null
+            check_json "$BASE/api/phone-verification/verify" 410 /tmp/phone-verify.json
+            jq -e '.error.code == "feature_retired"' /tmp/phone-verify.json >/dev/null
             ANALYTICS_CODE=$(curl -sSL --post301 --post302 --post303 --max-time 20 -o /tmp/analytics-smoke.json -w '%{http_code}' \
               -H 'Content-Type: application/json' \
               -H 'x-o2ol-analytics-smoke: schema' \
@@ -432,15 +435,8 @@ jobs:
             .readiness.billing.legacyEntitlementRows == 0
           ' /tmp/launch-readiness.json >/dev/null
 
-          curl -fsS --max-time 20 "$APEX_URL/api/launch-signup/readiness" -o /tmp/signup-readiness.json
-          jq -e '
-            .ok == true and
-            .readiness.publicLaunchIdentityGateReady == true and
-            .readiness.freeAccountDefaultsReady == true and
-            .readiness.billingDefaultsReady == true and
-            .readiness.billingDataReady == true and
-            .readiness.legacyEntitlementRows == 0
-          ' /tmp/signup-readiness.json >/dev/null
+          check_json "$APEX_URL/api/launch-signup/readiness" 410 /tmp/signup-readiness.json
+          jq -e '.error.code == "feature_retired"' /tmp/signup-readiness.json >/dev/null
 
           echo 'O2OL_PRODUCTION_NEON_VERIFIED=yes'
           echo 'O2OL_MEMBER_AUDIT_BEGIN'
@@ -450,5 +446,5 @@ jobs:
           curl -fsS --max-time 20 "$APEX_URL/api/launch-readiness" | jq -c '.readiness.identity'
           echo 'O2OL_AUTH_POLICY_END'
           echo 'O2OL_SIGNUP_READINESS_BEGIN'
-          curl -fsS --max-time 20 "$APEX_URL/api/launch-signup/readiness" | jq -c '.readiness'
+          curl -sS --max-time 20 "$APEX_URL/api/launch-signup/readiness" | jq -c '.'
           echo 'O2OL_SIGNUP_READINESS_END'

@@ -2,7 +2,7 @@
   "name": "Scrabluko \u2014 One2OneLove",
   "short_name": "Scrabluko",
   "description": "Scrabble letters, crossword clues, sudoku calm. Build words, solve the clue, keep your cool.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

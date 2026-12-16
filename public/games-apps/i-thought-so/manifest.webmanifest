@@ -2,7 +2,7 @@
   "name": "I Thought So! \u2014 One2OneLove",
   "short_name": "I Thought So!",
   "description": "Finish the sentence, then guess how everyone else finished it. 2\u20136 players on one device, 800 questions in 11 categories, plus your own.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
