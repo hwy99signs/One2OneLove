@@ -1,5 +1,4 @@
 
-import { freePromoMessage } from '@/lib/o2olFreePromo2026';
 import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
 
 import React, { useState, createContext, useContext, useRef, useEffect } from "react";
@@ -27,38 +26,31 @@ function MenuFeatureIndicator() {
 const translations = {
   en: {
     nav: { home: "Home", browseCatalog: "Browse all feature titles & categories", action: "Action", profile: "Profile", signIn: "Sign In", signUp: "Sign Up", invite: "Invite", community: "Community", lgbtq: "LGBTQ+ Support", developer: "Dev", requests: "Requests", chat: "Chat", signOut: "Sign Out", language:"Language", openMenu:"Open navigation menu", closeMenu:"Close navigation menu" },
-    actionMenu: { sendLoveNote: "Send A Love Note", coupleSupport: "Relationship Support", lgbtqSupport: "LGBTQ+ Support", relationshipQuizzes: "Relationship Quizzes", relationshipMilestones: "Milestones & Anniversaries", relationshipGoals: "Relationship Goals", dateIdeas: "Date Ideas", memoryLane: "Memory Lane", games: "Games", community: "Community & Chat Rooms", studio: "O2OL Studio", journals: "Journals", calendar: "Calendar" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Send A Love Note", coupleSupport: "Relationship Support", lgbtqSupport: "LGBTQ+ Support", relationshipQuizzes: "Relationship Quizzes", relationshipMilestones: "Milestones & Anniversaries", relationshipGoals: "Relationship Goals", dateIdeas: "Date Ideas", memoryLane: "Memory Lane", games: "Games", community: "Community & Chat Rooms", studio: "O2OL Studio", journals: "Journals", calendar: "Calendar" }
   },
   es: {
     nav: { home: "Inicio", browseCatalog: "Ver todos los títulos y categorías", action: "Acción", profile: "Perfil", signIn: "Iniciar Sesión", signUp: "Registrarse", invite: "Invitar", community: "Comunidad", lgbtq: "Apoyo LGBTQ+", developer: "Dev", requests: "Solicitudes", chat: "Chat", signOut: "Cerrar Sesión", language:"Idioma", openMenu:"Abrir menú de navegación", closeMenu:"Cerrar menú de navegación" },
-    actionMenu: { sendLoveNote: "Enviar una Nota de Amor", coupleSupport: "Apoyo para Relaciones", lgbtqSupport: "Apoyo LGBTQ+", relationshipQuizzes: "Cuestionarios de Relaciones", relationshipMilestones: "Hitos y Aniversarios", relationshipGoals: "Metas de Relación", dateIdeas: "Ideas para Citas", memoryLane: "Carril de Recuerdos", games: "Juegos", community: "Comunidad y Salas de Chat", studio: "Estudio O2OL", journals: "Diarios", calendar: "Calendario" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Enviar una Nota de Amor", coupleSupport: "Apoyo para Relaciones", lgbtqSupport: "Apoyo LGBTQ+", relationshipQuizzes: "Cuestionarios de Relaciones", relationshipMilestones: "Hitos y Aniversarios", relationshipGoals: "Metas de Relación", dateIdeas: "Ideas para Citas", memoryLane: "Carril de Recuerdos", games: "Juegos", community: "Comunidad y Salas de Chat", studio: "Estudio O2OL", journals: "Diarios", calendar: "Calendario" }
   },
   fr: {
     nav: { home: "Accueil", browseCatalog: "Parcourir tous les titres et catégories", action: "Action", profile: "Profil", signIn: "Se Connecter", signUp: "S'inscrire", invite: "Inviter", community: "Communauté", lgbtq: "Soutien LGBTQ+", developer: "Dev", requests: "Demandes", chat: "Chat", signOut: "Se Déconnecter", language:"Langue", openMenu:"Ouvrir le menu de navigation", closeMenu:"Fermer le menu de navigation" },
-    actionMenu: { sendLoveNote: "Envoyer une Note d'Amour", coupleSupport: "Soutien aux Relations", lgbtqSupport: "Soutien LGBTQ+", relationshipQuizzes: "Quiz sur les Relations", relationshipMilestones: "Jalons et Anniversaires", relationshipGoals: "Objectifs de Relation", dateIdeas: "Idées de Rendez-vous", memoryLane: "Allée des Souvenirs", games: "Jeux", community: "Communauté et Salons de Discussion", studio: "Studio O2OL", journals: "Journaux", calendar: "Calendrier" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Envoyer une Note d'Amour", coupleSupport: "Soutien aux Relations", lgbtqSupport: "Soutien LGBTQ+", relationshipQuizzes: "Quiz sur les Relations", relationshipMilestones: "Jalons et Anniversaires", relationshipGoals: "Objectifs de Relation", dateIdeas: "Idées de Rendez-vous", memoryLane: "Allée des Souvenirs", games: "Jeux", community: "Communauté et Salons de Discussion", studio: "Studio O2OL", journals: "Journaux", calendar: "Calendrier" }
   },
   it: {
     nav: { home: "Home", browseCatalog: "Sfoglia tutti i titoli e le categorie", action: "Azione", profile: "Profilo", signIn: "Accedi", signUp: "Iscriviti", invite: "Invita", community: "Comunità", lgbtq: "Supporto LGBTQ+", developer: "Dev", requests: "Richieste", chat: "Chat", signOut: "Esci", language:"Lingua", openMenu:"Apri menu di navigazione", closeMenu:"Chiudi menu di navigazione" },
-    actionMenu: { sendLoveNote: "Invia una Nota d'Amore", coupleSupport: "Supporto per Relazioni", lgbtqSupport: "Supporto LGBTQ+", relationshipQuizzes: "Quiz sulle Relazioni", relationshipMilestones: "Traguardi e Anniversari", relationshipGoals: "Obiettivi di Relazione", dateIdeas: "Idee per Appuntamenti", memoryLane: "Viale dei Ricordi", games: "Giochi", community: "Community e Stanze di Chat", studio: "Studio O2OL", journals: "Diari", calendar: "Calendario" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Invia una Nota d'Amore", coupleSupport: "Supporto per Relazioni", lgbtqSupport: "Supporto LGBTQ+", relationshipQuizzes: "Quiz sulle Relazioni", relationshipMilestones: "Traguardi e Anniversari", relationshipGoals: "Obiettivi di Relazione", dateIdeas: "Idee per Appuntamenti", memoryLane: "Viale dei Ricordi", games: "Giochi", community: "Community e Stanze di Chat", studio: "Studio O2OL", journals: "Diari", calendar: "Calendario" }
   },
   de: {
     nav: { home: "Startseite", browseCatalog: "Alle Titel und Kategorien durchsuchen", action: "Aktion", profile: "Profil", signIn: "Anmelden", signUp: "Registrieren", invite: "Einladen", community: "Gemeinschaft", lgbtq: "LGBTQ+ Unterstützung", developer: "Dev", requests: "Anfragen", chat: "Chat", signOut: "Abmelden", language:"Sprache", openMenu:"Navigationsmenü öffnen", closeMenu:"Navigationsmenü schließen" },
-    actionMenu: { sendLoveNote: "Eine Liebesbotschaft Senden", coupleSupport: "Beziehungsunterstützung", lgbtqSupport: "LGBTQ+ Unterstützung", relationshipQuizzes: "Beziehungsquiz", relationshipMilestones: "Meilensteine & Jahrestage", relationshipGoals: "Beziehungsziele", dateIdeas: "Date-Ideen", memoryLane: "Erinnerungsgasse", games: "Spiele", community: "Community & Chaträume", studio: "O2OL Studio", journals: "Tagebücher", calendar: "Kalender" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Eine Liebesbotschaft Senden", coupleSupport: "Beziehungsunterstützung", lgbtqSupport: "LGBTQ+ Unterstützung", relationshipQuizzes: "Beziehungsquiz", relationshipMilestones: "Meilensteine & Jahrestage", relationshipGoals: "Beziehungsziele", dateIdeas: "Date-Ideen", memoryLane: "Erinnerungsgasse", games: "Spiele", community: "Community & Chaträume", studio: "O2OL Studio", journals: "Tagebücher", calendar: "Kalender" }
   },
   nl: {
     nav: { home: "Home", browseCatalog: "Blader door alle titels en categorieën", action: "Actie", profile: "Profil", signIn: "Inloggen", signUp: "Aanmelden", invite: "Uitnodigen", community: "Gemeenschap", lgbtq: "LGBTQ+ Ondersteuning", developer: "Dev", requests: "Verzoeken", chat: "Chat", signOut: "Uitloggen" },
-    actionMenu: { sendLoveNote: "Stuur een Liefdebriefje", coupleSupport: "Relatie Ondersteuning", lgbtqSupport: "LGBTQ+ Ondersteuning", relationshipQuizzes: "Relatie Quizzen", relationshipMilestones: "Mijlpalen & Jubilea", relationshipGoals: "Relatie Doelen", dateIdeas: "Date Ideeën", memoryLane: "Herinnerings Laan", games: "Spellen", community: "Community & Chatrooms", studio: "O2OL Studio", journals: "Dagboeken", calendar: "Kalender" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Stuur een Liefdebriefje", coupleSupport: "Relatie Ondersteuning", lgbtqSupport: "LGBTQ+ Ondersteuning", relationshipQuizzes: "Relatie Quizzen", relationshipMilestones: "Mijlpalen & Jubilea", relationshipGoals: "Relatie Doelen", dateIdeas: "Date Ideeën", memoryLane: "Herinnerings Laan", games: "Spellen", community: "Community & Chatrooms", studio: "O2OL Studio", journals: "Dagboeken", calendar: "Kalender" }
   },
   pt: {
     nav: { home: "Início", browseCatalog: "Ver todos os títulos e categorias", action: "Ação", profile: "Perfil", signIn: "Entrar", signUp: "Inscrever-se", invite: "Convidar", community: "Comunidade", lgbtq: "Apoio LGBTQ+", developer: "Dev", requests: "Solicitações", chat: "Chat", signOut: "Sair" },
-    actionMenu: { sendLoveNote: "Enviar uma Nota de Amor", coupleSupport: "Apoio para Relacionamentos", lgbtqSupport: "Apoio LGBTQ+", relationshipQuizzes: "Questionários de Relacionamento", relationshipMilestones: "Marcos e Aniversários", relationshipGoals: "Metas de Relacionamento", dateIdeas: "Ideas de Encontros", memoryLane: "Alameda das Memórias", games: "Jogos", community: "Comunidade e Salas de Bate-papo", studio: "Estúdio O2OL", journals: "Diários", calendar: "Calendário" },
-    announcement: { label: "100% FREE", text: "One2OneLove is 100% FREE — every feature, no signup, no card." }
+    actionMenu: { sendLoveNote: "Enviar uma Nota de Amor", coupleSupport: "Apoio para Relacionamentos", lgbtqSupport: "Apoio LGBTQ+", relationshipQuizzes: "Questionários de Relacionamento", relationshipMilestones: "Marcos e Aniversários", relationshipGoals: "Metas de Relacionamento", dateIdeas: "Ideas de Encontros", memoryLane: "Alameda das Memórias", games: "Jogos", community: "Comunidade e Salas de Bate-papo", studio: "Estúdio O2OL", journals: "Diários", calendar: "Calendário" }
   }
 };
 
@@ -367,25 +359,7 @@ function LanguageContent({ children, currentPageName }) {
           font-family: var(--font-comic);
         }
 
-        .o2ol-announcement-track {
-          display: block;
-          max-width: 100%;
-          text-align: center;
-          white-space: normal;
-          overflow-wrap: anywhere;
-        }
-        /* Keep the announcement fully readable on narrow screens and on first paint. */
       `}</style>
-
-      {/* Top Announcement Bar */}
-      {t.announcement && location.pathname.toLowerCase() !== '/subscription' && (
-        <div className="relative w-full bg-indigo-950 px-3 py-2 text-center text-white">
-          <div className="o2ol-announcement-track text-sm md:text-lg font-medium tracking-wide" style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}>
-            <span className="font-extrabold text-yellow-400 uppercase tracking-widest text-sm mr-3">{({en:'100% FREE',es:'100% GRATIS',fr:'100 % GRATUIT',it:'100% GRATIS',de:'100 % KOSTENLOS'}[currentLanguage] || '100% FREE')}</span>
-            <span className="text-white/90">{freePromoMessage(currentLanguage)}</span>
-          </div>
-        </div>
-      )}
 
       {/* Header */}
       <header className={`${'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'} text-white shadow-md sticky top-0 z-50`}>
