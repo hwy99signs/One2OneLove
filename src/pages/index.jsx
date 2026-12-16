@@ -34,6 +34,7 @@ const PoolPingPong = lazy(() => import('./PoolPingPong'));
 const IThoughtSo = lazy(() => import('./IThoughtSo'));
 const Scrabluko = lazy(() => import('./Scrabluko'));
 const WhatShouldTheyDo = lazy(() => import('./WhatShouldTheyDo'));
+const WorldWhatSayYou = lazy(() => import('./WorldWhatSayYou'));
 const GlobalWhatShouldTheyDoPreview = lazy(() => import('@/features/whatShouldTheyDo/WhatShouldTheyDoGame'));
 const ScratchGame = lazy(() => import('./ScratchGame'));
 const LikeMinded = lazy(() => import('./LikeMinded'));
@@ -59,7 +60,7 @@ const PAGES = {
   Home, PublicCatalog, AboutUs, AdminAccess, Admin, Analytics, TokenSystemDashboard, MemoryLane, LoveNotes, CoupleSupport,
   LoveLanguageQuiz, DateIdeas, PodcastsSupport, ArticlesSupport, RelationshipQuizzes,
   AnniversaryTracker, RelationshipMilestones, RelationshipGoals,
-  CommunicationPractice, CoupleActivities, CooperativeGames, Pests, PoolPingPong, IThoughtSo, Scrabluko, WhatShouldTheyDo, ScratchGame, LikeMinded, SharedJournals,
+  CommunicationPractice, CoupleActivities, CooperativeGames, Pests, PoolPingPong, IThoughtSo, Scrabluko, WhatShouldTheyDo, WorldWhatSayYou, ScratchGame, LikeMinded, SharedJournals,
   CouplesCalendar, LGBTQSupport, HelpCenter, ContactUs, PrivacyPolicy, TermsOfService, Reviews,
   Suggestions, Chat,
   Professionals, FeaturePricing, O2OLStudio, Episodes: O2OLStudioEpisodes,
@@ -200,6 +201,7 @@ function PagesContent() {
           <Route path="/Scrabluko" element={<PaidGameSessionGate image="/game-cards/card-scrabluko.jpg" backdrop="#0a1f44" game="scrabluko" title="Scrabluko"><Scrabluko /></PaidGameSessionGate>} />
           <Route path="/WhatShouldTheyDoGlobalPreview" element={<GlobalWhatShouldTheyDoPreview onExit={() => window.location.assign("/CooperativeGames")} />} />
           <Route path="/WhatShouldTheyDo" element={<PaidGameSessionGate image="/game-cards/card-what-should.jpg" backdrop="#2e1020" game="what_should_they_do" title="What Should They Do?"><WhatShouldTheyDo /></PaidGameSessionGate>} />
+          <Route path="/WorldWhatSayYou" element={<PaidGameSessionGate image="/game-cards/card-world-what-say-you.jpg" backdrop="#081a3d" game="world_what_say_you" title="World What Say You"><WorldWhatSayYou /></PaidGameSessionGate>} />
           <Route path="/Games" element={<PaidGameSessionGate image="/game-cards/card-what-should.jpg" backdrop="#2e1020" game="what_should_they_do" title="What Should They Do?"><WhatShouldTheyDo /></PaidGameSessionGate>} />
           <Route path="/ScratchGame" element={<ScratchGame />} />
           <Route path="/LikeMinded" element={<LikeMinded />} />

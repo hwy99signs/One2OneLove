@@ -29,6 +29,7 @@ const GAMES_SHOWCASE_TILES = [
   { name:'Pool Ping Pong', art:'/game-cards/card-pool-ping-pong.jpg' },
   { name:"PEST'S", art:'/game-cards/card-pests.jpg' },
   { name:'What Should They Do?', art:'/game-cards/card-what-should.jpg' },
+  { name:'World What Say You', art:'/game-cards/card-world-what-say-you.jpg' },
   { name:'Like Minded?', art:'/game-cards/card-like-minded.jpg' },
 ];
 const GAMES_LIST_URL = 'https://one2onelove.com/games-apps/';

@@ -18,6 +18,7 @@ const REPORT_FROM = 'One2OneLove Game Reports <reports@one2onelove.com>';
 
 const GAMES = {
   'what-should-they-do': 'What Should They Do?',
+  'world-what-say-you': 'World What Say You',
   'scrabluko': 'SCRABLUKO',
   'pests': "PEST'S",
   'i-thought-so': 'I Thought So!',

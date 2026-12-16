@@ -49,7 +49,9 @@ import { handleGameAccessRequest, handleGameFileRequest } from './game-access';
 import { handleGameAdminRequest } from './game-admin';
 import { handleFoundingPerksRequest } from './founding-perks';
 import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
+import { handleWorldWhatSayYouRequest } from './world-what-say-you';
 import { handleReportProblemRequest } from './report-problem';
+import { handleSuggestQuestionRequest } from './suggest-question';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
 import { handleStudioMediaRequest } from './studio-media';
@@ -329,6 +331,9 @@ async function handleFetchV2(request, env, ctx) {
     if (url.pathname.startsWith('/api/what-should-they-do/')) {
       return handleWhatShouldTheyDoRequest(request,env,url);
     }
+    if (url.pathname.startsWith('/api/world-what-say-you/')) {
+      return handleWorldWhatSayYouRequest(request,env,url);
+    }
 
     if (url.pathname === '/api/health') {
       return withDatabaseHealth(request, env, (req, bindings) => baseWorker.fetch(req, bindings));
@@ -573,6 +578,11 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/report-problem') {
       const response = await handleReportProblemRequest(request, env, url);
+      if (response) return response;
+    }
+
+    if (url.pathname === '/api/suggest-question') {
+      const response = await handleSuggestQuestionRequest(request, env, url);
       if (response) return response;
     }
 
