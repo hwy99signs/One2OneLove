@@ -3,9 +3,15 @@ import { Check, Flag, Send, X } from "lucide-react";
 import { getVisitorId } from "@/lib/whatShouldTheyDo";
 
 // Small "Report a problem" tab carried on every game's main page
-// (owner order 2026-12-16). Fixed to the bottom-right corner, small enough
-// to never cover gameplay. Submissions POST to /api/report-problem, which
-// emails the report to the O2OL tech support inbox Muse monitors.
+// (owner order 2026-12-16). Placement (owner standard, fixed 2026-12-16):
+// the tab renders IN FLOW as its own right-aligned row at the top of the
+// game page — never position:fixed. A fixed bottom-right pill failed the
+// live phone-width visual pass on Scrabluko: at scroll 0 it covered the
+// # ROUNDS / LEVEL setup dropdowns inside the game iframe, and scrolled
+// down it covered the START button. In flow, the tab occupies its own
+// space and cannot touch or cover any control at any scroll position.
+// Submissions POST to /api/report-problem, which emails the report to the
+// O2OL tech support inbox Muse monitors.
 export default function ReportProblem({ game, gameLabel }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -57,14 +63,16 @@ export default function ReportProblem({ game, gameLabel }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="fixed bottom-3 right-3 z-50 inline-flex items-center gap-1.5 rounded-full bg-slate-900/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur transition hover:bg-slate-900"
-        aria-label="Report a problem"
-      >
-        <Flag className="h-3.5 w-3.5" /> Report a problem
-      </button>
+      <div className="flex justify-end px-3 pt-3 sm:px-5">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/80 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur transition hover:bg-slate-900"
+          aria-label="Report a problem"
+        >
+          <Flag className="h-3.5 w-3.5" /> Report a problem
+        </button>
+      </div>
 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-3 sm:items-center" role="dialog" aria-modal="true" aria-label="Report a problem">

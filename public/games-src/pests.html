@@ -531,7 +531,7 @@
    as the other game surfaces; posts to the One2OneLove report endpoint,
    which emails the report to the O2OL tech support inbox. */
 (function () {
-  var GAME = 'pests', LABEL = 'PEST'S';
+  var GAME = 'pests', LABEL = "PEST'S";
   var REPORT_URL = 'https://one2onelove.com/api/report-problem';
   function visitorId() {
     try {
@@ -597,7 +597,10 @@
     tab.id = 'o2olReportTab';
     tab.type = 'button';
     tab.textContent = 'Report a problem';
-    tab.setAttribute('style', 'position:fixed;right:10px;bottom:10px;z-index:9000;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;color:#fff;background:rgba(17,24,39,.8);padding:6px 11px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)');
+    // Full-screen fixed-layout game (no scroll): the tab stays a fixed pill
+    // but with safe offsets from the viewport edges, incl. the phone
+    // safe-area inset (owner standard, 2026-12-16).
+    tab.setAttribute('style', 'position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9000;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;color:#fff;background:rgba(17,24,39,.8);padding:6px 11px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)');
     tab.addEventListener('click', showPanel);
     document.body.appendChild(tab);
   }
