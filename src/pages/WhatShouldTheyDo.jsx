@@ -543,7 +543,11 @@ export default function WhatShouldTheyDo() {
                 <div className="text-xs font-black uppercase tracking-[.2em] text-slate-400">{t.chooseOne}</div>
                 <div className="mt-1 text-lg font-black text-[#17345f]">{t.prompt}</div>
               </div>
-              <div className="grid gap-3">
+              {/* Answer choices fitted to their text (owner rule,
+                  2026-12-16: very small buttons on any game — no
+                  forced 68px block height, no oversized badge; the
+                  option labels keep their readable size). */}
+              <div className="grid gap-2">
                 {question.options.map((option, idx) => {
                   const active = option.id === selectedOptionId;
                   const colors = ["#fff0f5", "#eef5ff", "#ecfbf6", "#f3efff"];
@@ -552,19 +556,20 @@ export default function WhatShouldTheyDo() {
                       key={option.id}
                       type="button"
                       onClick={() => setSelectedOptionId(option.id)}
-                      className={`flex min-h-[68px] items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition ${active ? "border-[#ff176b] shadow-md" : "border-transparent hover:-translate-y-0.5 hover:shadow"}`}
+                      aria-pressed={active}
+                      className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left transition ${active ? "border-[#ff176b] shadow-md" : "border-transparent hover:-translate-y-0.5 hover:shadow"}`}
                       style={{ background: colors[idx % colors.length] }}
                     >
-                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-black ${active ? "bg-[#ff176b] text-white" : "bg-white text-[#17345f]"}`}>
-                        {active ? <Check className="h-5 w-5" /> : option.key}
+                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black ${active ? "bg-[#ff176b] text-white" : "bg-white text-[#17345f]"}`}>
+                        {active ? <Check className="h-4 w-4" /> : option.key}
                       </span>
                       <span className="font-black leading-5 text-[#17345f]">{option.label}</span>
                     </button>
                   );
                 })}
               </div>
-              <button type="button" disabled={!selectedOptionId || votePending} onClick={castVote} className="mt-5 inline-flex min-h-[60px] items-center justify-center gap-3 rounded-2xl bg-[#ff176b] px-5 text-lg font-black text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
-                <BarChart3 className="h-6 w-6" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-5 w-5" />
+              <button type="button" disabled={!selectedOptionId || votePending} onClick={castVote} className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-[#ff176b] px-5 py-2.5 text-base font-black text-white shadow disabled:cursor-not-allowed disabled:opacity-40">
+                <BarChart3 className="h-5 w-5" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-5 w-5" />
               </button>
               {voteError ? (
                 <p className="mt-3 text-center text-xs font-bold text-red-500">{t.voteError}</p>
