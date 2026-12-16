@@ -4,18 +4,18 @@ import { Headphones, Gift } from "lucide-react";
 
 export default function FeaturedPodcast() {
   return (
-    <div className="bg-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-white py-10">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5">
         <h2 className="text-4xl sm:text-5xl font-bold text-center text-gray-900 mb-16">
           Everything You Need for a <br />Perfect Relationship
         </h2>
         
-        <p className="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+        <p className="text-xl text-center text-gray-600 mb-12 max-w-[1400px] mx-auto">
           Discover all the amazing ways One 2 One Love helps couples connect, communicate, 
           and create lasting memories together.
         </p>
 
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-[1400px] mx-auto mb-16">
           <div className="text-center mb-6">
             <h3 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">
               ✨ Featured This Week ✨

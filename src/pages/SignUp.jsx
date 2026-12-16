@@ -86,7 +86,7 @@ export default function SignUp() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
       <InviteSignupBanner/>
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-[1400px]">
         <Button variant="ghost" onClick={() => navigate("/Home")} className="mb-8 text-gray-600">
           <ArrowLeft className="mr-2 h-5 w-5" />{t.back}
         </Button>
@@ -97,13 +97,13 @@ export default function SignUp() {
           <div className="mt-5 inline-flex items-center rounded-full border border-cyan-200 bg-white px-5 py-2 font-bold text-cyan-800 shadow-sm">
             {t.account}: {t.free}
           </div>
-          {foundingIntent && <div className="mx-auto mt-3 max-w-2xl rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-900">{t.founding}</div>}
+          {foundingIntent && <div className="mx-auto mt-3 max-w-[1400px] rounded-xl border border-violet-200 bg-violet-50 px-3 sm:px-5 py-3 text-sm font-semibold text-violet-900">{t.founding}</div>}
         </div>
 
         <div className="grid gap-7 md:grid-cols-2">
           <Card className="border-2 border-transparent shadow-xl transition-shadow hover:border-pink-200 hover:shadow-2xl">
             <CardContent className="flex h-full flex-col p-8">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-lg"><UserRound className="h-8 w-8" /></div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-lg"><UserRound className="h-8 w-8" /></div>
               <h2 className="mb-3 text-3xl font-black text-gray-900">{t.individual}</h2>
               <p className="mb-7 flex-1 leading-relaxed text-gray-600">{t.individualBody}</p>
               <Button onClick={chooseIndividual} aria-label={t.individual} className="w-full bg-gradient-to-r from-pink-500 to-rose-600 py-6 font-bold text-white">{t.continue}</Button>
@@ -112,7 +112,7 @@ export default function SignUp() {
 
           <Card className="border-2 border-transparent shadow-xl transition-shadow hover:border-purple-200 hover:shadow-2xl">
             <CardContent className="flex h-full flex-col p-8">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg"><BriefcaseBusiness className="h-8 w-8" /></div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg"><BriefcaseBusiness className="h-8 w-8" /></div>
               <h2 className="mb-3 text-3xl font-black text-gray-900">{t.professional}</h2>
               <p className="mb-7 flex-1 leading-relaxed text-gray-600">{t.professionalBody}</p>
               <Button onClick={chooseProfessional} aria-label={t.professional} className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 py-6 font-bold text-white">{t.continue}</Button>

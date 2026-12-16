@@ -258,7 +258,7 @@ export default function RelationshipGoals() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
             to={createPageUrl("CoupleSupport")}
@@ -281,7 +281,7 @@ export default function RelationshipGoals() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4 font-dancing">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto mb-6">
             {t.subtitle}
           </p>
           <Button
@@ -380,11 +380,11 @@ export default function RelationshipGoals() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-16"
+            className="text-center py-10"
           >
             <Target className="w-24 h-24 text-gray-300 mx-auto mb-6" />
             <h3 className="text-2xl font-bold text-gray-600 mb-3">{t.noActiveGoals}</h3>
-            <p className="text-gray-500 text-lg max-w-md mx-auto">
+            <p className="text-gray-500 text-lg max-w-[1400px] mx-auto">
               {t.noActiveGoalsDesc}
             </p>
           </motion.div>

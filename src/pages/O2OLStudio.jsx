@@ -100,9 +100,9 @@ export default function O2OLStudio(){
   const chatRoom=episode?.chatRoom||'studio-who-should-apologize-first';
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-6 sm:py-12">
-      <section className="mx-auto max-w-6xl">
-        <div className="rounded-[2rem] border border-fuchsia-300/30 bg-[linear-gradient(90deg,#5d2ea8_0%,#9b10b2_18%,#a812c5_58%,#b01cc9_100%)] p-5 shadow-2xl sm:p-8">
+    <main className="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-6 sm:py-8">
+      <section className="mx-auto max-w-[1400px]">
+        <div className="rounded-[2rem] border border-fuchsia-300/30 bg-[linear-gradient(90deg,#5d2ea8_0%,#9b10b2_18%,#a812c5_58%,#b01cc9_100%)] p-5 shadow-2xl sm:p-6">
           <div className="text-center">
             <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-fuchsia-100">
               <Sparkles className="h-4 w-4"/>{t.eyebrow}
@@ -110,11 +110,11 @@ export default function O2OLStudio(){
             <p className="mt-5 text-sm font-black uppercase tracking-[0.18em] text-cyan-200">
               {t.seasonLabel} {episode?.season||1} • {t.episodeLabel} {episode?.episode||2}
             </p>
-            <h1 className="mx-auto mt-2 max-w-4xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">{localizedTitle}</h1>
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-white/75 sm:text-lg">{t.body}</p>
+            <h1 className="mx-auto mt-2 max-w-[1400px] text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">{localizedTitle}</h1>
+            <p className="mx-auto mt-5 max-w-[1400px] text-base leading-7 text-white/75 sm:text-lg">{t.body}</p>
           </div>
 
-          <div className="relative mx-auto mt-8 max-w-5xl overflow-hidden rounded-[1.5rem] border border-white/15 bg-black shadow-2xl">
+          <div className="relative mx-auto mt-8 max-w-[1400px] overflow-hidden rounded-[1.5rem] border border-white/15 bg-black shadow-2xl">
             {loading ? (
               <div className="flex aspect-video items-center justify-center bg-black text-white/60">Checking Studio access…</div>
             ) : episode?.canWatch && !videoUnavailable ? (
@@ -132,7 +132,7 @@ export default function O2OLStudio(){
               </StudioVideo>
             ) : episode && !episode.publicAvailable && !episode.memberAvailable ? (
               <div className="flex aspect-video items-center justify-center bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.35),transparent_45%),#030712] p-8 text-center">
-                <div className="max-w-xl">
+                <div className="max-w-[1400px]">
                   <Clock className="mx-auto h-14 w-14 text-amber-300"/>
                   <p className="mt-5 text-xl font-black text-white">{t.unavailable}</p>
                   <p className="mt-2 text-sm text-white/60">{t.replay}: {new Date(episode.publicAvailableAt).toLocaleDateString()}</p>
@@ -140,7 +140,7 @@ export default function O2OLStudio(){
               </div>
             ) : (
               <div className="flex aspect-video items-center justify-center bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.35),transparent_45%),#030712] p-8 text-center">
-                <div className="max-w-xl">
+                <div className="max-w-[1400px]">
                   <PlayCircle className="mx-auto h-16 w-16 text-fuchsia-300"/>
                   <p className="mt-5 text-lg font-bold text-white">{t.unavailable}</p>
                 </div>
@@ -149,25 +149,25 @@ export default function O2OLStudio(){
           </div>
 
           {/* Keep video controls and the full frame unobstructed on phones and desktop. */}
-          <div className="mx-auto mt-4 flex max-w-5xl justify-center sm:justify-end">
+          <div className="mx-auto mt-4 flex max-w-[1400px] justify-center sm:justify-end">
             <Link
               data-studio-comment-link
               to={`/Chat?room=${encodeURIComponent(chatRoom)}&from=studio`}
-              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-slate-900 px-5 py-3 text-center text-sm font-black text-white shadow-lg transition hover:bg-fuchsia-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-slate-900 px-4 py-2 text-center text-sm font-black text-white shadow-lg transition hover:bg-fuchsia-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true"/>{t.chat}
             </Link>
           </div>
 
-          <div className="mx-auto mt-6 flex max-w-5xl items-center justify-center gap-2 rounded-2xl border border-cyan-200/20 bg-cyan-950/25 px-5 py-4 text-center text-sm font-bold text-cyan-50">
+          <div className="mx-auto mt-6 flex max-w-[1400px] items-center justify-center gap-2 rounded-2xl border border-cyan-200/20 bg-cyan-950/25 px-3 sm:px-5 py-4 text-center text-sm font-bold text-cyan-50">
             <Film className="h-5 w-5 shrink-0"/>{t.studio}
           </div>
 
-          <div className="mx-auto mt-5 flex max-w-5xl flex-wrap justify-center gap-3 text-center">
-            <Link to="/O2OLStudio/Episodes" className="inline-flex items-center gap-2 rounded-full border border-fuchsia-200/30 bg-fuchsia-500/15 px-5 py-3 text-sm font-black text-white hover:bg-fuchsia-500/25"><Film className="h-4 w-4"/>{t.episodes}</Link>
-            <a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-black text-white hover:bg-white/15">{t.explore}</a>
+          <div className="mx-auto mt-5 flex max-w-[1400px] flex-wrap justify-center gap-3 text-center">
+            <Link to="/O2OLStudio/Episodes" className="inline-flex items-center gap-2 rounded-full border border-fuchsia-200/30 bg-fuchsia-500/15 px-4 py-2 text-sm font-black text-white hover:bg-fuchsia-500/25"><Film className="h-4 w-4"/>{t.episodes}</Link>
+            <a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-black text-white hover:bg-white/15">{t.explore}</a>
           </div>
-          <p className="mx-auto mt-5 max-w-3xl text-center text-xs leading-5 text-white/70">{t.note}</p>
+          <p className="mx-auto mt-5 max-w-[1400px] text-center text-xs leading-5 text-white/70">{t.note}</p>
         </div>
       </section>
     </main>

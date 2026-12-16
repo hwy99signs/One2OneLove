@@ -181,13 +181,13 @@ export default function RelationshipCoach() {
   if (!isAuthenticated) {
     return (
       <main
-        className="min-h-screen bg-[#09030f] px-4 py-12 text-white"
+        className="min-h-screen bg-[#09030f] px-4 py-8 text-white"
         style={{
           backgroundImage:
             'radial-gradient(circle at 12% 0%, #7f1d4e 0%, transparent 30%), radial-gradient(circle at 88% 12%, #3b1978 0%, transparent 30%), radial-gradient(circle at 50% 100%, #0e7490 0%, transparent 34%)',
         }}
       >
-        <section className="mx-auto max-w-3xl rounded-[2rem] border border-fuchsia-200/25 bg-black/35 p-7 text-center shadow-2xl backdrop-blur sm:p-9">
+        <section className="mx-auto max-w-[1400px] rounded-[2rem] border border-fuchsia-200/25 bg-black/35 p-7 text-center shadow-2xl backdrop-blur sm:p-9">
           <div className="relative mx-auto w-fit">
             <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-rose-500/30 via-fuchsia-500/20 to-cyan-400/20 blur-2xl" />
             <img
@@ -199,9 +199,9 @@ export default function RelationshipCoach() {
 
           <div className="mt-7 text-xs font-black uppercase tracking-[.24em] text-rose-200">{t.meet}</div>
           <h1 className="mt-2 text-4xl font-black text-white sm:text-5xl">{t.title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-white/75">{t.subtitle}</p>
+          <p className="mx-auto mt-4 max-w-[1400px] text-lg leading-7 text-white/75">{t.subtitle}</p>
 
-          <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-amber-200/25 bg-amber-300/10 p-4 text-sm font-semibold leading-6 text-amber-50 shadow-lg">
+          <div className="mx-auto mt-6 max-w-[1400px] rounded-2xl border border-amber-200/25 bg-amber-300/10 p-4 text-sm font-semibold leading-6 text-amber-50 shadow-lg">
             <Coins className="mx-auto mb-2 h-5 w-5 text-amber-300" />
             {t.tokenNote}
           </div>
@@ -233,7 +233,7 @@ export default function RelationshipCoach() {
           'radial-gradient(circle at 12% 0%, #7f1d4e 0%, transparent 28%), radial-gradient(circle at 88% 12%, #3b1978 0%, transparent 28%), radial-gradient(circle at 50% 100%, #0e7490 0%, transparent 32%)',
       }}
     >
-      <section className="mx-auto max-w-7xl">
+      <section className="mx-auto max-w-[1400px]">
         <div className="mb-5">
           <Link
             to={createPageUrl("CoupleSupport")}
@@ -262,7 +262,7 @@ export default function RelationshipCoach() {
             <div>
               <div className="text-xs font-black uppercase tracking-[.24em] text-rose-200">{t.meet}</div>
               <h1 className="mt-2 text-4xl font-black text-white sm:text-5xl">{t.title}</h1>
-              <p className="mt-3 max-w-3xl text-lg leading-7 text-white/70">{t.subtitle}</p>
+              <p className="mt-3 max-w-[1400px] text-lg leading-7 text-white/70">{t.subtitle}</p>
 
               <Link
                 to="/Credit?return=/RelationshipCoach"

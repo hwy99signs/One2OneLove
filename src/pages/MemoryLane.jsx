@@ -263,7 +263,7 @@ export default function MemoryLane() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
             to={createPageUrl("Home")}
@@ -287,7 +287,7 @@ export default function MemoryLane() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </div>
@@ -351,7 +351,7 @@ export default function MemoryLane() {
 
         {/* Memories Display */}
         {isLoading ? (
-          <div className="text-center py-20">
+          <div className="text-center py-10">
             <div className="inline-block w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
             <p className="text-gray-600 mt-4">{t.loadingMemories}</p>
           </div>
@@ -359,7 +359,7 @@ export default function MemoryLane() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-20"
+            className="text-center py-10"
           >
             <Heart className="w-24 h-24 text-gray-300 mx-auto mb-6" />
             <h3 className="text-2xl font-bold text-gray-700 mb-3">

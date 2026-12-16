@@ -58,7 +58,7 @@ export default function MilestoneCelebration({ milestones }) {
                   <div className="mb-2 flex items-center gap-2"><Calendar className="h-5 w-5"/><span className="text-sm font-semibold opacity-90">{whenLabel}</span></div>
                   <h3 className="mb-2 text-2xl font-bold md:text-3xl">{upcomingMilestone.title}</h3>
                   <p data-dashboard-milestone-date={upcomingMilestone.date} className="mb-1 text-white/90">{formattedDate}</p>
-                  {upcomingMilestone.description && <p className="max-w-2xl text-sm text-white/80">{upcomingMilestone.description}</p>}
+                  {upcomingMilestone.description && <p className="max-w-[1400px] text-sm text-white/80">{upcomingMilestone.description}</p>}
                 </div>
               </div>
               <Link to={createPageUrl("RelationshipMilestones")}>

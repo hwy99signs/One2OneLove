@@ -168,7 +168,7 @@ export default function Credit(){
   finally{setBusy('');}
  };
 
- if(!isAuthenticated)return <main className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-rose-50 px-4 py-12"><div className="mx-auto max-w-xl rounded-[28px] border bg-white p-8 text-center shadow-xl"><Coins className="mx-auto h-12 w-12 text-violet-600"/><h1 className="mt-4 text-3xl font-black">{t.title}</h1><p className="mt-3 text-slate-600">{t.signed}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Link to={`/SignUp?source=buy-credit&feature=credit&return=${encodeURIComponent(returnTo)}`} className="inline-flex rounded-2xl bg-slate-950 px-6 py-3 font-black text-white">Create FREE Account</Link><Link to={`/SignIn?source=buy-credit&redirect=${encodeURIComponent(returnTo)}`} className="inline-flex rounded-2xl border-2 border-slate-300 bg-white px-6 py-3 font-black text-slate-800">Sign In</Link></div></div></main>;
+ if(!isAuthenticated)return <main className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-rose-50 px-4 py-12"><div className="mx-auto max-w-[1400px] px-3 sm:px-5 rounded-[28px] border bg-white p-6 text-center shadow-xl"><Coins className="mx-auto h-12 w-12 text-violet-600"/><h1 className="mt-4 text-3xl font-black">{t.title}</h1><p className="mt-3 text-slate-600">{t.signed}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Link to={`/SignUp?source=buy-credit&feature=credit&return=${encodeURIComponent(returnTo)}`} className="inline-flex rounded-2xl bg-slate-950 px-6 py-3 font-black text-white">Create FREE Account</Link><Link to={`/SignIn?source=buy-credit&redirect=${encodeURIComponent(returnTo)}`} className="inline-flex rounded-2xl border-2 border-slate-300 bg-white px-6 py-3 font-black text-slate-800">Sign In</Link></div></div></main>;
  if(loading)return <div className="min-h-[60vh] grid place-items-center font-bold text-slate-500">{t.loading}</div>;
  if(!state){
   // The wallet did not load. Never dress up empty defaults as a real wallet
@@ -181,7 +181,7 @@ export default function Credit(){
   //   account not active  -> say so, with the support path
   //   session ended       -> sign in again
   //   anything else       -> a genuine failure: the retry card
-  const gateShell=(inner)=><main className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-rose-50 px-4 py-12"><div className="mx-auto max-w-xl rounded-[28px] border bg-white p-8 text-center shadow-xl">{inner}</div></main>;
+  const gateShell=(inner)=><main className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-rose-50 px-4 py-12"><div className="mx-auto max-w-[1400px] px-3 sm:px-5 rounded-[28px] border bg-white p-6 text-center shadow-xl">{inner}</div></main>;
   if(isPhoneVerificationError(loadError))return gateShell(<><Phone className="mx-auto h-12 w-12 text-violet-600"/><h1 className="mt-4 text-3xl font-black">{gateText.verifyTitle}</h1><p className="mt-3 text-slate-600">{gateText.verifyBody}</p><button onClick={goVerifyPhone} className="mt-6 inline-flex rounded-2xl bg-slate-950 px-6 py-3 font-black text-white">{gateText.verifyButton}</button></>);
   const gateCode=loadError?.payload?.error?.code||loadError?.code||'';
   const gateStatus=Number(loadError?.status||0);
@@ -193,15 +193,15 @@ export default function Credit(){
  }
 
  return <main className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-rose-50 px-4 py-8">
-  <div className="mx-auto max-w-6xl">
+  <div className="mx-auto max-w-[1400px]">
    <Link to={createPageUrl('Home')} className="mb-5 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-white"><ArrowLeft className="h-4 w-4"/>{t.back}</Link>
-   <div className="rounded-[30px] bg-gradient-to-br from-slate-950 via-violet-950 to-fuchsia-950 p-7 text-white shadow-2xl sm:p-10">
+   <div className="rounded-[30px] bg-gradient-to-br from-slate-950 via-violet-950 to-fuchsia-950 p-6 text-white shadow-2xl sm:p-8">
     <div className="flex flex-wrap items-center justify-between gap-6">
-     <div><div className="text-xs font-black uppercase tracking-[.2em] text-fuchsia-200">One2OneLove</div><h1 className="mt-2 text-4xl font-black sm:text-5xl">{t.title}</h1><p className="mt-3 max-w-2xl text-white/70">{t.sub}</p><div className="mt-4 inline-flex rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-xs font-black text-amber-200">{t.badge}</div></div>
+     <div><div className="text-xs font-black uppercase tracking-[.2em] text-fuchsia-200">One2OneLove</div><h1 className="mt-2 text-4xl font-black sm:text-5xl">{t.title}</h1><p className="mt-3 max-w-[1400px] text-white/70">{t.sub}</p><div className="mt-4 inline-flex rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-xs font-black text-amber-200">{t.badge}</div></div>
      <div className="min-w-[230px] rounded-3xl border border-white/15 bg-white/10 p-5 text-center backdrop-blur"><div className="text-xs font-black uppercase tracking-wider text-white/60">{t.balance}</div><div className="mt-1 text-5xl font-black">{money(state?.wallet?.balance)}</div><div className="mt-1 text-sm font-bold text-fuchsia-200">$ CREDIT</div><div className="mx-auto my-4 h-px w-full bg-white/15"/><div className="text-3xl font-black text-emerald-300">{money(state?.gameCredit?.balanceCents)}</div><div className="mt-1 text-sm font-bold text-emerald-200">O2OL BONUS GAME CREDITS</div>{state?.gameCredit?.nextExpiryAt&&<div className="mt-2 text-xs font-semibold text-white/60">{gameCreditExpiryText(state.gameCredit.nextExpiryAt)} · {money(state?.gameCredit?.nextExpiryCents)} expires next</div>}</div>
     </div>
    </div>
-   <p className="mt-5 max-w-3xl text-sm font-semibold text-slate-600">ALL One2OneLove games are FREE during our launch period. No Game Credits or paid Credit are deducted for gameplay. Historical Bonus Game Credit balances and activity remain visible for your records.</p>
+   <p className="mt-5 max-w-[1400px] text-sm font-semibold text-slate-600">ALL One2OneLove games are FREE during our launch period. No Game Credits or paid Credit are deducted for gameplay. Historical Bonus Game Credit balances and activity remain visible for your records.</p>
 
    <section className="mt-7">
     <h2 className="text-2xl font-black text-slate-950">{t.packages}</h2>

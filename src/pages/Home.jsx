@@ -1,7 +1,9 @@
 import StudioVideo from '@/components/StudioVideo.jsx';
-import ClickToVoteCard from '@/components/voting/ClickToVoteCard';
+import { WWSY_COPY } from '@/components/games/WorldWhatSayYouPlay';
+import { apiRequest } from '@/lib/apiClient';
+import { Check, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from './Layout';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,10 +13,10 @@ import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 const LOGO = '/assets/o2ol-approved-logo.png';
 const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-hero-display.webp' : '/assets/o2ol-hero.png';
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
-// Games showcase card (owner directive, 2026-12-16): directly under the
-// hero, the games greet the visitor; every tile links to the games
-// download list at /games-apps/. Copy follows the site's 5-language
-// system; free wording stays launch-scoped.
+// Games label copy — used by the hero's compact Games button, which
+// takes people to the site's Games page (/CooperativeGames). The
+// Games showcase card that used to sit under the hero (tiles + this
+// copy's line) was removed on the owner's order of 2026-12-16.
 const GAMES_SHOWCASE_COPY = {
   en:{heading:'Games', line:'Our game apps — tap any game to see them all and download.'},
   es:{heading:'Juegos', line:'Nuestros juegos — toca un juego para verlos todos y descargarlos.'},
@@ -22,17 +24,20 @@ const GAMES_SHOWCASE_COPY = {
   it:{heading:'Giochi', line:'I nostri giochi — tocca un gioco per vederli e scaricarli tutti.'},
   de:{heading:'Spiele', line:'Unsere Spiele — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
 };
-const GAMES_SHOWCASE_TILES = [
-  { name:'Scrabluko', art:'/game-cards/card-scrabluko.jpg' },
-  { name:'Love Scratch', art:'/game-cards/card-love-scratch.jpg' },
-  { name:'I Thought So!', art:'/game-cards/card-i-thought-so.jpg' },
-  { name:'Pool Ping Pong', art:'/game-cards/card-pool-ping-pong.jpg' },
-  { name:"PEST'S", art:'/game-cards/card-pests.jpg' },
-  { name:'What Should They Do?', art:'/game-cards/card-what-should.jpg' },
-  { name:'World What Say You', art:'/game-cards/card-world-what-say-you.jpg' },
-  { name:'Like Minded?', art:'/game-cards/card-like-minded.jpg' },
-];
-const GAMES_LIST_URL = 'https://one2onelove.com/games-apps/';
+
+// World What Say You TEASER card copy (owner refinement, 2026-12-16):
+// his card stays on Home showing the current question, but nobody
+// plays on the home screen — the small YES/NO tabs are links INTO
+// the game page, where the vote happens. The YES/NO labels and the
+// "choose one" line come from the game's own copy (WWSY_COPY); this
+// map carries only the teaser's hint line.
+const WWSY_TEASER_COPY = {
+  en:{hint:'Tap an answer to go into the game and vote.'},
+  es:{hint:'Toca una respuesta para entrar al juego y votar.'},
+  fr:{hint:'Touchez une réponse pour entrer dans le jeu et voter.'},
+  it:{hint:'Tocca una risposta per entrare nel gioco e votare.'},
+  de:{hint:'Tippe auf eine Antwort, um ins Spiel zu gehen und abzustimmen.'},
+};
 
 const AMORA_COPY = {
   en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is open to everyone: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s included',token:'AI CHAT RETIRED — EVERYTHING ELSE IS OPEN TO EVERYONE'},
@@ -114,6 +119,18 @@ export default function Home() {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const gamesCopy = GAMES_SHOWCASE_COPY[currentLanguage] || GAMES_SHOWCASE_COPY.en;
+  const wwsy = WWSY_COPY[currentLanguage] || WWSY_COPY.en;
+  const wwsyTeaser = WWSY_TEASER_COPY[currentLanguage] || WWSY_TEASER_COPY.en;
+  // The teaser's current question — the same first question a fresh
+  // visitor meets in the game, from the same endpoint the game uses.
+  const [teaserQuestion, setTeaserQuestion] = useState(null);
+  useEffect(() => {
+    let active = true;
+    apiRequest('/api/world-what-say-you/questions?limit=200')
+      .then(payload => { if (active) setTeaserQuestion(payload?.questions?.[0] || null); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
   const { isAuthenticated } = useAuth();
   const t = COPY[currentLanguage] || COPY.en;
   const studio = STUDIO_COPY[currentLanguage] || STUDIO_COPY.en;
@@ -147,27 +164,43 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
       {/* Home top order (owner directive, 2026-12-16): the hero
-          heading greets people first, then the games showcase card,
-          then Click-to-Vote. The voting card used to render inside
-          the site header and filled the whole first phone screen. */}
+          heading greets people first. Under it sits only the World
+          What Say You teaser card — the showcase banner and the
+          playable voting panel that used to live here were removed
+          on the owner's orders the same day. The old Click-to-Vote
+          card used to render inside the site header and filled the
+          whole first phone screen; it no longer sits in this area
+          at all. */}
       <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
         <div className="absolute inset-0 bg-black/10"/>
-        <div className="relative z-10 mx-auto max-w-5xl px-6 pb-8 pt-8 text-center text-white">
+        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-3 pb-8 pt-8 text-center text-white sm:px-5">
           <h1 className="text-4xl font-black leading-tight drop-shadow md:text-5xl lg:text-6xl">{t.h1}</h1>
           <div className="mt-2 text-3xl font-black italic text-yellow-300 drop-shadow md:text-4xl">{t.slogan}</div>
-          <p className="mx-auto mt-8 max-w-5xl text-xl font-extrabold leading-snug drop-shadow md:text-2xl">{t.mission}</p>
-          <p className="mx-auto mt-5 max-w-5xl text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
+          <p className="mx-auto mt-8 w-full text-xl font-extrabold leading-snug drop-shadow md:text-2xl">{t.mission}</p>
+          <p className="mx-auto mt-5 w-full text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
           <p className="mt-7 text-xl font-black text-yellow-300 drop-shadow md:text-2xl">{t.langs}</p>
 
           {/* Hero carries NO Browse button (owner directive,
               2026-12-16): "Browse all feature titles & categories"
               moved to the dropdown menu in Layout (t.nav.browseCatalog
               → /Catalog). */}
-          <div className="mx-auto mt-7 grid w-[70%] max-w-[33.6rem] grid-cols-1 gap-4 md:grid-cols-2">
-            <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
-            <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
-            <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
-            <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
+          {/* Hero button set (owner directives, 2026-12-16): COMPACT —
+              buttons sized to their labels, tight padding and gaps,
+              the set only as wide as it needs to be (label text size
+              unchanged). Fifth button "Games" sits under the 2x2 as a
+              block-level w-full button inside the same w-fit wrapper,
+              so it is EXACTLY the width of the button block above it
+              — no overhang on either side (owner annotation,
+              2026-12-16) — and goes to the site's Games page,
+              /CooperativeGames. */}
+          <div className="mx-auto mt-7 w-fit max-w-full">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+              <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
+              <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
+              <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
+              <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
+            </div>
+            <button data-analytics-id="home-hero-games" data-analytics-destination="/CooperativeGames" onClick={() => go('CooperativeGames')} className="mt-2 block w-full rounded-2xl bg-purple-600 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-purple-700">🎮 {gamesCopy.heading}</button>
           </div>
 
           {showHeroStats && (
@@ -180,41 +213,54 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Games showcase (owner directive, 2026-12-16): a compact card
-          under the hero showing the actual games with their card art.
-          Every tile links to the games download list — tapping any
-          game takes the visitor to the list, never deep into a game. */}
-      <section className="mx-auto w-full max-w-[1400px] px-3 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
-        <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
-          <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
-          <p className="mx-auto mt-1 max-w-3xl text-center text-sm font-semibold leading-snug text-[#f7f2e7]/85 sm:text-base">{gamesCopy.line}</p>
-          <div className="mt-3 flex gap-3 overflow-x-auto pb-1 lg:justify-between">
-            {GAMES_SHOWCASE_TILES.map((game) => (
-              <a key={game.name} href={GAMES_LIST_URL} className="group w-24 shrink-0 sm:w-28" aria-label={game.name}>
-                <img src={game.art} alt={game.name} loading="lazy" className="h-28 w-24 rounded-lg border-2 border-white/70 object-cover shadow transition group-hover:brightness-110 sm:h-32 sm:w-28" />
-                <span className="mt-1 block text-center text-[13px] font-bold leading-tight text-[#f7f2e7]">{game.name}</span>
-              </a>
-            ))}
+      {/* World What Say You TEASER card (owner refinement,
+          2026-12-16, refining the 3:30 PM removal order): the Games
+          showcase banner/grid and the playable voting panel are OFF
+          Home for good — but his World What Say You CARD stays, as a
+          teaser: his artwork (whole, uncropped), the current
+          question, and two small YES/NO tabs. NOBODY PLAYS on the
+          home screen (owner, verbatim: "They should not be playing
+          the game on the home screen") — the tabs are links INTO
+          /WorldWhatSayYou, where the vote actually happens, "that
+          way they get to see other games that are in there." No
+          in-place voting, no results, no playable panel. Moderate,
+          content-fitted size: art beside the question on desktop,
+          stacked on phone, capped width either way — no giant box.
+          The games themselves are untouched on the Games page and
+          their own pages. */}
+      <section className="mx-auto w-full max-w-[1400px] px-3 pb-10 pt-4 sm:px-5" aria-label="World What Say You">
+        <div className="mx-auto flex w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border-2 border-amber-300/80 bg-[#081a3d] shadow-md sm:max-w-3xl sm:flex-row">
+          <Link to="/WorldWhatSayYou" aria-label="World What Say You" className="block shrink-0 sm:w-64">
+            <img src="/game-cards/card-world-what-say-you.jpg" alt="World What Say You" loading="lazy" className="block h-auto w-full" />
+          </Link>
+          <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
+            <div className="text-xs font-black uppercase tracking-[.2em] text-[#f5c542]">{wwsy.chooseOne}</div>
+            {teaserQuestion && (
+              <p className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">{teaserQuestion.question}</p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Link to="/WorldWhatSayYou" className="inline-flex items-center gap-1.5 rounded-full border-2 border-emerald-200 bg-emerald-50 px-4 py-1.5 text-base font-black text-emerald-700 transition hover:border-emerald-400">
+                <Check className="h-4 w-4" /> {wwsy.yes}
+              </Link>
+              <Link to="/WorldWhatSayYou" className="inline-flex items-center gap-1.5 rounded-full border-2 border-red-200 bg-red-50 px-4 py-1.5 text-base font-black text-red-700 transition hover:border-red-400">
+                <X className="h-4 w-4" /> {wwsy.no}
+              </Link>
+            </div>
+            <p className="mt-3 text-xs font-semibold text-slate-300">{wwsyTeaser.hint}</p>
           </div>
         </div>
       </section>
-
-      {/* Click-to-Vote (owner directive, 2026-12-16): below the games
-          card — out of the header, heading greets first. */}
-      <div className="pt-3">
-        <ClickToVoteCard language={currentLanguage} />
-      </div>
 
       {/* Founding Member Giveaway strip RETIRED 2026-11-25 (owner ruling:
           "no credit prizes or offers"). The strip component and its copy
           are kept, unimported, in
           src/components/launch/FoundingGiveawayStrip.jsx for possible
           future re-activation; /api/founding-perks/* answers 410. */}
-      <section className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-rose-600 px-5 py-7 text-white">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-rose-600 py-7 text-white">
+        <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5">
           <h2 className="text-center text-3xl font-black md:text-4xl">🌍 {t.allInclusive} 🌍</h2>
-          <p className="mx-auto mt-3 max-w-6xl text-center text-lg md:text-xl">{t.inclusiveBody}</p>
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
+          <p className="mx-auto mt-3 w-full text-center text-lg md:text-xl">{t.inclusiveBody}</p>
+          <div className="mt-7 grid items-start gap-5 md:grid-cols-3">
             <Info icon="🌐" title={t.forEveryone} body={t.forEveryoneBody}/>
             <Info icon="♥" title={t.practical} body={t.practicalBody}/>
             <Info icon="♡" title={t.respectful} body={t.respectfulBody}/>
@@ -223,33 +269,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="open-house-tools" className="scroll-mt-24 bg-white px-5 py-8">
-        <div className="mx-auto max-w-7xl">
+      <section id="open-house-tools" className="scroll-mt-24 bg-white py-8">
+        <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5">
           <h2 className="text-center text-5xl font-black tracking-tight md:text-6xl">{t.tools}</h2>
-          <p className="mx-auto mt-3 max-w-5xl text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
-          <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full max-w-5xl overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
-            <div className="flex items-center justify-center bg-[#16070f] p-4">
-              <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[170px] rounded-2xl shadow-lg" />
+          <p className="mx-auto mt-3 w-full text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
+          <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
+            <div className="flex items-center justify-center bg-[#16070f] p-3">
+              <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[150px] rounded-2xl shadow-lg" />
             </div>
-            <div className="flex flex-col justify-center p-6 sm:p-8">
+            <div className="flex flex-col justify-center p-5 sm:p-6">
               <div className="text-xs font-black uppercase tracking-[.2em] text-rose-600">{amora.eyebrow}</div>
               <h3 className="mt-2 text-3xl font-black text-slate-950">{amora.title}</h3>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">{amora.body}</p>
+              <p className="mt-3 max-w-[1400px] text-base leading-7 text-slate-600">{amora.body}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-5 py-2.5 text-sm font-black text-white shadow-md">{amora.cta}</span>
                 <span className="text-xs font-black uppercase tracking-wide text-emerald-700">{amora.token}</span>
               </div>
             </div>
           </button>
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* items-start (owner no-wasted-space pass, 2026-12-16):
+              each tool button takes its OWN height — a two-line label
+              ("Therapists / Professionals") no longer stretches every
+              button in its row to ~75px. */}
+          <div className="mt-8 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map(([icon,labelKey,page,gradient,status],index) => (
-              <button key={page} data-feature-status={toolIsFree(page,status) ? 'free' : status} data-analytics-id={`home-tool-${String(page).toLowerCase()}`} data-analytics-destination={`/${page}`} onClick={() => { setSelectedTool(index); go(page); }} className={`relative min-h-[86px] rounded-2xl bg-gradient-to-r ${gradient} px-5 text-xl font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] ${index===selectedTool?'ring-4 ring-rose-400 ring-offset-2':''}`}>
+              <button key={page} data-feature-status={toolIsFree(page,status) ? 'free' : status} data-analytics-id={`home-tool-${String(page).toLowerCase()}`} data-analytics-destination={`/${page}`} onClick={() => { setSelectedTool(index); go(page); }} className={`relative rounded-2xl bg-gradient-to-r ${gradient} px-5 py-3 text-xl font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] ${index===selectedTool?'ring-4 ring-rose-400 ring-offset-2':''}`}>
                 {status === 'locked' && !toolIsFree(page,status) && <span aria-label="Locked" className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-amber-300 text-sm text-amber-950 shadow">🔒</span>}
                 <span>{icon} {(t.toolLabels[labelKey] || COPY.en.toolLabels[labelKey])}</span>
               </button>
             ))}
           </div>
-          <div className="mt-12 rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 px-9 py-8 shadow-sm"><h3 className="text-3xl font-black">{t.loveNotes}</h3><p className="mt-3 text-xl leading-relaxed">{t.loveNotesBody}</p></div>
+          <div className="mt-12 rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 px-7 py-5 shadow-sm"><h3 className="text-3xl font-black">{t.loveNotes}</h3><p className="mt-3 text-xl leading-relaxed">{t.loveNotesBody}</p></div>
           <div className="mt-10 flex items-center justify-center gap-2" role="tablist" aria-label="O2OL Studio episodes">
             {/* Owner color rule (2026-10-10): every NEW EPISODE element wears
                 the same fuchsia-to-blue gradient; the Past Episodes tab is
@@ -260,16 +310,17 @@ export default function Home() {
           </div>
           {studioTab === 'new' ? (
           <div className="mt-6 w-full overflow-hidden rounded-3xl border border-fuchsia-300/35 bg-slate-950 text-white shadow-2xl">
-            {/* Height is aspect-driven but floored by min-h + py: on narrow
-                screens the 16/9 box alone is shorter than the stacked
-                badge/season/title/note content and overflow-hidden clipped
-                the NEW EPISODE badge at the top (owner report 2026-10-31).
-                The floor lets the hero grow so the badge always sits fully
-                inside the card; wide screens keep the 16/9 poster shape. */}
-            <div className="relative flex aspect-[16/9] min-h-[300px] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 px-6 py-8 text-center">
+            {/* Height is content-driven (owner no-wasted-space pass,
+                2026-12-16): the old aspect-[16/9] box left ~150px empty
+                above and ~200px below the centered badge/title content
+                at desktop width. The panel now fits its content with
+                normal py-8 padding; because height comes from the
+                content itself, the stacked badge can never be clipped
+                by the box (the 2026-10-31 concern) on narrow screens. */}
+            <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 px-6 py-8 text-center">
               <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-blue-600 px-3.5 py-1.5 text-[0.68rem] font-black uppercase tracking-[0.18em] text-white shadow-lg sm:text-xs">{studioE2.badge}</span>
               <div className="mt-4 text-[0.7rem] font-black uppercase tracking-[0.22em] text-cyan-200 sm:text-sm">{studioE2.season}</div>
-              <div className="mt-3 max-w-4xl text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">{studioE2.title}</div>
+              <div className="mt-3 max-w-[1400px] text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">{studioE2.title}</div>
               <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-wide text-white/90 sm:text-sm">{studioE2.lockNote}</div>
             </div>
             <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-5 py-4 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
@@ -280,7 +331,7 @@ export default function Home() {
                     <span className="text-[0.64rem] font-black uppercase tracking-[0.16em] text-cyan-200 sm:text-xs">{studioE2.season}</span>
                   </div>
                   <div className="mt-2 text-xl font-black leading-tight sm:text-2xl lg:text-3xl">{studioE2.title}</div>
-                  <p className="mt-1.5 hidden max-w-3xl text-sm leading-5 text-white/80 md:block">{studioE2.body}</p>
+                  <p className="mt-1.5 hidden max-w-[1400px] text-sm leading-5 text-white/80 md:block">{studioE2.body}</p>
                 </div>
                 <button
                   type="button"
@@ -297,8 +348,13 @@ export default function Home() {
           </div>
           ) : (
           <div className="mt-6 w-full overflow-hidden rounded-3xl border border-fuchsia-300/35 bg-slate-950 text-white shadow-2xl">
-            <div className="aspect-[16/9] w-full overflow-hidden bg-black">
-              {!isAuthenticated ? <button type="button" onClick={() => navigate(isGuestBrowseEnabled()?'/O2OLStudio?episode=season-1-episode-1':'/Catalog?feature=studio')} className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-950 p-6 text-center font-black text-white"><span className="text-5xl">🎬</span><span className="text-xl sm:text-3xl">{studio.title}</span><span className="rounded-full bg-fuchsia-600 px-5 py-3 text-sm">Browse Studio Episodes</span></button> : <StudioVideo
+            {/* Guest placeholder is CONTENT-height (owner
+                no-wasted-space pass, 2026-12-16): it used to sit
+                centered inside an aspect-[16/9] box, reading as a
+                ~520px panel with the content floating mid-panel at
+                narrower widths. The 16/9 frame now wraps only the
+                actual video, where the shape belongs. */}
+            {!isAuthenticated ? <button type="button" onClick={() => navigate(isGuestBrowseEnabled()?'/O2OLStudio?episode=season-1-episode-1':'/Catalog?feature=studio')} className="flex w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-950 px-6 py-10 text-center font-black text-white"><span className="text-5xl">🎬</span><span className="text-xl sm:text-3xl">{studio.title}</span><span className="rounded-full bg-fuchsia-600 px-5 py-3 text-sm">Browse Studio Episodes</span></button> : <div className="aspect-[16/9] w-full overflow-hidden bg-black"><StudioVideo
                 data-home-studio-video="season-1-episode-1"
                 aria-label="O2OL Studio Season 1 Episode 1 — Who Should Apologize First?"
                 className="h-full w-full bg-black object-contain"
@@ -308,8 +364,7 @@ export default function Home() {
                 src={`${STUDIO_VIDEO}#t=0.1`}
               >
                 Your browser does not support HTML5 video.
-              </StudioVideo>}
-            </div>
+              </StudioVideo></div>}
             <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-5 py-4 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                 <div className="min-w-0">
@@ -318,7 +373,7 @@ export default function Home() {
                     <span className="text-[0.64rem] font-black uppercase tracking-[0.16em] text-cyan-200 sm:text-xs">{studio.season}</span>
                   </div>
                   <div className="mt-2 text-xl font-black leading-tight sm:text-2xl lg:text-3xl">{studio.title}</div>
-                  <p className="mt-1.5 hidden max-w-3xl text-sm leading-5 text-white/80 md:block">{studio.body}</p>
+                  <p className="mt-1.5 hidden max-w-[1400px] text-sm leading-5 text-white/80 md:block">{studio.body}</p>
                 </div>
                 <button
                   type="button"
@@ -346,5 +401,8 @@ function Stat({value,label,white,tone,trophy,accent}) {
 }
 
 function Info({icon,title,body}) {
-  return <div className="rounded-2xl bg-white/10 p-6 text-center shadow-lg"><div className="text-4xl">{icon}</div><h3 className="mt-2 text-2xl font-black">{title}</h3><p className="mt-2 text-base leading-relaxed">{body}</p></div>;
+  // Fitted to content (owner no-wasted-space pass, 2026-12-16): the
+  // card ends right under its text — pb-4 instead of the old even
+  // p-6, whose bottom padding read as an empty band below the text.
+  return <div className="rounded-2xl bg-white/10 px-5 pb-4 pt-5 text-center shadow-lg"><div className="text-4xl">{icon}</div><h3 className="mt-2 text-2xl font-black">{title}</h3><p className="mt-2 text-base leading-relaxed">{body}</p></div>;
 }

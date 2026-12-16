@@ -1269,7 +1269,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 py-12 px-4">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         {/* The orange tab (owner design, 2026-10-12): bright orange
             against the purple, impossible to politely ignore, at the
             top of every member's page while their profile is
@@ -1289,7 +1289,7 @@ export default function Profile() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <div className="relative inline-block mb-6">
             <div className="relative w-24 h-24 rounded-full overflow-hidden shadow-xl">
@@ -1344,7 +1344,7 @@ export default function Profile() {
 
         {/* Quick Actions */}
         <motion.div 
-          className="mb-12"
+          className="mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
@@ -1369,7 +1369,7 @@ export default function Profile() {
         </motion.div>
 
         {/* Recent Activity & Active Goals */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Recent Activity */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -1434,7 +1434,7 @@ export default function Profile() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="mb-12"
+          className="mb-8"
         >
           <Card className="shadow-lg">
             <CardHeader>
@@ -1490,7 +1490,7 @@ export default function Profile() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mb-12"
+          className="mb-8"
         >
           <Card className="shadow-lg border-2 border-orange-200 bg-gradient-to-br from-orange-50/50 to-yellow-50/50">
             <CardHeader>
@@ -1589,7 +1589,7 @@ export default function Profile() {
         </motion.div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
@@ -1617,7 +1617,7 @@ export default function Profile() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
           {/* Personal Info */}
           <motion.div
             id="profile-details"
@@ -1814,7 +1814,7 @@ export default function Profile() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="mb-12"
+          className="mb-8"
         >
           <Card className="shadow-xl">
             <CardHeader>

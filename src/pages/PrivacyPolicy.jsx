@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <div className="max-w-5xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -163,15 +163,15 @@ export default function PrivacyPolicy() {
             <Shield className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
           <p className="text-sm text-gray-500 mt-4">{t.lastUpdated}</p>
-          {currentLanguage !== "en" && <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-5 max-w-3xl mx-auto">{t.translationNotice}</p>}
-          <p className="text-sm text-slate-700 bg-white/80 border border-blue-200 rounded-xl p-4 mt-5 max-w-4xl mx-auto shadow-sm">{t.ownershipNotice}</p>
+          {currentLanguage !== "en" && <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-5 max-w-[1400px] mx-auto">{t.translationNotice}</p>}
+          <p className="text-sm text-slate-700 bg-white/80 border border-blue-200 rounded-xl p-4 mt-5 max-w-[1400px] mx-auto shadow-sm">{t.ownershipNotice}</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card className="shadow-2xl">
-            <CardContent className="p-8 md:p-10">
+            <CardContent className="p-6 md:p-8">
               <div className="prose prose-lg max-w-none">
                 {t.sections.map((section, index) => (
                   <div key={index} className="mb-9">

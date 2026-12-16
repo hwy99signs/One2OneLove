@@ -277,7 +277,7 @@ export default function Meditation() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-6xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
             to={createPageUrl("CoupleSupport")}
@@ -299,7 +299,7 @@ export default function Meditation() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4 font-dancing">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </motion.div>
@@ -346,7 +346,7 @@ export default function Meditation() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="max-w-2xl mx-auto"
+            className="max-w-[1400px] mx-auto"
           >
             <Card className="shadow-2xl border-2 border-emerald-200">
               <CardHeader className={`bg-gradient-to-r ${activeMeditation.gradient} text-white rounded-t-xl`}>

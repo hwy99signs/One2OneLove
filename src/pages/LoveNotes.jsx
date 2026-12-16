@@ -1041,7 +1041,7 @@ export default function LoveNotes() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-8">
         <div className="mb-6">
           <Link
             to={createPageUrl("Home")}
@@ -1075,7 +1075,7 @@ export default function LoveNotes() {
               </Button>
             </div>
           </div>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
           {(partnerName || petName || specialPlace) && ( 
@@ -1130,7 +1130,7 @@ export default function LoveNotes() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="max-w-4xl mx-auto mb-8"
+              className="max-w-[1400px] mx-auto mb-8"
             >
               <Card className="border-2 border-pink-200 bg-white/95 shadow-xl">
                 <CardHeader className="text-center">

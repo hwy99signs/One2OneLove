@@ -206,13 +206,13 @@ export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', f
     setVerifyLoading(false);
   };
 
-  const cardClass = 'mx-auto max-w-xl shadow-2xl';
+  const cardClass = 'mx-auto max-w-[1400px] shadow-2xl';
 
   if (successEmail) {
     return (
       <Card className={cardClass}>
         <CardContent className="p-8 text-center">
-          <div className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full ${verified ? 'bg-green-100' : 'bg-purple-100'}`}>
+          <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full ${verified ? 'bg-green-100' : 'bg-purple-100'}`}>
             {verified ? <CheckCircle2 className="h-9 w-9 text-green-600"/> : <Mail className="h-9 w-9 text-purple-600"/>}
           </div>
           <h1 className="mb-3 text-3xl font-bold text-gray-900">{verified ? t.verifiedTitle : t.verifyTitle}</h1>
@@ -301,7 +301,7 @@ export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', f
                 </div>
               </div>
               {!termsAcceptedAt ? (
-                <Button type="button" onClick={openTerms} className="mt-4 w-full bg-gradient-to-r from-amber-500 to-orange-500 py-5 text-sm font-black text-white shadow-md hover:from-amber-600 hover:to-orange-600">
+                <Button type="button" onClick={openTerms} className="mt-4 w-full bg-gradient-to-r from-amber-500 to-orange-500 py-3 text-sm font-black text-white shadow-md hover:from-amber-600 hover:to-orange-600">
                   {t.readTerms}
                 </Button>
               ) : (

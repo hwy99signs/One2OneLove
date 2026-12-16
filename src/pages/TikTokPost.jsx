@@ -209,7 +209,7 @@ export default function TikTokPost() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10">
+    <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 py-10">
       <h1 className="text-3xl font-black text-gray-900">Post to TikTok</h1>
       <p className="mt-2 text-gray-600">
         Publish One2OneLove&apos;s approved reels to the One2OneLove TikTok account. Nothing is
@@ -423,7 +423,7 @@ export default function TikTokPost() {
                 type="button"
                 disabled={!canPost}
                 onClick={() => uploadAndPost('DIRECT_POST')}
-                className="rounded-full bg-black px-8 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-black px-6 py-2.5 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Post to TikTok
               </button>
@@ -431,7 +431,7 @@ export default function TikTokPost() {
                 type="button"
                 disabled={Boolean(!file || !creator || busy)}
                 onClick={() => uploadAndPost('MEDIA_UPLOAD')}
-                className="rounded-full border px-8 py-3 font-bold text-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full border px-6 py-2.5 font-bold text-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Upload as draft instead
               </button>

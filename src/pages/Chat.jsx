@@ -480,16 +480,16 @@ export default function Chat() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 px-4 py-8">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1400px]">
         <Link to={lgbtqMode ? createPageUrl('LGBTQSupport') : createPageUrl('Home')} className="mb-5 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-white hover:text-purple-700">
           <ArrowLeft size={18}/>{lgbtqMode ? lt.back : t.back}
         </Link>
 
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><MessageCircle size={32}/></div>
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><MessageCircle size={32}/></div>
           <h1 className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl">{lgbtqMode ? lt.title : t.title}</h1>
-          <p className="mx-auto mt-3 max-w-3xl text-lg text-slate-600">{lgbtqMode ? lt.subtitle : t.subtitle}</p>
-          {lgbtqMode && <div className="mx-auto mt-5 max-w-4xl overflow-hidden rounded-2xl border border-purple-200 bg-white text-left shadow-sm"><div className="grid h-2 grid-cols-6"><span className="bg-red-500"/><span className="bg-orange-500"/><span className="bg-yellow-400"/><span className="bg-green-500"/><span className="bg-blue-500"/><span className="bg-violet-600"/></div><div className="flex items-start gap-3 p-4"><ShieldCheck className="mt-0.5 shrink-0 text-purple-600" size={20}/><div><p className="font-black text-slate-900">{lt.safetyTitle}</p><p className="mt-1 text-sm leading-6 text-slate-600">{lt.safetyBody}</p></div></div></div>}
+          <p className="mx-auto mt-3 max-w-[1400px] text-lg text-slate-600">{lgbtqMode ? lt.subtitle : t.subtitle}</p>
+          {lgbtqMode && <div className="mx-auto mt-5 max-w-[1400px] overflow-hidden rounded-2xl border border-purple-200 bg-white text-left shadow-sm"><div className="grid h-2 grid-cols-6"><span className="bg-red-500"/><span className="bg-orange-500"/><span className="bg-yellow-400"/><span className="bg-green-500"/><span className="bg-blue-500"/><span className="bg-violet-600"/></div><div className="flex items-start gap-3 p-4"><ShieldCheck className="mt-0.5 shrink-0 text-purple-600" size={20}/><div><p className="font-black text-slate-900">{lt.safetyTitle}</p><p className="mt-1 text-sm leading-6 text-slate-600">{lt.safetyBody}</p></div></div></div>}
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[330px_minmax(0,1fr)]">
@@ -633,8 +633,8 @@ export default function Chat() {
                   <div className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><ShieldCheck className="mt-0.5 shrink-0 text-emerald-600" size={15}/><span><strong className="text-slate-700">{t.guidelines}:</strong> {t.guidelinesBody}</span></div>
                 </div>
               </>
-            ) : loadingRooms ? <div className="grid min-h-[500px] place-items-center text-slate-500">{t.loading}</div> : (
-              <div className="grid min-h-[500px] place-items-center p-6 text-center">
+            ) : loadingRooms ? <div className="grid min-h-[300px] place-items-center text-slate-500">{t.loading}</div> : (
+              <div className="grid min-h-[300px] place-items-center p-6 text-center">
                 <div>
                   <MessageCircle className="mx-auto mb-3 text-purple-200" size={54}/>
                   <p className="font-semibold text-slate-600">{roomsError ? t.loadRoomsError : t.emptyRooms}</p>

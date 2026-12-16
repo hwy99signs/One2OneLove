@@ -41,7 +41,7 @@ function PersonCard({ label, person, editable, editData, setEditData, t, languag
   return (
     <Card className="h-full shadow-xl">
       <CardHeader className="text-center">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-lg"><User size={38}/></div>
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-lg"><User size={30}/></div>
         <CardTitle className="mt-3 text-2xl">{person?.name || person?.full_name || label}</CardTitle>
         <p className="text-sm text-gray-500">{t.memberSince} {joined}</p>
       </CardHeader>
@@ -142,13 +142,13 @@ export default function CouplesProfile() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-8">
+      <div className="mx-auto max-w-[1400px]">
         <Link to={createPageUrl('Home')} className="mb-6 inline-flex items-center rounded-xl px-4 py-2 text-gray-600 hover:bg-purple-50 hover:text-purple-600"><ArrowLeft size={20} className="mr-2"/>{t.back}</Link>
 
-        <div className="mb-10 text-center"><div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-xl"><Users size={39}/></div><h1 className="text-4xl font-black text-gray-900 md:text-5xl">{t.title}</h1><p className="mt-2 text-xl text-gray-600">{t.subtitle}</p></div>
+        <div className="mb-6 text-center"><div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-xl"><Users size={30}/></div><h1 className="text-4xl font-black text-gray-900 md:text-5xl">{t.title}</h1><p className="mt-2 text-xl text-gray-600">{t.subtitle}</p></div>
 
-        <section className="mb-10"><h2 className="mb-5 text-2xl font-black text-gray-900">{t.quickActions}</h2><div className="grid gap-4 sm:grid-cols-3">{quickActions.map(([Icon,label,link,gradient]) => <Link key={link} to={createPageUrl(link)}><Card className="h-full transition hover:-translate-y-1 hover:shadow-xl"><CardContent className="p-5 text-center"><div className={`mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-white`}><Icon size={27}/></div><p className="font-black text-gray-900">{label}</p></CardContent></Card></Link>)}</div></section>
+        <section className="mb-8"><h2 className="mb-5 text-2xl font-black text-gray-900">{t.quickActions}</h2><div className="grid gap-4 sm:grid-cols-3">{quickActions.map(([Icon,label,link,gradient]) => <Link key={link} to={createPageUrl(link)}><Card className="h-full transition hover:-translate-y-1 hover:shadow-xl"><CardContent className="p-5 text-center"><div className={`mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-white`}><Icon size={27}/></div><p className="font-black text-gray-900">{label}</p></CardContent></Card></Link>)}</div></section>
 
         <div className="mb-10 grid gap-7 lg:grid-cols-2">
           <PersonCard label={t.partner1} person={currentUser} editable={isEditing} editData={editData} setEditData={setEditData} t={t} language={currentLanguage}/>

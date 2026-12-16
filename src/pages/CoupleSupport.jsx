@@ -55,15 +55,15 @@ export default function CoupleSupport() {
   }, [filter, search, currentLanguage]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-8">
+      <div className="mx-auto max-w-[1400px]">
         <div className="mb-10 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><Heart size={31}/></div>
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><Heart size={31}/></div>
           <h1 className="text-4xl font-black text-slate-900 md:text-5xl">{t.title}</h1>
-          <p className="mx-auto mt-3 max-w-3xl text-lg leading-7 text-slate-600">{t.subtitle}</p>
+          <p className="mx-auto mt-3 max-w-[1400px] text-lg leading-7 text-slate-600">{t.subtitle}</p>
         </div>
 
-        <div className="mx-auto mb-8 max-w-3xl rounded-3xl border border-purple-100 bg-white p-5 shadow-sm">
+        <div className="mx-auto mb-8 max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-5 shadow-sm">
           <div className="relative"><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={19}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder={t.search} className="h-12 w-full rounded-2xl border border-slate-200 pl-11 pr-11 outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100"/>{search && <button type="button" onClick={() => setSearch('')} aria-label={t.clearSearch} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"><X size={18}/></button>}</div>
           <div className="mt-4 flex flex-wrap justify-center gap-2">{[['all',t.all],['interactive',t.interactive],['learning',t.learning]].map(([id,label]) => <button key={id} type="button" onClick={() => setFilter(id)} className={`rounded-full px-4 py-2 text-sm font-bold ${filter === id ? 'bg-gradient-to-r from-purple-600 to-pink-500 text-white' : 'border border-slate-200 bg-white text-slate-700'}`}>{label}</button>)}</div>
         </div>
@@ -72,7 +72,7 @@ export default function CoupleSupport() {
           {filtered.map((item,index) => { const Icon=item.icon; return <motion.div key={item.id} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:index*0.04}}><Link to={createPageUrl(item.link)} className="group flex h-full flex-col rounded-3xl border border-purple-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">{item.image?<img src={item.image} alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[180px] self-center rounded-2xl shadow-md"/>:<div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${item.gradient} text-white shadow-sm`}><Icon size={27}/></div>}<h2 className="mt-5 text-xl font-black text-slate-900">{item.label[0]}</h2><p className="mt-3 flex-1 leading-7 text-slate-600">{item.label[1]}</p><div className="mt-5 inline-flex items-center gap-2 font-black text-purple-600">{t.explore}<ArrowRight size={17} className="transition group-hover:translate-x-1"/></div></Link></motion.div>; })}
         </div>
 
-        <div className="mt-10 rounded-3xl bg-gradient-to-r from-purple-600 to-pink-600 p-8 text-center text-white shadow-lg"><h2 className="text-2xl font-black">{t.cta}</h2><p className="mx-auto mt-2 max-w-3xl text-white/90">{t.ctaBody}</p></div>
+        <div className="mt-10 rounded-3xl bg-gradient-to-r from-purple-600 to-pink-600 p-8 text-center text-white shadow-lg"><h2 className="text-2xl font-black">{t.cta}</h2><p className="mx-auto mt-2 max-w-[1400px] text-white/90">{t.ctaBody}</p></div>
       </div>
     </div>
   );

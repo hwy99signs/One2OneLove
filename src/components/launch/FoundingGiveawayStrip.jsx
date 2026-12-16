@@ -38,9 +38,9 @@ export default function FoundingGiveawayStrip({ currentLanguage = 'en', go }) {
 
   return (
     <section style={{ background:'linear-gradient(90deg,#a23be6 0%,#c630ca 55%,#db2a6e 100%)' }} className="border-y-2 border-amber-300 px-5 py-5 text-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 text-center">
+      <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-3 text-center">
         <div className="text-xs font-black uppercase tracking-[0.22em] text-amber-200">🎉 {foundingStrip.eyebrow}</div>
-        <p className="max-w-4xl text-lg font-extrabold leading-snug drop-shadow md:text-xl">
+        <p className="max-w-[1400px] text-lg font-extrabold leading-snug drop-shadow md:text-xl">
           {foundingOffer.tier === 'first100' ? foundingStrip.body1 : foundingStrip.body2}
           {foundingOffer.tier === 'first100' && foundingOffer.monthlyPerk ? ` ${foundingStrip.monthly}` : ''}
           {foundingOffer.futurePerks ? ` ${foundingStrip.future}` : ''}

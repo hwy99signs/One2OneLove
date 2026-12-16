@@ -175,7 +175,7 @@ export default function InfluencersSupport() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       {/* Header */}
       <div className="bg-white shadow-sm border-b border-purple-100 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-6">
           <div className="flex items-center gap-4">
             <Link
               to={createPageUrl("CoupleSupport")}
@@ -199,7 +199,7 @@ export default function InfluencersSupport() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         {/* Influencers Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {influencers.map((influencer, index) => {
@@ -265,13 +265,13 @@ export default function InfluencersSupport() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl p-12 text-center text-white shadow-2xl"
+          className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl p-6 text-center sm:p-8 text-white shadow-2xl"
         >
           <TrendingUp className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">
             {t.ctaTitle}
           </h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+          <p className="text-xl mb-8 opacity-90 max-w-[1400px] mx-auto">
             {t.ctaSubtitle}
           </p>
           <Link to={createPageUrl("Home")}>

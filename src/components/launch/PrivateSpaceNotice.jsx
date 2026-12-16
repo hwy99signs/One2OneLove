@@ -12,7 +12,7 @@ const TEXT={
 export default function PrivateSpaceNotice({path='/'}) {
  const {currentLanguage}=useLanguage(),t=TEXT[currentLanguage]||TEXT.en;
  return <section data-private-space-notice className="grid min-h-[65vh] place-items-center bg-gradient-to-br from-rose-50 via-white to-purple-50 p-5">
-  <div className="w-full max-w-xl rounded-3xl border border-purple-100 bg-white p-8 text-center shadow-lg">
+  <div className="w-full max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-lg">
    <LockKeyhole className="mx-auto h-11 w-11 text-purple-700"/>
    <h1 className="mt-5 text-2xl font-black text-slate-900">{t.title}</h1>
    <p className="mt-3 text-slate-600">{t.body}</p>

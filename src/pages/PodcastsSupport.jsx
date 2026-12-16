@@ -92,7 +92,7 @@ function PodcastLibraryPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="sticky top-0 z-40 border-b border-purple-100 bg-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-4 py-5">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-5">
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("CoupleSupport")} className="flex items-center rounded-xl px-3 py-2 text-gray-600 transition-all hover:bg-purple-50 hover:text-purple-600">
               <ArrowLeft className="mr-2 h-5 w-5" /><span className="hidden sm:inline">{t.back}</span>
@@ -108,7 +108,7 @@ function PodcastLibraryPage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+      <main className="mx-auto max-w-[1400px] px-3 sm:px-5 py-8 sm:py-10">
         <section className="mb-8 rounded-3xl border border-purple-100 bg-white/90 p-5 shadow-sm sm:p-7">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -171,7 +171,7 @@ function PodcastLibraryPage() {
             {filteredPodcasts.map((podcast) => <PodcastCard key={podcast.id} podcast={podcast} t={t} onOpen={openPodcastDetail} />)}
           </section>
         ) : (
-          <section className="rounded-3xl border border-purple-100 bg-white p-10 text-center shadow-sm">
+          <section className="rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-sm">
             <Mic className="mx-auto h-10 w-10 text-purple-400" />
             <p className="mt-4 font-semibold text-gray-800">{t.noResults}</p>
             <Button variant="outline" className="mt-4" onClick={clearFilters}>{t.clearFilters}</Button>

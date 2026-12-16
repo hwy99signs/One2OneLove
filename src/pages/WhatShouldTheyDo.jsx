@@ -330,7 +330,7 @@ function QuestionBrowser({ questions, onClose, onSelect, t, currentLanguage }) {
 
   return (
     <div className="fixed inset-0 z-[90] overflow-y-auto bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6">
-      <div className="mx-auto max-w-4xl rounded-3xl bg-white shadow-2xl">
+      <div className="mx-auto max-w-[1400px] rounded-3xl bg-white shadow-2xl">
         <div className="sticky top-0 z-10 rounded-t-3xl border-b bg-white px-4 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -488,7 +488,7 @@ export default function WhatShouldTheyDo() {
       {browserOpen && <QuestionBrowser questions={QUESTIONS} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} currentLanguage={currentLanguage} />}
 
       <div className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-7">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-stretch gap-3 px-3 sm:px-5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <Link to="/CooperativeGames" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-black text-[#17345f] hover:bg-slate-100">
             <ArrowLeft className="h-5 w-5" /> {t.relationshipGames}
           </Link>
@@ -504,7 +504,7 @@ export default function WhatShouldTheyDo() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-7 lg:py-9">
+      <main className="mx-auto max-w-[1400px] px-3 sm:px-5 py-6 lg:py-9">
         <img src="/game-cards/card-what-should.jpg" alt="game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         <div className="mb-6 flex items-start justify-between gap-5">
           <div>
@@ -534,7 +534,7 @@ export default function WhatShouldTheyDo() {
                 <div className="mb-3 text-[10px] font-black uppercase tracking-[.25em] opacity-80">
                   {visualType === "scene" ? t.sceneBased : visualType === "category" ? t.categoryGraphic : t.textLed}
                 </div>
-                <p className="max-w-4xl text-2xl font-black leading-tight sm:text-3xl lg:text-[2.25rem]">{question.scenario}</p>
+                <p className="max-w-[1400px] text-2xl font-black leading-tight sm:text-3xl lg:text-[2.25rem]">{question.scenario}</p>
               </div>
             </section>
 
@@ -543,7 +543,11 @@ export default function WhatShouldTheyDo() {
                 <div className="text-xs font-black uppercase tracking-[.2em] text-slate-400">{t.chooseOne}</div>
                 <div className="mt-1 text-lg font-black text-[#17345f]">{t.prompt}</div>
               </div>
-              <div className="grid gap-3">
+              {/* Answer choices fitted to their text (owner rule,
+                  2026-12-16: very small buttons on any game — no
+                  forced 68px block height, no oversized badge; the
+                  option labels keep their readable size). */}
+              <div className="grid gap-2">
                 {question.options.map((option, idx) => {
                   const active = option.id === selectedOptionId;
                   const colors = ["#fff0f5", "#eef5ff", "#ecfbf6", "#f3efff"];
@@ -552,19 +556,20 @@ export default function WhatShouldTheyDo() {
                       key={option.id}
                       type="button"
                       onClick={() => setSelectedOptionId(option.id)}
-                      className={`flex min-h-[68px] items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition ${active ? "border-[#ff176b] shadow-md" : "border-transparent hover:-translate-y-0.5 hover:shadow"}`}
+                      aria-pressed={active}
+                      className={`flex items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left transition ${active ? "border-[#ff176b] shadow-md" : "border-transparent hover:-translate-y-0.5 hover:shadow"}`}
                       style={{ background: colors[idx % colors.length] }}
                     >
-                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-black ${active ? "bg-[#ff176b] text-white" : "bg-white text-[#17345f]"}`}>
-                        {active ? <Check className="h-5 w-5" /> : option.key}
+                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black ${active ? "bg-[#ff176b] text-white" : "bg-white text-[#17345f]"}`}>
+                        {active ? <Check className="h-4 w-4" /> : option.key}
                       </span>
                       <span className="font-black leading-5 text-[#17345f]">{option.label}</span>
                     </button>
                   );
                 })}
               </div>
-              <button type="button" disabled={!selectedOptionId || votePending} onClick={castVote} className="mt-5 inline-flex min-h-[60px] items-center justify-center gap-3 rounded-2xl bg-[#ff176b] px-5 text-lg font-black text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
-                <BarChart3 className="h-6 w-6" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-5 w-5" />
+              <button type="button" disabled={!selectedOptionId || votePending} onClick={castVote} className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-[#ff176b] px-5 py-2.5 text-base font-black text-white shadow disabled:cursor-not-allowed disabled:opacity-40">
+                <BarChart3 className="h-5 w-5" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-5 w-5" />
               </button>
               {voteError ? (
                 <p className="mt-3 text-center text-xs font-bold text-red-500">{t.voteError}</p>
@@ -575,7 +580,7 @@ export default function WhatShouldTheyDo() {
           </div>
         ) : (
           <div className="grid gap-5">
-            <section className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-5 shadow-lg sm:p-7">
+            <section className="mx-auto w-full max-w-[1400px] rounded-3xl bg-white p-5 shadow-lg sm:p-7">
               <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-black uppercase tracking-wide text-white" style={{ background: theme.a }}>
                 {theme.icon} {categoryLabels[question.category] || theme.label}
               </div>
@@ -672,7 +677,7 @@ export default function WhatShouldTheyDo() {
                     {t.seeAll} <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-1 max-w-4xl font-black text-[#17345f]">{QUESTIONS[(questionIndex + 1) % QUESTIONS.length].scenario}</p>
+                <p className="mt-1 max-w-[1400px] font-black text-[#17345f]">{QUESTIONS[(questionIndex + 1) % QUESTIONS.length].scenario}</p>
               </div>
               <button type="button" onClick={nextQuestion} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-black text-[#17345f]">
                 {t.open} <ChevronRight className="h-4 w-4" />

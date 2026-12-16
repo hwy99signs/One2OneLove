@@ -23,6 +23,7 @@ const translations = {
     featured: "Featured Games",
     allGames: "All Games",
     startGame: "Start Game",
+    download: "Download",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Scratch, reveal, and talk through meaningful questions together.",
     whatShouldName: "What Should They Do?",
@@ -42,6 +43,7 @@ const translations = {
     featured: "Juegos Destacados",
     allGames: "Todos los Juegos",
     startGame: "Iniciar Juego",
+    download: "Descargar",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Rasquen, revelen y conversen juntos sobre preguntas significativas.",
     whatShouldName: "¿Qué Deberían Hacer?",
@@ -61,6 +63,7 @@ const translations = {
     featured: "Jeux en Vedette",
     allGames: "Tous les Jeux",
     startGame: "Commencer",
+    download: "Télécharger",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Grattez, révélez et échangez ensemble autour de questions significatives.",
     whatShouldName: "Que Devraient-Ils Faire ?",
@@ -80,6 +83,7 @@ const translations = {
     featured: "Giochi in Evidenza",
     allGames: "Tutti i Giochi",
     startGame: "Inizia Gioco",
+    download: "Scarica",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Grattate, scoprite e parlate insieme di domande significative.",
     whatShouldName: "Cosa Dovrebbero Fare?",
@@ -99,6 +103,7 @@ const translations = {
     featured: "Empfohlene Spiele",
     allGames: "Alle Spiele",
     startGame: "Spiel Starten",
+    download: "Herunterladen",
     scratchName: "LOVE SCRATCH GAME",
     scratchDesc: "Rubbeln, aufdecken und gemeinsam über bedeutungsvolle Fragen sprechen.",
     whatShouldName: "Was Sollten Sie Tun?",
@@ -149,15 +154,20 @@ export default function CooperativeGames() {
     enabled: freeMemberAccess
   });
 
+  // Download buttons (owner directive, 2026-12-16): every game card
+  // carries a Download button next to its Play action. Packaged apps
+  // go to their own /games-apps/<slug>/ page, Love Scratch to its
+  // installable app, and the web-only games to the download index.
+  const APPS_INDEX_URL = 'https://one2onelove.com/games-apps/';
   const availableGames = [
-    { id:'like_minded', image:'/game-cards/card-like-minded.jpg', name:t.likeMindedName, description:t.likeMindedDesc, type:'connection', difficulty:'easy-to-deep', icon:'🧠', link:'LikeMinded', ...gamePrice('like_minded'), playLabel:t.startGame, accessLabel:gamePrice('like_minded').free?null:t.tokenAccess, category:'brain' },
-    { id:'scrabluko', image:'/game-cards/card-scrabluko.jpg', name:t.scrablukoName, description:t.scrablukoDesc, type:'word', difficulty:'easy-to-difficult', icon:'🔤', link:'Scrabluko', ...gamePrice('scrabluko'), playLabel:t.startGame, accessLabel:gamePrice('scrabluko').free?null:t.tokenAccess, category:'brain' },
-    { id:'what_should_they_do', image:'/game-cards/card-what-should.jpg', name:t.whatShouldName, description:t.whatShouldDesc, type:'social-voting', difficulty:'easy', icon:'🗳️', link:'WhatShouldTheyDo', ...gamePrice('what_should_they_do'), playLabel:t.startGame, accessLabel:gamePrice('what_should_they_do').free?null:t.tokenAccess, category:'brain' },
-    { id:'world_what_say_you', image:'/game-cards/card-world-what-say-you.jpg', imageAspect:'1310 / 1200', name:t.worldName, description:t.worldDesc, type:'social-voting', difficulty:'easy', icon:'🌍', link:'WorldWhatSayYou', ...gamePrice('world_what_say_you'), playLabel:t.startGame, accessLabel:gamePrice('world_what_say_you').free?null:t.tokenAccess, category:'brain' },
-    { id:'scratch', image:'/game-cards/card-love-scratch.jpg', name:t.scratchName, description:t.scratchDesc, type:'conversation', difficulty:'easy', icon:'💗', link:'ScratchGame', ...gamePrice('scratch'), playLabel:t.startGame, accessLabel:gamePrice('scratch').free?null:t.tokenAccess, category:'arcade' },
-    { id:'pests', image:'/game-cards/card-pests.jpg', name:t.pestsName, description:t.pestsDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🐜', link:'Pests', ...gamePrice('pests'), playLabel:t.startGame, accessLabel:gamePrice('pests').free?null:t.tokenAccess, category:'arcade' },
-    { id:'pool_ping_pong', image:'/game-cards/card-pool-ping-pong.jpg', name:t.poolPingPongName, description:t.poolPingPongDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🎱', link:'PoolPingPong', ...gamePrice('pool_ping_pong'), playLabel:t.startGame, accessLabel:gamePrice('pool_ping_pong').free?null:t.tokenAccess, category:'arcade' },
-    { id:'i_thought_so', image:'/game-cards/card-i-thought-so.jpg', name:t.iThoughtSoName, description:t.iThoughtSoDesc, type:'social-guessing', difficulty:'easy', icon:'💡', link:'IThoughtSo', ...gamePrice('i_thought_so'), playLabel:t.startGame, accessLabel:gamePrice('i_thought_so').free?null:t.tokenAccess, category:'brain' }
+    { id:'like_minded', image:'/game-cards/card-like-minded.jpg', name:t.likeMindedName, description:t.likeMindedDesc, type:'connection', difficulty:'easy-to-deep', icon:'🧠', link:'LikeMinded', ...gamePrice('like_minded'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:APPS_INDEX_URL, accessLabel:gamePrice('like_minded').free?null:t.tokenAccess, category:'brain' },
+    { id:'scrabluko', image:'/game-cards/card-scrabluko.jpg', name:t.scrablukoName, description:t.scrablukoDesc, type:'word', difficulty:'easy-to-difficult', icon:'🔤', link:'Scrabluko', ...gamePrice('scrabluko'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/scrabluko/', accessLabel:gamePrice('scrabluko').free?null:t.tokenAccess, category:'brain' },
+    { id:'what_should_they_do', image:'/game-cards/card-what-should.jpg', name:t.whatShouldName, description:t.whatShouldDesc, type:'social-voting', difficulty:'easy', icon:'🗳️', link:'WhatShouldTheyDo', ...gamePrice('what_should_they_do'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:APPS_INDEX_URL, accessLabel:gamePrice('what_should_they_do').free?null:t.tokenAccess, category:'brain' },
+    { id:'world_what_say_you', image:'/game-cards/card-world-what-say-you.jpg', imageAspect:'1310 / 1200', name:t.worldName, description:t.worldDesc, type:'social-voting', difficulty:'easy', icon:'🌍', link:'WorldWhatSayYou', ...gamePrice('world_what_say_you'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:APPS_INDEX_URL, accessLabel:gamePrice('world_what_say_you').free?null:t.tokenAccess, category:'brain' },
+    { id:'scratch', image:'/game-cards/card-love-scratch.jpg', name:t.scratchName, description:t.scratchDesc, type:'conversation', difficulty:'easy', icon:'💗', link:'ScratchGame', ...gamePrice('scratch'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://play.one2onelove.com', accessLabel:gamePrice('scratch').free?null:t.tokenAccess, category:'arcade' },
+    { id:'pests', image:'/game-cards/card-pests.jpg', name:t.pestsName, description:t.pestsDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🐜', link:'Pests', ...gamePrice('pests'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/pests/', accessLabel:gamePrice('pests').free?null:t.tokenAccess, category:'arcade' },
+    { id:'pool_ping_pong', image:'/game-cards/card-pool-ping-pong.jpg', name:t.poolPingPongName, description:t.poolPingPongDesc, type:'arcade', difficulty:'easy-to-difficult', icon:'🎱', link:'PoolPingPong', ...gamePrice('pool_ping_pong'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/pool-ping-pong/', accessLabel:gamePrice('pool_ping_pong').free?null:t.tokenAccess, category:'arcade' },
+    { id:'i_thought_so', image:'/game-cards/card-i-thought-so.jpg', name:t.iThoughtSoName, description:t.iThoughtSoDesc, type:'social-guessing', difficulty:'easy', icon:'💡', link:'IThoughtSo', ...gamePrice('i_thought_so'), playLabel:t.startGame, downloadLabel:t.download, downloadUrl:'https://one2onelove.com/games-apps/i-thought-so/', accessLabel:gamePrice('i_thought_so').free?null:t.tokenAccess, category:'brain' }
   ];
 
   const stats = {
@@ -170,7 +180,7 @@ export default function CooperativeGames() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-8">
         <div className="mb-6">
           <Link to={createPageUrl("CoupleActivities")} className="inline-flex items-center text-gray-600 hover:text-green-600">
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -180,13 +190,13 @@ export default function CooperativeGames() {
 
         <motion.div
           initial={false}
-          className="text-center mb-12"
+          className="text-center mb-6"
         >
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mb-6 shadow-xl">
-            <Gamepad2 className="w-10 h-10 text-white" />
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mb-4 shadow-xl">
+            <Gamepad2 className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
         <div className="mb-8 rounded-2xl border border-emerald-300 bg-white p-5 text-center shadow-sm">
@@ -196,9 +206,9 @@ export default function CooperativeGames() {
         </div>
 
         {games.length > 0 && (
-          <div className="grid grid-cols-3 gap-4 mb-12">
+          <div className="grid grid-cols-3 gap-4 mb-8">
             <Card className="bg-gradient-to-br from-green-500 to-emerald-600 text-white border-0">
-              <CardContent className="p-6 text-center">
+              <CardContent className="p-4 text-center">
                 <Trophy className="w-8 h-8 mx-auto mb-2" />
                 <div className="text-3xl font-bold mb-1">{stats.gamesPlayed}</div>
                 <div className="text-sm opacity-90">{t.gamesPlayed}</div>
@@ -206,7 +216,7 @@ export default function CooperativeGames() {
             </Card>
 
             <Card className="bg-gradient-to-br from-blue-500 to-cyan-600 text-white border-0">
-              <CardContent className="p-6 text-center">
+              <CardContent className="p-4 text-center">
                 <Star className="w-8 h-8 mx-auto mb-2" />
                 <div className="text-3xl font-bold mb-1">{stats.totalScore}</div>
                 <div className="text-sm opacity-90">{t.totalScore}</div>
@@ -214,7 +224,7 @@ export default function CooperativeGames() {
             </Card>
 
             <Card className="bg-gradient-to-br from-purple-500 to-pink-600 text-white border-0">
-              <CardContent className="p-6 text-center">
+              <CardContent className="p-4 text-center">
                 <Clock className="w-8 h-8 mx-auto mb-2" />
                 <div className="text-3xl font-bold mb-1">{stats.avgTime}m</div>
                 <div className="text-sm opacity-90">{t.avgTime}</div>
@@ -223,15 +233,15 @@ export default function CooperativeGames() {
           </div>
         )}
 
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.catBrain}</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.catBrain}</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           {availableGames.filter((g) => g.category === 'brain').map((game, index) => (
             <GameCard key={game.id} game={game} index={index} />
           ))}
         </div>
 
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.catArcade}</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.catArcade}</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {availableGames.filter((g) => g.category === 'arcade').map((game, index) => (
             <GameCard key={game.id} game={game} index={index} />
           ))}

@@ -13,5 +13,5 @@ export default function InviteSignupBanner(){
   return()=>{alive=false};
  },[]);
  if(!firstName)return null;
- return <div data-invite-signup-banner className="mx-auto mb-5 max-w-3xl rounded-2xl border border-fuchsia-200 bg-pink-50 px-5 py-4 text-center text-sm font-black text-fuchsia-900">{(copy[currentLanguage]||copy.en)(firstName)}</div>;
+ return <div data-invite-signup-banner className="mx-auto mb-5 max-w-[1400px] rounded-2xl border border-fuchsia-200 bg-pink-50 px-3 sm:px-5 py-4 text-center text-sm font-black text-fuchsia-900">{(copy[currentLanguage]||copy.en)(firstName)}</div>;
 }

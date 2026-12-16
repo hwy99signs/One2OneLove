@@ -3,7 +3,7 @@ import { Users, Map } from "lucide-react";
 
 export default function StatsSection({ totalSignups, countries }) {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
       <div className="grid md:grid-cols-2 gap-8 mb-16">
         <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-pink-100 transform hover:scale-105 transition-transform duration-300">
           <div className="flex items-center justify-center mb-4">

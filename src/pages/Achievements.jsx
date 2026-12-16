@@ -143,7 +143,7 @@ export default function Achievements() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -151,15 +151,15 @@ export default function Achievements() {
           </Link>
         </div>
 
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
+        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mb-6 shadow-xl">
             <Trophy className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="grid md:grid-cols-3 gap-6 mb-8">
           <Card className="bg-gradient-to-br from-purple-500 to-pink-500 text-white">
             <CardContent className="p-6 text-center">
               <Zap className="w-12 h-12 mx-auto mb-3" />
@@ -183,7 +183,7 @@ export default function Achievements() {
           </Card>
         </div>
 
-        <Card className="mb-12">
+        <Card className="mb-8">
           <CardContent className="p-8">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">{t.nextReward}</h3>
             <div className="bg-gray-200 rounded-full h-4 mb-2">
@@ -196,10 +196,10 @@ export default function Achievements() {
           </CardContent>
         </Card>
 
-        <Card className="mb-12 bg-gradient-to-r from-purple-600 to-pink-600 text-white overflow-hidden">
+        <Card className="mb-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white overflow-hidden">
           <CardContent className="p-8 relative">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16" />
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-12" />
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-8" />
             <div className="relative z-10">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
@@ -237,7 +237,7 @@ export default function Achievements() {
           </CardContent>
         </Card>
 
-        <div className="mb-12">
+        <div className="mb-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">{t.earnedBadges}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {earnedAchievements.map((achievement, index) => (
@@ -258,7 +258,7 @@ export default function Achievements() {
           </div>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">{t.lockedBadges}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {lockedAchievements.map((achievement, index) => (

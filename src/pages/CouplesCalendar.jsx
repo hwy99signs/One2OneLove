@@ -336,7 +336,7 @@ export default function CouplesCalendar() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
 
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -349,7 +349,7 @@ export default function CouplesCalendar() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </motion.div>
@@ -448,7 +448,7 @@ export default function CouplesCalendar() {
           <div className="space-y-4">
             {filteredEvents.length === 0 ? (
               <Card className="bg-white/80 backdrop-blur-sm">
-                <CardContent className="p-12 text-center">
+                <CardContent className="p-6 text-center">
                   <CalendarIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-600 mb-2">{t.noEvents}</h3>
                   <p className="text-gray-500 mb-6">{t.noEventsDesc}</p>

@@ -232,8 +232,8 @@ export default function LicensedProfessionalApplication() {
   if (success) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-blue-50 px-4 py-14 flex items-center justify-center">
-        <Card className="max-w-2xl w-full shadow-2xl border-2 border-emerald-100">
-          <CardContent className="p-10 text-center">
+        <Card className="max-w-[1400px] w-full shadow-2xl border-2 border-emerald-100">
+          <CardContent className="p-6 text-center">
             <CheckCircle2 className="w-16 h-16 text-emerald-600 mx-auto mb-5" />
             <h1 className="text-4xl font-black text-gray-900 mb-3">{t.successTitle}</h1>
             <p className="text-lg text-gray-600 mb-4">{t.successBody}</p>
@@ -247,7 +247,7 @@ export default function LicensedProfessionalApplication() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-blue-50 px-4 py-12">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         <Link to={`${createPageUrl("ProfessionalSignup")}?${new URLSearchParams(window.location.search).get("account")==="free" ? "account=free" : `plan=${encodeURIComponent(new URLSearchParams(window.location.search).get("plan") || "Free")}`}`} className="inline-flex items-center text-gray-600 hover:text-teal-700 mb-7">
           <ArrowLeft className="w-5 h-5 mr-2" />{t.back}
         </Link>
@@ -255,7 +255,7 @@ export default function LicensedProfessionalApplication() {
         <div className="text-center mb-9">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg"><BadgeCheck className="w-8 h-8" /></div>
           <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-3">{t.title}</h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+          <p className="text-lg text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">

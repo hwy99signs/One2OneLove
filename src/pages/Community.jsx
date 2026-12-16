@@ -372,7 +372,7 @@ export default function Community() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -382,10 +382,10 @@ export default function Community() {
             <Users className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
-        <div className="mb-8 relative max-w-2xl mx-auto">
+        <div className="mb-8 relative max-w-[1400px] mx-auto">
           <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
           <Input
             placeholder={t.searchPlaceholder}
@@ -404,7 +404,7 @@ export default function Community() {
         </div>
 
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-8">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 h-14 bg-white shadow-lg">
+          <TabsList className="grid w-full max-w-[1400px] mx-auto grid-cols-3 h-11 bg-white shadow-lg">
             <TabsTrigger value="forums" className="text-base font-semibold">
               <MessageCircle className="w-5 h-5 mr-2" />
               {t.forums}

@@ -13,6 +13,7 @@ import { castClickVote, getMyClickBallots } from '../../lib/votingService';
 
 const COPY = {
   en: {
+    title: 'World What Say You',
     eyebrow: 'Click-to-Vote',
     questionOf: (n, total) => `Question ${n} of ${total}`,
     next: 'Next voting question',
@@ -31,6 +32,7 @@ const COPY = {
     loading: 'Loading the vote…',
   },
   es: {
+    title: 'World What Say You',
     eyebrow: 'Vota con un clic',
     questionOf: (n, total) => `Pregunta ${n} de ${total}`,
     next: 'Siguiente pregunta',
@@ -49,6 +51,7 @@ const COPY = {
     loading: 'Cargando la votación…',
   },
   fr: {
+    title: 'World What Say You',
     eyebrow: 'Vote en un clic',
     questionOf: (n, total) => `Question ${n} sur ${total}`,
     next: 'Question suivante',
@@ -67,6 +70,7 @@ const COPY = {
     loading: 'Chargement du vote…',
   },
   it: {
+    title: 'World What Say You',
     eyebrow: 'Vota con un clic',
     questionOf: (n, total) => `Domanda ${n} di ${total}`,
     next: 'Prossima domanda',
@@ -85,6 +89,7 @@ const COPY = {
     loading: 'Caricamento della votazione…',
   },
   de: {
+    title: 'World What Say You',
     eyebrow: 'Klick-Abstimmung',
     questionOf: (n, total) => `Frage ${n} von ${total}`,
     next: 'Nächste Abstimmungsfrage',
@@ -106,7 +111,7 @@ const COPY = {
 
 const PENDING_KEY = 'o2ol-ctv-pending';
 
-export default function ClickToVoteCard({ language = 'en' }) {
+export default function ClickToVoteCard({ language = 'en', embedded = false }) {
   const t = COPY[language] || COPY.en;
   const navigate = useNavigate();
   const questions = CLICK_VOTE_QUESTIONS;
@@ -244,57 +249,58 @@ export default function ClickToVoteCard({ language = 'en' }) {
     setIndex((index + 1) % questions.length);
   };
 
-  // Header presentation (owner directives, 2026-10-10): the voting lives
-  // in the widened site header on the homepage, as its own distinct row
-  // directly under the locked header row — one slim band in the banner
-  // gradient (purple to pink), framed by a clear gold outline. Inside
-  // it, per the owner's annotated screenshot: the question line is a
-  // three-zone row — the CLICK-TO-VOTE label at the far left, the
-  // question genuinely centered (equal-flex zones either side), an
-  // empty spacer at the right; the pills row is also three zones — a
-  // spacer, the A-D pills centered, and the "Question n of N" counter
-  // at the far right; the comment box + Next Question tab share the row
-  // beneath. Spacing is kept tight so the band hugs its content (the
-  // comment box shows for members and guests alike). Rows wrap
-  // gracefully on narrow screens. Presentation only — every handler,
+  // Presentation (owner layout ruling, 2026-12-16): on the home page
+  // this card is the RIGHT half of a two-card row — Games on the left,
+  // this voting card on the right, headed "World What Say You" (the
+  // name the owner gave the game). Moderate size, insides filling the
+  // card: a header row (label left, question counter right), the
+  // title, the question across the full width, the A-D choices in a
+  // two-column grid filling the width, and the comment box + Next
+  // Question tab sharing the row beneath. No spacer flanks, no dead
+  // gaps. `embedded` drops the standalone page container; the home
+  // row is top-aligned (items-start) so this card takes its own
+  // natural height beside the Games card instead of stretching to
+  // match it and leaving empty gradient below the content (owner
+  // no-wasted-space pass, 2026-12-16). Standalone use keeps the
+  // standard locked container. Presentation only — every handler,
   // the copy tables, and the i18n wiring above are unchanged.
+  const sectionClass = embedded ? 'w-full' : 'mx-auto w-full max-w-[1400px] px-3 pb-3 sm:px-5';
+  const cardClass = `w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#a23be6_0%,#c630ca_55%,#db2a6e_100%)] px-3 py-1.5 shadow-md sm:px-4${embedded ? ' flex flex-col' : ''}`;
   if (loading) {
     return (
-      <section className="mx-auto w-full max-w-[1400px] px-3 pb-3 sm:px-5" aria-label={t.eyebrow}>
-        <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#a23be6_0%,#c630ca_55%,#db2a6e_100%)] px-4 py-1.5 text-center text-[13px] font-semibold text-[#f7f2e7] shadow-md">{t.loading}</div>
+      <section className={sectionClass} aria-label={t.title}>
+        <div className={`${cardClass} text-center text-[13px] font-semibold text-[#f7f2e7]`}>{t.loading}</div>
       </section>
     );
   }
 
   return (
-    <section className="mx-auto w-full max-w-[1400px] px-3 pb-3 sm:px-5" aria-label={t.eyebrow}>
-      <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#a23be6_0%,#c630ca_55%,#db2a6e_100%)] px-3 py-1.5 shadow-md sm:px-4">
+    <section className={sectionClass} aria-label={t.title}>
+      <div className={cardClass}>
         {allVoted ? (
           <div className="flex flex-col items-center gap-2 text-center">
             <div>
               <div className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">🗳️ {t.eyebrow}</div>
               <h2 className="mt-0.5 text-base font-black tracking-tight text-[#f7f2e7] sm:text-lg">{t.doneTitle}</h2>
-              <p className="mx-auto mt-0.5 max-w-3xl text-[13px] leading-5 text-[#f7f2e7]/75">{t.doneBody}</p>
+              <p className="mx-auto mt-0.5 text-[13px] leading-5 text-[#f7f2e7]/75">{t.doneBody}</p>
             </div>
             <button type="button" onClick={() => navigate('/Chat')} className="shrink-0 rounded-lg border border-amber-400/60 bg-gradient-to-br from-[#8e2fc9] to-[#c2255c] px-4 py-2 text-[13px] font-black text-[#f7f2e7] shadow-md transition hover:brightness-110">{t.openChat}</button>
           </div>
         ) : question && (
           <>
-            {/* Question line — three zones (owner's annotated
-                screenshot): the label at the far left, the question
-                genuinely centered between equal-flex zones, and an
-                empty spacer at the far right. */}
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <span className="flex-1 whitespace-nowrap text-left text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">🗳️ {t.eyebrow}</span>
-              <h2 className="min-w-0 text-center text-[15px] font-black leading-snug tracking-tight text-[#f7f2e7] sm:text-base">{pick(question.question)}</h2>
-              <span className="flex-1" aria-hidden="true" />
+            {/* Header row: the label at the left, the "Question n of N"
+                counter at the right — nothing between them but the
+                card's own heading below. */}
+            <div className="flex items-baseline justify-between gap-x-3">
+              <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">🗳️ {t.eyebrow}</span>
+              <span className="whitespace-nowrap text-[11px] font-bold text-[#f7f2e7]/60">{t.questionOf(index + 1, questions.length)}</span>
             </div>
+            <h2 className="mt-0.5 text-center text-xl font-black tracking-tight text-[#f7f2e7] sm:text-2xl">🌍 {t.title}</h2>
+            <p className="mt-1 text-center text-[15px] font-black leading-snug tracking-tight text-[#f7f2e7] sm:text-base">{pick(question.question)}</p>
 
-            {/* Pills row — three zones: a spacer, the A-D pills centered
-                as a group, and the "Question n of N" counter far right. */}
-            <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="flex-1" aria-hidden="true" />
-              <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {/* Choices: a two-column grid filling the card's width —
+                every choice button takes its full cell. */}
+            <div className="mt-2 grid grid-cols-2 gap-1.5">
               {question.choices.map((choice, i) => {
                 const selected = myChoice === choice.key || pendingChoice === choice.key;
                 return (
@@ -303,7 +309,7 @@ export default function ClickToVoteCard({ language = 'en' }) {
                     type="button"
                     disabled={casting}
                     onClick={() => handleChoice(choice.key)}
-                    className={`flex-none rounded-full border px-2.5 py-1 text-left text-xs font-extrabold shadow-sm transition disabled:opacity-60 ${selected ? 'border-amber-300 bg-amber-400 text-[#3d0a13]' : 'border-[#f7f2e7]/35 bg-white/10 text-[#f7f2e7] hover:border-amber-300/70 hover:bg-white/20'}`}
+                    className={`w-full rounded-full border px-2.5 py-1 text-left text-xs font-extrabold shadow-sm transition disabled:opacity-60 ${selected ? 'border-amber-300 bg-amber-400 text-[#3d0a13]' : 'border-[#f7f2e7]/35 bg-white/10 text-[#f7f2e7] hover:border-amber-300/70 hover:bg-white/20'}`}
                   >
                     <span className={`mr-1 inline-flex h-[18px] w-[18px] items-center justify-center rounded-full text-[10px] font-black ${selected ? 'bg-[#3d0a13]/15 text-[#3d0a13]' : 'bg-white/15 text-amber-200'}`}>{String.fromCharCode(65 + i)}</span>
                     {pick(choice.labels)}
@@ -311,8 +317,6 @@ export default function ClickToVoteCard({ language = 'en' }) {
                   </button>
                 );
               })}
-              </div>
-              <span className="flex-1 whitespace-nowrap text-right text-[11px] font-bold text-[#f7f2e7]/60">{t.questionOf(index + 1, questions.length)}</span>
             </div>
 
             {/* Row beneath: the comment box (flex-grows, shown to

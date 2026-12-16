@@ -77,7 +77,7 @@ export default function ArticlesSupport() {
     const articleBody = articleDetails?.body || [];
     return (
       <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 px-4 py-8">
-        <article className="mx-auto max-w-4xl rounded-3xl border border-purple-100 bg-white p-6 shadow-sm sm:p-10">
+        <article className="mx-auto max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-5 shadow-sm sm:p-6">
           <button type="button" onClick={backToArticles} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-purple-50 hover:text-purple-700">
             <ArrowLeft size={18}/>{t.close}
           </button>
@@ -121,13 +121,13 @@ export default function ArticlesSupport() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="sticky top-0 z-30 border-b border-purple-100 bg-white/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-5">
+        <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-3 sm:px-5 py-5">
           <Link to={createPageUrl('CoupleSupport')} className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-purple-50 hover:text-purple-700"><ArrowLeft size={18}/>{t.back}</Link>
           <div className="min-w-0"><h1 className="truncate text-2xl font-black text-slate-900">{t.title}</h1><p className="hidden text-sm text-slate-600 sm:block">{t.subtitle}</p></div>
         </div>
       </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-10">
+      <main className="mx-auto max-w-[1400px] px-3 sm:px-5 py-10">
         <section className="mb-8 rounded-3xl border border-purple-100 bg-white p-5 shadow-sm sm:p-7">
           <div className="flex flex-wrap gap-2">
             {categories.map(([id, label]) => (

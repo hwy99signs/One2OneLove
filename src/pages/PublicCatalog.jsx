@@ -131,25 +131,25 @@ export default function PublicCatalog(){
  // for everyone. The old guest signup modal is gone with the member system.
  const openItem=(item)=>{navigate(item.target);};
  const switchType=(value)=>setParams({feature:value});
- return <div className="min-h-[75vh] bg-gradient-to-br from-rose-50 via-white to-sky-50 px-4 py-10 text-slate-900">
-  <div className="mx-auto max-w-7xl">
-   <div className="rounded-3xl bg-gradient-to-r from-fuchsia-700 via-purple-700 to-blue-700 px-6 py-9 text-white shadow-xl sm:px-10">
+ return <div className="min-h-[75vh] bg-gradient-to-br from-rose-50 via-white to-sky-50 px-4 py-8 text-slate-900">
+  <div className="mx-auto max-w-[1400px]">
+   <div className="rounded-3xl bg-gradient-to-r from-fuchsia-700 via-purple-700 to-blue-700 px-5 py-6 text-white shadow-xl sm:px-8">
     <p className="text-xs font-black uppercase tracking-[.2em] text-yellow-200">{t.browse}</p>
     <h1 className="mt-2 text-4xl font-black sm:text-5xl">{t.title}</h1>
-    <p className="mt-3 max-w-3xl text-base text-white/90">{t.subtitle}</p>
+    <p className="mt-3 max-w-[1400px] text-base text-white/90">{t.subtitle}</p>
     <p className="mt-3 text-sm font-bold text-amber-200">{t.noPrice}</p>
    </div>
    <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label={t.all}>
-    {TYPES.map(([id,label,Icon])=><button key={id} type="button" role="tab" aria-selected={type===id} onClick={()=>switchType(id)} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-black shadow-sm ${type===id?'border-purple-700 bg-purple-700 text-white':'border-purple-200 bg-white text-purple-900 hover:bg-purple-50'}`}><Icon className="h-4 w-4"/>{label}</button>)}
+    {TYPES.map(([id,label,Icon])=><button key={id} type="button" role="tab" aria-selected={type===id} onClick={()=>switchType(id)} className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-black shadow-sm ${type===id?'border-purple-700 bg-purple-700 text-white':'border-purple-200 bg-white text-purple-900 hover:bg-purple-50'}`}><Icon className="h-4 w-4"/>{label}</button>)}
    </div>
    <div className="mt-7 flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-    <label className="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl border border-slate-200 px-3"><Search className="h-4 w-4 text-slate-500"/><input aria-label={t.search} className="w-full py-3 outline-none" placeholder={t.search} value={search} onChange={e=>setSearch(e.target.value)}/></label>
-    <select aria-label={t.all} value={category} onChange={e=>setCategory(e.target.value)} className="max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900"><option value="all">{t.all}</option>{categories.filter(c=>c!=='all').map(c=><option key={c} value={c}>{type==='notes'?(NOTE_CATEGORIES[c]||pretty(c)):pretty(c)}</option>)}</select>
+    <label className="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl border border-slate-200 px-3"><Search className="h-4 w-4 text-slate-500"/><input aria-label={t.search} className="w-full py-2.5 outline-none" placeholder={t.search} value={search} onChange={e=>setSearch(e.target.value)}/></label>
+    <select aria-label={t.all} value={category} onChange={e=>setCategory(e.target.value)} className="max-w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900"><option value="all">{t.all}</option>{categories.filter(c=>c!=='all').map(c=><option key={c} value={c}>{type==='notes'?(NOTE_CATEGORIES[c]||pretty(c)):pretty(c)}</option>)}</select>
    </div>
    <p className="mt-5 text-sm font-bold text-slate-600">{busy&&['notes','dates','studio'].includes(type)?t.loading:`${shown.length} titles · ${categories.length-1} categories`}</p>
    {shown.length===0&&!busy&&<p className="mt-6 text-slate-600">{t.empty}</p>}
    <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={TYPES.find(v=>v[0]===type)?.[1]||t.title}>
-    {shown.map((item,index)=><button key={item.id+'-'+index} type="button" data-catalog-item={type} data-catalog-title={item.title} onClick={()=>openItem(item)} className="flex min-h-[112px] flex-col rounded-2xl border border-purple-100 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md">
+    {shown.map((item,index)=><button key={item.id+'-'+index} type="button" data-catalog-item={type} data-catalog-title={item.title} onClick={()=>openItem(item)} className="flex min-h-[96px] flex-col rounded-2xl border border-purple-100 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md">
      <span className="text-xs font-black uppercase tracking-wide text-purple-600">{type==='notes'?(NOTE_CATEGORIES[item.category]||pretty(item.category)):pretty(item.category)}</span>
      <span className="mt-2 flex-1 text-base font-black leading-snug text-slate-900">{item.title}</span>
      {item.group&&<span className="mt-1 text-xs text-slate-500">{item.group}</span>}
