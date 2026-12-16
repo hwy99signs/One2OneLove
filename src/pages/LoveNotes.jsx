@@ -21,11 +21,11 @@ import { apiRequest } from "@/lib/apiClient";
 
 
 const FREE_CARD_COPY = {
-  en: 'Free during launch — tap to read the full note.',
-  es: 'Gratis durante el lanzamiento — toca para leer la nota completa.',
-  fr: 'Gratuit pendant le lancement — touchez pour lire la note entière.',
-  it: 'Gratis durante il lancio — tocca per leggere la nota completa.',
-  de: 'In der Startphase kostenlos — tippe, um die ganze Botschaft zu lesen.',
+  en: 'Tap to read the full note.',
+  es: 'Toca para leer la nota completa.',
+  fr: 'Touchez pour lire la note entière.',
+  it: 'Tocca per leggere la nota completa.',
+  de: 'Tippe, um die ganze Botschaft zu lesen.',
 };
 
 const LOVE_NOTE_MAX_CHARACTERS = 171;
@@ -71,7 +71,7 @@ const translations = {
     personalizedFor: "Personalized for",
     recipientPhone: "Recipient's Phone Number",
     recipientPhonePlaceholder: "(555) 123-4567",
-    recipientPhoneDesc: "Love Notes are sent in the app and shared from your own apps — free during our launch period.",
+    recipientPhoneDesc: "Love Notes are sent in the app and shared from your own apps.",
     schedulingOptions: "📅 Scheduling Options",
     sendNow: "Send Now",
     scheduleLater: "Schedule for Later",
@@ -225,7 +225,7 @@ const translations = {
     copiedTikTok: "¡Copiado! Pega en TikTok",
     openingLinkedIn: "Abriendo LinkedIn...",
     openingEmail: "Abriendo email...",
-    recipientPhoneDesc: "Las Notas de Amor se envían en la app y se comparten desde tus propias apps — gratis durante el lanzamiento.",
+    recipientPhoneDesc: "Las Notas de Amor se envían en la app y se comparten desde tus propias apps.",
     partnerNameDesc: 'Reemplaza "tú" y "tu" en las notas.',
     petNameDesc: 'Añadido a notas que contienen "amor".',
     specialPlaceDesc: "Añadido a notas de 'Recuerdos'.",
@@ -348,7 +348,7 @@ const translations = {
     copiedTikTok: "Copié! Coller dans TikTok",
     openingLinkedIn: "Ouverture de LinkedIn...",
     openingEmail: "Ouverture de l'email...",
-    recipientPhoneDesc: "Les Notes d’Amour sont envoyées dans l’application et partagées depuis vos propres applications — gratuitement pendant le lancement.",
+    recipientPhoneDesc: "Les Notes d’Amour sont envoyées dans l’application et partagées depuis vos propres applications.",
     partnerNameDesc: 'Remplace "tu" et "ton" dans les notes.',
     petNameDesc: 'Ajouté aux notes contenant "amour".',
     specialPlaceDesc: "Ajouté aux notes de 'Souvenirs'.",
@@ -471,7 +471,7 @@ const translations = {
     copiedTikTok: "Copiato! Incolla su TikTok",
     openingLinkedIn: "Apertura LinkedIn...",
     openingEmail: "Apertura email...",
-    recipientPhoneDesc: "Le Note d’Amore si inviano nell’app e si condividono dalle tue app — gratis durante il lancio.",
+    recipientPhoneDesc: "Le Note d’Amore si inviano nell’app e si condividono dalle tue app.",
     partnerNameDesc: 'Sostituisce "tu" e "tuo" nelle note.',
     petNameDesc: 'Aggiunto alle note contenenti "amore".',
     specialPlaceDesc: "Aggiunto alle note di 'Ricordi'.",
@@ -594,7 +594,7 @@ const translations = {
     copiedTikTok: "Kopiert! In TikTok einfügen",
     openingLinkedIn: "Öffne LinkedIn...",
     openingEmail: "Öffne E-Mail...",
-    recipientPhoneDesc: "Liebesbotschaften werden in der App gesendet und aus deinen eigenen Apps geteilt — in der Startphase kostenlos.",
+    recipientPhoneDesc: "Liebesbotschaften werden in der App gesendet und aus deinen eigenen Apps geteilt.",
     partnerNameDesc: 'Ersetzt "du" und "dein" in Botschaften.',
     petNameDesc: 'Hinzugefügt zu Botschaften mit "Liebe".',
     specialPlaceDesc: "Hinzugefügt zu 'Erinnerungen' Botschaften.",
