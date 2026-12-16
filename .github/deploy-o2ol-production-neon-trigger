@@ -88,3 +88,6 @@ requested_by_owner=2026-12-16
 promotion=remove-free-launch-lines-20261216
 source_commit=bb8e42c6949bf795906bf0c8d470ce7c7e4b85ee
 requested_by_owner=2026-12-16
+promotion=world-what-say-you-20261216
+source_commit=88dd3355
+requested_by_owner=2026-12-16
