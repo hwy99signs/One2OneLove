@@ -79,3 +79,6 @@ requested_by_owner=2026-12-16
 promotion=report-problem-pill-placement-fix-20261216
 source_commit=31df20d8
 requested_by_owner=2026-12-16
+promotion=o2ol-home-games-card-20261216
+source_commit=2a54c2e7
+requested_by_owner=2026-12-16
