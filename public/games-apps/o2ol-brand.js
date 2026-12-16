@@ -8,11 +8,14 @@
    The acceptance is remembered on the device (localStorage) afterwards.
    ============================================================================ */
 var O2OL_DISCLAIMER_TITLE = 'Before you play';
-var O2OL_DISCLAIMER_TEXT = 'This game is provided free of charge for entertainment only, exactly as it is, "as-is". One2OneLove accepts no responsibility or liability in connection with this game or its use.';
+var O2OL_DISCLAIMER_TEXT = 'This game is provided free of charge for entertainment only, exactly as it is, "as-is". One2OneLove accepts no responsibility or liability in connection with this game or its use. By tapping "I Accept", you also confirm that you are 18 or older to follow links into One2OneLove.com.';
 var O2OL_DISCLAIMER_BUTTON = 'I Accept';
 var O2OL_SPLASH_LINE = 'Brought to you with the compliments of One2OneLove';
 var O2OL_CREDIT_TEXT = 'Compliments of One2OneLove.com';
-var O2OL_CREDIT_URL = 'https://one2onelove.com';
+/* Age-barrier rule (owner, 2026-12-15): in-game links land on the games
+   download page ONLY — never a deep link into One2OneLove platform areas.
+   Anyone going further meets the site's own 18+ gates there. */
+var O2OL_CREDIT_URL = 'https://one2onelove.com/games-apps/';
 /* Owner-approved line (2026-12-15): sits beside the credit on the game's
    home/menu screen only, and points back to the games download page. */
 var O2OL_MORE_TEXT = 'More free games at One2OneLove.com';
