@@ -36,6 +36,10 @@ export async function getAdminAnalytics() {
   return getFreshAdminJson('/api/admin/analytics');
 }
 
+export async function getGameAppStats() {
+  return getFreshAdminJson('/api/admin/games-apps-stats');
+}
+
 export async function getMemberActivity(memberId) {
   return getFreshAdminJson(`/api/admin/members/${encodeURIComponent(memberId)}/activity`);
 }

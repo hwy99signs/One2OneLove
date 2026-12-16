@@ -22,9 +22,35 @@ export function epscieTelemetryConfigured(env) {
     && Boolean(String(env.O2OL_EPSCIE_SECRET || '').trim());
 }
 
-export function buildO2OLTelemetry(env, responseMs = 0) {
+export function buildO2OLTelemetry(env, responseMs = 0, extras = null) {
   const now = new Date().toISOString();
   const environment = environmentName(env);
+  // Game-app download headline numbers (owner request, 2026-12-15):
+  // totals only — statistics are numbers; download-path faults, when the
+  // counters cannot be read, ride the faults array instead of the metrics.
+  const metrics = [
+    {
+      metric_key: 'application.heartbeat',
+      metric_value: 1,
+      unit: 'count',
+      dimensions: { environment, component: 'one2onelove' },
+      observed_at: now,
+    },
+  ];
+  const faults = [];
+  if (extras && extras.gamesApps) {
+    const ga = extras.gamesApps;
+    metrics.push(
+      { metric_key: 'games_apps.installs.total', metric_value: Number(ga.totalInstalls || 0), unit: 'count', dimensions: { environment, component: 'one2onelove' }, observed_at: now },
+      { metric_key: 'games_apps.first_opens.total', metric_value: Number(ga.totalFirstOpens || 0), unit: 'count', dimensions: { environment, component: 'one2onelove' }, observed_at: now },
+    );
+    for (const [slug, installs] of Object.entries(ga.perGameInstalls || {})) {
+      metrics.push({ metric_key: `games_apps.installs.${slug}`, metric_value: Number(installs || 0), unit: 'count', dimensions: { environment, component: 'one2onelove', game: slug }, observed_at: now });
+    }
+  }
+  if (extras && extras.gamesAppsError) {
+    faults.push({ component: 'one2onelove', severity: 'warning', message: 'games-apps download counters could not be read for telemetry', observed_at: now });
+  }
   return {
     schema_version: 1,
     health: {
@@ -39,19 +65,8 @@ export function buildO2OLTelemetry(env, responseMs = 0) {
       },
       observed_at: now,
     },
-    metrics: [
-      {
-        metric_key: 'application.heartbeat',
-        metric_value: 1,
-        unit: 'count',
-        dimensions: {
-          environment,
-          component: 'one2onelove',
-        },
-        observed_at: now,
-      },
-    ],
-    faults: [],
+    metrics,
+    faults,
   };
 }
 
@@ -65,7 +80,16 @@ export async function sendO2OLTelemetry(env) {
   const secret = String(env.O2OL_EPSCIE_SECRET || '').trim();
 
   const started = Date.now();
-  const payload = buildO2OLTelemetry(env, 0);
+  // Game-app headline totals ride the same payload (best-effort: a counters
+  // read failure becomes a fault entry, never a wrong number).
+  let extras = null;
+  try {
+    const { readGameAppTotals } = await import('./games-apps');
+    extras = { gamesApps: await readGameAppTotals(env) };
+  } catch {
+    extras = { gamesAppsError: true };
+  }
+  const payload = buildO2OLTelemetry(env, 0, extras);
   const request = new Request(endpoint, {
     method: 'POST',
     headers: {
