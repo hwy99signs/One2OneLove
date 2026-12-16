@@ -1,94 +1,68 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import Layout from './Layout.jsx';
 import Home from './Home';
-import PublicCatalog from './PublicCatalog';
-import AboutUs from './AboutUs';
-import SignIn from './SignIn';
-import SignUp from './SignUp';
-import AdminAccess from './AdminAccess';
-import Admin from './Admin';
-import Analytics from './Analytics';
 import AdminMfaGate from '@/components/admin/AdminMfaGate.jsx';
-import MemoryLane from './MemoryLane';
-import LoveNotes from './LoveNotes';
-import SendCredits from './SendCredits';
-import CoupleSupport from './CoupleSupport';
-import LoveLanguageQuiz from './LoveLanguageQuiz';
-import DateIdeas from './DateIdeas';
-import Profile from './Profile';
-import Invite from './Invite';
-import InviteLanding from './InviteLanding';
-import PodcastsSupport from './PodcastsSupport';
-import ArticlesSupport from './ArticlesSupport';
-import RelationshipQuizzes from './RelationshipQuizzes';
-import AnniversaryTracker from './AnniversaryTracker';
-import ForgotPassword from './ForgotPassword';
-import Dashboard from './Dashboard';
-import RelationshipMilestones from './RelationshipMilestones';
-import RelationshipGoals from './RelationshipGoals';
-import CommunicationPractice from './CommunicationPractice';
-import CouplesProfile from './CouplesProfile';
-import CoupleActivities from './CoupleActivities';
-import CooperativeGames from './CooperativeGames';
-import Pests from './Pests';
-import PoolPingPong from './PoolPingPong';
-import IThoughtSo from './IThoughtSo';
-import Scrabluko from './Scrabluko';
-import WhatShouldTheyDo from './WhatShouldTheyDo';
-import GlobalWhatShouldTheyDoPreview from '@/features/whatShouldTheyDo/WhatShouldTheyDoGame';
-import ScratchGame from './ScratchGame';
-import LikeMinded from './LikeMinded';
-import SharedJournals from './SharedJournals';
-import CouplesDashboard from './CouplesDashboard';
-import CouplesCalendar from './CouplesCalendar';
-import LGBTQSupport from './LGBTQSupport';
-import HelpCenter from './HelpCenter';
-import ContactUs from './ContactUs';
-import PrivacyPolicy from './PrivacyPolicy';
-import TermsOfService from './TermsOfService';
-import Reviews from './Reviews';
-import LeaveReview from './LeaveReview';
-import Suggestions from './Suggestions';
-import Chat from './Chat';
-import PaymentSuccess from './PaymentSuccess';
-import Subscription from './Subscription';
-import Amora from './Amora';
-import TokenSystemDashboard from './TokenSystemDashboard';
-import VerifyPhone from './VerifyPhone';
-import Professionals from './Professionals';
-import ProfessionalSignup from './ProfessionalSignup';
-import TherapistSignup from './TherapistSignup';
-import InfluencerSignup from './InfluencerSignup';
-import MyMatchIQ from './MyMatchIQ';
-import MyMatchIQAssessment from './MyMatchIQAssessment';
-import MyMatchIQBianca from './MyMatchIQBianca';
-import Credit from './Credit';
-import FeaturePricing from './FeaturePricing';
-import PaidFeatureGate from '@/components/pricing/PaidFeatureGate';
 import PaidGameSessionGate from '@/components/pricing/PaidGameSessionGate';
-import CoachingConsentGate from '@/components/coaching/CoachingConsentGate.jsx';
-import MyMatchIQMeet from './MyMatchIQMeet';
-import MyMatchIQWorkspace from './MyMatchIQWorkspace';
-import MyMatchIQPassport from './MyMatchIQPassport';
-import ExternalMyMatchIQRedirect from './ExternalMyMatchIQRedirect';
-import O2OLStudio from './O2OLStudio';
-import O2OLStudioEpisodes from './O2OLStudioEpisodes';
-import TikTokPost from './TikTokPost';
 import NotFound from './NotFound';
 import FeatureUnavailable from './FeatureUnavailable';
-import AIContentCreator from './AIContentCreator';
+import RetiredFeature from './RetiredFeature';
 import LaunchAccessGate from '@/components/launch/LaunchAccessGate.jsx';
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { trackPageView } from '@/lib/interactionAnalytics';
 
+const PublicCatalog = lazy(() => import('./PublicCatalog'));
+const AboutUs = lazy(() => import('./AboutUs'));
+const AdminAccess = lazy(() => import('./AdminAccess'));
+const Admin = lazy(() => import('./Admin'));
+const Analytics = lazy(() => import('./Analytics'));
+const MemoryLane = lazy(() => import('./MemoryLane'));
+const LoveNotes = lazy(() => import('./LoveNotes'));
+const CoupleSupport = lazy(() => import('./CoupleSupport'));
+const LoveLanguageQuiz = lazy(() => import('./LoveLanguageQuiz'));
+const DateIdeas = lazy(() => import('./DateIdeas'));
+const PodcastsSupport = lazy(() => import('./PodcastsSupport'));
+const ArticlesSupport = lazy(() => import('./ArticlesSupport'));
+const RelationshipQuizzes = lazy(() => import('./RelationshipQuizzes'));
+const AnniversaryTracker = lazy(() => import('./AnniversaryTracker'));
+const RelationshipMilestones = lazy(() => import('./RelationshipMilestones'));
+const RelationshipGoals = lazy(() => import('./RelationshipGoals'));
+const CommunicationPractice = lazy(() => import('./CommunicationPractice'));
+const CoupleActivities = lazy(() => import('./CoupleActivities'));
+const CooperativeGames = lazy(() => import('./CooperativeGames'));
+const Pests = lazy(() => import('./Pests'));
+const PoolPingPong = lazy(() => import('./PoolPingPong'));
+const IThoughtSo = lazy(() => import('./IThoughtSo'));
+const Scrabluko = lazy(() => import('./Scrabluko'));
+const WhatShouldTheyDo = lazy(() => import('./WhatShouldTheyDo'));
+const GlobalWhatShouldTheyDoPreview = lazy(() => import('@/features/whatShouldTheyDo/WhatShouldTheyDoGame'));
+const ScratchGame = lazy(() => import('./ScratchGame'));
+const LikeMinded = lazy(() => import('./LikeMinded'));
+const SharedJournals = lazy(() => import('./SharedJournals'));
+const CouplesCalendar = lazy(() => import('./CouplesCalendar'));
+const LGBTQSupport = lazy(() => import('./LGBTQSupport'));
+const HelpCenter = lazy(() => import('./HelpCenter'));
+const ContactUs = lazy(() => import('./ContactUs'));
+const PrivacyPolicy = lazy(() => import('./PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./TermsOfService'));
+const Reviews = lazy(() => import('./Reviews'));
+const Suggestions = lazy(() => import('./Suggestions'));
+const Chat = lazy(() => import('./Chat'));
+const TokenSystemDashboard = lazy(() => import('./TokenSystemDashboard'));
+const Professionals = lazy(() => import('./Professionals'));
+const FeaturePricing = lazy(() => import('./FeaturePricing'));
+const ExternalMyMatchIQRedirect = lazy(() => import('./ExternalMyMatchIQRedirect'));
+const O2OLStudio = lazy(() => import('./O2OLStudio'));
+const O2OLStudioEpisodes = lazy(() => import('./O2OLStudioEpisodes'));
+const TikTokPost = lazy(() => import('./TikTokPost'));
+
 const PAGES = {
-  Home, PublicCatalog, AboutUs, SignIn, SignUp, AdminAccess, Admin, Analytics, TokenSystemDashboard, Amora, MemoryLane, LoveNotes, SendCredits, CoupleSupport,
-  LoveLanguageQuiz, DateIdeas, Profile, Invite, PodcastsSupport, ArticlesSupport, RelationshipQuizzes,
-  AnniversaryTracker, ForgotPassword, Dashboard, RelationshipMilestones, RelationshipGoals,
-  CommunicationPractice, CouplesProfile, CoupleActivities, CooperativeGames, Pests, PoolPingPong, IThoughtSo, Scrabluko, WhatShouldTheyDo, ScratchGame, LikeMinded, SharedJournals, CouplesDashboard,
+  Home, PublicCatalog, AboutUs, AdminAccess, Admin, Analytics, TokenSystemDashboard, MemoryLane, LoveNotes, CoupleSupport,
+  LoveLanguageQuiz, DateIdeas, PodcastsSupport, ArticlesSupport, RelationshipQuizzes,
+  AnniversaryTracker, RelationshipMilestones, RelationshipGoals,
+  CommunicationPractice, CoupleActivities, CooperativeGames, Pests, PoolPingPong, IThoughtSo, Scrabluko, WhatShouldTheyDo, ScratchGame, LikeMinded, SharedJournals,
   CouplesCalendar, LGBTQSupport, HelpCenter, ContactUs, PrivacyPolicy, TermsOfService, Reviews,
-  LeaveReview, Suggestions, Chat, PaymentSuccess, Subscription, VerifyPhone,
-  Professionals, ProfessionalSignup, TherapistSignup, InfluencerSignup, MyMatchIQ, MyMatchIQAssessment, MyMatchIQBianca, Credit, FeaturePricing, MyMatchIQMeet, MyMatchIQWorkspace, O2OLStudio, Episodes: O2OLStudioEpisodes,
+  Suggestions, Chat,
+  Professionals, FeaturePricing, O2OLStudio, Episodes: O2OLStudioEpisodes,
 };
 
 function _getCurrentPage(url) {
@@ -97,6 +71,13 @@ function _getCurrentPage(url) {
   if (urlLastPart.includes('?')) urlLastPart = urlLastPart.split('?')[0];
   const pageName = Object.keys(PAGES).find(page => page.toLowerCase() === urlLastPart.toLowerCase());
   return pageName || 'Home';
+}
+
+// Retired account/payment features remain retired. These aliases only
+// resolve existing public pages and preserve shared query/hash values.
+function PublicAlias({ to }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
 function PagesContent() {
@@ -113,46 +94,104 @@ function PagesContent() {
     trackPageView(location.pathname);
   }, [location.pathname]);
 
+  // Keep the browser tab title on the current page. Fresh loads get their
+  // title from the server, but in-app navigation must not leave the previous
+  // page's title behind (e.g. the Studio title staying on Home).
+  useEffect(() => {
+    const path = location.pathname.toLowerCase();
+    let title = 'One 2 One Love';
+    if (path === '/' || path === '/home') title = 'One2OneLove';
+    else if (path.startsWith('/o2olstudio') || path.startsWith('/studio')) title = 'O2OL Studio Show | One2OneLove';
+    else if (path.startsWith('/lovenotes')) title = 'Love Notes | One2OneLove';
+    else if (path.startsWith('/dateideas')) title = 'Date Ideas | One2OneLove';
+    else if (path.startsWith('/podcasts')) title = 'Podcasts | One2OneLove';
+    else if (path.startsWith('/professionals')) title = 'Therapists & Professionals | One2OneLove';
+    else if (path.startsWith('/termsofservice') || path.startsWith('/terms')) title = 'Terms of Service | One2OneLove';
+    else if (path.startsWith('/privacypolicy') || path.startsWith('/privacy')) title = 'Privacy Policy | One2OneLove';
+    else if (path.startsWith('/helpcenter') || path.startsWith('/help')) title = 'Help Center | One2OneLove';
+    else if (path.startsWith('/signup')) title = 'Sign Up | One2OneLove';
+    else if (path.startsWith('/amora')) title = 'Amora | One2OneLove';
+    else if (path.startsWith('/aicontentcreator')) title = 'AI Content Creator | One2OneLove';
+    else if (path.startsWith('/cooperativegames')) title = 'Games | One2OneLove';
+    else if (path.startsWith('/whatshouldtheydo')) title = 'What Should They Do? | One2OneLove';
+    else if (path.startsWith('/scrabluko')) title = 'Scrabluko | One2OneLove';
+    else if (path.startsWith('/scratchgame') || path.startsWith('/scratch')) title = 'Scratch Game | One2OneLove';
+    else if (path.startsWith('/pests')) title = "Pest's | One2OneLove";
+    else if (path.startsWith('/poolpingpong')) title = 'Pool Ping Pong | One2OneLove';
+    else if (path.startsWith('/ithoughtso')) title = 'I Thought So! | One2OneLove';
+    else if (path.startsWith('/games')) title = 'Games | One2OneLove';
+    else if (path.startsWith('/featurepricing') || path.startsWith('/featurelist')) title = 'Feature List | One2OneLove';
+    else if (path.startsWith('/reviews')) title = 'Reviews | One2OneLove';
+    else if (path.startsWith('/chat') || path.startsWith('/communit')) title = 'Chat Rooms | One2OneLove';
+    else if (path.startsWith('/likeminded')) title = 'Like Minded | One2OneLove';
+    else if (path.startsWith('/memorylane') || path.startsWith('/memories')) title = 'Memory Lane | One2OneLove';
+    else if (path.startsWith('/aboutus') || path.startsWith('/about')) title = 'About Us | One2OneLove';
+    else if (path.startsWith('/catalog')) title = 'Catalog | One2OneLove';
+    else if (path.startsWith('/contactus') || path.startsWith('/contact')) title = 'Contact Us | One2OneLove';
+    else if (path.startsWith('/suggestions')) title = 'Suggestions | One2OneLove';
+    else if (path.startsWith('/articles')) title = 'Articles & Support | One2OneLove';
+    else if (path.startsWith('/counseling')) title = 'Counseling Support | One2OneLove';
+    else if (path.startsWith('/couplesupport') || path.startsWith('/couplesupport')) title = 'Couple Support | One2OneLove';
+    else if (path.startsWith('/coupleactivities')) title = 'Couple Activities | One2OneLove';
+    else if (path.startsWith('/relationshipquizzes')) title = 'Relationship Quizzes | One2OneLove';
+    else if (path.startsWith('/anniversarytracker')) title = 'Anniversary Tracker | One2OneLove';
+    else if (path.startsWith('/communicationpractice')) title = 'Communication Practice | One2OneLove';
+    else if (path.startsWith('/relationshipmilestones')) title = 'Relationship Milestones | One2OneLove';
+    else if (path.startsWith('/relationshipgoals')) title = 'Relationship Goals | One2OneLove';
+    else if (path.startsWith('/sharedjournals')) title = 'Shared Journals | One2OneLove';
+    else if (path.startsWith('/couplescalendar')) title = 'Couples Calendar | One2OneLove';
+    else if (path.startsWith('/lgbtq')) title = 'LGBTQ Support | One2OneLove';
+    else if (path.startsWith('/lovelanguagequiz')) title = 'Love Language Quiz | One2OneLove';
+    document.title = title;
+  }, [location.pathname]);
+
   return (
     <Layout currentPageName={currentPage}>
       <LaunchAccessGate pathname={location.pathname}>
+        <Suspense fallback={<div role="status" className="min-h-[40vh] grid place-items-center text-slate-700">Loading…</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/Home" element={<Home />} />
           <Route path="/Catalog" element={<PublicCatalog />} />
           <Route path="/AboutUs" element={<AboutUs />} />
           <Route path="/About" element={<AboutUs />} />
-          <Route path="/SignIn" element={<SignIn />} />
-          <Route path="/login" element={<SignIn />} />
-          <Route path="/SignUp" element={<SignUp />} />
-          <Route path="/signup" element={<SignUp />} />
+          {/* Member system disabled (owner ruling, 2026-11-25): there are
+              no members in the 100% free platform. Sign-in, sign-up,
+              profile, invite and other account surfaces land on the
+              accounts-off notice — the pages and systems stay in the
+              codebase, switched off, for future re-activation. */}
+          <Route path="/SignIn" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/login" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/SignUp" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/signup" element={<RetiredFeature variant="accounts" />} />
           <Route path="/AdminAccess" element={<AdminAccess />} />
           <Route path="/Admin" element={<AdminMfaGate><Admin /></AdminMfaGate>} />
           <Route path="/Analytics" element={<AdminMfaGate><Analytics /></AdminMfaGate>} />
           <Route path="/TokenSystemDashboard" element={<AdminMfaGate><TokenSystemDashboard /></AdminMfaGate>} />
-          <Route path="/MemoryLane" element={<PaidFeatureGate featureCode="memories_unlock"><MemoryLane /></PaidFeatureGate>} />
+          <Route path="/MemoryLane" element={<MemoryLane />} />
+          <Route path="/Memories" element={<MemoryLane />} />
           <Route path="/LoveNotes" element={<LoveNotes />} />
-          <Route path="/SendCredits" element={<SendCredits />} />
+          <Route path="/SendCredits" element={<Navigate to="/LoveNotes" replace />} />
           <Route path="/CoupleSupport" element={<CoupleSupport />} />
           <Route path="/LoveLanguageQuiz" element={<LoveLanguageQuiz />} />
           <Route path="/DateIdeas" element={<DateIdeas />} />
-          <Route path="/Profile" element={<Profile />} />
-          <Route path="/Invite" element={<Invite />} />
-          <Route path="/i/:code" element={<InviteLanding />} />
+          <Route path="/Profile" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/Invite" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/i/:code" element={<RetiredFeature variant="accounts" />} />
           <Route path="/PodcastsSupport" element={<PodcastsSupport />} />
           <Route path="/Podcasts" element={<PodcastsSupport />} />
           <Route path="/Podcast" element={<PodcastsSupport />} />
           <Route path="/ArticlesSupport" element={<ArticlesSupport />} />
           <Route path="/RelationshipQuizzes" element={<RelationshipQuizzes />} />
           <Route path="/AnniversaryTracker" element={<AnniversaryTracker />} />
-          <Route path="/ForgotPassword" element={<ForgotPassword />} />
-          <Route path="/Dashboard" element={<Dashboard />} />
+          <Route path="/ForgotPassword" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/Dashboard" element={<RetiredFeature variant="accounts" />} />
           <Route path="/Community" element={<Chat />} />
           <Route path="/Communities" element={<Chat />} />
-          <Route path="/RelationshipMilestones" element={<PaidFeatureGate featureCode="milestones_unlock"><RelationshipMilestones /></PaidFeatureGate>} />
-          <Route path="/RelationshipGoals" element={<PaidFeatureGate featureCode="goals_unlock"><RelationshipGoals /></PaidFeatureGate>} />
+          <Route path="/RelationshipMilestones" element={<RelationshipMilestones />} />
+          <Route path="/RelationshipGoals" element={<RelationshipGoals />} />
           <Route path="/CommunicationPractice" element={<CommunicationPractice />} />
-          <Route path="/CouplesProfile" element={<CouplesProfile />} />
+          <Route path="/CouplesProfile" element={<RetiredFeature variant="accounts" />} />
           <Route path="/CoupleActivities" element={<CoupleActivities />} />
           <Route path="/CooperativeGames" element={<CooperativeGames />} />
           <Route path="/Pests" element={<PaidGameSessionGate image="/game-cards/card-pests.jpg" backdrop="#0b2e1d" game="pests" title="PEST'S"><Pests /></PaidGameSessionGate>} />
@@ -164,31 +203,36 @@ function PagesContent() {
           <Route path="/Games" element={<PaidGameSessionGate image="/game-cards/card-what-should.jpg" backdrop="#2e1020" game="what_should_they_do" title="What Should They Do?"><WhatShouldTheyDo /></PaidGameSessionGate>} />
           <Route path="/ScratchGame" element={<ScratchGame />} />
           <Route path="/LikeMinded" element={<LikeMinded />} />
-          <Route path="/SharedJournals" element={<PaidFeatureGate featureCode="journals_unlock"><SharedJournals /></PaidFeatureGate>} />
-          <Route path="/CouplesDashboard" element={<CouplesDashboard />} />
-          <Route path="/CouplesCalendar" element={<PaidFeatureGate featureCode="calendar_unlock"><CouplesCalendar /></PaidFeatureGate>} />
+          <Route path="/SharedJournals" element={<SharedJournals />} />
+          <Route path="/CouplesDashboard" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/CouplesCalendar" element={<CouplesCalendar />} />
           <Route path="/LGBTQSupport" element={<LGBTQSupport />} />
+          <Route path="/FeatureList" element={<PublicAlias to="/FeaturePricing" />} />
+          <Route path="/faq" element={<PublicAlias to="/HelpCenter" />} />
+          <Route path="/Help" element={<PublicAlias to="/HelpCenter" />} />
+          <Route path="/Contact" element={<PublicAlias to="/ContactUs" />} />
+          <Route path="/Scratch" element={<PublicAlias to="/ScratchGame" />} />
           <Route path="/HelpCenter" element={<HelpCenter />} />
           <Route path="/ContactUs" element={<ContactUs />} />
           <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />
           <Route path="/TermsOfService" element={<TermsOfService />} />
           <Route path="/Reviews" element={<Reviews />} />
-          <Route path="/LeaveReview" element={<LeaveReview />} />
+          <Route path="/LeaveReview" element={<RetiredFeature variant="accounts" />} />
           <Route path="/Suggestions" element={<Suggestions />} />
           <Route path="/Chat" element={<Chat />} />
           <Route path="/ChatRooms" element={<Chat />} />
           <Route path="/ChatRoom" element={<Chat />} />
-          <Route path="/PaymentSuccess" element={<PaymentSuccess />} />
-          <Route path="/payment-success" element={<PaymentSuccess />} />
-          <Route path="/Tokens" element={<Navigate to="/Credit" replace />} />
-          <Route path="/Amora" element={<CoachingConsentGate source="amora" exitTo="/Home"><Amora /></CoachingConsentGate>} />
-          <Route path="/Subscription" element={<Navigate to="/Credit" replace />} />
+          <Route path="/PaymentSuccess" element={<Navigate to="/Home" replace />} />
+          <Route path="/payment-success" element={<Navigate to="/Home" replace />} />
+          <Route path="/Tokens" element={<Navigate to="/FeaturePricing" replace />} />
+          <Route path="/Amora" element={<RetiredFeature feature="Amora — AI Relationship Coach" />} />
+          <Route path="/Subscription" element={<Navigate to="/FeaturePricing" replace />} />
           <Route path="/MyMatchIQ/Subscription" element={<ExternalMyMatchIQRedirect />} />
-          <Route path="/VerifyPhone" element={<VerifyPhone />} />
+          <Route path="/VerifyPhone" element={<Navigate to="/Home" replace />} />
           <Route path="/Professionals" element={<Professionals />} />
-          <Route path="/ProfessionalSignup" element={<ProfessionalSignup />} />
-          <Route path="/TherapistSignup" element={<TherapistSignup />} />
-          <Route path="/InfluencerSignup" element={<InfluencerSignup />} />
+          <Route path="/ProfessionalSignup" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/TherapistSignup" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/InfluencerSignup" element={<RetiredFeature variant="accounts" />} />
           <Route path="/O2OLStudio" element={<O2OLStudio />} />
           <Route path="/OnAir" element={<O2OLStudio />} />
           <Route path="/O2OLStudio/Episodes" element={<O2OLStudioEpisodes />} />
@@ -199,7 +243,7 @@ function PagesContent() {
           <Route path="/MyMatchIQ/Passport" element={<ExternalMyMatchIQRedirect />} />
           <Route path="/MyMatchIQ/Bianca" element={<ExternalMyMatchIQRedirect />} />
           <Route path="/MyMatchIQ/Credits" element={<ExternalMyMatchIQRedirect />} />
-          <Route path="/Credit" element={<Credit />} />
+          <Route path="/Credit" element={<Navigate to="/FeaturePricing" replace />} />
           <Route path="/FeaturePricing" element={<FeaturePricing />} />
           <Route path="/pricing" element={<FeaturePricing />} />
           <Route path="/MyMatchIQ/Actions" element={<ExternalMyMatchIQRedirect />} />
@@ -212,18 +256,19 @@ function PagesContent() {
           {/* Launch-deferred surfaces stay preserved in source but are not customer-facing. */}
           <Route path="/CounselingSupport" element={<FeatureUnavailable feature="Counseling Support" />} />
           <Route path="/InfluencersSupport" element={<FeatureUnavailable feature="Influencer Support" />} />
-          <Route path="/AIContentCreator" element={<AIContentCreator />} />
+          <Route path="/AIContentCreator" element={<RetiredFeature feature="AI Content Creator" />} />
           <Route path="/RelationshipCoach" element={<Navigate to="/Amora" replace />} />
           <Route path="/Meditation" element={<FeatureUnavailable feature="Meditation" />} />
           <Route path="/Developer" element={<FeatureUnavailable feature="Developer" />} />
           <Route path="/Leaderboard" element={<FeatureUnavailable feature="Leaderboard" />} />
           <Route path="/Achievements" element={<FeatureUnavailable feature="Achievements" />} />
-          <Route path="/PremiumFeatures" element={<Navigate to="/Credit" replace />} />
-          <Route path="/FindFriends" element={<FeatureUnavailable feature="Find Friends" />} />
-          <Route path="/FriendRequests" element={<FeatureUnavailable feature="Friend Requests" />} />
+          <Route path="/PremiumFeatures" element={<Navigate to="/FeaturePricing" replace />} />
+          <Route path="/FindFriends" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/FriendRequests" element={<RetiredFeature variant="accounts" />} />
           <Route path="/Blog" element={<Navigate to="/ArticlesSupport" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </LaunchAccessGate>
     </Layout>
   );

@@ -15,7 +15,6 @@ import MemoryForm from "../components/memories/MemoryForm";
 import MemoryCard from "../components/memories/MemoryCard";
 import MemoryTimeline from "../components/memories/MemoryTimeline";
 import MemoryFilters from "../components/memories/MemoryFilters";
-import OpenHouseBrowseNotice from "@/components/launch/OpenHouseBrowseNotice";
 import { hasFullMemberAccess, openHouseProtectedDestination } from "@/lib/openHouseAccess";
 
 const translations = {
@@ -275,7 +274,6 @@ export default function MemoryLane() {
           </Link>
         </div>
 
-        {!fullMemberAccess && <div className="mb-8"><OpenHouseBrowseNotice /></div>}
 
         {/* Header */}
         <div className="text-center mb-12">

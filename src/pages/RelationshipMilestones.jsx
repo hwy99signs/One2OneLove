@@ -10,7 +10,6 @@ import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { useAuth } from "@/contexts/AuthContext";
-import OpenHouseBrowseNotice from "@/components/launch/OpenHouseBrowseNotice";
 import { hasFullMemberAccess, openHouseProtectedDestination } from "@/lib/openHouseAccess";
 
 import MilestoneForm from "../components/milestones/MilestoneForm";
@@ -282,7 +281,6 @@ export default function RelationshipMilestones() {
           </Link>
         </div>
 
-        {!fullMemberAccess && <div className="mb-8"><OpenHouseBrowseNotice /></div>}
 
         {/* Header */}
         <motion.div

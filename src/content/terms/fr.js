@@ -1,11 +1,11 @@
 export default [
   [
     "1. Admissibilité — Adultes de 18 ans et plus",
-    "One2OneLove est destiné uniquement aux adultes âgés de 18 ans ou plus. En créant un compte, vous déclarez avoir au moins 18 ans et être légalement en mesure d’accepter les présentes Conditions. One2OneLove n’est pas destiné aux enfants ni aux mineurs de moins de 18 ans."
+    "One2OneLove est destiné uniquement aux adultes âgés de 18 ans ou plus. En utilisant One2OneLove, vous déclarez avoir au moins 18 ans et être légalement en mesure d’accepter les présentes Conditions. One2OneLove n’est pas destiné aux enfants ni aux mineurs de moins de 18 ans."
   ],
   [
     "2. Acceptation des présentes Conditions",
-    "En créant un compte, en accédant à One2OneLove ou en l’utilisant, vous acceptez les présentes Conditions d’Utilisation et reconnaissez notre Politique de Confidentialité. Si vous n’êtes pas d’accord, ne créez pas de compte et n’utilisez pas la plateforme."
+    "En accédant à One2OneLove ou en l’utilisant, vous acceptez les présentes Conditions d’Utilisation et reconnaissez notre Politique de Confidentialité. Si vous n’êtes pas d’accord, n’utilisez pas la plateforme."
   ],
   [
     "3. Ce qu’est One2OneLove",
@@ -13,7 +13,7 @@ export default [
   ],
   [
     "4. Comptes et sécurité du compte",
-    "Vous êtes responsable de l’exactitude des informations de votre compte, de la confidentialité de vos identifiants et de toute activité effectuée par l’intermédiaire de votre compte. Ne partagez pas votre mot de passe et ne laissez personne accéder à votre compte sans autorisation. Informez rapidement One2OneLove si vous pensez que votre compte a été compromis."
+    "La création de compte n’est pas disponible pendant la période de lancement, et aucun compte n’est nécessaire pour utiliser One2OneLove. Si vous avez un compte, vous êtes responsable de l’exactitude des informations de votre compte, de la confidentialité de vos identifiants et de toute activité effectuée par l’intermédiaire de votre compte. Ne partagez pas votre mot de passe et ne laissez personne accéder à votre compte sans autorisation. Informez rapidement One2OneLove si vous pensez que votre compte a été compromis."
   ],
   [
     "5. Informations personnelles et relationnelles",
@@ -80,20 +80,20 @@ export default [
     "Vous êtes responsable de vos décisions, communications, comportements et de l’utilisation des informations obtenues par l’intermédiaire de One2OneLove. Les décisions concernant vos relations vous appartiennent. Faites preuve de discernement avant de partager des informations personnelles, de rencontrer quelqu’un, d’agir sur la base d’un conseil ou d’envoyer du contenu généré."
   ],
   [
-    "21. Open House, Comptes Gratuits, Crédit et Membres Fondateurs",
-    "Pendant l’Open House One2OneLove, les visiteurs peuvent parcourir les zones publiques désignées sans compte. Un compte One2OneLove vérifié est gratuit et ne nécessite pas de carte de paiement. La participation protégée, l’enregistrement de données personnelles, les publications communautaires, l’accès actuel à Studio et d’autres actions de membre peuvent nécessiter un e-mail et un téléphone vérifiés. Certaines actions premium utilisent du Crédit. Les prix des forfaits, le coût en Crédit et le montant requis pour une action sont affichés avant l’achat ou l’utilisation et peuvent être ajustés pour l’avenir lorsque les coûts opérationnels ou les fonctions changent. Les numéros et badges de Membre Fondateur restent réservés. Tout avantage de Crédit Fondateur ou crédit de conversion sera communiqué avant activation; One2OneLove ne convertira pas silencieusement un ancien abonnement en Crédit sans présenter le calcul."
+    "21. Accès Gratuit et Membres Fondateurs",
+    "One2OneLove est une plateforme relationnelle gratuite pendant notre période de lancement. Chaque fonctionnalité est gratuite pour tout le monde, et pendant la période de lancement aucun compte, aucune carte de paiement ni aucun achat n’est requis pour l’utiliser. Les visiteurs peuvent parcourir et utiliser en tant qu’invités les outils, les jeux, le Studio, les podcasts, les Notes d’Amour, les Idées de Rendez-vous, les salons de discussion et les fonctionnalités personnelles ; les fonctionnalités personnelles des invités sont enregistrées dans leur propre navigateur. La création de compte n’est pas disponible pendant la période de lancement, et aucun compte n’est requis pour utiliser une fonctionnalité ; les membres qui ont déjà un compte conservent leurs informations enregistrées et leur identité sur plusieurs appareils. Les numéros et badges de Membre Fondateur restent réservés à titre de reconnaissance historique."
   ],
   [
-    "22. Crédit et Services à l’Usage",
-    "Le Crédit est un crédit de service prépayé de la plateforme, libellé en dollars, utilisé pour des services mesurés désignés, tels que les réponses d’IA, les SMS envoyés par One2OneLove, certains jeux premium ou d’autres fonctions affichant un coût en Crédit. Les soldes sont affichés en dollars et cents américains au format $0.00 ; 1,00 $ de Crédit représente 1,00 $ de valeur de service One2OneLove, sans points ni conversion en jetons. L’achat de Crédit est facultatif. Le Crédit est déduit uniquement pour l’action affichée et, si une opération payante échoue sans livraison du service, le Crédit réservé peut être restitué. Les forfaits de Crédit ne sont ni des dépôts bancaires, ni une monnaie, ni des investissements; ils n’ont aucune valeur monétaire en dehors de One2OneLove et ne peuvent pas être transférés entre utilisateurs sauf si One2OneLove active expressément cette fonction. La Recharge Automatique est facultative et peut être désactivée. Lorsqu’elle est activée, elle utilise le forfait et le seuil de solde choisis et débite le moyen de paiement autorisé via le prestataire de paiement. Le partage via vos propres applications reste gratuit sauf indication claire d’un frais distinct. Le texte personnalisé d’une Note d’Amour par SMS reste limité à 171 caractères et le pied SMS One2OneLove peut inclure le symbole ❤️."
+    "22. Aucun Crédit et Aucun Frais à l’Usage",
+    "One2OneLove a retiré le Crédit, les portefeuilles et tout frais à l’usage. Rien sur la plateforme n’est mesuré à l’usage et rien ne peut être acheté. Les fonctionnalités qui coûtaient de l’argent à chaque utilisation — réponses de chat IA, Créateur de Contenu IA, Notes d’Amour et rapports générés par IA, et SMS envoyés par One2OneLove — ont été retirées et ne sont plus proposées. Tous les jeux One2OneLove sont gratuits pour tout le monde pendant notre période de lancement, y compris les invités, sans frais par partie. Le partage via vos propres applications est gratuit."
   ],
   [
-    "23. Crédits de Jeu",
-    "Les Crédits de Jeu sont une fonctionnalité promotionnelle de One2OneLove. Les Crédits de Jeu peuvent être utilisés uniquement pour jouer à des jeux sur One2OneLove. Les Crédits de Jeu n'ont aucune valeur en espèces, ne sont pas de l'argent et ne peuvent pas être retirés, transférés, échangés ou remboursés contre de l'argent. Les Crédits de Jeu promotionnels peuvent comporter une date d'expiration, après laquelle ils sont annulés. One2OneLove peut modifier ou interrompre le programme de Crédits de Jeu à tout moment."
+    "23. Jeux et Crédits de Jeu",
+    "Les Crédits de Jeu étaient une fonctionnalité promotionnelle de One2OneLove et ont été retirés avec le Crédit. Les jeux ne déduisent jamais de Crédits de Jeu ni de Crédit payé. Les soldes historiques de Crédits de Jeu peuvent rester visibles dans les dossiers de compte ; ils n’ont aucune valeur monétaire, ne sont pas de l’argent et ne peuvent pas être retirés, transférés, échangés, dépensés ni remboursés contre de l’argent."
   ],
   [
-    "24. Achats, Remboursements, Recharge Automatique et Anciens Abonnements",
-    "Les achats de Crédit et autres achats ponctuels sont facturés au montant affiché avant confirmation. Les débits de Recharge Automatique n’ont lieu que si vous l’avez activée et lorsque le solde atteint le seuil configuré. Vous pouvez la désactiver pour les futurs débits à tout moment. Sauf obligation légale contraire ou indication expresse, le Crédit déjà consommé pour un service achevé n’est pas remboursable. Le traitement du Crédit inutilisé, remboursements, rétrofacturations et litiges de paiement est régi par la loi applicable et les conditions affichées lors de l’achat. Les anciens enregistrements Premiere, Exclusive, d’essai ou d’abonnement Fondateur peuvent être conservés à des fins comptables, de badge, de rapprochement ou de migration, mais ces anciens noms de formule n’accordent pas à eux seuls un accès actuel aux fonctions selon le modèle de Crédit."
+    "24. Aucun Achat ; Transactions Historiques",
+    "One2OneLove ne vend plus rien : il n’y a ni achats, ni abonnements, ni forfaits de Crédit, ni Recharge Automatique, ni paiement, et la plateforme ne demande pas de coordonnées de carte de paiement pendant la période de lancement. Les enregistrements des transactions effectuées avant ce changement peuvent être conservés à des fins comptables, fiscales, de prévention de la fraude et d’assistance. Les remboursements, rétrofacturations et litiges de paiement pour ces transactions historiques sont régis par la loi applicable et les conditions affichées au moment de l’achat. Les anciens enregistrements Premiere, Exclusive, d’essai ou Fondateur peuvent être conservés à des fins comptables, de badge ou de rapprochement ; ces anciens noms de formule ne donnent ni ne restreignent l’accès à une fonctionnalité actuelle, car chaque fonctionnalité actuelle est gratuite."
   ],
   [
     "25. Modifications des présentes Conditions",

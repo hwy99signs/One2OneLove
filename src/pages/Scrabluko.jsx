@@ -5,6 +5,7 @@ import { createPageUrl } from "@/utils";
 import { useLanguage } from "@/Layout";
 import InviteButton from "@/components/invites/InviteButton";
 import EndOfRoundInvite from "@/components/invites/EndOfRoundInvite";
+import ReportProblem from "@/components/games/ReportProblem";
 import { apiRequest } from "@/lib/apiClient";
 import GameLeaderboard from "@/components/activities/GameLeaderboard";
 import { applyGameInstructionLocale } from '@/lib/gameInstructionLocale';
@@ -68,6 +69,7 @@ export default function Scrabluko({gameSessionRef}) {
 
   return (
     <div className="min-h-screen" style={{backgroundColor:'#0a1f44'}}>
+      <ReportProblem game="scrabluko" gameLabel="SCRABLUKO" />
       <div className="max-w-[1500px] mx-auto px-3 md:px-5 py-4">
         <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link to={createPageUrl("CooperativeGames")} className="inline-flex min-h-11 items-center self-start font-semibold text-white/85 hover:text-white">
@@ -79,7 +81,7 @@ export default function Scrabluko({gameSessionRef}) {
         <img src="/game-cards/card-scrabluko.jpg" alt="game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         <GameLeaderboard game="scrabluko" className="mb-4"/>
         <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
-          <iframe ref={iframeRef} title="Scrabluko" src={`/games-src/scrabluko.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="w-full border-0" style={{ height: "min(62vh, 760px)", minHeight: "520px" }} allow="fullscreen" />
+          <iframe ref={iframeRef} title="Scrabluko" src={`/games-src/scrabluko.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="w-full border-0" style={{ height: "min(88vh, 1150px)", minHeight: "720px" }} allow="fullscreen" />
         </div>
         <EndOfRoundInvite game="scrabluko" finished={roundFinished}/>
         <p className="mt-4 text-center text-xs text-white/50">Copyright © 2026 EPS Venture Group. All rights reserved.</p>

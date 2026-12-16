@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One2OneLove Game Apps — Free Download During Launch</title>
+<meta name="theme-color" content="#111827">
+<style>
+ body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(160deg,#fdf2f8,#ecfdf5);color:#111827;min-height:100vh}
+ .wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+ header{text-align:center;margin-bottom:8px}
+ .logo{width:84px;height:84px;border-radius:18px}
+ h1{font-size:36px;margin:12px 0 6px}
+ .sub{font-size:17px;color:#4b5563;margin:0 auto 10px;max-width:560px;line-height:1.5}
+ .badge{display:inline-block;background:#e84393;color:#fff;font-weight:800;border-radius:999px;padding:7px 16px;font-size:14px;letter-spacing:.4px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:26px}
+ .game{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.10);display:flex;flex-direction:column}
+ .game img.art{width:100%;display:block}
+ .game .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+ .game h2{font-size:20px;margin:0}
+ .game p{font-size:14.5px;line-height:1.5;color:#4b5563;margin:0;flex:1}
+ .btn{display:block;text-align:center;border-radius:12px;padding:13px;font-size:16px;font-weight:800;text-decoration:none}
+ .install{background:#e84393;color:#fff}
+ .play{background:#111827;color:#fff}
+ .note{font-size:12.5px;color:#6b7280;text-align:center}
+ footer{text-align:center;margin-top:34px;font-size:13.5px;color:#6b7280;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <img class="logo" src="./o2ol-logo.png" alt="One2OneLove">
+  <h1>One2OneLove Game Apps</h1>
+  <p class="sub">Download our games to your phone and play them like apps — right from your home screen, even offline.</p>
+  <span class="badge">FREE DURING LAUNCH</span>
+ </header>
+
+ <div class="grid">
+  <div class="game">
+   <img class="art" src="./i-thought-so/card.jpg" alt="I Thought So!">
+   <div class="body"><h2>I Thought So!</h2>
+   <p>Finish the sentence, then guess how everyone else finished it. 2–6 players on one device, 800 questions in 11 categories, plus your own.</p>
+   <a class="btn install" href="./i-thought-so/">⬇ Get the App</a></div>
+  </div>
+
+  <div class="game">
+   <img class="art" src="./pests/card.jpg" alt="PEST'S">
+   <div class="body"><h2>PEST'S</h2>
+   <p>The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms — it gets faster with every catch.</p>
+   <a class="btn install" href="./pests/">⬇ Get the App</a></div>
+  </div>
+
+  <div class="game">
+   <img class="art" src="./pool-ping-pong/card.jpg" alt="Pool Ping Pong">
+   <div class="body"><h2>Pool Ping Pong</h2>
+   <p>Tilt your phone or swipe to roll the 8-ball into the open pocket. Dodge the outer holes, build your streak, and beat the clock.</p>
+   <a class="btn install" href="./pool-ping-pong/">⬇ Get the App</a></div>
+  </div>
+
+  <div class="game">
+   <img class="art" src="./scrabluko/card.jpg" alt="Scrabluko">
+   <div class="body"><h2>Scrabluko</h2>
+   <p>Scrabble letters, crossword clues, sudoku calm. Build words, solve the clue, keep your cool.</p>
+   <a class="btn install" href="./scrabluko/">⬇ Get the App</a></div>
+  </div>
+
+  <div class="game">
+   <img class="art" src="../game-cards/card-love-scratch.jpg" alt="Love Scratch Game">
+   <div class="body"><h2><img src="./o2ol-logo.png" alt="" style="width:22px;height:22px;vertical-align:-4px;border-radius:5px"> Love Scratch Game</h2>
+   <p>Scratch, reveal, and talk through meaningful questions together.</p>
+   <a class="btn install" id="scratchLink" href="https://play.one2onelove.com">⬇ Get the App</a></div>
+  </div>
+
+  <div class="game">
+   <img class="art" src="../game-cards/card-like-minded.jpg" alt="Like Minded?">
+   <div class="body"><h2>Like Minded?</h2>
+   <p>Answer privately, lock your choice, reveal together, and see where you naturally align. This one plays live with other people, so it runs on the website.</p>
+   <a class="btn play" href="https://one2onelove.com/LikeMinded">▶ Play on the Website</a></div>
+  </div>
+
+  <div class="game">
+   <img class="art" src="../game-cards/card-what-should.jpg" alt="What Should They Do?">
+   <div class="body"><h2>What Should They Do?</h2>
+   <p>Vote on real-life relationship dilemmas, then see how other people answered. This one lives on the website for now.</p>
+   <a class="btn play" href="https://one2onelove.com/WhatShouldTheyDo">▶ Play on the Website</a></div>
+  </div>
+ </div>
+
+ <p class="note" style="margin-top:22px">Every game is free during our launch period — no account, no card. Installed games keep working offline.</p>
+ <footer>© 2026 One2OneLove · An Erant Venture Group company<br><a href="https://one2onelove.com" style="color:#6b7280">one2onelove.com</a></footer>
+</div>
+<script>
+// Carry the source platform (?src=facebook / instagram / threads /
+// pinterest / tiktok / site) through to each game's install page so
+// download counts can be split by the platform that sent the visitor.
+(function () {
+  var ok = ['facebook', 'instagram', 'threads', 'pinterest', 'tiktok', 'site'];
+  var src = new URLSearchParams(location.search).get('src');
+  if (!src || ok.indexOf(src.toLowerCase()) < 0) return;
+  src = src.toLowerCase();
+  try { localStorage.setItem('o2ol_ga_src', src); } catch (e) {}
+  document.querySelectorAll('a.btn.install').forEach(function (a) {
+    var u = new URL(a.href, location.href);
+    u.searchParams.set('src', src);
+    a.href = u.toString();
+  });
+})();
+</script>
+</body>
+</html>

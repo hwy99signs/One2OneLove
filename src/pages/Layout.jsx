@@ -1,16 +1,14 @@
 
-import { isO2OLFreePromoActive, isO2OLPromoFreeFeature, freePromoMessage } from '@/lib/o2olFreePromo2026';
 import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
 
 import React, { useState, createContext, useContext, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Heart, Home, ChevronDown, User, LogIn, LogOut, Users, UserPlus, Menu, X, Sparkles, Target, Code, Rainbow, UserCheck, Gift, MessageCircle, Bell, Gamepad2, Share2, Copy } from "lucide-react";
+import { Heart, Home, ChevronDown, User, LogIn, LogOut, Users, UserPlus, Menu, X, Sparkles, Target, Code, Rainbow, UserCheck, Gift, MessageCircle, Bell, Gamepad2, Share2, Copy, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { getMyConversations } from "@/lib/chatService";
-import ClickToVoteCard from "@/components/voting/ClickToVoteCard";
 import {
   Select,
   SelectContent,
@@ -19,50 +17,40 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-function MenuFeatureIndicator({ featureCode }) {
-  // Owner order (2026-10-31): no FREE badges on user-facing tabs/menus.
-  // Accessible features show no tag; the paid lock returns after the promo.
-  const free = ['premium_game_session', 'studio_episode_unlock', 'podcast_episode_unlock'].includes(featureCode) || isO2OLPromoFreeFeature(featureCode);
-  return free
-    ? null
-    : <span className="ml-auto" aria-label="Locked">🔒</span>;
+function MenuFeatureIndicator() {
+  // Owner decision (2026-11-25): the whole platform is free — no feature
+  // is locked, so menus never show a lock or a badge.
+  return null;
 }
 
 const translations = {
   en: {
-    nav: { home: "Home", action: "Action", profile: "Profile", signIn: "Sign In", signUp: "Sign Up", invite: "Invite", community: "Community", aiCreator: "AI Content Creator", lgbtq: "LGBTQ+ Support", developer: "Dev", requests: "Requests", chat: "Chat", signOut: "Sign Out", language:"Language", buyTokens:"BUY CREDIT", openMenu:"Open navigation menu", closeMenu:"Close navigation menu" },
-    actionMenu: { sendLoveNote: "Send A Love Note", coupleSupport: "Relationship Support", lgbtqSupport: "LGBTQ+ Support", relationshipQuizzes: "Relationship Quizzes", relationshipMilestones: "Milestones & Anniversaries", relationshipGoals: "Relationship Goals", dateIdeas: "Date Ideas", memoryLane: "Memory Lane", games: "Games", aiCreator: "AI Content Creator", community: "Community & Chat Rooms", studio: "O2OL Studio", journals: "Journals", calendar: "Calendar" },
-    announcement: { label: "NEW · THE CREDIT SYSTEM IS HERE", text: "Buy Credit to send Love Notes and unlock pay-as-you-go features across One2OneLove." }
+    nav: { home: "Home", browseCatalog: "Browse all feature titles & categories", action: "Action", profile: "Profile", signIn: "Sign In", signUp: "Sign Up", invite: "Invite", community: "Community", lgbtq: "LGBTQ+ Support", developer: "Dev", requests: "Requests", chat: "Chat", signOut: "Sign Out", language:"Language", openMenu:"Open navigation menu", closeMenu:"Close navigation menu" },
+    actionMenu: { sendLoveNote: "Send A Love Note", coupleSupport: "Relationship Support", lgbtqSupport: "LGBTQ+ Support", relationshipQuizzes: "Relationship Quizzes", relationshipMilestones: "Milestones & Anniversaries", relationshipGoals: "Relationship Goals", dateIdeas: "Date Ideas", memoryLane: "Memory Lane", games: "Games", community: "Community & Chat Rooms", studio: "O2OL Studio", journals: "Journals", calendar: "Calendar" }
   },
   es: {
-    nav: { home: "Inicio", action: "Acción", profile: "Perfil", signIn: "Iniciar Sesión", signUp: "Registrarse", invite: "Invitar", community: "Comunidad", aiCreator: "Creador de Contenido IA", lgbtq: "Apoyo LGBTQ+", developer: "Dev", requests: "Solicitudes", chat: "Chat", signOut: "Cerrar Sesión", language:"Idioma", buyTokens:"AGREGAR CRÉDITO", openMenu:"Abrir menú de navegación", closeMenu:"Cerrar menú de navegación" },
-    actionMenu: { sendLoveNote: "Enviar una Nota de Amor", coupleSupport: "Apoyo para Relaciones", lgbtqSupport: "Apoyo LGBTQ+", relationshipQuizzes: "Cuestionarios de Relaciones", relationshipMilestones: "Hitos y Aniversarios", relationshipGoals: "Metas de Relación", dateIdeas: "Ideas para Citas", memoryLane: "Carril de Recuerdos", games: "Juegos", aiCreator: "Creador de Contenido IA", community: "Comunidad y Salas de Chat", studio: "Estudio O2OL", journals: "Diarios", calendar: "Calendario" },
-    announcement: { label: "NUEVO · EL SISTEMA DE CRÉDITOS YA ESTÁ AQUÍ", text: "Compra créditos para enviar Notas de Amor y desbloquear funciones de pago por uso en todo One2OneLove." }
+    nav: { home: "Inicio", browseCatalog: "Ver todos los títulos y categorías", action: "Acción", profile: "Perfil", signIn: "Iniciar Sesión", signUp: "Registrarse", invite: "Invitar", community: "Comunidad", lgbtq: "Apoyo LGBTQ+", developer: "Dev", requests: "Solicitudes", chat: "Chat", signOut: "Cerrar Sesión", language:"Idioma", openMenu:"Abrir menú de navegación", closeMenu:"Cerrar menú de navegación" },
+    actionMenu: { sendLoveNote: "Enviar una Nota de Amor", coupleSupport: "Apoyo para Relaciones", lgbtqSupport: "Apoyo LGBTQ+", relationshipQuizzes: "Cuestionarios de Relaciones", relationshipMilestones: "Hitos y Aniversarios", relationshipGoals: "Metas de Relación", dateIdeas: "Ideas para Citas", memoryLane: "Carril de Recuerdos", games: "Juegos", community: "Comunidad y Salas de Chat", studio: "Estudio O2OL", journals: "Diarios", calendar: "Calendario" }
   },
   fr: {
-    nav: { home: "Accueil", action: "Action", profile: "Profil", signIn: "Se Connecter", signUp: "S'inscrire", invite: "Inviter", community: "Communauté", aiCreator: "Créateur de Contenu IA", lgbtq: "Soutien LGBTQ+", developer: "Dev", requests: "Demandes", chat: "Chat", signOut: "Se Déconnecter", language:"Langue", buyTokens:"AJOUTER DU CRÉDIT", openMenu:"Ouvrir le menu de navigation", closeMenu:"Fermer le menu de navigation" },
-    actionMenu: { sendLoveNote: "Envoyer une Note d'Amour", coupleSupport: "Soutien aux Relations", lgbtqSupport: "Soutien LGBTQ+", relationshipQuizzes: "Quiz sur les Relations", relationshipMilestones: "Jalons et Anniversaires", relationshipGoals: "Objectifs de Relation", dateIdeas: "Idées de Rendez-vous", memoryLane: "Allée des Souvenirs", games: "Jeux", aiCreator: "Créateur de Contenu IA", community: "Communauté et Salons de Discussion", studio: "Studio O2OL", journals: "Journaux", calendar: "Calendrier" },
-    announcement: { label: "NOUVEAU · LE SYSTÈME DE CRÉDITS EST ARRIVÉ", text: "Achetez des crédits pour envoyer des Notes d’Amour et débloquer les fonctions à l’usage sur tout One2OneLove." }
+    nav: { home: "Accueil", browseCatalog: "Parcourir tous les titres et catégories", action: "Action", profile: "Profil", signIn: "Se Connecter", signUp: "S'inscrire", invite: "Inviter", community: "Communauté", lgbtq: "Soutien LGBTQ+", developer: "Dev", requests: "Demandes", chat: "Chat", signOut: "Se Déconnecter", language:"Langue", openMenu:"Ouvrir le menu de navigation", closeMenu:"Fermer le menu de navigation" },
+    actionMenu: { sendLoveNote: "Envoyer une Note d'Amour", coupleSupport: "Soutien aux Relations", lgbtqSupport: "Soutien LGBTQ+", relationshipQuizzes: "Quiz sur les Relations", relationshipMilestones: "Jalons et Anniversaires", relationshipGoals: "Objectifs de Relation", dateIdeas: "Idées de Rendez-vous", memoryLane: "Allée des Souvenirs", games: "Jeux", community: "Communauté et Salons de Discussion", studio: "Studio O2OL", journals: "Journaux", calendar: "Calendrier" }
   },
   it: {
-    nav: { home: "Home", action: "Azione", profile: "Profilo", signIn: "Accedi", signUp: "Iscriviti", invite: "Invita", community: "Comunità", aiCreator: "Creatore de Contenuti IA", lgbtq: "Supporto LGBTQ+", developer: "Dev", requests: "Richieste", chat: "Chat", signOut: "Esci", language:"Lingua", buyTokens:"AGGIUNGI CREDITO", openMenu:"Apri menu di navigazione", closeMenu:"Chiudi menu di navigazione" },
-    actionMenu: { sendLoveNote: "Invia una Nota d'Amore", coupleSupport: "Supporto per Relazioni", lgbtqSupport: "Supporto LGBTQ+", relationshipQuizzes: "Quiz sulle Relazioni", relationshipMilestones: "Traguardi e Anniversari", relationshipGoals: "Obiettivi di Relazione", dateIdeas: "Idee per Appuntamenti", memoryLane: "Viale dei Ricordi", games: "Giochi", aiCreator: "Creatore de Contenuti IA", community: "Community e Stanze di Chat", studio: "Studio O2OL", journals: "Diari", calendar: "Calendario" },
-    announcement: { label: "NOVITÀ · IL SISTEMA DI CREDITI È ARRIVATO", text: "Acquista crediti per inviare Note d’Amore e sbloccare le funzioni a consumo su tutto One2OneLove." }
+    nav: { home: "Home", browseCatalog: "Sfoglia tutti i titoli e le categorie", action: "Azione", profile: "Profilo", signIn: "Accedi", signUp: "Iscriviti", invite: "Invita", community: "Comunità", lgbtq: "Supporto LGBTQ+", developer: "Dev", requests: "Richieste", chat: "Chat", signOut: "Esci", language:"Lingua", openMenu:"Apri menu di navigazione", closeMenu:"Chiudi menu di navigazione" },
+    actionMenu: { sendLoveNote: "Invia una Nota d'Amore", coupleSupport: "Supporto per Relazioni", lgbtqSupport: "Supporto LGBTQ+", relationshipQuizzes: "Quiz sulle Relazioni", relationshipMilestones: "Traguardi e Anniversari", relationshipGoals: "Obiettivi di Relazione", dateIdeas: "Idee per Appuntamenti", memoryLane: "Viale dei Ricordi", games: "Giochi", community: "Community e Stanze di Chat", studio: "Studio O2OL", journals: "Diari", calendar: "Calendario" }
   },
   de: {
-    nav: { home: "Startseite", action: "Aktion", profile: "Profil", signIn: "Anmelden", signUp: "Registrieren", invite: "Einladen", community: "Gemeinschaft", aiCreator: "KI-Content-Ersteller", lgbtq: "LGBTQ+ Unterstützung", developer: "Dev", requests: "Anfragen", chat: "Chat", signOut: "Abmelden", language:"Sprache", buyTokens:"CREDIT HINZUFÜGEN", openMenu:"Navigationsmenü öffnen", closeMenu:"Navigationsmenü schließen" },
-    actionMenu: { sendLoveNote: "Eine Liebesbotschaft Senden", coupleSupport: "Beziehungsunterstützung", lgbtqSupport: "LGBTQ+ Unterstützung", relationshipQuizzes: "Beziehungsquiz", relationshipMilestones: "Meilensteine & Jahrestage", relationshipGoals: "Beziehungsziele", dateIdeas: "Date-Ideen", memoryLane: "Erinnerungsgasse", games: "Spiele", aiCreator: "KI-Content-Ersteller", community: "Community & Chaträume", studio: "O2OL Studio", journals: "Tagebücher", calendar: "Kalender" },
-    announcement: { label: "NEU · DAS CREDIT-SYSTEM IST DA", text: "Kaufe Credits, um Liebesnotizen zu senden und nutzungsbasierte Funktionen auf ganz One2OneLove freizuschalten." }
+    nav: { home: "Startseite", browseCatalog: "Alle Titel und Kategorien durchsuchen", action: "Aktion", profile: "Profil", signIn: "Anmelden", signUp: "Registrieren", invite: "Einladen", community: "Gemeinschaft", lgbtq: "LGBTQ+ Unterstützung", developer: "Dev", requests: "Anfragen", chat: "Chat", signOut: "Abmelden", language:"Sprache", openMenu:"Navigationsmenü öffnen", closeMenu:"Navigationsmenü schließen" },
+    actionMenu: { sendLoveNote: "Eine Liebesbotschaft Senden", coupleSupport: "Beziehungsunterstützung", lgbtqSupport: "LGBTQ+ Unterstützung", relationshipQuizzes: "Beziehungsquiz", relationshipMilestones: "Meilensteine & Jahrestage", relationshipGoals: "Beziehungsziele", dateIdeas: "Date-Ideen", memoryLane: "Erinnerungsgasse", games: "Spiele", community: "Community & Chaträume", studio: "O2OL Studio", journals: "Tagebücher", calendar: "Kalender" }
   },
   nl: {
-    nav: { home: "Home", action: "Actie", profile: "Profil", signIn: "Inloggen", signUp: "Aanmelden", invite: "Uitnodigen", community: "Gemeenschap", aiCreator: "AI Content Maker", lgbtq: "LGBTQ+ Ondersteuning", developer: "Dev", requests: "Verzoeken", chat: "Chat", signOut: "Uitloggen" },
-    actionMenu: { sendLoveNote: "Stuur een Liefdebriefje", coupleSupport: "Relatie Ondersteuning", lgbtqSupport: "LGBTQ+ Ondersteuning", relationshipQuizzes: "Relatie Quizzen", relationshipMilestones: "Mijlpalen & Jubilea", relationshipGoals: "Relatie Doelen", dateIdeas: "Date Ideeën", memoryLane: "Herinnerings Laan", games: "Spellen", aiCreator: "AI Content Maker", community: "Community & Chatrooms", studio: "O2OL Studio", journals: "Dagboeken", calendar: "Kalender" },
-    announcement: { label: "NIEUW · HET CREDITSYSTEEM IS ER", text: "Koop credits om Liefdesnotities te sturen en functies met betaling per gebruik op heel One2OneLove te ontgrendelen." }
+    nav: { home: "Home", browseCatalog: "Blader door alle titels en categorieën", action: "Actie", profile: "Profil", signIn: "Inloggen", signUp: "Aanmelden", invite: "Uitnodigen", community: "Gemeenschap", lgbtq: "LGBTQ+ Ondersteuning", developer: "Dev", requests: "Verzoeken", chat: "Chat", signOut: "Uitloggen" },
+    actionMenu: { sendLoveNote: "Stuur een Liefdebriefje", coupleSupport: "Relatie Ondersteuning", lgbtqSupport: "LGBTQ+ Ondersteuning", relationshipQuizzes: "Relatie Quizzen", relationshipMilestones: "Mijlpalen & Jubilea", relationshipGoals: "Relatie Doelen", dateIdeas: "Date Ideeën", memoryLane: "Herinnerings Laan", games: "Spellen", community: "Community & Chatrooms", studio: "O2OL Studio", journals: "Dagboeken", calendar: "Kalender" }
   },
   pt: {
-    nav: { home: "Início", action: "Ação", profile: "Perfil", signIn: "Entrar", signUp: "Inscrever-se", invite: "Convidar", community: "Comunidade", aiCreator: "Criador de Conteúdo IA", lgbtq: "Apoio LGBTQ+", developer: "Dev", requests: "Solicitações", chat: "Chat", signOut: "Sair" },
-    actionMenu: { sendLoveNote: "Enviar uma Nota de Amor", coupleSupport: "Apoio para Relacionamentos", lgbtqSupport: "Apoio LGBTQ+", relationshipQuizzes: "Questionários de Relacionamento", relationshipMilestones: "Marcos e Aniversários", relationshipGoals: "Metas de Relacionamento", dateIdeas: "Ideas de Encontros", memoryLane: "Alameda das Memórias", games: "Jogos", aiCreator: "Criador de Conteúdo IA", community: "Comunidade e Salas de Bate-papo", studio: "Estúdio O2OL", journals: "Diários", calendar: "Calendário" },
-    announcement: { label: "NOVO · O SISTEMA DE CRÉDITOS CHEGOU", text: "Compre créditos para enviar Notas de Amor e desbloquear funções pagas por uso em todo o One2OneLove." }
+    nav: { home: "Início", browseCatalog: "Ver todos os títulos e categorias", action: "Ação", profile: "Perfil", signIn: "Entrar", signUp: "Inscrever-se", invite: "Convidar", community: "Comunidade", lgbtq: "Apoio LGBTQ+", developer: "Dev", requests: "Solicitações", chat: "Chat", signOut: "Sair" },
+    actionMenu: { sendLoveNote: "Enviar uma Nota de Amor", coupleSupport: "Apoio para Relacionamentos", lgbtqSupport: "Apoio LGBTQ+", relationshipQuizzes: "Questionários de Relacionamento", relationshipMilestones: "Marcos e Aniversários", relationshipGoals: "Metas de Relacionamento", dateIdeas: "Ideas de Encontros", memoryLane: "Alameda das Memórias", games: "Jogos", community: "Comunidade e Salas de Bate-papo", studio: "Estúdio O2OL", journals: "Diários", calendar: "Calendário" }
   }
 };
 
@@ -74,7 +62,7 @@ const SHARE_COPY = {
   de:{ share:'Diese Seite teilen', copied:'Link kopiert', text:'Schau dir diese One2OneLove-Seite an.' },
 };
 
-const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo']);
+const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo','/games']);
 const SHARE_EXCLUDED_ROUTES = new Set([
   '/admin','/adminaccess','/profile','/dashboard','/subscription','/payment-success',
   '/verifyphone','/signin','/login','/signup','/forgotpassword',
@@ -104,13 +92,6 @@ const FOOTER_COPY = {
   }
 };
 
-const MMIQ_FOOTER_COPY = {
-  en: { tagline:'Compatibility. Insights. Stronger Relationships.', body:'MyMatchIQ helps people explore compatibility, gain clarity, recognize red flags earlier, and make more intentional relationship decisions.', support:'MyMatchIQ Support', explore:'Explore MyMatchIQ', home:'MyMatchIQ Home', passport:'Compatibility Passport', credits:'Credit', insights:'Compatibility Insights', gettingStarted:'Getting Started', invite:'Invite a Connection', workspace:'MyMatchIQ Workspace', signIn:'Sign In to One2OneLove', copyright:'MyMatchIQ — a One2OneLove feature.' },
-  es: { tagline:'Compatibilidad. Claridad. Relaciones Más Fuertes.', body:'MyMatchIQ ayuda a explorar la compatibilidad, ganar claridad, reconocer señales de alerta antes y tomar decisiones relacionales más intencionales.', support:'Soporte MyMatchIQ', explore:'Explora MyMatchIQ', home:'Inicio MyMatchIQ', passport:'Pasaporte de Compatibilidad', credits:'Crédito', insights:'Insights de Compatibilidad', gettingStarted:'Primeros Pasos', invite:'Invitar a una Conexión', workspace:'Espacio MyMatchIQ', signIn:'Iniciar Sesión en One2OneLove', copyright:'MyMatchIQ — una función de One2OneLove.' },
-  fr: { tagline:'Compatibilité. Clarté. Relations Plus Fortes.', body:'MyMatchIQ vous aide à explorer la compatibilité, gagner en clarté, reconnaître les signaux d’alerte plus tôt et prendre des décisions relationnelles plus intentionnelles.', support:'Assistance MyMatchIQ', explore:'Explorer MyMatchIQ', home:'Accueil MyMatchIQ', passport:'Passeport de Compatibilité', credits:'Crédit', insights:'Insights de Compatibilité', gettingStarted:'Bien Commencer', invite:'Inviter une Connexion', workspace:'Espace MyMatchIQ', signIn:'Se Connecter à One2OneLove', copyright:'MyMatchIQ — une fonctionnalité de One2OneLove.' },
-  it: { tagline:'Compatibilità. Chiarezza. Relazioni Più Forti.', body:'MyMatchIQ aiuta a esplorare la compatibilità, ottenere chiarezza, riconoscere prima i segnali di allarme e prendere decisioni relazionali più intenzionali.', support:'Supporto MyMatchIQ', explore:'Esplora MyMatchIQ', home:'Home MyMatchIQ', passport:'Passaporto di Compatibilità', credits:'Credito', insights:'Insight di Compatibilità', gettingStarted:'Per Iniziare', invite:'Invita una Connessione', workspace:'Spazio MyMatchIQ', signIn:'Accedi a One2OneLove', copyright:'MyMatchIQ — una funzione di One2OneLove.' },
-  de: { tagline:'Kompatibilität. Klarheit. Stärkere Beziehungen.', body:'MyMatchIQ hilft dabei, Kompatibilität zu erkunden, Klarheit zu gewinnen, Warnsignale früher zu erkennen und bewusstere Beziehungsentscheidungen zu treffen.', support:'MyMatchIQ Support', explore:'MyMatchIQ Entdecken', home:'MyMatchIQ Startseite', passport:'Kompatibilitäts-Pass', credits:'Credit', insights:'Kompatibilitäts-Einblicke', gettingStarted:'Erste Schritte', invite:'Eine Verbindung Einladen', workspace:'MyMatchIQ-Bereich', signIn:'Bei One2OneLove Anmelden', copyright:'MyMatchIQ — eine Funktion von One2OneLove.' },
-};
 
 // Footer social icons (owner, 2026-10-10): the platforms' real full-color
 // brand glyphs (official Simple Icons shapes) on clean white discs, so every
@@ -183,7 +164,6 @@ function LanguageContent({ children, currentPageName }) {
   const { currentLanguage, changeLanguage } = useLanguage();
   const t = translations[currentLanguage] || translations.en;
   const fT = FOOTER_COPY[currentLanguage] || FOOTER_COPY.en;
-  const mT = MMIQ_FOOTER_COPY[currentLanguage] || MMIQ_FOOTER_COPY.en;
   const desktopActionRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const mobileMenuButtonRef = useRef(null);
@@ -227,13 +207,6 @@ function LanguageContent({ children, currentPageName }) {
   // Pages with their own Invite button already share; the floating share
   // button overlapped it (launch fix 2026-11-01).
   const showPageShare = !SHARE_EXCLUDED_ROUTES.has(normalizedShareRoute) && !OWN_INVITE_ROUTES.has(normalizedShareRoute);
-  const isMyMatchIQPage = normalizedShareRoute === '/mymatchiq' || normalizedShareRoute.startsWith('/mymatchiq/');
-  // Homepage only ('/' and its '/Home' alias): the header widens to carry
-  // the Click-to-Vote row under the locked header row (owner, 2026-10-10).
-  const isHomeRoute = normalizedShareRoute === '/' || normalizedShareRoute === '/home';
-  const mmiqHeaderButton = (gradient) => isMyMatchIQPage
-    ? `inline-flex items-center whitespace-nowrap rounded-full border border-white/25 bg-gradient-to-r ${gradient} px-2.5 py-2 text-sm font-black text-white 2xl:px-3.5 shadow-[0_5px_15px_rgba(15,4,42,0.35)] transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`
-    : 'hover:text-yellow-200';
 
 
 
@@ -386,59 +359,26 @@ function LanguageContent({ children, currentPageName }) {
           font-family: var(--font-comic);
         }
 
-        @keyframes o2ol-marquee {
-          0% {
-            transform: translateX(100vw);
-          }
-          100% {
-            transform: translateX(-100%);
-          }
-        }
-
-        .o2ol-announcement-track {
-          display: inline-flex;
-          min-width: max-content;
-          animation: o2ol-marquee 20s linear infinite;
-          will-change: transform;
-        }
       `}</style>
 
-      {/* Top Announcement Bar */}
-      {t.announcement && location.pathname.toLowerCase() !== '/subscription' && (
-        <div className="relative w-full max-w-[100vw] overflow-hidden bg-indigo-950 py-2 text-white" style={{ contain: 'layout paint' }}>
-          <div className="o2ol-announcement-track whitespace-nowrap text-lg md:text-xl font-medium tracking-wide" style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}>
-            <span className="font-extrabold text-yellow-400 uppercase tracking-widest text-sm mr-3">{isO2OLFreePromoActive() ? ({en:'FREE PROMO',es:'PROMOCIÓN GRATIS',fr:'OFFRE GRATUITE',it:'PROMO GRATIS',de:'GRATIS-AKTION'}[currentLanguage] || 'FREE PROMO') : t.announcement.label}</span> 
-            <span className="text-white/90">{isO2OLFreePromoActive() ? freePromoMessage(currentLanguage) : t.announcement.text}</span>
-          </div>
-        </div>
-      )}
-
       {/* Header */}
-      <header className={`${isMyMatchIQPage ? 'bg-gradient-to-r from-[#250334] via-[#5d146f] to-[#1b2c72]' : 'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'} text-white shadow-md sticky top-0 z-50`}>
-        <div className={`${isMyMatchIQPage ? 'mx-auto max-w-[1840px] px-3 sm:px-5' : 'max-w-[1400px] mx-auto px-3 sm:px-5'} relative h-[96px] flex items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
-          <Link to={isMyMatchIQPage ? '/MyMatchIQ' : createPageUrl("Home")} className="w-[168px] sm:w-[190px] 2xl:w-[220px] h-[88px] shrink-0 hover:opacity-90 transition-opacity flex items-center">
+      <header className={`${'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'} text-white shadow-md sticky top-0 z-50`}>
+        <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative h-[96px] flex items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
+          <Link to={createPageUrl("Home")} className="w-[168px] sm:w-[190px] 2xl:w-[220px] h-[88px] shrink-0 hover:opacity-90 transition-opacity flex items-center">
             <img 
-              src={isMyMatchIQPage ? '/assets/mymatchiq-official-logo.webp' : '/assets/o2ol-header-logo.png'}
-              alt={isMyMatchIQPage ? 'MyMatchIQ Logo' : 'One2One Love Logo'}
+              src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-header-logo-display.webp' : '/assets/o2ol-header-logo.png'}
+              fetchPriority="high"
+              decoding="async"
+              alt={'One2One Love Logo'}
               width="220"
               height="88"
-              className={isMyMatchIQPage ? 'h-[72px] w-[168px] sm:w-[190px] 2xl:w-[220px] object-contain object-left' : 'h-[88px] w-[168px] sm:w-[190px] 2xl:w-[220px] object-contain object-left'}
+              className={'h-[88px] w-[168px] sm:w-[190px] 2xl:w-[220px] object-contain object-left'}
               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
             />
           </Link>
           
-          <nav className={`hidden lg:flex items-center ${isMyMatchIQPage ? 'gap-2' : 'gap-3 text-base 2xl:gap-6 2xl:text-lg'} font-bold shrink-0`}>
-            {isMyMatchIQPage && (
-              <Link to="/Home" aria-label="One to One Love" className="mr-3 2xl:mr-6 inline-flex h-12 w-[86px] items-center justify-center rounded-full border border-white/25 bg-white px-2 shadow-[0_5px_15px_rgba(15,4,42,0.35)] transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                <img src="/assets/o2ol-header-logo.png" alt="One to One Love" className="h-10 w-[76px] scale-[1.2] object-contain" />
-              </Link>
-            )}
-            {!isMyMatchIQPage && (
-              <Link to="/MyMatchIQ" aria-label="MyMatchIQ" className="mr-3 2xl:mr-6 inline-flex h-12 w-[86px] items-center justify-center rounded-full border border-white/25 bg-white px-2 shadow-[0_5px_15px_rgba(15,4,42,0.24)] transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                <img src="/assets/mymatchiq-official-logo.webp" alt="MyMatchIQ" className="h-10 w-[76px] scale-[1.2] object-contain" />
-              </Link>
-            )}
-            <Link to={isMyMatchIQPage ? '/MyMatchIQ' : createPageUrl("Home")} className={mmiqHeaderButton('from-sky-400 to-blue-600')}>⌂ {t.nav.home}</Link>
+          <nav className={`hidden lg:flex items-center ${'gap-3 text-base 2xl:gap-6 2xl:text-lg'} font-bold shrink-0`}>
+            <Link to={createPageUrl("Home")} className={'hover:text-yellow-200'}>⌂ {t.nav.home}</Link>
             
             <div
               ref={desktopActionRef}
@@ -451,27 +391,16 @@ function LanguageContent({ children, currentPageName }) {
                 aria-controls="desktop-action-menu"
                 aria-expanded={desktopActionOpen}
                 onClick={() => setDesktopActionOpen((open) => !open)}
-                className={`${mmiqHeaderButton('from-violet-500 to-fuchsia-600')} cursor-pointer`}
+                className={`${'hover:text-yellow-200'} cursor-pointer`}
               >
-                ♡ {t.nav.action} ▾
+                ♡ {t.nav.action} <ChevronDown className={`inline-block h-4 w-4 transition-transform ${desktopActionOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
-              {desktopActionOpen && isMyMatchIQPage && (
-                <div id="desktop-action-menu" className="absolute right-0 top-8 w-72 rounded-xl bg-white p-2 text-sm font-normal text-slate-800 shadow-xl z-50">
-                  <Link to="/MyMatchIQ/Actions" className="mb-1 flex w-full items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-950 via-violet-800 to-fuchsia-700 px-3 py-2 font-black text-white shadow-sm hover:from-indigo-900 hover:to-fuchsia-600" onClick={() => setDesktopActionOpen(false)}>✦ MyMatchIQ</Link>
-                  <Link to="/MyMatchIQ/Assessment" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>🧠 Compatibility Passport</Link>
-                  <Link to="/Credit" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>◈ {mT.credits}</Link>
-                  <Link to="/MyMatchIQ/Meet" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>🤝 Meet Intentional Members</Link>
-                  <Link to="/MyMatchIQ/Dashboard" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>✦ MyMatchIQ Dashboard</Link>
-                  <Link to="/MyMatchIQ/Invite" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>💌 Invite with intention</Link>
-                </div>
-              )}
-              {desktopActionOpen && !isMyMatchIQPage && (
+              {desktopActionOpen && (
                 <div id="desktop-action-menu" className="absolute right-0 top-8 w-72 bg-white text-slate-800 rounded-xl shadow-xl p-2 z-50 text-sm font-normal">
-                  <div className="px-3 pb-1 pt-1 text-[10px] font-black uppercase tracking-[.18em] text-slate-400">Free</div>
+                  <div className="px-3 pb-1 pt-1 text-[10px] font-black uppercase tracking-[.18em] text-slate-400">{({en:'Free during launch',es:'Gratis durante el lanzamiento',fr:'Gratuit pendant le lancement',it:'Gratis durante il lancio',de:'In der Startphase kostenlos'}[currentLanguage] || 'Free during launch')}</div>
                   <Link to={createPageUrl("LGBTQSupport")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>🌈 {t.actionMenu.lgbtqSupport}</Link>
                   <Link to={createPageUrl("CoupleSupport")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>👥 {t.actionMenu.coupleSupport}</Link>
                   <div className="mt-1 px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-slate-400">Explore features</div>
-                  <Link to={createPageUrl("MyMatchIQ")} className="flex w-full items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-950 via-violet-800 to-fuchsia-700 px-3 py-2 font-black text-white shadow-sm hover:from-indigo-900 hover:to-fuchsia-600" onClick={() => setDesktopActionOpen(false)}>✦ MyMatchIQ</Link>
                   <Link to={createPageUrl("LoveNotes")} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>💗 {t.actionMenu.sendLoveNote}</Link>
                   <Link to={createPageUrl("RelationshipQuizzes")} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>🧩 {t.actionMenu.relationshipQuizzes}</Link>
                   <Link to={createPageUrl("DateIdeas")} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>🗓️ {t.actionMenu.dateIdeas}</Link>
@@ -488,52 +417,17 @@ function LanguageContent({ children, currentPageName }) {
               )}
             </div>
 
-            {!isMyMatchIQPage && (
-              <Link
-                to="/AIContentCreator"
-                className="inline-flex max-w-[112px] items-center justify-center rounded-full border border-white/30 bg-white/15 px-2 py-2 text-center text-xs font-bold leading-tight text-white transition hover:bg-white/25 2xl:max-w-none 2xl:px-3 2xl:text-sm"
-              >
-                ✨ {t.nav.aiCreator}
-              </Link>
-            )}
-
-            <Link
-              to="/Credit"
-              className={isMyMatchIQPage ? mmiqHeaderButton('from-amber-400 to-orange-500') : 'rounded-full bg-yellow-300 px-3 py-2 text-sm font-black text-blue-900 shadow-sm transition hover:bg-yellow-200'}
-            >
-              {t.nav.buyTokens || 'BUY CREDIT'}
-            </Link>
-
-            {isAuthenticated ? (
-              <>
-                <Link to={isMyMatchIQPage ? '/MyMatchIQ/Invite' : createPageUrl("Invite")} className={mmiqHeaderButton('from-emerald-400 to-cyan-600')}>{t.nav.invite}</Link>
-                <Link to={createPageUrl("Chat")} className={`${mmiqHeaderButton('from-cyan-500 to-blue-700')} relative`}>
-                  💬 {t.nav.chat}
-                  {totalUnreadCount > 0 && (
-                    <span className="absolute -top-2 -right-3 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
-                      {totalUnreadCount > 9 ? '9+' : totalUnreadCount}
-                    </span>
-                  )}
-                </Link>
-                <Link to={createPageUrl("Profile")} className={mmiqHeaderButton('from-indigo-500 to-violet-700')}>👤 {t.nav.profile}</Link>
-                <button onClick={handleSignOut} className={mmiqHeaderButton('from-slate-600 to-slate-800')}>{t.nav.signOut}</button>
-              </>
-            ) : isLoading ? (
-              // Session still resolving: neutral space, never a flash
-              // of Sign In / Sign Up at a signed-in member (click-pass
-              // session watch, 2026-10-12).
-              <span className="inline-block h-9 w-28" aria-hidden="true" />
-            ) : (
-              <>
-                <Link to={isMyMatchIQPage ? '/MyMatchIQ/Invite' : createPageUrl("Invite")} className={mmiqHeaderButton('from-emerald-400 to-cyan-600')}>{t.nav.invite}</Link>
-                <button data-guest-allow onClick={handleSignIn} aria-label={`${t.nav.signIn} — navigation`} className={mmiqHeaderButton('from-blue-500 to-indigo-700')}>{t.nav.signIn}</button>
-                {<button data-guest-allow onClick={handleSignUp} className={isMyMatchIQPage ? mmiqHeaderButton('from-rose-500 to-fuchsia-600') : 'text-yellow-300 text-xl hover:text-yellow-100'}>{t.nav.signUp}</button>}
-              </>
-            )}
+            {/* Member system disabled (owner ruling, 2026-11-25): there
+                are no members in the 100% free platform, so the header
+                carries NO account entry points at all — no Sign In, no
+                Sign Up, no Invite, no Profile, no Sign Out, and no DM
+                unread badge. Everyone is a guest; Chat Rooms are reached
+                through the Action menu's Community link. The handlers
+                below stay in the file for future re-activation. */}
 
             <div className="relative">
               <Select value={currentLanguage} onValueChange={changeLanguage}>
-                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={isMyMatchIQPage ? 'h-auto w-32 rounded-full border border-white/25 bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-2 text-sm font-black text-white shadow-[0_5px_15px_rgba(15,4,42,0.35)] 2xl:w-36 2xl:px-3.5' : 'w-32 rounded-xl bg-white/15 border border-white/25 px-3 py-2.5 text-yellow-300 h-auto font-bold text-base 2xl:w-36 2xl:px-4 2xl:py-3 2xl:text-lg'}>
+                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={'w-32 rounded-xl bg-white/15 border border-white/25 px-3 py-2.5 text-yellow-300 h-auto font-bold text-base 2xl:w-36 2xl:px-4 2xl:py-3 2xl:text-lg'}>
                   <SelectValue placeholder={t.nav.language} />
                 </SelectTrigger>
                 <SelectContent data-guest-allow>
@@ -545,6 +439,22 @@ function LanguageContent({ children, currentPageName }) {
                 </SelectContent>
               </Select>
             </div>
+            {/* Share button, desktop (owner directive, 2026-12-16):
+                in line on the header bar beside the language selector
+                (on mobile it stacks above the menu button at the far
+                right edge). The floating row under the header is gone. */}
+            {showPageShare && (
+              <button
+                type="button"
+                onClick={shareCurrentPage}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+                title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+              >
+                {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                <span>{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
+              </button>
+            )}
           </nav>
           
           {/* Mobile header controls */}
@@ -561,17 +471,33 @@ function LanguageContent({ children, currentPageName }) {
                 <SelectItem value="de">DE Deutsch</SelectItem>
               </SelectContent>
             </Select>
+            {/* Far-right stack (owner directive, 2026-12-16, final
+                placement): the share button sits in the absolute
+                top-right corner of the header bar, with the menu
+                button directly below it. It used to float on its own
+                row under the header. */}
+            <div className="flex flex-col items-center gap-1">
+            {showPageShare && (
+              <button
+                type="button"
+                onClick={shareCurrentPage}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+                title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+              >
+                {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                <span className="hidden sm:inline">{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
+              </button>
+            )}
             <button
               ref={mobileMenuButtonRef}
               type="button"
-              // The homepage guest gate swallows every tap that is not
-              // marked data-guest-allow and opens the create-account
-              // panel instead — without this mark, a signed-out visitor
-              // could never open the menu at all (owner report,
-              // 2026-10-12: "Hamburger takes me straight to create
-              // account and not sign in"). The menu itself is built for
-              // guests: its Sign In / Sign Up buttons carry the same
-              // mark, and member links inside stay gated by design.
+              // Historical note: this mark once kept the old homepage
+              // guest gate from swallowing the tap (owner report,
+              // 2026-10-12). The gate and the menu's account buttons are
+              // gone — the platform has no accounts (2026-11-25) and the
+              // menu is built for guests only — but the mark is harmless
+              // and stays for consistency with the other header controls.
               data-guest-allow
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={mobileMenuOpen}
@@ -584,6 +510,7 @@ function LanguageContent({ children, currentPageName }) {
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
+            </div>
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
@@ -591,21 +518,28 @@ function LanguageContent({ children, currentPageName }) {
               id="responsive-navigation-menu"
               ref={mobileMenuRef}
               onMouseLeave={closeResponsiveMenuOnHoverAway}
-              className={`lg:hidden absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-[240px] sm:w-[260px] max-w-[calc(100vw-1rem)] rounded-2xl border border-white/25 ${isMyMatchIQPage ? 'bg-gradient-to-br from-[#250334] via-[#5d146f] to-[#1b2c72]' : 'bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600'} px-2.5 py-2.5 shadow-2xl max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain`}
+              className={`lg:hidden absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-[240px] sm:w-[260px] max-w-[calc(100vw-1rem)] rounded-2xl border border-white/25 ${'bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600'} px-2.5 py-2.5 shadow-2xl max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain`}
             >
               <nav className="flex flex-col gap-1 text-[15px] leading-5">
-                {isMyMatchIQPage && (
-                  <Link to="/Home" aria-label="One to One Love" className="flex h-11 w-[84px] items-center justify-center rounded-xl bg-white px-3 shadow-sm" onClick={() => setMobileMenuOpen(false)}>
-                    <img src="/assets/o2ol-header-logo.png" alt="One to One Love" className="h-8 w-[72px] scale-[1.05] object-contain" />
-                  </Link>
-                )}
                 <Link
-                  to={isMyMatchIQPage ? '/MyMatchIQ' : createPageUrl("Home")}
+                  to={createPageUrl("Home")}
                   className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <Home className="w-4 h-4" />
                   {t.nav.home}
+                </Link>
+
+                {/* Browse-all entry point — moved here from the hero
+                    (owner directive, 2026-12-16): the big yellow hero
+                    button was too big; it lives in the menu now. */}
+                <Link
+                  to={createPageUrl("Catalog")}
+                  className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                  {t.nav.browseCatalog}
                 </Link>
 
                 {/* Action Dropdown for Mobile */}
@@ -625,11 +559,10 @@ function LanguageContent({ children, currentPageName }) {
                   
                   {mobileActionOpen && (
                     <div className="mt-1 overflow-hidden rounded-lg bg-white/10">
-                      <div className="px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-white/60">Free</div>
+                      <div className="px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-white/60">{({en:'Free during launch',es:'Gratis durante el lanzamiento',fr:'Gratuit pendant le lancement',it:'Gratis durante il lancio',de:'In der Startphase kostenlos'}[currentLanguage] || 'Free during launch')}</div>
                       <Link to={createPageUrl("LGBTQSupport")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Rainbow className="h-4 w-4"/>{t.actionMenu.lgbtqSupport}</Link>
                       <Link to={createPageUrl("CoupleSupport")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Users className="h-4 w-4"/>{t.actionMenu.coupleSupport}</Link>
                       <div className="px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-white/60">Explore features</div>
-                      <Link to={isMyMatchIQPage ? '/MyMatchIQ/Actions' : createPageUrl("MyMatchIQ")} className="flex items-center gap-2 bg-gradient-to-r from-indigo-950/90 via-violet-800/90 to-fuchsia-700/90 px-3 py-2.5 font-black text-white" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Sparkles className="h-4 w-4"/>MyMatchIQ</Link>
                       <Link to={createPageUrl("LoveNotes")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Heart className="h-4 w-4"/>{t.actionMenu.sendLoveNote}</Link>
                       <Link to={createPageUrl("RelationshipQuizzes")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Heart className="h-4 w-4"/>{t.actionMenu.relationshipQuizzes}</Link>
                       <Link to={createPageUrl("DateIdeas")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Heart className="h-4 w-4"/>{t.actionMenu.dateIdeas}</Link>
@@ -641,17 +574,6 @@ function LanguageContent({ children, currentPageName }) {
                     </div>
                   )}
                 </div>
-
-                {!isMyMatchIQPage && (
-                  <Link
-                    to="/AIContentCreator"
-                    className="flex items-center gap-2 rounded-lg bg-white/15 px-3 py-2.5 font-bold text-white transition hover:bg-white/25"
-                    onClick={() => { setMobileMenuOpen(false); setMobileActionOpen(false); }}
-                  >
-                    <Sparkles className="h-4 w-4" />
-                    {t.nav.aiCreator}
-                  </Link>
-                )}
 
                 <Link
                   to={createPageUrl("Community")}
@@ -669,169 +591,34 @@ function LanguageContent({ children, currentPageName }) {
                   <Rainbow className="w-4 h-4" />
                   {t.nav.lgbtq}
                 </Link>
-                {isAuthenticated && (
-                  <Link
-                    to={createPageUrl("Profile")}
-                    className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <User className="w-4 h-4" />
-                    {t.nav.profile}
-                  </Link>
-                )}
-                <div className="border-t border-white/20 my-1.5"></div>
-                
-
-                <Link
-                  to="/Credit"
-                  className="flex items-center gap-2 rounded-lg bg-yellow-300 px-3 py-2.5 font-black text-blue-900 transition hover:bg-yellow-200"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <Gift className="h-4 w-4" />
-                  {t.nav.buyTokens || 'BUY CREDIT'}
-                </Link>
-
-                {/* Chat - Only show when authenticated */}
-                {isAuthenticated && (
-                  <Link
-                    to={createPageUrl("Chat")}
-                    className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all relative"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    {t.nav.chat}
-                    {totalUnreadCount > 0 && (
-                      <span className="ml-auto bg-red-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold">
-                        {totalUnreadCount > 9 ? '9+' : totalUnreadCount}
-                      </span>
-                    )}
-                  </Link>
-                )}
-
-                {/* Sign Out - Only show when authenticated */}
-                {isAuthenticated && (
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setMobileMenuOpen(false);
-                      handleSignOut(e);
-                    }}
-                    className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all w-full text-left"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    {t.nav.signOut}
-                  </button>
-                )}
-                
-                {/* Invite belongs to members too (it was guest-only,
-                    which hid it from every signed-in member —
-                    click-pass defect, 2026-10-12). Sign In/Sign Up
-                    remain guest-only below. */}
-                <Link
-                  to={isMyMatchIQPage ? '/MyMatchIQ/Invite' : createPageUrl("Invite")}
-                  className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <UserCheck className="w-4 h-4" />
-                  {t.nav.invite}
-                </Link>
-                {!isAuthenticated && (
-                  <>
-                    {<button
-                      data-guest-allow
-                      onClick={() => {
-                        handleSignUp();
-                        setMobileMenuOpen(false);
-                      }}
-                      className="flex items-center gap-2 text-white bg-white/20 hover:bg-white/30 px-3 py-2.5 rounded-lg transition-all font-semibold"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      {t.nav.signUp}
-                    </button>}
-                    <button
-                      data-guest-allow
-                      aria-label={`${t.nav.signIn} — navigation`}
-                      onClick={() => {
-                        handleSignIn();
-                        setMobileMenuOpen(false);
-                      }}
-                      className="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2.5 rounded-lg transition-all"
-                    >
-                      <LogIn className="w-4 h-4" />
-                      {t.nav.signIn}
-                    </button>
-                  </>
-                )}
+                {/* Member system disabled (owner ruling, 2026-11-25):
+                    the mobile menu carries no account entry points —
+                    the Profile, DM Chat, Sign Out, Invite, Sign Up and
+                    Sign In items that used to live here are removed.
+                    Everyone is a guest; Chat Rooms are under Community
+                    above. */}
               </nav>
             </div>
           )}
           </div>
         </div>
 
-        {/* Click-to-Vote row (owner directive, 2026-10-10): on the
-            homepage the header widens — the header row above stays
-            locked exactly as-is, and the voting renders as its own
-            outlined band directly beneath it, inside the header block. */}
-        {isHomeRoute && (
-          <ClickToVoteCard language={currentLanguage} />
-        )}
+        {/* Click-to-Vote no longer renders in the header (owner
+            directive, 2026-12-16): on a phone the card filled the
+            entire first screen. Home.jsx now renders it below the
+            hero, so the heading greets people first. The header row
+            above stays locked exactly as-is. */}
       </header>
 
-      {/* Shareable page promotion */}
-      {showPageShare && (
-        <div className="pointer-events-none relative z-30 mx-auto h-0 w-full max-w-[1400px] px-4 sm:px-6">
-          <div className="pointer-events-auto absolute right-4 top-3 sm:right-6">
-            <button
-              type="button"
-              onClick={shareCurrentPage}
-              className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/95 px-3.5 py-2 text-sm font-black text-purple-700 shadow-md backdrop-blur transition hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-lg"
-              aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
-              title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
-            >
-              {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-              <span className="hidden sm:inline">{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
-            </button>
-          </div>
-        </div>
-      )}
+      {/* The floating share row that used to sit here was removed
+          (owner directive, 2026-12-16): the share button now lives on
+          the header bar itself, stacked above the menu button at the
+          far right edge. */}
 
       {/* Main Content */}
       <main>{children}</main>
 
       {/* Footer */}
-      {isMyMatchIQPage ? (
-        <>
-          <section className="border-t border-fuchsia-300/20 bg-[#0d0516] px-5 py-6 text-center text-white">
-            <h3 className="text-lg font-black">{mT.tagline}</h3>
-            <p className="mx-auto mt-2 max-w-4xl text-white/75">{mT.body}</p>
-          </section>
-          <footer className="bg-gradient-to-r from-[#240432] via-[#5d146f] to-[#172c70] px-6 py-10 text-white">
-            <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
-              <div>
-                <img src="/assets/mymatchiq-official-logo.webp" alt="MyMatchIQ" className="h-20 w-auto object-contain object-left" />
-                <div className="mt-3 text-lg font-semibold">{mT.tagline}</div>
-                <p className="mt-3 max-w-md text-sm leading-6 text-white/80">{mT.body}</p>
-              </div>
-              <div>
-                <h4 className="mb-4 text-xl font-black">{mT.explore}</h4>
-                <FooterLink onClick={() => navigate('/MyMatchIQ')}>{mT.home}</FooterLink>
-                <FooterLink onClick={() => navigate('/MyMatchIQ/Assessment')}>{mT.passport}</FooterLink>
-                <FooterLink onClick={() => navigate('/Credit')}>{mT.credits}</FooterLink>
-                <FooterLink onClick={() => navigate('/MyMatchIQ/Actions')}>{mT.insights}</FooterLink>
-              </div>
-              <div>
-                <h4 className="mb-4 text-xl font-black">{mT.support}</h4>
-                <FooterLink onClick={() => navigate('/MyMatchIQ/Assessment')}>{mT.gettingStarted}</FooterLink>
-                <FooterLink onClick={() => navigate('/MyMatchIQ/Invite')}>{mT.invite}</FooterLink>
-                <FooterLink onClick={() => navigate('/MyMatchIQ/Dashboard')}>{mT.workspace}</FooterLink>
-                <FooterLink onClick={() => navigate('/SignIn?source=mymatchiq-feature')}>{mT.signIn}</FooterLink>
-              </div>
-            </div>
-            <div className="mx-auto mt-8 max-w-7xl border-t border-white/25 pt-4 text-center text-sm">{mT.copyright}</div>
-          </footer>
-        </>
-      ) : (
         <>
           <section className="bg-white text-center px-5 py-5 border-t">
             <h3 className="font-black text-lg">{fT.loveGrow}</h3>
@@ -840,7 +627,7 @@ function LanguageContent({ children, currentPageName }) {
           <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-10">
             <div className="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_1fr_1fr] gap-12">
               <div>
-                <img src="/assets/o2ol-approved-logo.png" alt="One2OneLove" className="h-28 w-auto" />
+                <img loading="lazy" decoding="async" src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-approved-logo-display.webp' : '/assets/o2ol-approved-logo.png'} alt="One2OneLove" className="h-28 w-auto" />
                 <div className="text-lg mt-2">{fT.loveGrow}</div>
                 <div className="flex gap-4 mt-5 text-2xl">
                   <a href="https://www.tiktok.com/@one2onelove.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><TiktokIcon /></a>
@@ -850,13 +637,12 @@ function LanguageContent({ children, currentPageName }) {
                   <a href="https://www.pinterest.com/One2onelovers" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><PinterestIcon /></a>
                 </div>
               </div>
-              <div><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature Price List</FooterLink></div>
-              <div><h4 className="text-xl font-black mb-4">{fT.company}</h4><FooterLink guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink></div>
+              <div><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature List</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
+              <div><h4 className="text-xl font-black mb-4">{fT.company}</h4><FooterLink guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink><a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="block text-left py-1 hover:text-yellow-200">MyMatchIQ</a></div>
             </div>
             <div className="max-w-7xl mx-auto border-t border-white/25 mt-8 pt-4 text-center text-sm">{fT.copyright}</div>
           </footer>
         </>
-      )}
     </div>
   );
 }

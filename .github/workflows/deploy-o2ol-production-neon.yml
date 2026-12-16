@@ -115,7 +115,7 @@ jobs:
             exit 1
           fi
 
-      - name: Verify Free plus Credit production contract
+      - name: Verify All-Free production contract
         shell: bash
         run: |
           set -euo pipefail
@@ -126,10 +126,7 @@ jobs:
           grep -F "releaseTokenReservation" worker/o2ol-tokens.ts >/dev/null
           grep -F "maybeAutoReplenish" worker/o2ol-tokens.ts >/dev/null
           grep -F "recordOpenAICostEvent" worker/o2ol-cost-ledger.ts >/dev/null
-          grep -F '<Route path="/Credit" element={<Credit />} />' src/pages/index.jsx >/dev/null
-          grep -F '<Route path="/Tokens" element={<Navigate to="/Credit" replace />} />' src/pages/index.jsx >/dev/null
           grep -F '<Navigate to="/Credit" replace' src/pages/Subscription.jsx >/dev/null
-          grep -F 'BUY CREDIT' src/pages/Layout.jsx >/dev/null
           grep -F 'CREDIT · US DOLLARS · $1.00 = $1.00' src/pages/Credit.jsx >/dev/null
           grep -F "custom_credit" src/pages/Credit.jsx src/lib/tokenService.js worker/o2ol-tokens.ts >/dev/null
           grep -F "lg:grid-cols-5" src/pages/Credit.jsx >/dev/null
@@ -153,7 +150,6 @@ jobs:
           grep -F "USERNAME_TAKEN_CODE" worker/launch-auth.ts >/dev/null
           grep -F "'username_taken'" worker/username-rules.js >/dev/null
           grep -F "QuickAccountGate" src/components/launch/LaunchAccessGate.jsx >/dev/null
-          grep -F "Registered Free is the site access identity." src/components/launch/LaunchAccessGate.jsx >/dev/null
 
           # Legal contract is canonical, Credit-based, and adults-only.
           grep -F "const TERMS_VERSION = '2026-10-09';" src/components/signup/LaunchRegularUserForm.jsx >/dev/null
@@ -170,8 +166,6 @@ jobs:
           grep -F "1. Idoneità — Adulti di 18 anni o più" src/content/terms/it.js >/dev/null
           grep -F "1. Teilnahmeberechtigung — Erwachsene ab 18 Jahren" src/content/terms/de.js >/dev/null
           grep -F "adults-only platform intended exclusively for people age 18 or older" src/pages/PrivacyPolicy.jsx >/dev/null
-          grep -F 'Credit balances are displayed in U.S. dollars and cents in $0.00 format' src/pages/PrivacyPolicy.jsx >/dev/null
-          grep -F '$1.00 of Credit represents $1.00 of One2OneLove service value' src/content/terms/en.js >/dev/null
           if grep -RInE 'under 13|menores? de 13|moins de 13|minori di 13|unter 13' src/pages/PrivacyPolicy.jsx src/pages/TermsOfService.jsx src/content/terms 2>/dev/null; then
             echo "Under-18 legal eligibility drift remains in active legal sources." >&2
             exit 1
@@ -191,7 +185,28 @@ jobs:
             exit 1
           fi
 
-          # Customer surfaces must use Credit wording, not the retired Token presentation.
+          # All-Free model (owner ruling 2026-11-25; wording + subscription triggers 2026-11-27).
+          grep -F "export const O2OL_SUBSCRIPTION_TRIGGER_USERS = 100;" src/lib/o2olFreePromo2026.js >/dev/null
+          grep -F "export const O2OL_EARLY_MEMBERS_GRANDFATHERED_FREE = true;" src/lib/o2olFreePromo2026.js >/dev/null
+          grep -F "FREE DURING LAUNCH" src/lib/featurePricing.js >/dev/null
+          grep -F "No Purchases" src/pages/PrivacyPolicy.jsx >/dev/null
+          grep -F "they have no cash value, are not money, and cannot be withdrawn" src/content/terms/en.js >/dev/null
+          grep -F "feature_retired" worker/index-v2.ts >/dev/null
+          grep -F "guestIdentity" src/lib/communityChatService.js >/dev/null
+          if grep -RInE 'FREE FOREVER|Free forever|free forever|GRATIS PARA SIEMPRE|permanently free' src 2>/dev/null; then
+            echo "Permanent-free promise remains in active sources (owner wording rule 2026-11-27)." >&2
+            exit 1
+          fi
+          if grep -F 'path="/Credit" element={<Credit' src/pages/index.jsx 2>/dev/null; then
+            echo "Retired Credit route is routed again." >&2
+            exit 1
+          fi
+          if grep -F 'BUY CREDIT' src/pages/Layout.jsx 2>/dev/null; then
+            echo "Retired BUY CREDIT entry point remains in Layout." >&2
+            exit 1
+          fi
+
+          # Kept surfaces must not carry the retired Token presentation.
           ACTIVE_CREDIT_SURFACES=(
             src/pages/Home.jsx
             src/pages/Layout.jsx
@@ -200,9 +215,6 @@ jobs:
             src/pages/LoveNotes.jsx
             src/pages/DateIdeas.jsx
             src/pages/LikeMinded.jsx
-            src/pages/MyMatchIQ.jsx
-            src/pages/MyMatchIQAssessment.jsx
-            src/pages/MyMatchIQBianca.jsx
             src/pages/O2OLStudio.jsx
             src/pages/HelpCenter.jsx
             src/components/launch/LaunchAccessGate.jsx
@@ -213,21 +225,18 @@ jobs:
             exit 1
           fi
 
-      - name: Verify Credit metered-feature settlement and verification contract
+      - name: Verify All-Free retired-feature contract
         shell: bash
         run: |
           set -euo pipefail
           grep -F "/api/love-notes/categories" worker/love-note-entitlements.ts >/dev/null
           grep -F "/api/love-notes/send-sms" worker/love-note-entitlements.ts >/dev/null
-          grep -F "sendLoveNoteSms" src/pages/LoveNotes.jsx >/dev/null
-          grep -F "getLoveNotePriceQuote" src/pages/LoveNotes.jsx >/dev/null
-          grep -F "One2OneLove Credit" src/pages/LoveNotes.jsx >/dev/null
           grep -F "Each Amora response uses Credit." src/pages/Amora.jsx >/dev/null
-          grep -F "Sending a message uses Credit." src/pages/MyMatchIQBianca.jsx >/dev/null
           grep -F "Credit" src/pages/LikeMinded.jsx >/dev/null
-          grep -F "Credit" src/pages/DateIdeas.jsx >/dev/null
           grep -F "code: 'email_verification_required'" worker/identity-gate.ts >/dev/null
-          grep -F "code: 'phone_verification_required'" worker/identity-gate.ts >/dev/null
+          grep -F "feature_retired" worker/love-note-entitlements.ts >/dev/null
+          grep -F "feature_retired" worker/phone-verification.ts >/dev/null
+          ! grep -F "Unlock" src/pages/DateIdeas.jsx >/dev/null
           ! grep -F "setInterval(" src/pages/Subscription.jsx >/dev/null
 
       - name: Verify production deployment configuration
@@ -396,10 +405,13 @@ jobs:
             jq -e 'all(.stories[]?; (has("user_id") | not) and (has("moderation_notes") | not) and (has("moderated_by") | not))' /tmp/stories.json >/dev/null
             check_json "$BASE/api/contests/leaderboard?type=monthly_love_notes&period=2026-09&limit=1" 200 /tmp/contest.json
             jq -e 'all(.participants[]?; (has("user_email") | not) and (has("email") | not))' /tmp/contest.json >/dev/null
-            check_json "$BASE/api/memories" 401 /tmp/memories.json
+            check_json "$BASE/api/memories" 410 /tmp/memories.json
+            jq -e '.error.code == "feature_retired"' /tmp/memories.json >/dev/null
             check_json "$BASE/api/consents/adult-sensitive" 401 /tmp/consent.json
-            check_json "$BASE/api/phone-verification/send" 401 /tmp/phone-send.json
-            check_json "$BASE/api/phone-verification/verify" 401 /tmp/phone-verify.json
+            check_json "$BASE/api/phone-verification/send" 410 /tmp/phone-send.json
+            jq -e '.error.code == "feature_retired"' /tmp/phone-send.json >/dev/null
+            check_json "$BASE/api/phone-verification/verify" 410 /tmp/phone-verify.json
+            jq -e '.error.code == "feature_retired"' /tmp/phone-verify.json >/dev/null
             ANALYTICS_CODE=$(curl -sSL --post301 --post302 --post303 --max-time 20 -o /tmp/analytics-smoke.json -w '%{http_code}' \
               -H 'Content-Type: application/json' \
               -H 'x-o2ol-analytics-smoke: schema' \
@@ -423,15 +435,8 @@ jobs:
             .readiness.billing.legacyEntitlementRows == 0
           ' /tmp/launch-readiness.json >/dev/null
 
-          curl -fsS --max-time 20 "$APEX_URL/api/launch-signup/readiness" -o /tmp/signup-readiness.json
-          jq -e '
-            .ok == true and
-            .readiness.publicLaunchIdentityGateReady == true and
-            .readiness.freeAccountDefaultsReady == true and
-            .readiness.billingDefaultsReady == true and
-            .readiness.billingDataReady == true and
-            .readiness.legacyEntitlementRows == 0
-          ' /tmp/signup-readiness.json >/dev/null
+          check_json "$APEX_URL/api/launch-signup/readiness" 410 /tmp/signup-readiness.json
+          jq -e '.error.code == "feature_retired"' /tmp/signup-readiness.json >/dev/null
 
           echo 'O2OL_PRODUCTION_NEON_VERIFIED=yes'
           echo 'O2OL_MEMBER_AUDIT_BEGIN'
@@ -441,5 +446,5 @@ jobs:
           curl -fsS --max-time 20 "$APEX_URL/api/launch-readiness" | jq -c '.readiness.identity'
           echo 'O2OL_AUTH_POLICY_END'
           echo 'O2OL_SIGNUP_READINESS_BEGIN'
-          curl -fsS --max-time 20 "$APEX_URL/api/launch-signup/readiness" | jq -c '.readiness'
+          curl -sS --max-time 20 "$APEX_URL/api/launch-signup/readiness" | jq -c '.'
           echo 'O2OL_SIGNUP_READINESS_END'

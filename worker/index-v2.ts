@@ -6,6 +6,7 @@ import { sendO2OLTelemetry } from './epscie-telemetry';
 import { handleAdminRequest, handleAdminReportRequest } from './admin';
 import { handleTokenAdminRequest } from './token-admin';
 import { handleAnalyticsRequest } from './analytics';
+import { handleGameAppEvent, handleGameAppStats, handleGameAppFaults } from './games-apps';
 import { handleAdminMfaRequest, enforceAdminMfa } from './admin-mfa';
 import { handleFeatureUsageRequest, handlePresencePing } from './feature-usage';
 import { handleLoveNoteEntitlementRequest } from './love-note-entitlements';
@@ -38,11 +39,6 @@ import { handleConsentsRequest } from './consents';
 import { saveConsentGate } from './save-consent-gate';
 import { handleContestsRequest } from './contests';
 import { handleAiRequest } from './ai';
-import { handleMyMatchIQAiRequest } from './mymatchiq-ai';
-import { handleMyMatchIQCreditsRequest } from './mymatchiq-credits';
-import { handleMyMatchIQMembersRequest } from './mymatchiq-members';
-import { handleMyMatchIQLegacyRequest } from './mymatchiq-legacy';
-import { handleMyMatchIQCoreRequest } from './mymatchiq-core';
 import { enforceApiEntitlement } from './api-entitlements';
 import { enforceLaunchIdentity } from './identity-gate';
 import { handleLaunchReadinessRequest } from './launch-readiness';
@@ -53,6 +49,7 @@ import { handleGameAccessRequest, handleGameFileRequest } from './game-access';
 import { handleGameAdminRequest } from './game-admin';
 import { handleFoundingPerksRequest } from './founding-perks';
 import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
+import { handleReportProblemRequest } from './report-problem';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
 import { handleStudioMediaRequest } from './studio-media';
@@ -131,6 +128,28 @@ const SOCIAL_PAGE_META = {
 };
 SOCIAL_PAGE_META['/home'] = SOCIAL_PAGE_META['/'];
 
+// RETIRED 2026-11-25 (all-free conversion): features that cost money per
+// use are permanently off — AI chat/content (OpenAI), the AI support chat,
+// phone verification and Love Note SMS (Twilio), Credit/token purchases,
+// and subscription billing. Their routes answer 410 so no code path can
+// reach the providers or charge anyone.
+function retiredFeatureResponse() {
+  return new Response(JSON.stringify({
+    ok: false,
+    error: {
+      code: 'feature_retired',
+      message: 'This feature has been retired. One2OneLove is now 100% free — no signup, no card, no Credit.',
+    },
+  }), {
+    status: 410,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}
+
 function escapeHtmlMeta(value='') {
   return String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -195,7 +214,11 @@ async function socialPageResponse(request, env, url) {
 //   - images/media: same origin, data:/blob:, and https: — member photos,
 //     podcast artwork and episode audio can live on external https CDNs.
 //   - frames: same origin (games) plus the LOVE SCRATCH GAME, which is
-//     framed from https://play.one2onelove.com.
+//     framed from https://play.one2onelove.com, plus the Apple Podcasts
+//     embedded player, framed from https://embed.podcasts.apple.com.
+//   - connections: same origin plus Cloudflare Web Analytics, plus the
+//     iTunes lookup/search API (https://itunes.apple.com) that the podcast
+//     player uses to resolve episode metadata and embed URLs.
 //   - everything else (objects, base, forms, ancestors) is locked down.
 // public/_headers carries the same two headers for asset-served responses
 // that never reach this Worker; the helper below only sets a header when
@@ -207,8 +230,8 @@ const CONTENT_SECURITY_POLICY = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://static.cloudflareinsights.com",
-  "frame-src 'self' https://play.one2onelove.com",
+  "connect-src 'self' https://static.cloudflareinsights.com https://itunes.apple.com",
+  "frame-src 'self' https://play.one2onelove.com https://embed.podcasts.apple.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -275,7 +298,7 @@ async function handleFetchV2(request, env, ctx) {
     }
     // Preview-only external delivery guard: never place live payments, SMS, AI or posts.
     if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true' && request.method !== 'GET' &&
-        (/^\/api\/(phone-verification|tiktok|ai|mymatchiq\/bianca|sms|twilio|billing)(\/|$)/.test(url.pathname) ||
+        (/^\/api\/(phone-verification|tiktok|ai|sms|twilio|billing)(\/|$)/.test(url.pathname) ||
          url.pathname === '/api/love-notes/send-sms')) {
       return new Response(JSON.stringify({ok:false,error:{code:'prelaunch_external_disabled',message:'External delivery is disabled in prelaunch.'}}),{status:503,headers:{'content-type':'application/json','cache-control':'no-store'}});
     }
@@ -292,9 +315,16 @@ async function handleFetchV2(request, env, ctx) {
     }
     if (url.pathname === '/api/epscie/admin-health') return handlePrivateAdminHealth(request,env);
 
-    // These handlers are confined to the prelaunch Neon clone by the branch binding.
+    // Founding Member Giveaway RETIRED 2026-11-25 (owner ruling,
+    // 2026-11-25 12:40 CT: "no credit prizes or offers"). The giveaway
+    // ran on signups + Game Credit + free SMS sends — all disabled — so
+    // its API (hero, status, claim) answers 410 like the other retired
+    // systems. The handler stays in worker/founding-perks.ts, and the
+    // prefix is also listed in the retired block below; re-activation
+    // is restoring this route. (This early return stays because the
+    // route predates the retired block in this handler.)
     if (url.pathname.startsWith('/api/founding-perks/')) {
-      return handleFoundingPerksRequest(request,env,url);
+      return retiredFeatureResponse();
     }
     if (url.pathname.startsWith('/api/what-should-they-do/')) {
       return handleWhatShouldTheyDoRequest(request,env,url);
@@ -302,6 +332,18 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/health') {
       return withDatabaseHealth(request, env, (req, bindings) => baseWorker.fetch(req, bindings));
+    }
+
+    // Game-app download tracking (2026-12-15): anonymous counters only.
+    // The event beacon is public by design (counts, no personal data);
+    // the stats readout is admin-gated exactly like the other admin APIs.
+    if (url.pathname === '/api/games-apps/event') {
+      return handleGameAppEvent(request, env);
+    }
+    if (url.pathname === '/api/games-apps/stats') {
+      const gate = await enforceAdminMfa(request, env);
+      if (gate) return gate;
+      return handleGameAppStats(request, env);
     }
 
     if (url.pathname === '/api/articles/detail') {
@@ -338,6 +380,60 @@ async function handleFetchV2(request, env, ctx) {
     if (url.pathname === '/api/launch-readiness') {
       const response = await handleLaunchReadinessRequest(request, env, url);
       if (response) return response;
+    }
+
+    // Retired per-use-cost features (2026-11-25): refused before any
+    // handler, gate, or provider call. The Stripe billing webhook is the
+    // one exception — it stays live so legacy events still settle; it
+    // spends nothing and sells nothing.
+    //
+    // Founding Member Giveaway (owner ruling, 2026-11-25 12:40 CT:
+    // "no credit prizes or offers") is retired here too — its prefix
+    // joins this block, and the earlier /api/founding-perks/ route in
+    // this handler returns the same 410.
+    //
+    // Member system + Credit system (owner ruling, 2026-11-25 10:58 CT):
+    // "There are NO MEMBERS or CREDIT SYSTEM in the 100% FREE. Keep them
+    // disabled and I will re-activate them at a future date as needed."
+    // Auth/session issuance, signup, member profiles and onboarding,
+    // direct messages, Like Minded multiplayer, buddies, invites, and
+    // the member personal-data APIs (journals, memories, milestones,
+    // goals, calendar, custom date ideas) are therefore refused here
+    // too. The handlers, schemas and data stay in place untouched —
+    // re-activation is removing prefixes from this block. Guest mode is
+    // the only mode: personal features run on the browser-local guest
+    // store, and Chat Rooms / public Communities carry their own guest
+    // paths below. Review writes are refused the same way (reading
+    // reviews stays public).
+    if (
+      url.pathname.startsWith('/api/ai') ||
+      url.pathname.startsWith('/api/support-chat') ||
+      url.pathname.startsWith('/api/phone-verification') ||
+      url.pathname.startsWith('/api/tokens') ||
+      url.pathname === '/api/billing/change-plan' ||
+      (url.pathname.startsWith('/api/billing') && url.pathname !== '/api/billing/webhook') ||
+      url.pathname.startsWith('/api/auth') ||
+      url.pathname.startsWith('/api/founding-perks') ||
+      url.pathname.startsWith('/api/launch-signup') ||
+      url.pathname.startsWith('/api/professional-signup') ||
+      url.pathname.startsWith('/api/chat') ||
+      url.pathname.startsWith('/api/like-minded') ||
+      url.pathname.startsWith('/api/buddies') ||
+      url.pathname.startsWith('/api/invites/') ||
+      url.pathname.startsWith('/api/onboarding') ||
+      url.pathname.startsWith('/api/profile') ||
+      url.pathname.startsWith('/api/media/profile/') ||
+      url.pathname.startsWith('/api/journals') ||
+      url.pathname.startsWith('/api/memories') ||
+      url.pathname.startsWith('/api/media/memories/') ||
+      url.pathname.startsWith('/api/milestones') ||
+      url.pathname.startsWith('/api/media/milestones/') ||
+      url.pathname.startsWith('/api/goals') ||
+      url.pathname.startsWith('/api/calendar-events') ||
+      url.pathname.startsWith('/api/date-ideas') ||
+      (url.pathname.startsWith('/api/reviews') && request.method !== 'GET' && request.method !== 'HEAD')
+    ) {
+      return retiredFeatureResponse();
     }
 
     if (url.pathname.startsWith('/api/phone-verification')) {
@@ -431,6 +527,18 @@ async function handleFetchV2(request, env, ctx) {
       if (response) return response;
     }
 
+    if (url.pathname === '/api/admin/games-apps-stats') {
+      const gate = await enforceAdminMfa(request, env);
+      if (gate) return gate;
+      return handleGameAppStats(request, env);
+    }
+
+    if (url.pathname === '/api/admin/games-apps-faults') {
+      const gate = await enforceAdminMfa(request, env);
+      if (gate) return gate;
+      return handleGameAppFaults(request, env);
+    }
+
     if (url.pathname.startsWith('/api/admin')) {
       const gate = await enforceAdminMfa(request, env);
       if (gate) return gate;
@@ -448,31 +556,6 @@ async function handleFetchV2(request, env, ctx) {
       if (response) return response;
     }
 
-    if (url.pathname.startsWith('/api/mymatchiq/credits')) {
-      const response = await handleMyMatchIQCreditsRequest(request, env, url);
-      if (response) return response;
-    }
-
-    if (url.pathname.startsWith('/api/mymatchiq/members')) {
-      const response = await handleMyMatchIQMembersRequest(request, env, url);
-      if (response) return response;
-    }
-
-    if (url.pathname.startsWith('/api/mymatchiq/legacy')) {
-      const response = await handleMyMatchIQLegacyRequest(request, env, url);
-      if (response) return response;
-    }
-
-    if (url.pathname === '/api/mymatchiq/access' || url.pathname.startsWith('/api/mymatchiq/bianca') || url.pathname.startsWith('/api/mymatchiq/assessment')) {
-      const response = await handleMyMatchIQAiRequest(request, env, url);
-      if (response) return response;
-    }
-
-    if (url.pathname.startsWith('/api/mymatchiq/')) {
-      const response = await handleMyMatchIQCoreRequest(request, env, url);
-      if (response) return response;
-    }
-
     if (url.pathname.startsWith('/api/ai')) {
       const response = await handleAiRequest(request, env, url);
       if (response) return response;
@@ -485,6 +568,11 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/professional-signup') {
       const response = await handleProfessionalSignup(request, env, url);
+      if (response) return response;
+    }
+
+    if (url.pathname === '/api/report-problem') {
+      const response = await handleReportProblemRequest(request, env, url);
       if (response) return response;
     }
 
