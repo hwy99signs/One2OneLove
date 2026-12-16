@@ -24,7 +24,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <div className="bg-gradient-to-b from-gray-50 to-white py-20">
+    <div className="bg-gradient-to-b from-gray-50 to-white py-10">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-5">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">

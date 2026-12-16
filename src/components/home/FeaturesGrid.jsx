@@ -94,7 +94,7 @@ export default function FeaturesGrid() {
   ];
 
   return (
-    <div className="py-16 bg-gradient-to-b from-white to-gray-50">
+    <div className="py-8 bg-gradient-to-b from-white to-gray-50">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-5">
         {/* Header */}
         <div className="flex items-start gap-4 mb-12">
