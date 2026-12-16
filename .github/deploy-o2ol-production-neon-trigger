@@ -82,3 +82,6 @@ requested_by_owner=2026-12-16
 promotion=o2ol-home-games-card-20261216
 source_commit=2a54c2e7
 requested_by_owner=2026-12-16
+promotion=remove-open-house-notices-20261216
+source_commit=28b406af593f0eb1dd6f8fa1fdc4ccc8e70fd3da
+requested_by_owner=2026-12-16
