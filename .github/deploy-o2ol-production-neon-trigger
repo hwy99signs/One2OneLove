@@ -69,3 +69,6 @@ requested_by_owner=2026-12-15
 promotion=o2ol-games-apps-20261215
 source_commit=d3c6737ddbca213bc641ac44a84616ec5b74e824
 requested_by_owner=2026-12-15
+promotion=o2ol-games-apps-swfix-20261215
+source_commit=b921b5aeaf5c903a6d943c2f788e0676ae3ffc31
+requested_by_owner=2026-12-15
