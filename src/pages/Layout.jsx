@@ -397,7 +397,6 @@ function LanguageContent({ children, currentPageName }) {
               </button>
               {desktopActionOpen && (
                 <div id="desktop-action-menu" className="absolute right-0 top-8 w-72 bg-white text-slate-800 rounded-xl shadow-xl p-2 z-50 text-sm font-normal">
-                  <div className="px-3 pb-1 pt-1 text-[10px] font-black uppercase tracking-[.18em] text-slate-400">{({en:'Free during launch',es:'Gratis durante el lanzamiento',fr:'Gratuit pendant le lancement',it:'Gratis durante il lancio',de:'In der Startphase kostenlos'}[currentLanguage] || 'Free during launch')}</div>
                   <Link to={createPageUrl("LGBTQSupport")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>🌈 {t.actionMenu.lgbtqSupport}</Link>
                   <Link to={createPageUrl("CoupleSupport")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100" onClick={() => setDesktopActionOpen(false)}>👥 {t.actionMenu.coupleSupport}</Link>
                   <div className="mt-1 px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-slate-400">Explore features</div>
@@ -559,7 +558,6 @@ function LanguageContent({ children, currentPageName }) {
                   
                   {mobileActionOpen && (
                     <div className="mt-1 overflow-hidden rounded-lg bg-white/10">
-                      <div className="px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-white/60">{({en:'Free during launch',es:'Gratis durante el lanzamiento',fr:'Gratuit pendant le lancement',it:'Gratis durante il lancio',de:'In der Startphase kostenlos'}[currentLanguage] || 'Free during launch')}</div>
                       <Link to={createPageUrl("LGBTQSupport")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Rainbow className="h-4 w-4"/>{t.actionMenu.lgbtqSupport}</Link>
                       <Link to={createPageUrl("CoupleSupport")} className="flex items-center gap-2 px-3 py-2.5 text-white hover:bg-white/20" onClick={() => {setMobileMenuOpen(false);setMobileActionOpen(false);}}><Users className="h-4 w-4"/>{t.actionMenu.coupleSupport}</Link>
                       <div className="px-3 pb-1 pt-2 text-[10px] font-black uppercase tracking-[.18em] text-white/60">Explore features</div>

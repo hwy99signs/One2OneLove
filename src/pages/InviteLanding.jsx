@@ -3,13 +3,12 @@ import {Link,useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import {ArrowLeft,Gamepad2,Heart,UserPlus} from 'lucide-react';
 import {useLanguage} from '@/Layout';
 import {resolveInvite,inviteGame,saveAttribution,logInviteEvent,validInviteCode} from '@/lib/inviteService';
-import {freePromoMessage} from '@/lib/o2olFreePromo2026';
 const copy={
- en:{title:'You are invited to play!',invited:(n,g)=>`${n} invited you to play ${g} on One2OneLove.`,generic:'Discover free relationship games and more on One2OneLove.',play:g=>'Play '+g,signup:'Create Free Account',back:'Browse Games',forever:'All games are FREE DURING LAUNCH.',loading:'Checking invitation…'},
- es:{title:'¡Te invitaron a jugar!',invited:(n,g)=>`¡${n} te invita a jugar ${g} en One2OneLove!`,generic:'Descubre juegos de relaciones gratis en One2OneLove.',play:g=>'Jugar '+g,signup:'Crear Cuenta Gratis',back:'Explorar Juegos',forever:'Todos los juegos son GRATIS DURANTE EL LANZAMIENTO.',loading:'Comprobando invitación…'},
- fr:{title:'Vous êtes invité à jouer !',invited:(n,g)=>`${n} vous invite à jouer à ${g} sur One2OneLove.`,generic:'Découvrez les jeux relationnels gratuits sur One2OneLove.',play:g=>'Jouer à '+g,signup:'Créer un Compte Gratuit',back:'Voir les Jeux',forever:'Tous les jeux restent GRATUITS PENDANT LE LANCEMENT.',loading:'Vérification de l’invitation…'},
- it:{title:'Sei stato invitato a giocare!',invited:(n,g)=>`${n} ti invita a giocare a ${g} su One2OneLove.`,generic:'Scopri i giochi gratuiti su One2OneLove.',play:g=>'Gioca a '+g,signup:'Crea Account Gratuito',back:'Esplora i Giochi',forever:'Tutti i giochi sono GRATIS DURANTE IL LANCIO.',loading:'Verifica dell’invito…'},
- de:{title:'Du wurdest zum Spielen eingeladen!',invited:(n,g)=>`${n} lädt dich ein, ${g} auf One2OneLove zu spielen.`,generic:'Entdecke kostenlose Beziehungsspiele auf One2OneLove.',play:g=>'Spiele '+g,signup:'Kostenloses Konto erstellen',back:'Spiele ansehen',forever:'Alle Spiele bleiben KOSTENLOS IN DER STARTPHASE.',loading:'Einladung wird geprüft…'},
+ en:{title:'You are invited to play!',invited:(n,g)=>`${n} invited you to play ${g} on One2OneLove.`,generic:'Discover free relationship games and more on One2OneLove.',play:g=>'Play '+g,signup:'Create Free Account',back:'Browse Games',loading:'Checking invitation…'},
+ es:{title:'¡Te invitaron a jugar!',invited:(n,g)=>`¡${n} te invita a jugar ${g} en One2OneLove!`,generic:'Descubre juegos de relaciones gratis en One2OneLove.',play:g=>'Jugar '+g,signup:'Crear Cuenta Gratis',back:'Explorar Juegos',loading:'Comprobando invitación…'},
+ fr:{title:'Vous êtes invité à jouer !',invited:(n,g)=>`${n} vous invite à jouer à ${g} sur One2OneLove.`,generic:'Découvrez les jeux relationnels gratuits sur One2OneLove.',play:g=>'Jouer à '+g,signup:'Créer un Compte Gratuit',back:'Voir les Jeux',loading:'Vérification de l’invitation…'},
+ it:{title:'Sei stato invitato a giocare!',invited:(n,g)=>`${n} ti invita a giocare a ${g} su One2OneLove.`,generic:'Scopri i giochi gratuiti su One2OneLove.',play:g=>'Gioca a '+g,signup:'Crea Account Gratuito',back:'Esplora i Giochi',loading:'Verifica dell’invito…'},
+ de:{title:'Du wurdest zum Spielen eingeladen!',invited:(n,g)=>`${n} lädt dich ein, ${g} auf One2OneLove zu spielen.`,generic:'Entdecke kostenlose Beziehungsspiele auf One2OneLove.',play:g=>'Spiele '+g,signup:'Kostenloses Konto erstellen',back:'Spiele ansehen',loading:'Einladung wird geprüft…'},
 };
 export default function InviteLanding(){
  const {code:slug}=useParams(),[params]=useSearchParams(),navigate=useNavigate();
@@ -40,8 +39,6 @@ export default function InviteLanding(){
    <h1 className="mt-5 text-3xl font-black sm:text-4xl">{t.title}</h1>
    <p className="mt-4 text-lg text-slate-600">{loading?t.loading:invite?.valid&&invite.inviterFirstName?t.invited(invite.inviterFirstName,game.label):t.generic}</p>
    <img src={game.image} alt={game.label} className="mx-auto mt-7 w-full max-w-md rounded-2xl shadow-lg"/>
-   <p className="mt-5 font-black text-emerald-700">{t.forever}</p>
-   <p className="mt-2 text-xs font-semibold text-purple-700">{freePromoMessage(currentLanguage)}</p>
    <div className="mt-7 grid gap-3 sm:grid-cols-2">
     <button type="button" data-analytics-id="invite-landing-play" onClick={()=>{tracked('play_click');navigate(game.route)}} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-700 to-pink-600 px-5 py-4 font-black text-white"><Gamepad2 size={20}/>{t.play(game.label)}</button>
     <Link data-analytics-id="invite-landing-signup" onClick={()=>tracked('signup_click')} to="/SignUp" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-purple-300 px-5 py-4 font-black text-purple-800"><UserPlus size={20}/>{t.signup}</Link>
