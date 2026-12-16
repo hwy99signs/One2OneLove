@@ -133,7 +133,7 @@ export async function handleWhatShouldTheyDoRequest(request, env, url) {
 
   try {
     if (url.pathname === '/api/what-should-they-do/questions' && request.method === 'GET') {
-      const limit = Math.max(1, Math.min(Number(url.searchParams.get('limit') || 20), 50));
+      const limit = Math.max(1, Math.min(Number(url.searchParams.get('limit') || 20), 200));
       return await withDb(env, async db => {
         const result = await db.query(
           `SELECT q.id, q.slug, q.prompt, q.scenario, q.category, q.sort_order,

@@ -6274,7 +6274,82 @@ __name(adminMarketingCsv, "adminMarketingCsv");
 
 // All-free guest access fix, 2026-12-08. No user/session records are created.
 const guestScript="(() => {\n  let gameSessionId=null;\n  window.O2OLAnalytics={\n    startGame(){gameSessionId=crypto.randomUUID();return gameSessionId;},\n    track(){}, getGameSessionId(){return gameSessionId;}\n  };\n  function boot(){\n    const url=new URL(location.href);\n    if(url.searchParams.has('ticket')){url.searchParams.delete('ticket');history.replaceState(null,'',url.pathname+url.search+url.hash);}\n    document.getElementById('o2olAccessOverlay')?.remove();\n    if(!document.querySelector('.screen.active'))document.getElementById('home')?.classList.add('active');\n  }\n  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();\n})();";
-const guestServiceWorker = "const CACHE_NAME=\"o2ol-scratch-shell-v8-guest-20261208\";\nconst APP_SHELL=[\"/\",\"/index.html\",\"/manifest.webmanifest\",\"/auth-gate.js\",\"/assets/icons/icon-192.png\",\"/assets/icons/icon-512.png\",\"/assets/icons/icon-maskable-512.png\"];\nself.addEventListener(\"install\",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL)));self.skipWaiting();});\nself.addEventListener(\"activate\",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim();});\nself.addEventListener(\"fetch\",e=>{\n  const u=new URL(e.request.url);\n  if(u.pathname.startsWith(\"/api/\")||e.request.method!==\"GET\")return;\n  if(e.request.mode===\"navigate\"){\n    e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,copy));return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match(\"/index.html\"))));\n    return;\n  }\n  e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE_NAME).then(cache=>cache.put(e.request,copy));return r;})));\n});";
+const reportProblemScript = `(() => {
+  var GAME = 'scratch';
+  var LABEL = 'Scratch Game';
+  var REPORT_URL = 'https://one2onelove.com/api/report-problem';
+  function visitorId() {
+    try {
+      var id = localStorage.getItem('o2ol_wstd_visitor_id');
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'visitor-' + Date.now() + '-' + Math.random().toString(36).slice(2, 14);
+        localStorage.setItem('o2ol_wstd_visitor_id', id);
+      }
+      return id;
+    } catch (e) { return 'visitor-' + Date.now() + '-000000000000'; }
+  }
+  function showPanel() {
+    if (document.getElementById('o2olReportOverlay')) return;
+    var overlay = document.createElement('div');
+    overlay.id = 'o2olReportOverlay';
+    overlay.setAttribute('style', 'position:fixed;inset:0;background:rgba(17,24,39,.88);z-index:99997;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,sans-serif');
+    overlay.innerHTML = '<div style="background:#ffffff;border-radius:18px;max-width:420px;width:100%;padding:24px 22px;color:#111827;max-height:92vh;overflow:auto">' +
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">' +
+      '<div><h2 style="margin:0;font-size:20px;color:#17345f">Report a problem</h2>' +
+      '<p style="margin:4px 0 0;font-size:14px;color:#6b7280;font-weight:600">Game: ' + LABEL + '</p></div>' +
+      '<button id="o2olReportClose" aria-label="Close" style="background:#f3f4f6;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer;color:#4b5563;flex:none">\\u00d7</button></div>' +
+      '<div id="o2olReportForm">' +
+      '<label style="display:block;margin-top:16px;font-size:14px;font-weight:700;color:#17345f">What went wrong?</label>' +
+      '<textarea id="o2olReportMessage" rows="4" maxlength="2000" placeholder="Tell us what happened\\u2026" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit"></textarea>' +
+      '<label style="display:block;margin-top:12px;font-size:14px;font-weight:700;color:#17345f">Your email (optional, if you want a reply)</label>' +
+      '<input id="o2olReportEmail" type="email" maxlength="320" placeholder="you@example.com" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit">' +
+      '<p id="o2olReportError" style="display:none;margin:12px 0 0;background:#fef2f2;color:#b91c1c;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600"></p>' +
+      '<button id="o2olReportSend" style="margin-top:16px;background:#102f60;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;width:100%">Send report</button>' +
+      '</div>' +
+      '<div id="o2olReportDone" style="display:none;text-align:center;padding:22px 0 8px">' +
+      '<p style="margin:0;font-size:16px;font-weight:700;color:#17345f">Thank you \\u2014 your report was sent to our tech support team.</p>' +
+      '<button id="o2olReportDoneBtn" style="margin-top:18px;background:#102f60;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer;width:100%">Close</button>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    function close() { overlay.remove(); }
+    overlay.querySelector('#o2olReportClose').addEventListener('click', close);
+    overlay.querySelector('#o2olReportDoneBtn').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    overlay.querySelector('#o2olReportSend').addEventListener('click', function () {
+      var msg = overlay.querySelector('#o2olReportMessage').value.trim();
+      var email = overlay.querySelector('#o2olReportEmail').value.trim();
+      var err = overlay.querySelector('#o2olReportError');
+      var btn = overlay.querySelector('#o2olReportSend');
+      function fail(text) { err.textContent = text; err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Send report'; }
+      if (msg.length < 10) { fail('Please describe the problem (at least 10 characters).'); return; }
+      btn.disabled = true; btn.textContent = 'Sending\\u2026'; err.style.display = 'none';
+      fetch(REPORT_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ game: GAME, message: msg, email: email || undefined, visitorId: visitorId(), pageUrl: location.href })
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (payload) {
+          if (!r.ok || !payload || !payload.ok) throw new Error((payload && payload.error && payload.error.message) || 'Your report could not be sent. Please try again.');
+          overlay.querySelector('#o2olReportForm').style.display = 'none';
+          overlay.querySelector('#o2olReportDone').style.display = 'block';
+        });
+      }).catch(function (e) { fail(e.message || 'Your report could not be sent. Please try again.'); });
+    });
+  }
+  function boot() {
+    if (document.getElementById('o2olReportTab')) return;
+    var tab = document.createElement('button');
+    tab.id = 'o2olReportTab';
+    tab.type = 'button';
+    tab.textContent = 'Report a problem';
+    tab.setAttribute('style', 'position:fixed;right:10px;bottom:10px;z-index:9000;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;color:#fff;background:rgba(17,24,39,.8);padding:6px 11px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)');
+    tab.addEventListener('click', showPanel);
+    document.body.appendChild(tab);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();`;
+const guestServiceWorker = "const CACHE_NAME=\"o2ol-scratch-shell-v9-guest-20261216\";\nconst APP_SHELL=[\"/\",\"/index.html\",\"/manifest.webmanifest\",\"/auth-gate.js\",\"/assets/icons/icon-192.png\",\"/assets/icons/icon-512.png\",\"/assets/icons/icon-maskable-512.png\"];\nself.addEventListener(\"install\",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL)));self.skipWaiting();});\nself.addEventListener(\"activate\",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim();});\nself.addEventListener(\"fetch\",e=>{\n  const u=new URL(e.request.url);\n  if(u.pathname.startsWith(\"/api/\")||e.request.method!==\"GET\")return;\n  if(e.request.mode===\"navigate\"){\n    e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,copy));return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match(\"/index.html\"))));\n    return;\n  }\n  e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE_NAME).then(cache=>cache.put(e.request,copy));return r;})));\n});";
 async function translate(env,text,lang){
  if(!text||lang==='en')return text;
  const r=await env.AI.run('@cf/meta/m2m100-1.2b',{text,source_lang:'en',target_lang:lang});
@@ -6322,6 +6397,9 @@ var index_default = {
     if (url.pathname === "/auth-gate.js" || url.pathname === "/sw.js") {
       return textResponse(url.pathname === "/sw.js" ? guestServiceWorker : guestScript, 200, { "content-type": "application/javascript; charset=utf-8" });
     }
+    if (url.pathname === "/report-problem.js") {
+      return textResponse(reportProblemScript, 200, { "content-type": "application/javascript; charset=utf-8" });
+    }
     if (url.pathname === "/privacy") return Response.redirect("https://one2onelove-prelaunch.hwy99signs.workers.dev/PrivacyPolicy", 302);
     if (url.pathname === "/terms") return Response.redirect("https://one2onelove-prelaunch.hwy99signs.workers.dev/TermsOfService", 302);
     const response = await env.ASSETS.fetch(req);
@@ -6331,6 +6409,8 @@ var index_default = {
       headers.delete("etag");
       return new HTMLRewriter().on('script[src="/auth-gate.js"]', {
         element(element) { element.setAttribute("src", "/auth-gate.js?guest=20261208"); }
+      }).on('body', {
+        element(element) { element.append('<script src="/report-problem.js"></script>', { html: true }); }
       }).transform(new Response(response.body, { status: response.status, headers }));
     }
     return response;

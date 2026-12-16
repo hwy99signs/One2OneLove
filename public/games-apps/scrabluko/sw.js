@@ -1,4 +1,4 @@
-var CACHE = 'o2ol-scrabluko-v3';
+var CACHE = 'o2ol-scrabluko-v4';
 var ASSETS = [
   "./",
   "./game",

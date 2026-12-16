@@ -5,6 +5,7 @@ import { createPageUrl } from "@/utils";
 import { useLanguage } from "@/Layout";
 import InviteButton from "@/components/invites/InviteButton";
 import EndOfRoundInvite from "@/components/invites/EndOfRoundInvite";
+import ReportProblem from "@/components/games/ReportProblem";
 import { apiRequest, beaconJson } from "@/lib/apiClient";
 import GameLeaderboard from "@/components/activities/GameLeaderboard";
 import { applyGameInstructionLocale } from '@/lib/gameInstructionLocale';
@@ -68,6 +69,7 @@ export default function PoolPingPong({gameSessionRef}) {
 
   return (
     <div className="min-h-screen" style={{backgroundColor:'#0d3b2a'}}>
+      <ReportProblem game="pool-ping-pong" gameLabel="Pool Ping Pong" />
       <div className="max-w-[1500px] mx-auto px-3 md:px-5 py-4">
         <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link to={createPageUrl("CooperativeGames")} className="inline-flex min-h-11 items-center self-start font-semibold text-white/85 hover:text-white">

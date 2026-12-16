@@ -160,6 +160,22 @@ async function ensureVotingSchema(db) {
       ON public.o2ol_show_vote_responses(topic_slug, user_id)
       WHERE user_id IS NOT NULL
   `);
+  // Guest ballots (no-members ruling, 2026-11-25): a guest UUID has no row
+  // in public.users, so it can never sit in the FK-constrained user_id
+  // column — every guest insert violated o2ol_show_vote_responses_user_id_fkey
+  // (live 500 / SQLSTATE 23503, confirmed 2026-12-16). Mirror the
+  // community-chat guest pattern instead: guest ballots store user_id NULL
+  // plus guest_key = the browser guest UUID, one ballot per guest per topic
+  // via the partial unique index below.
+  await ensureDdl(db, `
+    ALTER TABLE public.o2ol_show_vote_responses
+    ADD COLUMN IF NOT EXISTS guest_key text
+  `);
+  await ensureDdl(db, `
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_o2ol_show_votes_topic_guest
+      ON public.o2ol_show_vote_responses(topic_slug, guest_key)
+      WHERE guest_key IS NOT NULL
+  `);
 }
 
 function wholePercent(value, message) {
@@ -420,32 +436,62 @@ export async function handleVotingRequest(request, env, url) {
 
       return await withDb(env, async (db) => {
         await ensureVotingSchema(db);
-        const existing = await db.query(
-          'SELECT id FROM public.o2ol_show_vote_responses WHERE topic_slug=$1 AND user_id=$2::uuid',
-          [question.slug, auth.user.id],
-        );
-        const saved = await db.query(`
-          INSERT INTO public.o2ol_show_vote_responses
-            (topic_slug, topic_title, user_id, respondent_identity, partner_identity, relationship_priorities, expense_split)
-          VALUES ($1,$2,$3::uuid,$4,$5,$6::jsonb,$7::jsonb)
-          ON CONFLICT (topic_slug, user_id) WHERE user_id IS NOT NULL
-          DO UPDATE SET
-            topic_title=EXCLUDED.topic_title,
-            respondent_identity=EXCLUDED.respondent_identity,
-            partner_identity=EXCLUDED.partner_identity,
-            relationship_priorities=EXCLUDED.relationship_priorities,
-            expense_split=EXCLUDED.expense_split,
-            updated_at=now()
-          RETURNING *
-        `, [
-          question.slug,
-          question.title,
-          auth.user.id,
-          ballot.respondentIdentity,
-          ballot.partnerIdentity,
-          JSON.stringify(ballot.priorities),
-          JSON.stringify(expenseSplit),
-        ]);
+        // Guests key on guest_key (user_id stays NULL — their UUID has no
+        // public.users row for the FK); members key on user_id as before.
+        const existing = voter.guest
+          ? await db.query(
+              'SELECT id FROM public.o2ol_show_vote_responses WHERE topic_slug=$1 AND guest_key=$2',
+              [question.slug, voter.guest.id],
+            )
+          : await db.query(
+              'SELECT id FROM public.o2ol_show_vote_responses WHERE topic_slug=$1 AND user_id=$2::uuid',
+              [question.slug, auth.user.id],
+            );
+        const saved = voter.guest
+          ? await db.query(`
+              INSERT INTO public.o2ol_show_vote_responses
+                (topic_slug, topic_title, user_id, guest_key, respondent_identity, partner_identity, relationship_priorities, expense_split)
+              VALUES ($1,$2,NULL,$3,$4,$5,$6::jsonb,$7::jsonb)
+              ON CONFLICT (topic_slug, guest_key) WHERE guest_key IS NOT NULL
+              DO UPDATE SET
+                topic_title=EXCLUDED.topic_title,
+                respondent_identity=EXCLUDED.respondent_identity,
+                partner_identity=EXCLUDED.partner_identity,
+                relationship_priorities=EXCLUDED.relationship_priorities,
+                expense_split=EXCLUDED.expense_split,
+                updated_at=now()
+              RETURNING *
+            `, [
+              question.slug,
+              question.title,
+              voter.guest.id,
+              ballot.respondentIdentity,
+              ballot.partnerIdentity,
+              JSON.stringify(ballot.priorities),
+              JSON.stringify(expenseSplit),
+            ])
+          : await db.query(`
+              INSERT INTO public.o2ol_show_vote_responses
+                (topic_slug, topic_title, user_id, respondent_identity, partner_identity, relationship_priorities, expense_split)
+              VALUES ($1,$2,$3::uuid,$4,$5,$6::jsonb,$7::jsonb)
+              ON CONFLICT (topic_slug, user_id) WHERE user_id IS NOT NULL
+              DO UPDATE SET
+                topic_title=EXCLUDED.topic_title,
+                respondent_identity=EXCLUDED.respondent_identity,
+                partner_identity=EXCLUDED.partner_identity,
+                relationship_priorities=EXCLUDED.relationship_priorities,
+                expense_split=EXCLUDED.expense_split,
+                updated_at=now()
+              RETURNING *
+            `, [
+              question.slug,
+              question.title,
+              auth.user.id,
+              ballot.respondentIdentity,
+              ballot.partnerIdentity,
+              JSON.stringify(ballot.priorities),
+              JSON.stringify(expenseSplit),
+            ]);
         return json({ ok: true, updated: existing.rowCount > 0, ballot: ballotFromRow(saved.rows[0]) });
       });
     }
@@ -459,10 +505,15 @@ export async function handleVotingRequest(request, env, url) {
 
       return await withDb(env, async (db) => {
         await ensureVotingSchema(db);
-        const result = await db.query(
-          'SELECT * FROM public.o2ol_show_vote_responses WHERE topic_slug=$1 AND user_id=$2::uuid',
-          [question.slug, auth.user.id],
-        );
+        const result = voter.guest
+          ? await db.query(
+              'SELECT * FROM public.o2ol_show_vote_responses WHERE topic_slug=$1 AND guest_key=$2',
+              [question.slug, voter.guest.id],
+            )
+          : await db.query(
+              'SELECT * FROM public.o2ol_show_vote_responses WHERE topic_slug=$1 AND user_id=$2::uuid',
+              [question.slug, auth.user.id],
+            );
         return json({ ok: true, ballot: ballotFromRow(result.rows[0] || null) });
       });
     }
@@ -480,12 +531,19 @@ export async function handleVotingRequest(request, env, url) {
       const auth = { user: { id: voter.userId } };
       return await withDb(env, async (db) => {
         await ensureVotingSchema(db);
-        const result = await db.query(
-          `SELECT topic_slug, relationship_priorities->>'choice' AS choice
-             FROM public.o2ol_show_vote_responses
-            WHERE user_id=$1::uuid AND topic_slug = ANY($2)`,
-          [auth.user.id, CHOICE_SLUGS],
-        );
+        const result = voter.guest
+          ? await db.query(
+              `SELECT topic_slug, relationship_priorities->>'choice' AS choice
+                 FROM public.o2ol_show_vote_responses
+                WHERE guest_key=$1 AND topic_slug = ANY($2)`,
+              [voter.guest.id, CHOICE_SLUGS],
+            )
+          : await db.query(
+              `SELECT topic_slug, relationship_priorities->>'choice' AS choice
+                 FROM public.o2ol_show_vote_responses
+                WHERE user_id=$1::uuid AND topic_slug = ANY($2)`,
+              [auth.user.id, CHOICE_SLUGS],
+            );
         const ballots = {};
         for (const row of result.rows) if (row.choice) ballots[row.topic_slug] = row.choice;
         return json({ ok: true, ballots });
@@ -506,24 +564,40 @@ export async function handleVotingRequest(request, env, url) {
 
       return await withDb(env, async (db) => {
         await ensureVotingSchema(db);
-        const prior = await db.query(
-          `SELECT relationship_priorities->>'choice' AS choice FROM public.o2ol_show_vote_responses
-            WHERE topic_slug=$1 AND user_id=$2::uuid`,
-          [question.slug, auth.user.id],
-        );
+        const prior = voter.guest
+          ? await db.query(
+              `SELECT relationship_priorities->>'choice' AS choice FROM public.o2ol_show_vote_responses
+                WHERE topic_slug=$1 AND guest_key=$2`,
+              [question.slug, voter.guest.id],
+            )
+          : await db.query(
+              `SELECT relationship_priorities->>'choice' AS choice FROM public.o2ol_show_vote_responses
+                WHERE topic_slug=$1 AND user_id=$2::uuid`,
+              [question.slug, auth.user.id],
+            );
         const priorChoice = prior.rows[0]?.choice || null;
         if (!choice && !priorChoice) {
           return fail('Cast your vote first, then add a comment.', 400, 'invalid_ballot');
         }
         const castOrChanged = Boolean(choice) && choice !== priorChoice;
         if (choice) {
-          await db.query(`
-            INSERT INTO public.o2ol_show_vote_responses
-              (topic_slug, topic_title, user_id, relationship_priorities)
-            VALUES ($1,$2,$3::uuid,$4::jsonb)
-            ON CONFLICT (topic_slug, user_id) WHERE user_id IS NOT NULL
-            DO UPDATE SET relationship_priorities=EXCLUDED.relationship_priorities, updated_at=now()
-          `, [question.slug, question.question, auth.user.id, JSON.stringify({ choice })]);
+          if (voter.guest) {
+            await db.query(`
+              INSERT INTO public.o2ol_show_vote_responses
+                (topic_slug, topic_title, user_id, guest_key, relationship_priorities)
+              VALUES ($1,$2,NULL,$3,$4::jsonb)
+              ON CONFLICT (topic_slug, guest_key) WHERE guest_key IS NOT NULL
+              DO UPDATE SET relationship_priorities=EXCLUDED.relationship_priorities, updated_at=now()
+            `, [question.slug, question.question, voter.guest.id, JSON.stringify({ choice })]);
+          } else {
+            await db.query(`
+              INSERT INTO public.o2ol_show_vote_responses
+                (topic_slug, topic_title, user_id, relationship_priorities)
+              VALUES ($1,$2,$3::uuid,$4::jsonb)
+              ON CONFLICT (topic_slug, user_id) WHERE user_id IS NOT NULL
+              DO UPDATE SET relationship_priorities=EXCLUDED.relationship_priorities, updated_at=now()
+            `, [question.slug, question.question, auth.user.id, JSON.stringify({ choice })]);
+          }
         }
 
         // Room appearance: the vote (and any comment) posts into the bound

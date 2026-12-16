@@ -49,6 +49,7 @@ import { handleGameAccessRequest, handleGameFileRequest } from './game-access';
 import { handleGameAdminRequest } from './game-admin';
 import { handleFoundingPerksRequest } from './founding-perks';
 import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
+import { handleReportProblemRequest } from './report-problem';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
 import { handleStudioMediaRequest } from './studio-media';
@@ -567,6 +568,11 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/professional-signup') {
       const response = await handleProfessionalSignup(request, env, url);
+      if (response) return response;
+    }
+
+    if (url.pathname === '/api/report-problem') {
+      const response = await handleReportProblemRequest(request, env, url);
       if (response) return response;
     }
 
