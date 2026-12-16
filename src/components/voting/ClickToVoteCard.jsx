@@ -248,16 +248,17 @@ export default function ClickToVoteCard({ language = 'en' }) {
   // in the widened site header on the homepage, as its own distinct row
   // directly under the locked header row — one slim band in the banner
   // gradient (purple to pink), framed by a clear gold outline. Inside
-  // it, per the owner's annotated screenshot: the question line is a
-  // three-zone row — the CLICK-TO-VOTE label at the far left, the
-  // question genuinely centered (equal-flex zones either side), an
-  // empty spacer at the right; the pills row is also three zones — a
-  // spacer, the A-D pills centered, and the "Question n of N" counter
-  // at the far right; the comment box + Next Question tab share the row
-  // beneath. Spacing is kept tight so the band hugs its content (the
-  // comment box shows for members and guests alike). Rows wrap
-  // gracefully on narrow screens. Presentation only — every handler,
-  // the copy tables, and the i18n wiring above are unchanged.
+  // it. Inside, per the owner's 2026-12-16 ruling ("I do not like
+  // wasted space on a website" — his annotated screenshot circled the
+  // empty flanks the old three-zone spacer rows left at desktop
+  // width): the CLICK-TO-VOTE label sits on its own line, the question
+  // spans the full row beneath it, the A-D pills grow to distribute
+  // across their row with the "Question n of N" counter at the row's
+  // end, and the comment box + Next Question tab group together (the
+  // box flexes within a cap, the tab directly after it). The comment
+  // box shows for members and guests alike. Rows wrap gracefully on
+  // narrow screens. Presentation only — every handler, the copy
+  // tables, and the i18n wiring above are unchanged.
   if (loading) {
     return (
       <section className="mx-auto w-full max-w-[1400px] px-3 pb-3 sm:px-5" aria-label={t.eyebrow}>
@@ -280,21 +281,20 @@ export default function ClickToVoteCard({ language = 'en' }) {
           </div>
         ) : question && (
           <>
-            {/* Question line — three zones (owner's annotated
-                screenshot): the label at the far left, the question
-                genuinely centered between equal-flex zones, and an
-                empty spacer at the far right. */}
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <span className="flex-1 whitespace-nowrap text-left text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">🗳️ {t.eyebrow}</span>
-              <h2 className="min-w-0 text-center text-[15px] font-black leading-snug tracking-tight text-[#f7f2e7] sm:text-base">{pick(question.question)}</h2>
-              <span className="flex-1" aria-hidden="true" />
+            {/* Question line — no wasted space (owner, 2026-12-16):
+                the label on its own line, the question spanning the
+                full row beneath it. The old three-zone spacer row left
+                big empty flanks at desktop width. */}
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">🗳️ {t.eyebrow}</div>
+              <h2 className="mt-0.5 w-full text-[15px] font-black leading-snug tracking-tight text-[#f7f2e7] sm:text-base">{pick(question.question)}</h2>
             </div>
 
-            {/* Pills row — three zones: a spacer, the A-D pills centered
-                as a group, and the "Question n of N" counter far right. */}
+            {/* Pills row — the A-D pills grow to distribute across the
+                whole row; the "Question n of N" counter sits at the
+                row's end. No spacers. */}
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="flex-1" aria-hidden="true" />
-              <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
               {question.choices.map((choice, i) => {
                 const selected = myChoice === choice.key || pendingChoice === choice.key;
                 return (
@@ -303,7 +303,7 @@ export default function ClickToVoteCard({ language = 'en' }) {
                     type="button"
                     disabled={casting}
                     onClick={() => handleChoice(choice.key)}
-                    className={`flex-none rounded-full border px-2.5 py-1 text-left text-xs font-extrabold shadow-sm transition disabled:opacity-60 ${selected ? 'border-amber-300 bg-amber-400 text-[#3d0a13]' : 'border-[#f7f2e7]/35 bg-white/10 text-[#f7f2e7] hover:border-amber-300/70 hover:bg-white/20'}`}
+                    className={`flex min-w-[9rem] flex-1 items-center justify-center rounded-full border px-2.5 py-1 text-center text-xs font-extrabold shadow-sm transition disabled:opacity-60 ${selected ? 'border-amber-300 bg-amber-400 text-[#3d0a13]' : 'border-[#f7f2e7]/35 bg-white/10 text-[#f7f2e7] hover:border-amber-300/70 hover:bg-white/20'}`}
                   >
                     <span className={`mr-1 inline-flex h-[18px] w-[18px] items-center justify-center rounded-full text-[10px] font-black ${selected ? 'bg-[#3d0a13]/15 text-[#3d0a13]' : 'bg-white/15 text-amber-200'}`}>{String.fromCharCode(65 + i)}</span>
                     {pick(choice.labels)}
@@ -312,23 +312,25 @@ export default function ClickToVoteCard({ language = 'en' }) {
                 );
               })}
               </div>
-              <span className="flex-1 whitespace-nowrap text-right text-[11px] font-bold text-[#f7f2e7]/60">{t.questionOf(index + 1, questions.length)}</span>
+              <span className="shrink-0 whitespace-nowrap text-right text-[11px] font-bold text-[#f7f2e7]/60">{t.questionOf(index + 1, questions.length)}</span>
             </div>
 
-            {/* Row beneath: the comment box (flex-grows, shown to
-                everyone — members and guests alike) and the Next
-                Question tab at its right end. While a flash message is
-                showing, the flash takes the box's place. */}
+            {/* Row beneath: the comment box and the Next Question tab
+                grouped together — the box flexes within a cap so no
+                long dead stretch opens before the tab (owner,
+                2026-12-16). Shown to everyone — members and guests
+                alike. While a flash message is showing, the flash
+                takes the box's place. */}
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               {!flash ? (
                 <input
                   value={comment}
                   onChange={(e) => setComment(e.target.value.slice(0, 500))}
                   placeholder={t.commentPlaceholder}
-                  className="min-w-[10rem] flex-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[13px] text-[#f7f2e7] outline-none placeholder:text-[#f7f2e7]/45 focus:border-amber-300/70"
+                  className="min-w-[10rem] max-w-2xl flex-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[13px] text-[#f7f2e7] outline-none placeholder:text-[#f7f2e7]/45 focus:border-amber-300/70"
                 />
               ) : (
-                <p className="min-w-[10rem] flex-1 text-[13px] font-black text-amber-300" role="status">{flash}</p>
+                <p className="min-w-[10rem] max-w-2xl flex-1 text-[13px] font-black text-amber-300" role="status">{flash}</p>
               )}
               <button type="button" onClick={handleNext} className="flex-none rounded-t-md rounded-b-lg border border-amber-400/70 bg-gradient-to-br from-[#8e2fc9] via-[#ad2a93] to-[#c2255c] px-3 py-1.5 text-[11px] font-black uppercase tracking-wide text-[#f7f2e7] shadow transition hover:brightness-110">
                 {t.next} →
