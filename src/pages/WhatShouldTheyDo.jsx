@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft, ArrowRight, BarChart3, Check, ChevronRight, Globe2,
-  MessageCircleQuestion, Search, Send, Sparkles, Users, X
+  ArrowLeft, ArrowRight, BarChart3, Check, ChevronDown, ChevronRight, Globe2,
+  MessageCircleQuestion, Search, Send, Users, X
 } from "lucide-react";
 import rawQuestions from "@/data/whatShouldTheyDoQuestions.json";
 import rawQuestionsEs from "@/data/whatShouldTheyDoQuestions.es.json";
@@ -10,8 +10,10 @@ import rawQuestionsFr from "@/data/whatShouldTheyDoQuestions.fr.json";
 import rawQuestionsIt from "@/data/whatShouldTheyDoQuestions.it.json";
 import rawQuestionsDe from "@/data/whatShouldTheyDoQuestions.de.json";
 import { useLanguage } from "@/Layout";
+import { apiRequest } from "@/lib/apiClient";
+import { getVisitorId } from "@/lib/whatShouldTheyDo";
 import InviteButton from "@/components/invites/InviteButton";
-import EndOfRoundInvite from "@/components/invites/EndOfRoundInvite";
+import ReportProblem from "@/components/games/ReportProblem";
 
 const CATEGORY = {
   "communication": { label: "Communication", icon: "💬", a: "#1d4ed8", b: "#60a5fa", soft: "#eff6ff" },
@@ -65,11 +67,11 @@ const COPY = {
     titleA:"What Should", titleB:"They Do?", subtitle:"Vote first. Then see what the world thinks.",
     realPeople:"Real People.", realDilemmas:"Real Dilemmas.", realOpinions:"Real Opinions.",
     sceneBased:"Scene-Based", categoryGraphic:"Category Graphic", textLed:"Text-Led",
-    chooseOne:"Choose one answer", prompt:"What should they do?", castVote:"Cast Your Vote",
+    chooseOne:"Choose one answer", prompt:"What should they do?", castVote:"Cast Your Vote", voteError:"Your vote could not be recorded. Please check your connection and try again.", sendingVote:"Recording your vote…",
     hiddenResults:"Community results stay hidden until you vote.", yourAnswer:"Your Answer", result:"Result",
     popular:p=>`You chose the most popular answer at ${p}%.`, choice:(p,t)=>`Your choice received ${p}%. The leading answer received ${t}%.`,
     anotherQuestion:"Another Question", browseQuestions:"Browse Questions", seeAll:"See All", open:"Open",
-    worldVoted:"The World Voted", byCountry:"By Country", worldwide:"Worldwide", unitedStates:"United States",
+    resultsTitle:"Results", worldVoted:"The World Voted", byCountry:"By Country", worldwide:"Worldwide", unitedStates:"United States",
     unitedKingdom:"United Kingdom", canada:"Canada", australia:"Australia",
     countryThreshold:n=>`Country results appear after at least ${n} votes in a country.`,
     notEnough:"Not enough country votes yet", checkBack:n=>`Check back after at least ${n} votes are recorded for this country.`,
@@ -82,11 +84,11 @@ const COPY = {
     titleA:"¿Qué Deberían", titleB:"Hacer?", subtitle:"Vota primero. Después mira lo que piensa el mundo.",
     realPeople:"Personas Reales.", realDilemmas:"Dilemas Reales.", realOpinions:"Opiniones Reales.",
     sceneBased:"Basado en Escena", categoryGraphic:"Gráfico de Categoría", textLed:"Enfoque de Texto",
-    chooseOne:"Elige una respuesta", prompt:"¿Qué deberían hacer?", castVote:"Emitir Tu Voto",
+    chooseOne:"Elige una respuesta", prompt:"¿Qué deberían hacer?", castVote:"Emitir Tu Voto", voteError:"Tu voto no se pudo registrar. Revisa tu conexión e inténtalo de nuevo.", sendingVote:"Registrando tu voto…",
     hiddenResults:"Los resultados de la comunidad permanecen ocultos hasta que votes.", yourAnswer:"Tu Respuesta", result:"Resultado",
     popular:p=>`Elegiste la respuesta más popular con ${p}%.`, choice:(p,t)=>`Tu elección recibió ${p}%. La respuesta líder recibió ${t}%.`,
     anotherQuestion:"Otra Pregunta", browseQuestions:"Explorar Preguntas", seeAll:"Ver Todas", open:"Abrir",
-    worldVoted:"El Mundo Votó", byCountry:"Por País", worldwide:"Todo el Mundo", unitedStates:"Estados Unidos",
+    resultsTitle:"Resultados", worldVoted:"El Mundo Votó", byCountry:"Por País", worldwide:"Todo el Mundo", unitedStates:"Estados Unidos",
     unitedKingdom:"Reino Unido", canada:"Canadá", australia:"Australia",
     countryThreshold:n=>`Los resultados por país aparecen después de al menos ${n} votos en un país.`,
     notEnough:"Aún no hay suficientes votos del país", checkBack:n=>`Vuelve cuando se hayan registrado al menos ${n} votos para este país.`,
@@ -99,11 +101,11 @@ const COPY = {
     titleA:"Que Devraient-Ils", titleB:"Faire ?", subtitle:"Votez d’abord. Découvrez ensuite ce que pense le monde.",
     realPeople:"Vraies Personnes.", realDilemmas:"Vrais Dilemmes.", realOpinions:"Vraies Opinions.",
     sceneBased:"Basé sur une Scène", categoryGraphic:"Visuel de Catégorie", textLed:"Axé sur le Texte",
-    chooseOne:"Choisissez une réponse", prompt:"Que devraient-ils faire ?", castVote:"Voter",
+    chooseOne:"Choisissez une réponse", prompt:"Que devraient-ils faire ?", castVote:"Voter", voteError:"Votre vote n'a pas pu être enregistré. Vérifiez votre connexion et réessayez.", sendingVote:"Enregistrement de votre vote…",
     hiddenResults:"Les résultats de la communauté restent masqués jusqu’à votre vote.", yourAnswer:"Votre Réponse", result:"Résultat",
     popular:p=>`Vous avez choisi la réponse la plus populaire avec ${p} %.`, choice:(p,t)=>`Votre choix a obtenu ${p} %. La réponse en tête a obtenu ${t} %.`,
     anotherQuestion:"Autre Question", browseQuestions:"Parcourir les Questions", seeAll:"Tout Voir", open:"Ouvrir",
-    worldVoted:"Le Monde a Voté", byCountry:"Par Pays", worldwide:"Monde Entier", unitedStates:"États-Unis",
+    resultsTitle:"Résultats", worldVoted:"Le Monde a Voté", byCountry:"Par Pays", worldwide:"Monde Entier", unitedStates:"États-Unis",
     unitedKingdom:"Royaume-Uni", canada:"Canada", australia:"Australie",
     countryThreshold:n=>`Les résultats par pays apparaissent après au moins ${n} votes dans un pays.`,
     notEnough:"Pas encore assez de votes dans ce pays", checkBack:n=>`Revenez après au moins ${n} votes enregistrés pour ce pays.`,
@@ -116,11 +118,11 @@ const COPY = {
     titleA:"Cosa Dovrebbero", titleB:"Fare?", subtitle:"Vota prima. Poi scopri cosa ne pensa il mondo.",
     realPeople:"Persone Vere.", realDilemmas:"Dilemmi Veri.", realOpinions:"Opinioni Vere.",
     sceneBased:"Basato su Scena", categoryGraphic:"Grafica di Categoria", textLed:"Guidato dal Testo",
-    chooseOne:"Scegli una risposta", prompt:"Cosa dovrebbero fare?", castVote:"Invia il Tuo Voto",
+    chooseOne:"Scegli una risposta", prompt:"Cosa dovrebbero fare?", castVote:"Invia il Tuo Voto", voteError:"Il tuo voto non è stato registrato. Controlla la connessione e riprova.", sendingVote:"Registrazione del voto…",
     hiddenResults:"I risultati della community restano nascosti finché non voti.", yourAnswer:"La Tua Risposta", result:"Risultato",
     popular:p=>`Hai scelto la risposta più popolare con il ${p}%.`, choice:(p,t)=>`La tua scelta ha ricevuto il ${p}%. La risposta principale ha ricevuto il ${t}%.`,
     anotherQuestion:"Un’Altra Domanda", browseQuestions:"Sfoglia le Domande", seeAll:"Vedi Tutte", open:"Apri",
-    worldVoted:"Il Mondo ha Votato", byCountry:"Per Paese", worldwide:"Tutto il Mondo", unitedStates:"Stati Uniti",
+    resultsTitle:"Risultati", worldVoted:"Il Mondo ha Votato", byCountry:"Per Paese", worldwide:"Tutto il Mondo", unitedStates:"Stati Uniti",
     unitedKingdom:"Regno Unito", canada:"Canada", australia:"Australia",
     countryThreshold:n=>`I risultati per paese appaiono dopo almeno ${n} voti in un paese.`,
     notEnough:"Non ci sono ancora abbastanza voti nel paese", checkBack:n=>`Torna quando saranno stati registrati almeno ${n} voti per questo paese.`,
@@ -133,11 +135,11 @@ const COPY = {
     titleA:"Was Sollten Sie", titleB:"Tun?", subtitle:"Stimme zuerst ab. Sieh dann, was die Welt denkt.",
     realPeople:"Echte Menschen.", realDilemmas:"Echte Dilemmata.", realOpinions:"Echte Meinungen.",
     sceneBased:"Szenenbasiert", categoryGraphic:"Kategoriegrafik", textLed:"Textbasiert",
-    chooseOne:"Wähle eine Antwort", prompt:"Was sollten sie tun?", castVote:"Stimme Abgeben",
+    chooseOne:"Wähle eine Antwort", prompt:"Was sollten sie tun?", castVote:"Stimme Abgeben", voteError:"Deine Stimme konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.", sendingVote:"Stimme wird gespeichert…",
     hiddenResults:"Die Community-Ergebnisse bleiben verborgen, bis du abgestimmt hast.", yourAnswer:"Deine Antwort", result:"Ergebnis",
     popular:p=>`Du hast mit ${p}% die beliebteste Antwort gewählt.`, choice:(p,t)=>`Deine Wahl erhielt ${p}%. Die führende Antwort erhielt ${t}%.`,
     anotherQuestion:"Weitere Frage", browseQuestions:"Fragen Durchsuchen", seeAll:"Alle Anzeigen", open:"Öffnen",
-    worldVoted:"Die Welt Hat Abgestimmt", byCountry:"Nach Land", worldwide:"Weltweit", unitedStates:"Vereinigte Staaten",
+    resultsTitle:"Ergebnisse", worldVoted:"Die Welt Hat Abgestimmt", byCountry:"Nach Land", worldwide:"Weltweit", unitedStates:"Vereinigte Staaten",
     unitedKingdom:"Vereinigtes Königreich", canada:"Kanada", australia:"Australien",
     countryThreshold:n=>`Länderergebnisse erscheinen nach mindestens ${n} Stimmen in einem Land.`,
     notEnough:"Noch nicht genügend Länderstimmen", checkBack:n=>`Schau wieder vorbei, sobald mindestens ${n} Stimmen für dieses Land erfasst wurden.`,
@@ -168,14 +170,6 @@ const QUESTION_BANKS = {
   de: normalizeQuestionBank(rawQuestionsDe),
 };
 
-const BASE_VOTES = [
-  [612, 389, 233, 142],
-  [487, 441, 286, 173],
-  [530, 368, 252, 157],
-  [455, 397, 311, 184],
-];
-
-const REGION_SHIFT = { WORLD: 0, US: 1, GB: 2, CA: 3, AU: 4 };
 const COUNTRY_MINIMUM_VOTES = 5;
 const REGION_META = {
   WORLD: { labelKey: "worldwide", resultKey: "worldVoted", short: "World", flag: "🌍" },
@@ -226,19 +220,57 @@ function sceneBackground(question, index) {
   return `url("data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}")`;
 }
 
-function buildResults(question, selectedOptionId, region) {
-  const shift = (question.id + REGION_SHIFT[region]) % BASE_VOTES.length;
-  const base = [...BASE_VOTES[shift]];
-  const regionFactor = region === "WORLD" ? 1 : ({ US: .42, GB: .22, CA: .18, AU: .14 }[region] || .2);
-  const selectedIndex = question.options.findIndex(o => o.id === selectedOptionId);
-  if (selectedIndex >= 0) base[selectedIndex] += 1;
-  const adjusted = base.map((v, i) => Math.max(1, Math.round(v * regionFactor + ((question.id * (i + 3)) % 17))));
-  const total = adjusted.reduce((sum, v) => sum + v, 0);
-  return question.options.map((option, i) => ({
-    ...option,
-    votes: adjusted[i],
-    percentage: Math.round((adjusted[i] / total) * 100),
-  }));
+// Real voting: this page's 150-question bank is seeded in the same Neon
+// tables the /api/what-should-they-do endpoints serve (slugs bank-q001..150,
+// see neon-migrations/2026-12-16-what-should-they-do-bank-seed.sql). The
+// localized banks are parallel arrays in the same order as the seed, so page
+// position i maps to bank row i and option position maps to option order.
+const VOTES_STORAGE_KEY = "o2ol_wstd_page_votes_v1";
+
+function loadStoredVotes() {
+  try {
+    const raw = window.localStorage.getItem(VOTES_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function storeVote(questionIndex, optionPos) {
+  try {
+    const all = loadStoredVotes();
+    all[questionIndex] = optionPos;
+    window.localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Storage unavailable (private mode); the server still holds the vote.
+  }
+}
+
+async function fetchBankMap() {
+  const payload = await apiRequest("/api/what-should-they-do/questions?limit=200");
+  const rows = (payload?.questions || []).filter(q => String(q.slug || "").startsWith("bank-q"));
+  rows.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+  return rows.map(q => ({ questionId: q.id, optionIds: (q.options || []).map(o => o.id) }));
+}
+
+function mapApiResults(question, payload, region) {
+  if (!payload) return { rows: [], totalVotes: 0, meetsMinimum: false };
+  let sourceRows = payload.global || [];
+  let totalVotes = Number(payload.totalVotes || 0);
+  let meetsMinimum = true;
+  if (region !== "WORLD") {
+    const country = (payload.countries || []).find(c => c.countryCode === region);
+    if (!country) return { rows: [], totalVotes: 0, meetsMinimum: false };
+    sourceRows = country.options || [];
+    totalVotes = Number(country.totalVotes || 0);
+    meetsMinimum = totalVotes >= COUNTRY_MINIMUM_VOTES;
+  }
+  const rows = question.options.map((option, i) => {
+    const apiRow = sourceRows[i] || {};
+    return { ...option, votes: Number(apiRow.votes || 0), percentage: Number(apiRow.percentage || 0) };
+  });
+  return { rows, totalVotes, meetsMinimum };
 }
 
 function QuestionVisual({ question, index }) {
@@ -351,22 +383,59 @@ export default function WhatShouldTheyDo() {
   const [submitted, setSubmitted] = useState(false);
   const [browserOpen, setBrowserOpen] = useState(false);
   const [region, setRegion] = useState("WORLD");
+  const [resultsOpen, setResultsOpen] = useState(false);
+  const [bankMap, setBankMap] = useState(null);
+  const [apiPayload, setApiPayload] = useState(null);
+  const [storedVotes, setStoredVotes] = useState(loadStoredVotes);
+  const [votePending, setVotePending] = useState(false);
+  const [voteError, setVoteError] = useState(false);
 
   const question = QUESTIONS[questionIndex];
   const theme = CATEGORY[question.category] || CATEGORY.communication;
   const visualType = visualTypeFor(questionIndex);
-  const results = useMemo(
-    () => submitted ? buildResults(question, selectedOptionId, region) : [],
-    [question, selectedOptionId, submitted, region]
+  const mapped = useMemo(
+    () => submitted ? mapApiResults(question, apiPayload, region) : { rows: [], totalVotes: 0, meetsMinimum: false },
+    [question, apiPayload, submitted, region]
   );
+  const results = mapped.rows;
   const selected = question.options.find(o => o.id === selectedOptionId);
   const top = submitted ? [...results].sort((a, b) => b.percentage - a.percentage)[0] : null;
   const userResult = submitted ? results.find(r => r.id === selectedOptionId) : null;
   const regionMeta = REGION_META[region] || REGION_META.WORLD;
   const regionLabel = t[regionMeta.labelKey] || COPY.en[regionMeta.labelKey];
   const regionResultTitle = t[regionMeta.resultKey] || COPY.en[regionMeta.resultKey];
-  const regionTotalVotes = results.reduce((sum, row) => sum + row.votes, 0);
-  const regionMeetsMinimum = region === "WORLD" || regionTotalVotes >= COUNTRY_MINIMUM_VOTES;
+  const regionTotalVotes = mapped.totalVotes;
+  const regionMeetsMinimum = region === "WORLD" ? submitted : mapped.meetsMinimum;
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchBankMap()
+      .then(map => { if (!cancelled) setBankMap(map); })
+      .catch(() => { if (!cancelled) setBankMap([]); });
+    return () => { cancelled = true; };
+  }, []);
+
+  // If this visitor already voted on the open question (stored on this
+  // device and held server-side), restore the results view with live totals.
+  useEffect(() => {
+    if (submitted || !bankMap || !bankMap.length) return;
+    const storedPos = storedVotes[questionIndex];
+    if (storedPos === undefined) return;
+    const entry = bankMap[questionIndex];
+    const option = question.options[storedPos];
+    if (!entry || !option) return;
+    setSelectedOptionId(option.id);
+    let cancelled = false;
+    apiRequest(`/api/what-should-they-do/results/${entry.questionId}`)
+      .then(payload => {
+        if (cancelled) return;
+        setApiPayload(payload?.results || null);
+        setSubmitted(true);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bankMap, questionIndex]);
 
   function openQuestion(id) {
     const next = QUESTIONS.findIndex(q => q.id === id);
@@ -374,6 +443,9 @@ export default function WhatShouldTheyDo() {
     setQuestionIndex(next);
     setSelectedOptionId(null);
     setSubmitted(false);
+    setApiPayload(null);
+    setResultsOpen(false);
+    setVoteError(false);
     setRegion("WORLD");
     setBrowserOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -384,13 +456,35 @@ export default function WhatShouldTheyDo() {
     openQuestion(QUESTIONS[next].id);
   }
 
-  function castVote() {
-    if (!selectedOptionId) return;
-    setSubmitted(true);
+  async function castVote() {
+    if (!selectedOptionId || votePending) return;
+    const entry = bankMap?.[questionIndex];
+    const optionPos = question.options.findIndex(o => o.id === selectedOptionId);
+    if (!entry || optionPos < 0 || !entry.optionIds[optionPos]) {
+      setVoteError(true);
+      return;
+    }
+    setVotePending(true);
+    setVoteError(false);
+    try {
+      const payload = await apiRequest("/api/what-should-they-do/votes", {
+        method: "POST",
+        body: { questionId: entry.questionId, optionId: entry.optionIds[optionPos], visitorId: getVisitorId() },
+      });
+      storeVote(questionIndex, optionPos);
+      setStoredVotes(loadStoredVotes());
+      setApiPayload(payload?.results || null);
+      setSubmitted(true);
+    } catch {
+      setVoteError(true);
+    } finally {
+      setVotePending(false);
+    }
   }
 
   return (
     <div className="min-h-screen bg-[#2e1020] text-slate-900">
+      <ReportProblem game="what-should-they-do" gameLabel="What Should They Do?" />
       {browserOpen && <QuestionBrowser questions={QUESTIONS} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} currentLanguage={currentLanguage} />}
 
       <div className="border-b bg-white">
@@ -469,15 +563,19 @@ export default function WhatShouldTheyDo() {
                   );
                 })}
               </div>
-              <button type="button" disabled={!selectedOptionId} onClick={castVote} className="mt-5 inline-flex min-h-[60px] items-center justify-center gap-3 rounded-2xl bg-[#ff176b] px-5 text-lg font-black text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
-                <BarChart3 className="h-6 w-6" /> {t.castVote} <ArrowRight className="h-5 w-5" />
+              <button type="button" disabled={!selectedOptionId || votePending} onClick={castVote} className="mt-5 inline-flex min-h-[60px] items-center justify-center gap-3 rounded-2xl bg-[#ff176b] px-5 text-lg font-black text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
+                <BarChart3 className="h-6 w-6" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-5 w-5" />
               </button>
-              <p className="mt-3 text-center text-xs font-semibold text-slate-400">{t.hiddenResults}</p>
+              {voteError ? (
+                <p className="mt-3 text-center text-xs font-bold text-red-500">{t.voteError}</p>
+              ) : (
+                <p className="mt-3 text-center text-xs font-semibold text-slate-400">{t.hiddenResults}</p>
+              )}
             </section>
           </div>
         ) : (
-          <div className="grid gap-5 lg:grid-cols-[.78fr_1.22fr]">
-            <section className="rounded-3xl bg-white p-5 shadow-lg sm:p-7">
+          <div className="grid gap-5">
+            <section className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-5 shadow-lg sm:p-7">
               <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-black uppercase tracking-wide text-white" style={{ background: theme.a }}>
                 {theme.icon} {categoryLabels[question.category] || theme.label}
               </div>
@@ -487,73 +585,79 @@ export default function WhatShouldTheyDo() {
                 <div className="mt-1 text-lg font-black text-[#17345f]">{selected?.label}</div>
               </div>
               <div className="mt-4 rounded-2xl bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-black text-[#17345f]"><Sparkles className="h-4 w-4 text-amber-500" /> {t.result}</div>
-                <p className="mt-1 text-sm font-semibold text-slate-600">
+                <button type="button" onClick={() => setResultsOpen(open => !open)} aria-expanded={resultsOpen} className="flex min-h-11 w-full items-center justify-between gap-3 text-left">
+                  <span className="flex items-center gap-2 text-lg font-black text-[#17345f]"><Globe2 className="h-5 w-5" /> {t.resultsTitle}</span>
+                  <ChevronDown className={`h-6 w-6 shrink-0 text-slate-500 transition-transform ${resultsOpen ? "rotate-180" : ""}`} />
+                </button>
+
+                {resultsOpen && (
+                <>
+                <p className="mt-2 text-lg font-black leading-snug text-[#17345f]">
                   {userResult?.id === top?.id
                     ? t.popular(userResult?.percentage)
                     : t.choice(userResult?.percentage, top?.percentage)}
                 </p>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-slate-400"><Globe2 className="h-4 w-4" /> {regionResultTitle}</div>
+                    <h3 className="mt-1 text-2xl font-black text-[#102f60]">{regionLabel}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {Object.entries(REGION_META).map(([code, meta]) => (
+                      <button key={code} type="button" onClick={() => setRegion(code)} className={`rounded-full px-3 py-2 text-xs font-black ${region === code ? "bg-[#102f60] text-white" : "bg-slate-100 text-slate-600"}`}>
+                        <span aria-hidden="true">{meta.flag}</span> {meta.short}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {region !== "WORLD" && (
+                  <div className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
+                    {t.countryThreshold(COUNTRY_MINIMUM_VOTES)}
+                  </div>
+                )}
+
+                <div className="mt-6 space-y-4">
+                  {!regionMeetsMinimum ? (
+                    <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
+                      <div className="font-black text-[#17345f]">{t.notEnough}</div>
+                      <p className="mt-1 text-sm font-semibold text-slate-500">{t.checkBack(COUNTRY_MINIMUM_VOTES)}</p>
+                    </div>
+                  ) : results.map((row, idx) => {
+                    const isMine = row.id === selectedOptionId;
+                    return (
+                      <div key={row.id}>
+                        <div className="mb-1.5 flex items-start justify-between gap-3">
+                          <div className="flex min-w-0 items-start gap-2">
+                            <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black ${isMine ? "bg-[#ff176b] text-white" : "bg-slate-100 text-slate-600"}`}>{row.key}</span>
+                            <span className={`${isMine ? "font-black" : "font-bold"} leading-5 text-[#17345f]`}>{row.label}</span>
+                          </div>
+                          <span className="shrink-0 text-lg font-black text-[#102f60]">{row.percentage}%</span>
+                        </div>
+                        <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-full rounded-full transition-all" style={{ width: `${row.percentage}%`, background: isMine ? "#ff176b" : ["#2563eb", "#14b8a6", "#8b5cf6", "#f59e0b"][idx % 4] }} />
+                        </div>
+                        <div className="mt-1 text-right text-[11px] font-semibold text-slate-400">{row.votes.toLocaleString()} {t.votes}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-7 flex items-center gap-3 rounded-2xl bg-blue-50 p-4 text-sm font-semibold text-[#17345f]">
+                  <Users className="h-5 w-5 shrink-0 text-blue-600" />
+                  {t.locked}
+                </div>
+                </>
+                )}
               </div>
-              <EndOfRoundInvite game="what_should_they_do" finished={submitted}/>
+{/* Challenge box hidden by owner order 2026-12-16: the challenge function does not work, so the element stays off the result screen until it does. */}
               <button type="button" onClick={nextQuestion} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#102f60] px-5 font-black text-white">
                 {t.anotherQuestion} <ArrowRight className="h-5 w-5" />
               </button>
               <button type="button" onClick={() => setBrowserOpen(true)} className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 px-5 font-black text-[#17345f]">
                 <Search className="h-4 w-4" /> {t.browseQuestions}
               </button>
-            </section>
-
-            <section className="rounded-3xl bg-white p-5 shadow-lg sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-slate-400"><Globe2 className="h-4 w-4" /> {regionResultTitle}</div>
-                  <h3 className="mt-1 text-2xl font-black text-[#102f60]">{regionLabel}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {Object.entries(REGION_META).map(([code, meta]) => (
-                    <button key={code} type="button" onClick={() => setRegion(code)} className={`rounded-full px-3 py-2 text-xs font-black ${region === code ? "bg-[#102f60] text-white" : "bg-slate-100 text-slate-600"}`}>
-                      <span aria-hidden="true">{meta.flag}</span> {meta.short}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {region !== "WORLD" && (
-                <div className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
-                  {t.countryThreshold(COUNTRY_MINIMUM_VOTES)}
-                </div>
-              )}
-
-              <div className="mt-6 space-y-4">
-                {!regionMeetsMinimum ? (
-                  <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-                    <div className="font-black text-[#17345f]">{t.notEnough}</div>
-                    <p className="mt-1 text-sm font-semibold text-slate-500">{t.checkBack(COUNTRY_MINIMUM_VOTES)}</p>
-                  </div>
-                ) : results.map((row, idx) => {
-                  const isMine = row.id === selectedOptionId;
-                  return (
-                    <div key={row.id}>
-                      <div className="mb-1.5 flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-start gap-2">
-                          <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black ${isMine ? "bg-[#ff176b] text-white" : "bg-slate-100 text-slate-600"}`}>{row.key}</span>
-                          <span className="font-bold leading-5 text-[#17345f]">{row.label}</span>
-                        </div>
-                        <span className="shrink-0 text-lg font-black text-[#102f60]">{row.percentage}%</span>
-                      </div>
-                      <div className="h-3 overflow-hidden rounded-full bg-slate-100">
-                        <div className="h-full rounded-full transition-all" style={{ width: `${row.percentage}%`, background: isMine ? "#ff176b" : ["#2563eb", "#14b8a6", "#8b5cf6", "#f59e0b"][idx % 4] }} />
-                      </div>
-                      <div className="mt-1 text-right text-[11px] font-semibold text-slate-400">{row.votes.toLocaleString()} {t.votes}</div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-7 flex items-center gap-3 rounded-2xl bg-blue-50 p-4 text-sm font-semibold text-[#17345f]">
-                <Users className="h-5 w-5 shrink-0 text-blue-600" />
-                {t.locked}
-              </div>
             </section>
           </div>
         )}
