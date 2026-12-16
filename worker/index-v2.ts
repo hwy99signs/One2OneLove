@@ -6,6 +6,7 @@ import { sendO2OLTelemetry } from './epscie-telemetry';
 import { handleAdminRequest, handleAdminReportRequest } from './admin';
 import { handleTokenAdminRequest } from './token-admin';
 import { handleAnalyticsRequest } from './analytics';
+import { handleGameAppEvent, handleGameAppStats, handleGameAppFaults } from './games-apps';
 import { handleAdminMfaRequest, enforceAdminMfa } from './admin-mfa';
 import { handleFeatureUsageRequest, handlePresencePing } from './feature-usage';
 import { handleLoveNoteEntitlementRequest } from './love-note-entitlements';
@@ -332,6 +333,18 @@ async function handleFetchV2(request, env, ctx) {
       return withDatabaseHealth(request, env, (req, bindings) => baseWorker.fetch(req, bindings));
     }
 
+    // Game-app download tracking (2026-12-15): anonymous counters only.
+    // The event beacon is public by design (counts, no personal data);
+    // the stats readout is admin-gated exactly like the other admin APIs.
+    if (url.pathname === '/api/games-apps/event') {
+      return handleGameAppEvent(request, env);
+    }
+    if (url.pathname === '/api/games-apps/stats') {
+      const gate = await enforceAdminMfa(request, env);
+      if (gate) return gate;
+      return handleGameAppStats(request, env);
+    }
+
     if (url.pathname === '/api/articles/detail') {
       return handleRelationshipArticleRequest(request,env,url);
     }
@@ -511,6 +524,18 @@ async function handleFetchV2(request, env, ctx) {
       if (gate) return gate;
       const response = await handleAnalyticsRequest(request, env, url);
       if (response) return response;
+    }
+
+    if (url.pathname === '/api/admin/games-apps-stats') {
+      const gate = await enforceAdminMfa(request, env);
+      if (gate) return gate;
+      return handleGameAppStats(request, env);
+    }
+
+    if (url.pathname === '/api/admin/games-apps-faults') {
+      const gate = await enforceAdminMfa(request, env);
+      if (gate) return gate;
+      return handleGameAppFaults(request, env);
     }
 
     if (url.pathname.startsWith('/api/admin')) {

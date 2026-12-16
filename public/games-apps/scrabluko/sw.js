@@ -1,9 +1,11 @@
-var CACHE = 'o2ol-scrabluko-v1';
+var CACHE = 'o2ol-scrabluko-v2';
 var ASSETS = [
   "./",
   "./index.html",
   "./game.html",
   "./manifest.webmanifest",
+  "../o2ol-brand.js",
+  "../o2ol-logo.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

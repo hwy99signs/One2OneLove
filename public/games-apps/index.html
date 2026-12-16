@@ -66,9 +66,9 @@
 
   <div class="game">
    <img class="art" src="../game-cards/card-love-scratch.jpg" alt="Love Scratch Game">
-   <div class="body"><h2>Love Scratch Game</h2>
+   <div class="body"><h2><img src="./o2ol-logo.png" alt="" style="width:22px;height:22px;vertical-align:-4px;border-radius:5px"> Love Scratch Game</h2>
    <p>Scratch, reveal, and talk through meaningful questions together.</p>
-   <a class="btn install" href="https://play.one2onelove.com">⬇ Get the App</a></div>
+   <a class="btn install" id="scratchLink" href="https://play.one2onelove.com">⬇ Get the App</a></div>
   </div>
 
   <div class="game">
@@ -89,5 +89,22 @@
  <p class="note" style="margin-top:22px">Every game is free during our launch period — no account, no card. Installed games keep working offline.</p>
  <footer>© 2026 One2OneLove · An Erant Venture Group company<br><a href="https://one2onelove.com" style="color:#6b7280">one2onelove.com</a></footer>
 </div>
+<script>
+// Carry the source platform (?src=facebook / instagram / threads /
+// pinterest / tiktok / site) through to each game's install page so
+// download counts can be split by the platform that sent the visitor.
+(function () {
+  var ok = ['facebook', 'instagram', 'threads', 'pinterest', 'tiktok', 'site'];
+  var src = new URLSearchParams(location.search).get('src');
+  if (!src || ok.indexOf(src.toLowerCase()) < 0) return;
+  src = src.toLowerCase();
+  try { localStorage.setItem('o2ol_ga_src', src); } catch (e) {}
+  document.querySelectorAll('a.btn.install').forEach(function (a) {
+    var u = new URL(a.href, location.href);
+    u.searchParams.set('src', src);
+    a.href = u.toString();
+  });
+})();
+</script>
 </body>
 </html>

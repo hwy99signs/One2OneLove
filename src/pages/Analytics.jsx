@@ -8,7 +8,61 @@ import {
   Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
-import { getAdminAnalytics } from '../lib/adminService';
+import { getAdminAnalytics, getGameAppStats } from '../lib/adminService';
+
+const GAME_APP_NAMES = { 'i-thought-so': 'I Thought So!', 'pests': "PEST'S", 'pool-ping-pong': 'Pool Ping Pong', 'scrabluko': 'Scrabluko', 'scratch': 'Love Scratch Game' };
+
+// Game-app download counts (2026-12-15): anonymous counters only —
+// install-page views, installs and first opens per game, split by the
+// platform that sent the download. Numbers only; download-path faults
+// surface in the Faults Report, never here.
+function GameAppDownloads() {
+  const [stats, setStats] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    getGameAppStats().then(next => { if (live) setStats(next); }).catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, []);
+  return (
+    <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 className="text-base font-black text-slate-900">Game App Downloads</h3>
+      <p className="mt-1 text-sm text-slate-500">Installs of the downloadable game apps, by game and by the platform that sent the download. iPhone counts views and first opens (Safari has no install event).</p>
+      {failed && <p className="mt-3 text-sm font-semibold text-amber-700">Download counts could not be loaded right now.</p>}
+      {!stats && !failed && <p className="mt-3 text-sm text-slate-500">Loading download counts…</p>}
+      {stats && (
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead><tr className="text-xs uppercase tracking-wide text-slate-500"><th className="py-2 pr-3">Game</th><th className="py-2 pr-3">Page views</th><th className="py-2 pr-3">Installs</th><th className="py-2 pr-3">First opens</th><th className="py-2">Top source</th></tr></thead>
+            <tbody>
+              {Object.entries(stats.games || {}).map(([slug, g]) => {
+                const sources = Object.entries(g.bySource || {}).filter(([, s]) => (s.views || 0) + (s.installs || 0) + (s.firstOpens || 0) > 0)
+                  .sort((a, b) => (b[1].installs + b[1].views) - (a[1].installs + a[1].views));
+                const top = sources.length ? sources.map(([name, s]) => `${name}: ${s.installs} installs · ${s.views} views`).join('  |  ') : '—';
+                return (
+                  <tr key={slug} className="border-t border-slate-100">
+                    <td className="py-2 pr-3 font-bold text-slate-800">{GAME_APP_NAMES[slug] || slug}</td>
+                    <td className="py-2 pr-3">{g.views || 0}</td>
+                    <td className="py-2 pr-3 font-black text-slate-900">{g.installs || 0}</td>
+                    <td className="py-2 pr-3">{g.firstOpens || 0}</td>
+                    <td className="py-2 text-slate-600">{top}</td>
+                  </tr>
+                );
+              })}
+              <tr className="border-t-2 border-slate-200 font-black text-slate-900">
+                <td className="py-2 pr-3">All games</td>
+                <td className="py-2 pr-3">{stats.totals?.views || 0}</td>
+                <td className="py-2 pr-3">{stats.totals?.installs || 0}</td>
+                <td className="py-2 pr-3">{stats.totals?.firstOpens || 0}</td>
+                <td className="py-2"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
 import { touchAdminMfa } from '../lib/adminMfaService';
 import { featureForPath, prettifyRoute, controlTypeName } from '../lib/interactionAnalytics';
 import { ADMIN_IDLE_LIMIT_MS, isIdleFor } from '../lib/activityGuard';
@@ -404,6 +458,7 @@ export default function Analytics() {
           </Panel>
         </div>
 
+        <GameAppDownloads />
         <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5 text-sm leading-6 text-blue-900"><div className="flex items-start gap-3"><CreditCard className="mt-0.5 shrink-0" size={18}/><div><strong>Direct-send delivery status:</strong> Sent is already measurable. Passed, Failed and Pending will start reflecting carrier delivery receipts when the SMS provider callback is connected. Until then, those values remain zero rather than guessing.</div></div></div>
       </main>
     </div>
