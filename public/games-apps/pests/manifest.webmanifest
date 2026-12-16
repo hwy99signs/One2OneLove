@@ -1,0 +1,29 @@
+{
+  "name": "PEST'S \u2014 One2OneLove",
+  "short_name": "PEST'S",
+  "description": "The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms \u2014 in Speeds Up mode, it gets faster with every catch.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#2e2a20",
+  "background_color": "#2e2a20",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Scrabluko \u2014 One2OneLove",
+  "short_name": "Scrabluko",
+  "description": "Scrabble letters, crossword clues, sudoku calm. Build words, solve the clue, keep your cool.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#5b4a8a",
+  "background_color": "#fffdf6",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
