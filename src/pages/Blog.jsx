@@ -65,7 +65,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -78,7 +78,7 @@ export default function Blog() {
             <BookOpen className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
         <div className="flex flex-wrap gap-2 justify-center mb-12">

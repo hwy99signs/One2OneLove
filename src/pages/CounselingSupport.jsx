@@ -179,7 +179,7 @@ export default function CounselingSupport() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-12 px-4">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1400px] mx-auto">
           <Link to={createPageUrl("CoupleSupport")} className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
             <ArrowLeft className="w-4 h-4" />
             {t.backToSupport}
@@ -194,7 +194,7 @@ export default function CounselingSupport() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-12">
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">{t.whyChooseTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

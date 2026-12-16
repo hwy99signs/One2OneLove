@@ -206,7 +206,7 @@ export default function LaunchRegularUserForm({ onBack, selectedPlan = 'Free', f
     setVerifyLoading(false);
   };
 
-  const cardClass = 'mx-auto max-w-xl shadow-2xl';
+  const cardClass = 'mx-auto max-w-[1400px] shadow-2xl';
 
   if (successEmail) {
     return (

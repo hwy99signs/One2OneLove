@@ -220,16 +220,16 @@ export default function TokenSystemDashboard(){
     finally{setCalBusy('');}
   };
 
-  if(loading&&!data)return <div className="min-h-screen bg-slate-950 px-4 py-16 text-white"><div className="mx-auto flex max-w-7xl items-center justify-center gap-3"><Loader2 className="h-7 w-7 animate-spin"/><span className="font-bold">Loading Credit System Dashboard…</span></div></div>;
+  if(loading&&!data)return <div className="min-h-screen bg-slate-950 px-4 py-16 text-white"><div className="mx-auto flex max-w-[1400px] px-3 sm:px-5 items-center justify-center gap-3"><Loader2 className="h-7 w-7 animate-spin"/><span className="font-bold">Loading Credit System Dashboard…</span></div></div>;
 
   return <div className="min-h-screen bg-slate-950 text-slate-100">
     <div className="border-b border-white/10 bg-[radial-gradient(circle_at_top_left,_rgba(124,58,237,.28),_transparent_42%),radial-gradient(circle_at_top_right,_rgba(245,158,11,.18),_transparent_35%)]">
-      <div className="mx-auto max-w-[1500px] px-4 py-7 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-7">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
             <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.24em] text-violet-300"><Sparkles className="h-4 w-4"/>One2OneLove Control Center</div>
             <h1 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">Credit System Dashboard</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">Separate monitoring for the Free Account + One2OneLove Credit architecture. The existing Admin dashboard remains independent and unchanged.</p>
+            <p className="mt-2 max-w-[1400px] text-sm leading-6 text-slate-300">Separate monitoring for the Free Account + One2OneLove Credit architecture. The existing Admin dashboard remains independent and unchanged.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge tone="green">Free Account Model</Badge>
               <Badge tone="amber">Calibration Mode</Badge>
@@ -245,7 +245,7 @@ export default function TokenSystemDashboard(){
       </div>
     </div>
 
-    <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-6">
       {error&&<div className="mb-5 rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm font-semibold text-rose-100">{error}</div>}
       <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
         {TABS.map(([id,label,Icon])=><button key={id} onClick={()=>setTab(id)} className={'inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-black transition '+(tab===id?'bg-white text-slate-950':'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')}><Icon className="h-4 w-4"/>{label}</button>)}

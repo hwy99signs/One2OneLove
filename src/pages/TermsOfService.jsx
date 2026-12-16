@@ -45,7 +45,7 @@ export default function TermsOfService() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <div className="mx-auto min-w-0 max-w-5xl px-4 py-12">
+      <div className="mx-auto min-w-0 max-w-[1400px] px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -58,10 +58,10 @@ export default function TermsOfService() {
             <FileText className="w-10 h-10 text-white" />
           </div>
           <h1 className="mb-4 break-words text-4xl font-bold text-gray-900 [overflow-wrap:anywhere] sm:text-5xl">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
           <p className="text-sm text-gray-500 mt-4">{t.lastUpdated}</p>
-          {currentLanguage !== "en" && <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-5 max-w-3xl mx-auto">{t.translationNotice}</p>}
-          <p className="text-sm text-slate-700 bg-white/80 border border-blue-200 rounded-xl p-4 mt-5 max-w-4xl mx-auto shadow-sm">{t.ownershipNotice}</p>
+          {currentLanguage !== "en" && <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-5 max-w-[1400px] mx-auto">{t.translationNotice}</p>}
+          <p className="text-sm text-slate-700 bg-white/80 border border-blue-200 rounded-xl p-4 mt-5 max-w-[1400px] mx-auto shadow-sm">{t.ownershipNotice}</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>

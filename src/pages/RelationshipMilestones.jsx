@@ -270,7 +270,7 @@ export default function RelationshipMilestones() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
             to={createPageUrl("Home")}
@@ -294,7 +294,7 @@ export default function RelationshipMilestones() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4 font-dancing">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto mb-6">
             {t.subtitle}
           </p>
           <Button
@@ -410,7 +410,7 @@ export default function RelationshipMilestones() {
           >
             <Heart className="w-24 h-24 text-gray-300 mx-auto mb-6" />
             <h3 className="text-2xl font-bold text-gray-600 mb-3">{t.noMilestones}</h3>
-            <p className="text-gray-500 text-lg max-w-md mx-auto">
+            <p className="text-gray-500 text-lg max-w-[1400px] mx-auto">
               {t.noMilestonesDesc}
             </p>
           </motion.div>
@@ -428,7 +428,7 @@ export default function RelationshipMilestones() {
             <h2 className="text-4xl font-bold mb-4">
               {t.quickActions}
             </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+            <p className="text-xl mb-8 opacity-90 max-w-[1400px] mx-auto">
               {t.quickActionsSubtitle}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">

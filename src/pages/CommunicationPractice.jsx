@@ -411,7 +411,7 @@ export default function CommunicationPractice() {
     >
       <Heart className="w-12 h-12 text-green-600 mx-auto mb-4" />
       <h3 className="text-3xl font-bold text-gray-900 mb-6">{sessionText.reportCard}</h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-[1400px] mx-auto mb-6">
         <div className="bg-white rounded-xl p-5 shadow-sm border border-blue-200">
           <div className="text-sm text-gray-600">{sessionText.questionsAnswered}</div>
           <div className="text-3xl font-bold text-blue-600">{answeredCount}</div>
@@ -445,7 +445,7 @@ export default function CommunicationPractice() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-6xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
             to={createPageUrl("CoupleSupport")}
@@ -467,7 +467,7 @@ export default function CommunicationPractice() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4 font-dancing">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </motion.div>

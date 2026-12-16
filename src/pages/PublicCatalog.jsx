@@ -132,11 +132,11 @@ export default function PublicCatalog(){
  const openItem=(item)=>{navigate(item.target);};
  const switchType=(value)=>setParams({feature:value});
  return <div className="min-h-[75vh] bg-gradient-to-br from-rose-50 via-white to-sky-50 px-4 py-10 text-slate-900">
-  <div className="mx-auto max-w-7xl">
+  <div className="mx-auto max-w-[1400px]">
    <div className="rounded-3xl bg-gradient-to-r from-fuchsia-700 via-purple-700 to-blue-700 px-6 py-9 text-white shadow-xl sm:px-10">
     <p className="text-xs font-black uppercase tracking-[.2em] text-yellow-200">{t.browse}</p>
     <h1 className="mt-2 text-4xl font-black sm:text-5xl">{t.title}</h1>
-    <p className="mt-3 max-w-3xl text-base text-white/90">{t.subtitle}</p>
+    <p className="mt-3 max-w-[1400px] text-base text-white/90">{t.subtitle}</p>
     <p className="mt-3 text-sm font-bold text-amber-200">{t.noPrice}</p>
    </div>
    <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label={t.all}>

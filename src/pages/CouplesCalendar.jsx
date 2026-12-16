@@ -336,7 +336,7 @@ export default function CouplesCalendar() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
 
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -349,7 +349,7 @@ export default function CouplesCalendar() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </motion.div>

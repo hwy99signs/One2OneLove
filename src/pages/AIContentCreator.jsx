@@ -327,7 +327,7 @@ export default function AIContentCreator() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 py-12 px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         <div className="mb-8">
           <Link
             to={createPageUrl("Home")}
@@ -349,7 +349,7 @@ export default function AIContentCreator() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
             {t.title}
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">
             {t.subtitle}
           </p>
         </motion.div>

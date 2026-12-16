@@ -85,13 +85,13 @@ export default function SharedJournals() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-cyan-50 to-purple-50">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-12">
         <div className="mb-6"><Link to={createPageUrl('CoupleActivities')} className="inline-flex items-center text-gray-600 hover:text-blue-600"><ArrowLeft className="mr-2 h-4 w-4"/>{t.back}</Link></div>
 
         <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} className="mb-12 text-center">
           <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 shadow-xl"><BookOpen className="h-10 w-10 text-white"/></div>
           <h1 className="mb-4 text-5xl font-bold text-gray-900">{t.title}</h1>
-          <p className="mx-auto max-w-2xl text-xl text-gray-600">{t.subtitle}</p>
+          <p className="mx-auto max-w-[1400px] text-xl text-gray-600">{t.subtitle}</p>
         </motion.div>
 
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

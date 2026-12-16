@@ -135,7 +135,7 @@ export default function Suggestions() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-pink-50">
-      <div className="max-w-4xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("Home")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-all">
             <ArrowLeft size={20} className="mr-2" />
@@ -148,7 +148,7 @@ export default function Suggestions() {
             <Lightbulb className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{problemMode ? problem.title : t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{problemMode ? problem.subtitle : t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{problemMode ? problem.subtitle : t.subtitle}</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>

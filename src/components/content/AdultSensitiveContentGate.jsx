@@ -264,7 +264,7 @@ export default function AdultSensitiveContentGate({ children }) {
   if (!isAuthenticated && !guestOpenHouse) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
-        <div className="w-full max-w-xl rounded-3xl border border-purple-100 bg-white p-8 shadow-xl text-center">
+        <div className="w-full max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-8 shadow-xl text-center">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100">
             <ShieldCheck className="h-7 w-7 text-purple-700" />
           </div>
@@ -291,7 +291,7 @@ export default function AdultSensitiveContentGate({ children }) {
 
   return (
     <div className="min-h-[70vh] bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
-      <div className="mx-auto max-w-3xl rounded-3xl border border-purple-100 bg-white p-6 shadow-xl sm:p-9">
+      <div className="mx-auto max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-6 shadow-xl sm:p-9">
         <div className="flex items-start gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-purple-100">
             <ShieldCheck className="h-6 w-6 text-purple-700" />

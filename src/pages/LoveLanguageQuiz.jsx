@@ -502,7 +502,7 @@ export default function LoveLanguageQuiz() {
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 py-12 px-4">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-[1400px] mx-auto">
           <Link to={createPageUrl("RelationshipQuizzes")} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-white">
             <ArrowLeft className="w-4 h-4" />
             {backToQuizzesCopy[currentLanguage] || backToQuizzesCopy.en}
@@ -526,7 +526,7 @@ export default function LoveLanguageQuiz() {
                   {topLanguage.name}
                 </div>
                 
-                <p className="text-lg text-gray-700 leading-relaxed mb-8 max-w-2xl mx-auto">
+                <p className="text-lg text-gray-700 leading-relaxed mb-8 max-w-[1400px] mx-auto">
                   {topLanguage.description}
                 </p>
 
@@ -604,7 +604,7 @@ export default function LoveLanguageQuiz() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 py-12 px-4">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         <Link to={createPageUrl("RelationshipQuizzes")} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-white">
           <ArrowLeft className="w-4 h-4" />
           {backToQuizzesCopy[currentLanguage] || backToQuizzesCopy.en}

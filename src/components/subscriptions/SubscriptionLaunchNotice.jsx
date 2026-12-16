@@ -42,7 +42,7 @@ export default function SubscriptionLaunchNotice() {
   const Icon = notice.type === 'setup' ? CreditCard : LockKeyhole;
 
   return (
-    <div className="mx-auto mt-4 w-full max-w-[1400px] px-4 sm:px-6 lg:px-8" data-o2ol-subscription-launch-notice="true">
+    <div className="mx-auto mt-4 w-full max-w-[1400px] px-3 sm:px-5" data-o2ol-subscription-launch-notice="true">
       <div className="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm">
         <div className="flex items-start gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><Icon className="h-5 w-5"/></div>

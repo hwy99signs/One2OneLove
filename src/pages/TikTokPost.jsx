@@ -209,7 +209,7 @@ export default function TikTokPost() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10">
+    <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 py-10">
       <h1 className="text-3xl font-black text-gray-900">Post to TikTok</h1>
       <p className="mt-2 text-gray-600">
         Publish One2OneLove&apos;s approved reels to the One2OneLove TikTok account. Nothing is
