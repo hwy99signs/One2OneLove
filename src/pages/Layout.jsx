@@ -620,12 +620,14 @@ function LanguageContent({ children, currentPageName }) {
 
       {/* Footer */}
         <>
-          <section className="bg-white text-center px-5 py-5 border-t">
-            <h3 className="font-black text-lg">{fT.loveGrow}</h3>
-            <p className="text-slate-600 max-w-5xl mx-auto mt-1">{fT.footerBody}</p>
+          <section className="bg-white py-5 border-t">
+            <div className="mx-auto w-full max-w-[1400px] px-3 text-center sm:px-5">
+              <h3 className="font-black text-lg">{fT.loveGrow}</h3>
+              <p className="text-slate-600 w-full mx-auto mt-1">{fT.footerBody}</p>
+            </div>
           </section>
-          <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-10">
-            <div className="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_1fr_1fr] gap-12">
+          <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white py-10">
+            <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 grid md:grid-cols-[1.3fr_1fr_1fr] gap-12">
               <div>
                 <img loading="lazy" decoding="async" src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-approved-logo-display.webp' : '/assets/o2ol-approved-logo.png'} alt="One2OneLove" className="h-28 w-auto" />
                 <div className="text-lg mt-2">{fT.loveGrow}</div>
@@ -640,7 +642,7 @@ function LanguageContent({ children, currentPageName }) {
               <div><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature List</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
               <div><h4 className="text-xl font-black mb-4">{fT.company}</h4><FooterLink guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink><a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="block text-left py-1 hover:text-yellow-200">MyMatchIQ</a></div>
             </div>
-            <div className="max-w-7xl mx-auto border-t border-white/25 mt-8 pt-4 text-center text-sm">{fT.copyright}</div>
+            <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 border-t border-white/25 mt-8 pt-4 text-center text-sm">{fT.copyright}</div>
           </footer>
         </>
     </div>

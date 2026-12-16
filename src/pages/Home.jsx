@@ -152,11 +152,11 @@ export default function Home() {
           the site header and filled the whole first phone screen. */}
       <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
         <div className="absolute inset-0 bg-black/10"/>
-        <div className="relative z-10 mx-auto max-w-5xl px-6 pb-8 pt-8 text-center text-white">
+        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-3 pb-8 pt-8 text-center text-white sm:px-5">
           <h1 className="text-4xl font-black leading-tight drop-shadow md:text-5xl lg:text-6xl">{t.h1}</h1>
           <div className="mt-2 text-3xl font-black italic text-yellow-300 drop-shadow md:text-4xl">{t.slogan}</div>
-          <p className="mx-auto mt-8 max-w-5xl text-xl font-extrabold leading-snug drop-shadow md:text-2xl">{t.mission}</p>
-          <p className="mx-auto mt-5 max-w-5xl text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
+          <p className="mx-auto mt-8 w-full text-xl font-extrabold leading-snug drop-shadow md:text-2xl">{t.mission}</p>
+          <p className="mx-auto mt-5 w-full text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
           <p className="mt-7 text-xl font-black text-yellow-300 drop-shadow md:text-2xl">{t.langs}</p>
 
           {/* Hero carries NO Browse button (owner directive,
@@ -210,10 +210,10 @@ export default function Home() {
           are kept, unimported, in
           src/components/launch/FoundingGiveawayStrip.jsx for possible
           future re-activation; /api/founding-perks/* answers 410. */}
-      <section className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-rose-600 px-5 py-7 text-white">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-rose-600 py-7 text-white">
+        <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5">
           <h2 className="text-center text-3xl font-black md:text-4xl">🌍 {t.allInclusive} 🌍</h2>
-          <p className="mx-auto mt-3 max-w-6xl text-center text-lg md:text-xl">{t.inclusiveBody}</p>
+          <p className="mx-auto mt-3 w-full text-center text-lg md:text-xl">{t.inclusiveBody}</p>
           <div className="mt-7 grid gap-5 md:grid-cols-3">
             <Info icon="🌐" title={t.forEveryone} body={t.forEveryoneBody}/>
             <Info icon="♥" title={t.practical} body={t.practicalBody}/>
@@ -223,11 +223,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="open-house-tools" className="scroll-mt-24 bg-white px-5 py-8">
-        <div className="mx-auto max-w-7xl">
+      <section id="open-house-tools" className="scroll-mt-24 bg-white py-8">
+        <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5">
           <h2 className="text-center text-5xl font-black tracking-tight md:text-6xl">{t.tools}</h2>
-          <p className="mx-auto mt-3 max-w-5xl text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
-          <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full max-w-5xl overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
+          <p className="mx-auto mt-3 w-full text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
+          <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
             <div className="flex items-center justify-center bg-[#16070f] p-4">
               <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[170px] rounded-2xl shadow-lg" />
             </div>
