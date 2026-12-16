@@ -1,7 +1,7 @@
 import StudioVideo from '@/components/StudioVideo.jsx';
-import ClickToVoteCard from '@/components/voting/ClickToVoteCard';
+import WorldWhatSayYouPlay from '@/components/games/WorldWhatSayYouPlay';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from './Layout';
 import { useAuth } from '@/contexts/AuthContext';
@@ -149,9 +149,10 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
       {/* Home top order (owner directive, 2026-12-16): the hero
-          heading greets people first, then the games showcase card,
-          then Click-to-Vote. The voting card used to render inside
-          the site header and filled the whole first phone screen. */}
+          heading greets people first, then the two-card row (Games +
+          World What Say You). The old Click-to-Vote card used to
+          render inside the site header and filled the whole first
+          phone screen; it no longer sits in this area at all. */}
       <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
         <div className="absolute inset-0 bg-black/10"/>
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-3 pb-8 pt-8 text-center text-white sm:px-5">
@@ -196,14 +197,22 @@ export default function Home() {
 
       {/* Games + World What Say You (owner layout ruling, 2026-12-16):
           the space under the hero is TWO moderate-size cards SIDE BY
-          SIDE — Games on the left, the voting card ("World What Say
-          You") on the right — replacing the two stacked full-width
-          cards that wasted space. Stacked on phone, half width each on
-          desktop, one row at the standard locked width. Every game
-          tile links to the site's own Games page (/CooperativeGames)
-          — retargeted 2026-12-16 from the /games-apps/ download list
-          on the owner's order. */}
-      <section className="mx-auto w-full max-w-[1400px] px-3 pb-8 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
+          SIDE — Games on the left, World What Say You on the right —
+          replacing the two stacked full-width cards that wasted
+          space. Stacked on phone, half width each on desktop, one row
+          at the standard locked width. Every game tile links to the
+          site's own Games page (/CooperativeGames) — retargeted
+          2026-12-16 from the /games-apps/ download list on the
+          owner's order. The right card IS the World What Say You game
+          (owner build order, 2026-12-16): the game's own banner art
+          on top — the banner leads into the full game page — and the
+          game itself playable inside the card (current world
+          question, YES/NO vote, real server-counted results) through
+          the shared WorldWhatSayYouPlay component. The generic
+          Click-to-Vote card was removed from this area; its code is
+          untouched elsewhere. pb-10 keeps clear breathing room
+          between this row and the ALL-INCLUSIVE band at every width. */}
+      <section className="mx-auto w-full max-w-[1400px] px-3 pb-10 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
         <div className="grid items-start gap-3 lg:grid-cols-2">
           <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
             <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
@@ -217,7 +226,14 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <ClickToVoteCard language={currentLanguage} embedded />
+          <div className="w-full overflow-hidden rounded-xl border-2 border-amber-300/80 bg-[#081a3d] shadow-md">
+            <Link to="/WorldWhatSayYou" aria-label="World What Say You" className="block">
+              <img src="/game-cards/card-world-what-say-you.jpg" alt="World What Say You" loading="lazy" className="block h-auto w-full" />
+            </Link>
+            <div className="px-3 py-3 sm:px-4">
+              <WorldWhatSayYouPlay variant="card" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -244,10 +260,10 @@ export default function Home() {
           <h2 className="text-center text-5xl font-black tracking-tight md:text-6xl">{t.tools}</h2>
           <p className="mx-auto mt-3 w-full text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
           <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
-            <div className="flex items-center justify-center bg-[#16070f] p-4">
-              <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[170px] rounded-2xl shadow-lg" />
+            <div className="flex items-center justify-center bg-[#16070f] p-3">
+              <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[150px] rounded-2xl shadow-lg" />
             </div>
-            <div className="flex flex-col justify-center p-6 sm:p-8">
+            <div className="flex flex-col justify-center p-5 sm:p-6">
               <div className="text-xs font-black uppercase tracking-[.2em] text-rose-600">{amora.eyebrow}</div>
               <h3 className="mt-2 text-3xl font-black text-slate-950">{amora.title}</h3>
               <p className="mt-3 max-w-[1400px] text-base leading-7 text-slate-600">{amora.body}</p>
@@ -257,7 +273,11 @@ export default function Home() {
               </div>
             </div>
           </button>
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* items-start (owner no-wasted-space pass, 2026-12-16):
+              each tool button takes its OWN height — a two-line label
+              ("Therapists / Professionals") no longer stretches every
+              button in its row to ~75px. */}
+          <div className="mt-8 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map(([icon,labelKey,page,gradient,status],index) => (
               <button key={page} data-feature-status={toolIsFree(page,status) ? 'free' : status} data-analytics-id={`home-tool-${String(page).toLowerCase()}`} data-analytics-destination={`/${page}`} onClick={() => { setSelectedTool(index); go(page); }} className={`relative rounded-2xl bg-gradient-to-r ${gradient} px-5 py-3 text-xl font-extrabold text-white shadow-lg transition-transform hover:scale-[1.02] ${index===selectedTool?'ring-4 ring-rose-400 ring-offset-2':''}`}>
                 {status === 'locked' && !toolIsFree(page,status) && <span aria-label="Locked" className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-amber-300 text-sm text-amber-950 shadow">🔒</span>}
@@ -265,7 +285,7 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <div className="mt-12 rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 px-9 py-8 shadow-sm"><h3 className="text-3xl font-black">{t.loveNotes}</h3><p className="mt-3 text-xl leading-relaxed">{t.loveNotesBody}</p></div>
+          <div className="mt-12 rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 px-7 py-5 shadow-sm"><h3 className="text-3xl font-black">{t.loveNotes}</h3><p className="mt-3 text-xl leading-relaxed">{t.loveNotesBody}</p></div>
           <div className="mt-10 flex items-center justify-center gap-2" role="tablist" aria-label="O2OL Studio episodes">
             {/* Owner color rule (2026-10-10): every NEW EPISODE element wears
                 the same fuchsia-to-blue gradient; the Past Episodes tab is
@@ -314,8 +334,13 @@ export default function Home() {
           </div>
           ) : (
           <div className="mt-6 w-full overflow-hidden rounded-3xl border border-fuchsia-300/35 bg-slate-950 text-white shadow-2xl">
-            <div className="aspect-[16/9] w-full overflow-hidden bg-black">
-              {!isAuthenticated ? <button type="button" onClick={() => navigate(isGuestBrowseEnabled()?'/O2OLStudio?episode=season-1-episode-1':'/Catalog?feature=studio')} className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-950 p-6 text-center font-black text-white"><span className="text-5xl">🎬</span><span className="text-xl sm:text-3xl">{studio.title}</span><span className="rounded-full bg-fuchsia-600 px-5 py-3 text-sm">Browse Studio Episodes</span></button> : <StudioVideo
+            {/* Guest placeholder is CONTENT-height (owner
+                no-wasted-space pass, 2026-12-16): it used to sit
+                centered inside an aspect-[16/9] box, reading as a
+                ~520px panel with the content floating mid-panel at
+                narrower widths. The 16/9 frame now wraps only the
+                actual video, where the shape belongs. */}
+            {!isAuthenticated ? <button type="button" onClick={() => navigate(isGuestBrowseEnabled()?'/O2OLStudio?episode=season-1-episode-1':'/Catalog?feature=studio')} className="flex w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-950 px-6 py-10 text-center font-black text-white"><span className="text-5xl">🎬</span><span className="text-xl sm:text-3xl">{studio.title}</span><span className="rounded-full bg-fuchsia-600 px-5 py-3 text-sm">Browse Studio Episodes</span></button> : <div className="aspect-[16/9] w-full overflow-hidden bg-black"><StudioVideo
                 data-home-studio-video="season-1-episode-1"
                 aria-label="O2OL Studio Season 1 Episode 1 — Who Should Apologize First?"
                 className="h-full w-full bg-black object-contain"
@@ -325,8 +350,7 @@ export default function Home() {
                 src={`${STUDIO_VIDEO}#t=0.1`}
               >
                 Your browser does not support HTML5 video.
-              </StudioVideo>}
-            </div>
+              </StudioVideo></div>}
             <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-5 py-4 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                 <div className="min-w-0">
@@ -363,5 +387,8 @@ function Stat({value,label,white,tone,trophy,accent}) {
 }
 
 function Info({icon,title,body}) {
-  return <div className="rounded-2xl bg-white/10 p-6 text-center shadow-lg"><div className="text-4xl">{icon}</div><h3 className="mt-2 text-2xl font-black">{title}</h3><p className="mt-2 text-base leading-relaxed">{body}</p></div>;
+  // Fitted to content (owner no-wasted-space pass, 2026-12-16): the
+  // card ends right under its text — pb-4 instead of the old even
+  // p-6, whose bottom padding read as an empty band below the text.
+  return <div className="rounded-2xl bg-white/10 px-5 pb-4 pt-5 text-center shadow-lg"><div className="text-4xl">{icon}</div><h3 className="mt-2 text-2xl font-black">{title}</h3><p className="mt-2 text-base leading-relaxed">{body}</p></div>;
 }
