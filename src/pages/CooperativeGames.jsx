@@ -180,7 +180,7 @@ export default function CooperativeGames() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-8">
         <div className="mb-6">
           <Link to={createPageUrl("CoupleActivities")} className="inline-flex items-center text-gray-600 hover:text-green-600">
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -190,10 +190,10 @@ export default function CooperativeGames() {
 
         <motion.div
           initial={false}
-          className="text-center mb-12"
+          className="text-center mb-6"
         >
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mb-6 shadow-xl">
-            <Gamepad2 className="w-10 h-10 text-white" />
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mb-4 shadow-xl">
+            <Gamepad2 className="w-7 h-7 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
           <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
@@ -206,9 +206,9 @@ export default function CooperativeGames() {
         </div>
 
         {games.length > 0 && (
-          <div className="grid grid-cols-3 gap-4 mb-12">
+          <div className="grid grid-cols-3 gap-4 mb-8">
             <Card className="bg-gradient-to-br from-green-500 to-emerald-600 text-white border-0">
-              <CardContent className="p-6 text-center">
+              <CardContent className="p-4 text-center">
                 <Trophy className="w-8 h-8 mx-auto mb-2" />
                 <div className="text-3xl font-bold mb-1">{stats.gamesPlayed}</div>
                 <div className="text-sm opacity-90">{t.gamesPlayed}</div>
@@ -216,7 +216,7 @@ export default function CooperativeGames() {
             </Card>
 
             <Card className="bg-gradient-to-br from-blue-500 to-cyan-600 text-white border-0">
-              <CardContent className="p-6 text-center">
+              <CardContent className="p-4 text-center">
                 <Star className="w-8 h-8 mx-auto mb-2" />
                 <div className="text-3xl font-bold mb-1">{stats.totalScore}</div>
                 <div className="text-sm opacity-90">{t.totalScore}</div>
@@ -224,7 +224,7 @@ export default function CooperativeGames() {
             </Card>
 
             <Card className="bg-gradient-to-br from-purple-500 to-pink-600 text-white border-0">
-              <CardContent className="p-6 text-center">
+              <CardContent className="p-4 text-center">
                 <Clock className="w-8 h-8 mx-auto mb-2" />
                 <div className="text-3xl font-bold mb-1">{stats.avgTime}m</div>
                 <div className="text-sm opacity-90">{t.avgTime}</div>
@@ -233,15 +233,15 @@ export default function CooperativeGames() {
           </div>
         )}
 
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.catBrain}</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.catBrain}</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           {availableGames.filter((g) => g.category === 'brain').map((game, index) => (
             <GameCard key={game.id} game={game} index={index} />
           ))}
         </div>
 
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.catArcade}</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.catArcade}</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {availableGames.filter((g) => g.category === 'arcade').map((game, index) => (
             <GameCard key={game.id} game={game} index={index} />
           ))}

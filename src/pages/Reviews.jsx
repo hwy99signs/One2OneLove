@@ -156,7 +156,7 @@ export default function Reviews() {
         </motion.div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-3 py-20 text-gray-600">
+          <div className="flex items-center justify-center gap-3 py-10 text-gray-600">
             <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
             <span>{t.loading}</span>
           </div>
@@ -166,7 +166,7 @@ export default function Reviews() {
           </Card>
         ) : reviews.length === 0 ? (
           <Card className="max-w-[1400px] mx-auto shadow-xl border-2 border-purple-100">
-            <CardContent className="p-10 text-center">
+            <CardContent className="p-6 text-center">
               <Quote className="w-12 h-12 text-purple-300 mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-gray-900 mb-3">{t.noReviewsTitle}</h2>
               <p className="text-gray-600 mb-6">{t.noReviewsBody}</p>

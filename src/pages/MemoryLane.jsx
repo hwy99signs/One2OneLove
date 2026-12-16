@@ -351,7 +351,7 @@ export default function MemoryLane() {
 
         {/* Memories Display */}
         {isLoading ? (
-          <div className="text-center py-20">
+          <div className="text-center py-10">
             <div className="inline-block w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
             <p className="text-gray-600 mt-4">{t.loadingMemories}</p>
           </div>
@@ -359,7 +359,7 @@ export default function MemoryLane() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-20"
+            className="text-center py-10"
           >
             <Heart className="w-24 h-24 text-gray-300 mx-auto mb-6" />
             <h3 className="text-2xl font-bold text-gray-700 mb-3">

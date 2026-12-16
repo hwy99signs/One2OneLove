@@ -423,7 +423,7 @@ export default function TikTokPost() {
                 type="button"
                 disabled={!canPost}
                 onClick={() => uploadAndPost('DIRECT_POST')}
-                className="rounded-full bg-black px-8 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-black px-6 py-2.5 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Post to TikTok
               </button>
@@ -431,7 +431,7 @@ export default function TikTokPost() {
                 type="button"
                 disabled={Boolean(!file || !creator || busy)}
                 onClick={() => uploadAndPost('MEDIA_UPLOAD')}
-                className="rounded-full border px-8 py-3 font-bold text-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full border px-6 py-2.5 font-bold text-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Upload as draft instead
               </button>

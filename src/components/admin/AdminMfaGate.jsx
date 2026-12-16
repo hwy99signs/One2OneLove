@@ -74,7 +74,7 @@ export default function AdminMfaGate({ children }) {
 
   if (!allowed) return (
     <div className="grid min-h-screen place-items-center bg-slate-50 p-4">
-      <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm">
         <ShieldCheck className="mx-auto text-rose-500" size={32}/>
         <Loader2 className="mx-auto mt-4 animate-spin text-slate-300" size={30}/>
         <h1 className="mt-4 text-lg font-black text-slate-900">Checking Admin Access</h1>

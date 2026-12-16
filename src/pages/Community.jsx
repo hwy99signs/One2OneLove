@@ -404,7 +404,7 @@ export default function Community() {
         </div>
 
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-8">
-          <TabsList className="grid w-full max-w-[1400px] mx-auto grid-cols-3 h-14 bg-white shadow-lg">
+          <TabsList className="grid w-full max-w-[1400px] mx-auto grid-cols-3 h-11 bg-white shadow-lg">
             <TabsTrigger value="forums" className="text-base font-semibold">
               <MessageCircle className="w-5 h-5 mr-2" />
               {t.forums}
