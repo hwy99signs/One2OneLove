@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft, ArrowRight, BarChart3, Check, ChevronRight, Globe2,
-  MessageCircleQuestion, Search, Send, Sparkles, Users, X
+  ArrowLeft, ArrowRight, BarChart3, Check, ChevronDown, ChevronRight, Globe2,
+  MessageCircleQuestion, Search, Send, Users, X
 } from "lucide-react";
 import rawQuestions from "@/data/whatShouldTheyDoQuestions.json";
 import rawQuestionsEs from "@/data/whatShouldTheyDoQuestions.es.json";
@@ -70,7 +70,7 @@ const COPY = {
     hiddenResults:"Community results stay hidden until you vote.", yourAnswer:"Your Answer", result:"Result",
     popular:p=>`You chose the most popular answer at ${p}%.`, choice:(p,t)=>`Your choice received ${p}%. The leading answer received ${t}%.`,
     anotherQuestion:"Another Question", browseQuestions:"Browse Questions", seeAll:"See All", open:"Open",
-    worldVoted:"The World Voted", byCountry:"By Country", worldwide:"Worldwide", unitedStates:"United States",
+    resultsTitle:"Results", worldVoted:"The World Voted", byCountry:"By Country", worldwide:"Worldwide", unitedStates:"United States",
     unitedKingdom:"United Kingdom", canada:"Canada", australia:"Australia",
     countryThreshold:n=>`Country results appear after at least ${n} votes in a country.`,
     notEnough:"Not enough country votes yet", checkBack:n=>`Check back after at least ${n} votes are recorded for this country.`,
@@ -87,7 +87,7 @@ const COPY = {
     hiddenResults:"Los resultados de la comunidad permanecen ocultos hasta que votes.", yourAnswer:"Tu Respuesta", result:"Resultado",
     popular:p=>`Elegiste la respuesta más popular con ${p}%.`, choice:(p,t)=>`Tu elección recibió ${p}%. La respuesta líder recibió ${t}%.`,
     anotherQuestion:"Otra Pregunta", browseQuestions:"Explorar Preguntas", seeAll:"Ver Todas", open:"Abrir",
-    worldVoted:"El Mundo Votó", byCountry:"Por País", worldwide:"Todo el Mundo", unitedStates:"Estados Unidos",
+    resultsTitle:"Resultados", worldVoted:"El Mundo Votó", byCountry:"Por País", worldwide:"Todo el Mundo", unitedStates:"Estados Unidos",
     unitedKingdom:"Reino Unido", canada:"Canadá", australia:"Australia",
     countryThreshold:n=>`Los resultados por país aparecen después de al menos ${n} votos en un país.`,
     notEnough:"Aún no hay suficientes votos del país", checkBack:n=>`Vuelve cuando se hayan registrado al menos ${n} votos para este país.`,
@@ -104,7 +104,7 @@ const COPY = {
     hiddenResults:"Les résultats de la communauté restent masqués jusqu’à votre vote.", yourAnswer:"Votre Réponse", result:"Résultat",
     popular:p=>`Vous avez choisi la réponse la plus populaire avec ${p} %.`, choice:(p,t)=>`Votre choix a obtenu ${p} %. La réponse en tête a obtenu ${t} %.`,
     anotherQuestion:"Autre Question", browseQuestions:"Parcourir les Questions", seeAll:"Tout Voir", open:"Ouvrir",
-    worldVoted:"Le Monde a Voté", byCountry:"Par Pays", worldwide:"Monde Entier", unitedStates:"États-Unis",
+    resultsTitle:"Résultats", worldVoted:"Le Monde a Voté", byCountry:"Par Pays", worldwide:"Monde Entier", unitedStates:"États-Unis",
     unitedKingdom:"Royaume-Uni", canada:"Canada", australia:"Australie",
     countryThreshold:n=>`Les résultats par pays apparaissent après au moins ${n} votes dans un pays.`,
     notEnough:"Pas encore assez de votes dans ce pays", checkBack:n=>`Revenez après au moins ${n} votes enregistrés pour ce pays.`,
@@ -121,7 +121,7 @@ const COPY = {
     hiddenResults:"I risultati della community restano nascosti finché non voti.", yourAnswer:"La Tua Risposta", result:"Risultato",
     popular:p=>`Hai scelto la risposta più popolare con il ${p}%.`, choice:(p,t)=>`La tua scelta ha ricevuto il ${p}%. La risposta principale ha ricevuto il ${t}%.`,
     anotherQuestion:"Un’Altra Domanda", browseQuestions:"Sfoglia le Domande", seeAll:"Vedi Tutte", open:"Apri",
-    worldVoted:"Il Mondo ha Votato", byCountry:"Per Paese", worldwide:"Tutto il Mondo", unitedStates:"Stati Uniti",
+    resultsTitle:"Risultati", worldVoted:"Il Mondo ha Votato", byCountry:"Per Paese", worldwide:"Tutto il Mondo", unitedStates:"Stati Uniti",
     unitedKingdom:"Regno Unito", canada:"Canada", australia:"Australia",
     countryThreshold:n=>`I risultati per paese appaiono dopo almeno ${n} voti in un paese.`,
     notEnough:"Non ci sono ancora abbastanza voti nel paese", checkBack:n=>`Torna quando saranno stati registrati almeno ${n} voti per questo paese.`,
@@ -138,7 +138,7 @@ const COPY = {
     hiddenResults:"Die Community-Ergebnisse bleiben verborgen, bis du abgestimmt hast.", yourAnswer:"Deine Antwort", result:"Ergebnis",
     popular:p=>`Du hast mit ${p}% die beliebteste Antwort gewählt.`, choice:(p,t)=>`Deine Wahl erhielt ${p}%. Die führende Antwort erhielt ${t}%.`,
     anotherQuestion:"Weitere Frage", browseQuestions:"Fragen Durchsuchen", seeAll:"Alle Anzeigen", open:"Öffnen",
-    worldVoted:"Die Welt Hat Abgestimmt", byCountry:"Nach Land", worldwide:"Weltweit", unitedStates:"Vereinigte Staaten",
+    resultsTitle:"Ergebnisse", worldVoted:"Die Welt Hat Abgestimmt", byCountry:"Nach Land", worldwide:"Weltweit", unitedStates:"Vereinigte Staaten",
     unitedKingdom:"Vereinigtes Königreich", canada:"Kanada", australia:"Australien",
     countryThreshold:n=>`Länderergebnisse erscheinen nach mindestens ${n} Stimmen in einem Land.`,
     notEnough:"Noch nicht genügend Länderstimmen", checkBack:n=>`Schau wieder vorbei, sobald mindestens ${n} Stimmen für dieses Land erfasst wurden.`,
@@ -382,6 +382,7 @@ export default function WhatShouldTheyDo() {
   const [submitted, setSubmitted] = useState(false);
   const [browserOpen, setBrowserOpen] = useState(false);
   const [region, setRegion] = useState("WORLD");
+  const [resultsOpen, setResultsOpen] = useState(false);
   const [bankMap, setBankMap] = useState(null);
   const [apiPayload, setApiPayload] = useState(null);
   const [storedVotes, setStoredVotes] = useState(loadStoredVotes);
@@ -442,6 +443,7 @@ export default function WhatShouldTheyDo() {
     setSelectedOptionId(null);
     setSubmitted(false);
     setApiPayload(null);
+    setResultsOpen(false);
     setVoteError(false);
     setRegion("WORLD");
     setBrowserOpen(false);
@@ -570,8 +572,8 @@ export default function WhatShouldTheyDo() {
             </section>
           </div>
         ) : (
-          <div className="grid gap-5 lg:grid-cols-[.78fr_1.22fr]">
-            <section className="rounded-3xl bg-white p-5 shadow-lg sm:p-7">
+          <div className="grid gap-5">
+            <section className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-5 shadow-lg sm:p-7">
               <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-black uppercase tracking-wide text-white" style={{ background: theme.a }}>
                 {theme.icon} {categoryLabels[question.category] || theme.label}
               </div>
@@ -581,12 +583,71 @@ export default function WhatShouldTheyDo() {
                 <div className="mt-1 text-lg font-black text-[#17345f]">{selected?.label}</div>
               </div>
               <div className="mt-4 rounded-2xl bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-black text-[#17345f]"><Sparkles className="h-4 w-4 text-amber-500" /> {t.result}</div>
+                <button type="button" onClick={() => setResultsOpen(open => !open)} aria-expanded={resultsOpen} className="flex min-h-11 w-full items-center justify-between gap-3 text-left">
+                  <span className="flex items-center gap-2 text-lg font-black text-[#17345f]"><Globe2 className="h-5 w-5" /> {t.resultsTitle}</span>
+                  <ChevronDown className={`h-6 w-6 shrink-0 text-slate-500 transition-transform ${resultsOpen ? "rotate-180" : ""}`} />
+                </button>
+
+                {resultsOpen && (
+                <>
                 <p className="mt-2 text-lg font-black leading-snug text-[#17345f]">
                   {userResult?.id === top?.id
                     ? t.popular(userResult?.percentage)
                     : t.choice(userResult?.percentage, top?.percentage)}
                 </p>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-slate-400"><Globe2 className="h-4 w-4" /> {regionResultTitle}</div>
+                    <h3 className="mt-1 text-2xl font-black text-[#102f60]">{regionLabel}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {Object.entries(REGION_META).map(([code, meta]) => (
+                      <button key={code} type="button" onClick={() => setRegion(code)} className={`rounded-full px-3 py-2 text-xs font-black ${region === code ? "bg-[#102f60] text-white" : "bg-slate-100 text-slate-600"}`}>
+                        <span aria-hidden="true">{meta.flag}</span> {meta.short}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {region !== "WORLD" && (
+                  <div className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
+                    {t.countryThreshold(COUNTRY_MINIMUM_VOTES)}
+                  </div>
+                )}
+
+                <div className="mt-6 space-y-4">
+                  {!regionMeetsMinimum ? (
+                    <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
+                      <div className="font-black text-[#17345f]">{t.notEnough}</div>
+                      <p className="mt-1 text-sm font-semibold text-slate-500">{t.checkBack(COUNTRY_MINIMUM_VOTES)}</p>
+                    </div>
+                  ) : results.map((row, idx) => {
+                    const isMine = row.id === selectedOptionId;
+                    return (
+                      <div key={row.id}>
+                        <div className="mb-1.5 flex items-start justify-between gap-3">
+                          <div className="flex min-w-0 items-start gap-2">
+                            <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black ${isMine ? "bg-[#ff176b] text-white" : "bg-slate-100 text-slate-600"}`}>{row.key}</span>
+                            <span className={`${isMine ? "font-black" : "font-bold"} leading-5 text-[#17345f]`}>{row.label}</span>
+                          </div>
+                          <span className="shrink-0 text-lg font-black text-[#102f60]">{row.percentage}%</span>
+                        </div>
+                        <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-full rounded-full transition-all" style={{ width: `${row.percentage}%`, background: isMine ? "#ff176b" : ["#2563eb", "#14b8a6", "#8b5cf6", "#f59e0b"][idx % 4] }} />
+                        </div>
+                        <div className="mt-1 text-right text-[11px] font-semibold text-slate-400">{row.votes.toLocaleString()} {t.votes}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-7 flex items-center gap-3 rounded-2xl bg-blue-50 p-4 text-sm font-semibold text-[#17345f]">
+                  <Users className="h-5 w-5 shrink-0 text-blue-600" />
+                  {t.locked}
+                </div>
+                </>
+                )}
               </div>
 {/* Challenge box hidden by owner order 2026-12-16: the challenge function does not work, so the element stays off the result screen until it does. */}
               <button type="button" onClick={nextQuestion} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#102f60] px-5 font-black text-white">
@@ -595,59 +656,6 @@ export default function WhatShouldTheyDo() {
               <button type="button" onClick={() => setBrowserOpen(true)} className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 px-5 font-black text-[#17345f]">
                 <Search className="h-4 w-4" /> {t.browseQuestions}
               </button>
-            </section>
-
-            <section className="rounded-3xl bg-white p-5 shadow-lg sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-slate-400"><Globe2 className="h-4 w-4" /> {regionResultTitle}</div>
-                  <h3 className="mt-1 text-2xl font-black text-[#102f60]">{regionLabel}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {Object.entries(REGION_META).map(([code, meta]) => (
-                    <button key={code} type="button" onClick={() => setRegion(code)} className={`rounded-full px-3 py-2 text-xs font-black ${region === code ? "bg-[#102f60] text-white" : "bg-slate-100 text-slate-600"}`}>
-                      <span aria-hidden="true">{meta.flag}</span> {meta.short}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {region !== "WORLD" && (
-                <div className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
-                  {t.countryThreshold(COUNTRY_MINIMUM_VOTES)}
-                </div>
-              )}
-
-              <div className="mt-6 space-y-4">
-                {!regionMeetsMinimum ? (
-                  <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-                    <div className="font-black text-[#17345f]">{t.notEnough}</div>
-                    <p className="mt-1 text-sm font-semibold text-slate-500">{t.checkBack(COUNTRY_MINIMUM_VOTES)}</p>
-                  </div>
-                ) : results.map((row, idx) => {
-                  const isMine = row.id === selectedOptionId;
-                  return (
-                    <div key={row.id}>
-                      <div className="mb-1.5 flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-start gap-2">
-                          <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-black ${isMine ? "bg-[#ff176b] text-white" : "bg-slate-100 text-slate-600"}`}>{row.key}</span>
-                          <span className="font-bold leading-5 text-[#17345f]">{row.label}</span>
-                        </div>
-                        <span className="shrink-0 text-lg font-black text-[#102f60]">{row.percentage}%</span>
-                      </div>
-                      <div className="h-3 overflow-hidden rounded-full bg-slate-100">
-                        <div className="h-full rounded-full transition-all" style={{ width: `${row.percentage}%`, background: isMine ? "#ff176b" : ["#2563eb", "#14b8a6", "#8b5cf6", "#f59e0b"][idx % 4] }} />
-                      </div>
-                      <div className="mt-1 text-right text-[11px] font-semibold text-slate-400">{row.votes.toLocaleString()} {t.votes}</div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-7 flex items-center gap-3 rounded-2xl bg-blue-50 p-4 text-sm font-semibold text-[#17345f]">
-                <Users className="h-5 w-5 shrink-0 text-blue-600" />
-                {t.locked}
-              </div>
             </section>
           </div>
         )}
