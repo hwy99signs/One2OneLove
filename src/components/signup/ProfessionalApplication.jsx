@@ -277,7 +277,7 @@ export default function ProfessionalApplication({ mode }) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-14 flex items-center justify-center">
         <Card className="max-w-[1400px] w-full shadow-2xl border-2 border-emerald-100">
-          <CardContent className="p-10 text-center">
+          <CardContent className="p-6 text-center">
             <CheckCircle2 className="w-16 h-16 text-emerald-600 mx-auto mb-5" />
             <h1 className="text-4xl font-black text-gray-900 mb-3">{c.successTitle}</h1>
             <p className="text-lg text-gray-600 mb-4">{c.successBody}</p>

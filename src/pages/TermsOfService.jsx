@@ -66,7 +66,7 @@ export default function TermsOfService() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card className="min-w-0 overflow-hidden shadow-2xl">
-            <CardContent className="min-w-0 p-6 sm:p-8 md:p-10">
+            <CardContent className="min-w-0 p-5 sm:p-6 md:p-8">
               <div className="prose prose-lg min-w-0 max-w-none break-words [overflow-wrap:anywhere]">
                 {t.sections.map((section, index) => (
                   <div key={index} className="mb-9">

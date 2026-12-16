@@ -142,7 +142,7 @@ export default function LGBTQSupport() {
       <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 px-4 py-8">
         <article className="mx-auto max-w-[1400px] overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-lg">
           <div className="grid h-3 grid-cols-6"><div className="bg-red-500"/><div className="bg-orange-500"/><div className="bg-yellow-400"/><div className="bg-green-500"/><div className="bg-blue-500"/><div className="bg-violet-600"/></div>
-          <div className="p-6 sm:p-10">
+          <div className="p-5 sm:p-6">
             <button type="button" onClick={backToArticles} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-black text-slate-600 hover:bg-purple-50 hover:text-purple-700"><ArrowLeft size={18}/>{t.backArticles}</button>
             <span className="inline-flex rounded-full bg-purple-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-purple-700">{selectedArticle.category}</span>
             <h1 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">{selectedArticle.title}</h1>
@@ -168,7 +168,7 @@ export default function LGBTQSupport() {
         <motion.header initial={{opacity:0,y:-14}} animate={{opacity:1,y:0}} className="mt-4 overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-xl">
           <div className="bg-gradient-to-r from-red-500 via-yellow-400 to-violet-600 p-[3px]">
             <div className="rounded-[1.8rem] bg-white px-6 py-10 text-center sm:px-10">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500 text-white shadow-lg"><Heart size={32} className="fill-white"/></div>
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500 text-white shadow-lg"><Heart size={32} className="fill-white"/></div>
               <h1 className="mt-5 text-4xl font-black text-slate-900 md:text-5xl">{t.title}</h1>
               <p className="mx-auto mt-3 max-w-[1400px] text-lg leading-8 text-slate-600">{t.subtitle}</p>
               <p className="mx-auto mt-5 max-w-[1400px] rounded-2xl bg-purple-50 p-4 font-semibold leading-7 text-slate-700">{t.intro}</p>
@@ -233,7 +233,7 @@ export default function LGBTQSupport() {
               <div className="flex items-start gap-2"><ShieldCheck className="mt-0.5 shrink-0 text-slate-400" size={16}/><span><strong>{t.type}:</strong> {t.typeMap[resource.type] || resource.type}</span></div>
             </div>
             <div className="mt-5 inline-flex items-center gap-2 font-black text-purple-600">{t.visit}<ArrowRight size={16} className="transition group-hover:translate-x-1"/></div>
-          </a>)}</div> : <div className="mt-5 rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center font-semibold text-slate-600">{t.noResults}</div>}
+          </a>)}</div> : <div className="mt-5 rounded-3xl border border-dashed border-slate-300 bg-white p-6 text-center font-semibold text-slate-600">{t.noResults}</div>}
         </section>
 
         <div className="mt-10 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950"><ShieldCheck className="mt-0.5 shrink-0" size={20}/><div><h3 className="font-black">{t.safetyTitle}</h3><p className="mt-1">{t.safety}</p></div></div>

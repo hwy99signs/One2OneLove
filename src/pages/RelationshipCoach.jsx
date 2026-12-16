@@ -181,7 +181,7 @@ export default function RelationshipCoach() {
   if (!isAuthenticated) {
     return (
       <main
-        className="min-h-screen bg-[#09030f] px-4 py-12 text-white"
+        className="min-h-screen bg-[#09030f] px-4 py-8 text-white"
         style={{
           backgroundImage:
             'radial-gradient(circle at 12% 0%, #7f1d4e 0%, transparent 30%), radial-gradient(circle at 88% 12%, #3b1978 0%, transparent 30%), radial-gradient(circle at 50% 100%, #0e7490 0%, transparent 34%)',

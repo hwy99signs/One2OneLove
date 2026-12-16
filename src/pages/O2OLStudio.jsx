@@ -100,9 +100,9 @@ export default function O2OLStudio(){
   const chatRoom=episode?.chatRoom||'studio-who-should-apologize-first';
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-6 sm:py-8">
       <section className="mx-auto max-w-[1400px]">
-        <div className="rounded-[2rem] border border-fuchsia-300/30 bg-[linear-gradient(90deg,#5d2ea8_0%,#9b10b2_18%,#a812c5_58%,#b01cc9_100%)] p-5 shadow-2xl sm:p-8">
+        <div className="rounded-[2rem] border border-fuchsia-300/30 bg-[linear-gradient(90deg,#5d2ea8_0%,#9b10b2_18%,#a812c5_58%,#b01cc9_100%)] p-5 shadow-2xl sm:p-6">
           <div className="text-center">
             <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-fuchsia-100">
               <Sparkles className="h-4 w-4"/>{t.eyebrow}
@@ -153,7 +153,7 @@ export default function O2OLStudio(){
             <Link
               data-studio-comment-link
               to={`/Chat?room=${encodeURIComponent(chatRoom)}&from=studio`}
-              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-slate-900 px-5 py-3 text-center text-sm font-black text-white shadow-lg transition hover:bg-fuchsia-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-slate-900 px-4 py-2 text-center text-sm font-black text-white shadow-lg transition hover:bg-fuchsia-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true"/>{t.chat}
             </Link>
@@ -164,8 +164,8 @@ export default function O2OLStudio(){
           </div>
 
           <div className="mx-auto mt-5 flex max-w-[1400px] flex-wrap justify-center gap-3 text-center">
-            <Link to="/O2OLStudio/Episodes" className="inline-flex items-center gap-2 rounded-full border border-fuchsia-200/30 bg-fuchsia-500/15 px-5 py-3 text-sm font-black text-white hover:bg-fuchsia-500/25"><Film className="h-4 w-4"/>{t.episodes}</Link>
-            <a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-black text-white hover:bg-white/15">{t.explore}</a>
+            <Link to="/O2OLStudio/Episodes" className="inline-flex items-center gap-2 rounded-full border border-fuchsia-200/30 bg-fuchsia-500/15 px-4 py-2 text-sm font-black text-white hover:bg-fuchsia-500/25"><Film className="h-4 w-4"/>{t.episodes}</Link>
+            <a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-black text-white hover:bg-white/15">{t.explore}</a>
           </div>
           <p className="mx-auto mt-5 max-w-[1400px] text-center text-xs leading-5 text-white/70">{t.note}</p>
         </div>

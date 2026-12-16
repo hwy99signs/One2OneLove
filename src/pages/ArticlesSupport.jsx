@@ -77,7 +77,7 @@ export default function ArticlesSupport() {
     const articleBody = articleDetails?.body || [];
     return (
       <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 px-4 py-8">
-        <article className="mx-auto max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-6 shadow-sm sm:p-10">
+        <article className="mx-auto max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-5 shadow-sm sm:p-6">
           <button type="button" onClick={backToArticles} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-purple-50 hover:text-purple-700">
             <ArrowLeft size={18}/>{t.close}
           </button>

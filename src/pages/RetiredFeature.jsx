@@ -30,7 +30,7 @@ const ACCOUNTS_COPY = {
 };
 export default function RetiredFeature({ feature, variant }) {
   const { currentLanguage } = useLanguage(); const t = (variant === 'accounts' ? (ACCOUNTS_COPY[currentLanguage] || ACCOUNTS_COPY.en) : (COPY[currentLanguage] || COPY.en));
-  return <main className="min-h-[68vh] bg-gradient-to-b from-rose-50 via-white to-sky-50 px-4 py-16">
+  return <main className="min-h-[50vh] bg-gradient-to-b from-rose-50 via-white to-sky-50 px-4 py-10">
     <section className="mx-auto max-w-[1400px] rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-xl">
       <Heart className="mx-auto h-14 w-14 text-rose-500" />
       <p className="mt-4 text-xs font-black uppercase tracking-[.18em] text-rose-700">{t.eyebrow}</p>

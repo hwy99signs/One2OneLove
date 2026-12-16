@@ -448,7 +448,7 @@ export default function CouplesCalendar() {
           <div className="space-y-4">
             {filteredEvents.length === 0 ? (
               <Card className="bg-white/80 backdrop-blur-sm">
-                <CardContent className="p-12 text-center">
+                <CardContent className="p-6 text-center">
                   <CalendarIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-600 mb-2">{t.noEvents}</h3>
                   <p className="text-gray-500 mb-6">{t.noEventsDesc}</p>

@@ -82,8 +82,8 @@ export default function RelationshipQuizzes() {
     if (complete && result) {
       return (
         <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 px-4 py-12">
-          <div className="mx-auto max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-7 text-center shadow-xl sm:p-10">
-            <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-white shadow-lg`}><Icon size={32}/></div>
+          <div className="mx-auto max-w-[1400px] rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-xl sm:p-8">
+            <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-white shadow-lg`}><Icon size={32}/></div>
             <p className="mt-6 text-sm font-black uppercase tracking-wide text-purple-600">{t.result}</p>
             <h1 className="mt-2 text-3xl font-black text-slate-900">{result.title}</h1>
             <p className="mt-4 text-lg leading-8 text-slate-600">{result.body}</p>
@@ -116,7 +116,7 @@ export default function RelationshipQuizzes() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-10">
       <div className="mx-auto max-w-[1400px]">
         <Link to={createPageUrl('CoupleSupport')} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-white"><ArrowLeft size={18}/>{t.back}</Link>
-        <div className="mb-10 text-center"><div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><Brain size={32}/></div><h1 className="text-4xl font-black text-slate-900 md:text-5xl">{t.title}</h1><p className="mx-auto mt-3 max-w-[1400px] text-lg text-slate-600">{t.subtitle}</p></div>
+        <div className="mb-10 text-center"><div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><Brain size={32}/></div><h1 className="text-4xl font-black text-slate-900 md:text-5xl">{t.title}</h1><p className="mx-auto mt-3 max-w-[1400px] text-lg text-slate-600">{t.subtitle}</p></div>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           <Link to={createPageUrl('LoveLanguageQuiz')} className="group flex h-full flex-col rounded-3xl border border-pink-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white"><Heart size={24}/></div><h2 className="mt-5 text-xl font-black text-slate-900">{t.loveTitle}</h2><p className="mt-3 flex-1 leading-6 text-slate-600">{t.loveDesc}</p><div className="mt-6 inline-flex items-center gap-2 font-black text-pink-600">{t.start}<ArrowRight size={17}/></div></Link>

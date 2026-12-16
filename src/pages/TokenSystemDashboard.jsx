@@ -220,7 +220,7 @@ export default function TokenSystemDashboard(){
     finally{setCalBusy('');}
   };
 
-  if(loading&&!data)return <div className="min-h-screen bg-slate-950 px-4 py-16 text-white"><div className="mx-auto flex max-w-[1400px] px-3 sm:px-5 items-center justify-center gap-3"><Loader2 className="h-7 w-7 animate-spin"/><span className="font-bold">Loading Credit System Dashboard…</span></div></div>;
+  if(loading&&!data)return <div className="min-h-screen bg-slate-950 px-4 py-10 text-white"><div className="mx-auto flex max-w-[1400px] px-3 sm:px-5 items-center justify-center gap-3"><Loader2 className="h-7 w-7 animate-spin"/><span className="font-bold">Loading Credit System Dashboard…</span></div></div>;
 
   return <div className="min-h-screen bg-slate-950 text-slate-100">
     <div className="border-b border-white/10 bg-[radial-gradient(circle_at_top_left,_rgba(124,58,237,.28),_transparent_42%),radial-gradient(circle_at_top_right,_rgba(245,158,11,.18),_transparent_35%)]">

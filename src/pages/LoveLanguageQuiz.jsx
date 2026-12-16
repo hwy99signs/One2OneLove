@@ -522,7 +522,7 @@ export default function LoveLanguageQuiz() {
                   {t.quiz.yourLoveLanguage}
                 </h1>
                 
-                <div className={`inline-block px-8 py-3 bg-gradient-to-r ${topLanguage.color} text-white rounded-full text-2xl font-bold mb-6 shadow-lg`}>
+                <div className={`inline-block px-6 py-2.5 bg-gradient-to-r ${topLanguage.color} text-white rounded-full text-2xl font-bold mb-6 shadow-lg`}>
                   {topLanguage.name}
                 </div>
                 

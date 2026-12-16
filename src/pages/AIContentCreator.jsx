@@ -326,7 +326,7 @@ export default function AIContentCreator() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 py-8 px-4">
       <div className="max-w-[1400px] mx-auto">
         <div className="mb-8">
           <Link
@@ -602,7 +602,7 @@ export default function AIContentCreator() {
                     key="empty"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-center py-20"
+                    className="text-center py-10"
                   >
                     <Sparkles className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                     <p className="text-gray-500">
