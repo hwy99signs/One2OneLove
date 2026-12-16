@@ -31,6 +31,7 @@ export const GAME_TITLES = [
   ['Like Minded?','Brain & Puzzle','/LikeMinded'],
   ['SCRABLUKO','Brain & Puzzle','/Scrabluko'],
   ['What Should They Do?','Brain & Puzzle','/WhatShouldTheyDo'],
+  ['World What Say You','Brain & Puzzle','/WorldWhatSayYou'],
   ['LOVE SCRATCH GAME','Arcade & Quick Play','/ScratchGame'],
   ["PEST'S",'Arcade & Quick Play','/Pests'],
   ['Pool Ping Pong','Arcade & Quick Play','/PoolPingPong'],
@@ -79,7 +80,7 @@ const featureToType = (v) => {
  if(s.includes('dateidea'))return 'dates';
  if(s.includes('podcast'))return 'podcasts';
  if(s.includes('studio')||s==='onair')return 'studio';
- if(['cooperativegames','games','pests','poolpingpong','ithoughtso','scrabluko','whatshouldtheydo','whatshouldtheydoglobalpreview','scratchgame','likeminded'].includes(s))return 'games';
+ if(['cooperativegames','games','pests','poolpingpong','ithoughtso','scrabluko','whatshouldtheydo','worldwhatsayyou','whatshouldtheydoglobalpreview','scratchgame','likeminded'].includes(s))return 'games';
  if(s.includes('article')||s==='blog')return 'articles';
  return 'features';
 };

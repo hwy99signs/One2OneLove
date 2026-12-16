@@ -13,8 +13,10 @@ const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
 // Games showcase card (owner directive, 2026-12-16): directly under the
 // hero, the games greet the visitor; every tile links to the games
-// download list at /games-apps/. Copy follows the site's 5-language
-// system; free wording stays launch-scoped.
+// page at /CooperativeGames (owner retarget, 2026-12-16: the card
+// takes people into the site's own Games page, not the download
+// list). Copy follows the site's 5-language system; free wording
+// stays launch-scoped.
 const GAMES_SHOWCASE_COPY = {
   en:{heading:'Games', line:'Our game apps — tap any game to see them all and download.'},
   es:{heading:'Juegos', line:'Nuestros juegos — toca un juego para verlos todos y descargarlos.'},
@@ -29,9 +31,10 @@ const GAMES_SHOWCASE_TILES = [
   { name:'Pool Ping Pong', art:'/game-cards/card-pool-ping-pong.jpg' },
   { name:"PEST'S", art:'/game-cards/card-pests.jpg' },
   { name:'What Should They Do?', art:'/game-cards/card-what-should.jpg' },
+  { name:'World What Say You', art:'/game-cards/card-world-what-say-you.jpg' },
   { name:'Like Minded?', art:'/game-cards/card-like-minded.jpg' },
 ];
-const GAMES_LIST_URL = 'https://one2onelove.com/games-apps/';
+const GAMES_LIST_URL = '/CooperativeGames';
 
 const AMORA_COPY = {
   en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is open to everyone: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s included',token:'AI CHAT RETIRED — EVERYTHING ELSE IS OPEN TO EVERYONE'},
@@ -162,11 +165,18 @@ export default function Home() {
               2026-12-16): "Browse all feature titles & categories"
               moved to the dropdown menu in Layout (t.nav.browseCatalog
               → /Catalog). */}
-          <div className="mx-auto mt-7 grid w-[70%] max-w-[33.6rem] grid-cols-1 gap-4 md:grid-cols-2">
-            <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
-            <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
-            <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
-            <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-[1.4rem] py-[0.525rem] text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
+          {/* Hero button set (owner directives, 2026-12-16): COMPACT —
+              buttons sized to their labels, tight padding and gaps,
+              the set only as wide as it needs to be (label text size
+              unchanged). Fifth button "Games" spans the full width of
+              the block under the 2x2 and goes to the site's Games
+              page, /CooperativeGames. */}
+          <div className="mx-auto mt-7 grid w-fit max-w-full grid-cols-1 gap-2 md:grid-cols-2">
+            <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
+            <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
+            <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
+            <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
+            <button data-analytics-id="home-hero-games" data-analytics-destination="/CooperativeGames" onClick={() => go('CooperativeGames')} className="rounded-2xl bg-purple-600 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-purple-700 md:col-span-2">🎮 {gamesCopy.heading}</button>
           </div>
 
           {showHeroStats && (
@@ -181,8 +191,9 @@ export default function Home() {
 
       {/* Games showcase (owner directive, 2026-12-16): a compact card
           under the hero showing the actual games with their card art.
-          Every tile links to the games download list — tapping any
-          game takes the visitor to the list, never deep into a game. */}
+          Every tile links to the site's own Games page
+          (/CooperativeGames) — retargeted 2026-12-16 from the
+          /games-apps/ download list on the owner's order. */}
       <section className="mx-auto w-full max-w-[1400px] px-3 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
         <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
           <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>

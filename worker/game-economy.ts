@@ -9,6 +9,7 @@ import { LAUNCH_FREE_GAMES } from '../src/lib/o2olGamePolicy';
 
 export const GAME_REGISTRY=Object.freeze({
   what_should_they_do:{id:'what_should_they_do',title:'What Should They Do?',category:'brain',chargeFeatureCode:'premium_game_session',route:'/WhatShouldTheyDo',leaderboard:false,scoreLabel:null,scoreCap:null,kind:'standard'},
+  world_what_say_you:{id:'world_what_say_you',title:'World What Say You',category:'brain',chargeFeatureCode:'premium_game_session',route:'/WorldWhatSayYou',leaderboard:false,scoreLabel:null,scoreCap:null,kind:'standard'},
   like_minded:{id:'like_minded',title:'Like Minded?',category:'brain',chargeFeatureCode:'like_minded_session',route:'/LikeMinded',leaderboard:true,scoreLabel:'matches',scoreCap:100,kind:'like_minded'},
   scratch:{id:'scratch',title:'LOVE SCRATCH GAME',category:'arcade',chargeFeatureCode:'scratch_game_session',route:'/ScratchGame',leaderboard:false,scoreLabel:null,scoreCap:null,kind:'scratch'},
   pests:{id:'pests',title:"PEST'S",category:'arcade',chargeFeatureCode:'premium_game_session',route:'/Pests',leaderboard:true,scoreLabel:'catches',scoreCap:100000,kind:'standard'},
