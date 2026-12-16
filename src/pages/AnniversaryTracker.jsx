@@ -606,7 +606,7 @@ export default function AnniversaryTracker() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-16"
+            className="text-center py-10"
           >
             <Calendar className="w-24 h-24 text-gray-300 mx-auto mb-6" />
             <h3 className="text-2xl font-semibold text-gray-600 mb-2">
@@ -713,7 +713,7 @@ export default function AnniversaryTracker() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="mt-16 bg-gradient-to-r from-pink-600 to-purple-600 rounded-3xl p-12 text-center text-white shadow-2xl"
+          className="mt-8 bg-gradient-to-r from-pink-600 to-purple-600 rounded-3xl p-6 sm:p-8 text-center text-white shadow-2xl"
         >
           <Gift className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">

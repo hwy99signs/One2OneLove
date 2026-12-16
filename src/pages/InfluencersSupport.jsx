@@ -265,7 +265,7 @@ export default function InfluencersSupport() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl p-12 text-center text-white shadow-2xl"
+          className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl p-6 text-center sm:p-8 text-white shadow-2xl"
         >
           <TrendingUp className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">

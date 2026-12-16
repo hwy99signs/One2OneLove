@@ -171,7 +171,7 @@ function PodcastLibraryPage() {
             {filteredPodcasts.map((podcast) => <PodcastCard key={podcast.id} podcast={podcast} t={t} onOpen={openPodcastDetail} />)}
           </section>
         ) : (
-          <section className="rounded-3xl border border-purple-100 bg-white p-10 text-center shadow-sm">
+          <section className="rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-sm">
             <Mic className="mx-auto h-10 w-10 text-purple-400" />
             <p className="mt-4 font-semibold text-gray-800">{t.noResults}</p>
             <Button variant="outline" className="mt-4" onClick={clearFilters}>{t.clearFilters}</Button>

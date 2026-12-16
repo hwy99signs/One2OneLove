@@ -71,7 +71,7 @@ export default function AdminAccess() {
     } finally { setVerifying(false); }
   };
 
-  return <main className="grid min-h-[78vh] place-items-center bg-slate-50 px-4 py-10">
+  return <main className="grid min-h-[60vh] place-items-center bg-slate-50 px-4 py-8">
     <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
       <button type="button" onClick={()=>navigate('/Home')} className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600"><ArrowLeft size={17}/>Back to One2OneLove</button>
       <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600"><ShieldCheck size={30}/></div>

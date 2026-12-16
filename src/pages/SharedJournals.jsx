@@ -85,11 +85,11 @@ export default function SharedJournals() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-cyan-50 to-purple-50">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-12">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-8">
         <div className="mb-6"><Link to={createPageUrl('CoupleActivities')} className="inline-flex items-center text-gray-600 hover:text-blue-600"><ArrowLeft className="mr-2 h-4 w-4"/>{t.back}</Link></div>
 
-        <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} className="mb-12 text-center">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 shadow-xl"><BookOpen className="h-10 w-10 text-white"/></div>
+        <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 shadow-xl"><BookOpen className="h-7 w-7 text-white"/></div>
           <h1 className="mb-4 text-5xl font-bold text-gray-900">{t.title}</h1>
           <p className="mx-auto max-w-[1400px] text-xl text-gray-600">{t.subtitle}</p>
         </motion.div>
@@ -109,7 +109,7 @@ export default function SharedJournals() {
         <div className="space-y-6"><AnimatePresence>{filteredEntries.map(entry => <JournalEntry key={entry.id} entry={entry} onEdit={item => { setEditingEntry(item); setShowForm(true); }} onDelete={handleDelete}/>)}</AnimatePresence></div>
 
         {filteredEntries.length === 0 && (
-          <div className="py-16 text-center"><BookOpen className="mx-auto mb-4 h-16 w-16 text-gray-300"/><h3 className="mb-2 text-xl font-semibold text-gray-600">{t.noEntries}</h3><p className="mb-6 text-gray-500">{t.startWriting}</p><Button onClick={openNewEntry} className="bg-gradient-to-r from-blue-500 to-cyan-600"><Plus className="mr-2 h-4 w-4"/>{t.addEntry}</Button></div>
+          <div className="py-10 text-center"><BookOpen className="mx-auto mb-3 h-10 w-10 text-gray-300"/><h3 className="mb-2 text-xl font-semibold text-gray-600">{t.noEntries}</h3><p className="mb-6 text-gray-500">{t.startWriting}</p><Button onClick={openNewEntry} className="bg-gradient-to-r from-blue-500 to-cyan-600"><Plus className="mr-2 h-4 w-4"/>{t.addEntry}</Button></div>
         )}
       </div>
     </div>

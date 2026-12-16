@@ -365,11 +365,11 @@ export default function HelpCenter() {
           </div>
         )}
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-center text-white shadow-2xl">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-6 text-center sm:p-8 text-white shadow-2xl">
           <Mail className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl font-bold mb-4">{t.stillNeedHelp}</h2>
           <Link to={createPageUrl("ContactUs")}>
-            <button className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition-all shadow-lg inline-flex items-center gap-2">
+            <button className="bg-white text-blue-600 px-6 py-2.5 rounded-xl font-bold text-lg hover:bg-gray-100 transition-all shadow-lg inline-flex items-center gap-2">
               <Mail className="w-5 h-5" />
               {t.contactUs}
             </button>

@@ -55,10 +55,10 @@ export default function CoupleSupport() {
   }, [filter, search, currentLanguage]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-8">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-10 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><Heart size={31}/></div>
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white shadow-lg"><Heart size={31}/></div>
           <h1 className="text-4xl font-black text-slate-900 md:text-5xl">{t.title}</h1>
           <p className="mx-auto mt-3 max-w-[1400px] text-lg leading-7 text-slate-600">{t.subtitle}</p>
         </div>

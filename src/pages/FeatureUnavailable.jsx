@@ -12,7 +12,7 @@ const COPY={
 };
 export default function FeatureUnavailable({feature}){
  const {currentLanguage}=useLanguage(); const t=COPY[currentLanguage]||COPY.en;
- return <main className="min-h-[68vh] bg-gradient-to-b from-amber-50 via-white to-rose-50 px-4 py-16">
+ return <main className="min-h-[50vh] bg-gradient-to-b from-amber-50 via-white to-rose-50 px-4 py-10">
   <section className="mx-auto max-w-[1400px] rounded-3xl border border-amber-200 bg-white p-8 text-center shadow-xl">
    <Clock3 className="mx-auto h-14 w-14 text-amber-500"/>
    <p className="mt-4 text-xs font-black uppercase tracking-[.18em] text-amber-700">{t.eyebrow}</p>

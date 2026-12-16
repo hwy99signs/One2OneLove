@@ -12,7 +12,7 @@ const COPY={
 };
 export default function NotFound(){
  const {currentLanguage}=useLanguage(); const t=COPY[currentLanguage]||COPY.en; const location=useLocation();
- return <main className="min-h-[68vh] bg-gradient-to-b from-rose-50 via-white to-purple-50 px-4 py-16">
+ return <main className="min-h-[50vh] bg-gradient-to-b from-rose-50 via-white to-purple-50 px-4 py-10">
   <section className="mx-auto max-w-[1400px] rounded-3xl border border-rose-100 bg-white p-8 text-center shadow-xl">
    <SearchX className="mx-auto h-14 w-14 text-rose-500"/>
    <h1 className="mt-5 text-4xl font-black text-slate-950">{t.title}</h1>

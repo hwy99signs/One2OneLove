@@ -15,18 +15,18 @@ export default function Professionals() {
   const navigate=useNavigate();
   const { currentLanguage }=useLanguage();
   const t=COPY[currentLanguage]||COPY.en;
-  return <div className="min-h-[70vh] bg-gradient-to-br from-blue-50 via-white to-purple-50 px-4 py-12">
+  return <div className="min-h-[70vh] bg-gradient-to-br from-blue-50 via-white to-purple-50 px-4 py-8">
     <div className="mx-auto max-w-[1400px]">
       <button onClick={()=>navigate('/Home')} className="mb-6 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-white hover:text-purple-700"><ArrowLeft size={18}/>{t.back}</button>
       <div className="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-xl">
         <div className="h-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500"/>
-        <div className="p-7 text-center sm:p-12">
+        <div className="p-6 text-center sm:p-8">
           <span className="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-xs font-black tracking-[0.18em] text-emerald-800">{t.badge}</span>
-          <div className="mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg"><BadgeCheck size={30}/></div>
+          <div className="mx-auto mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg"><BadgeCheck size={30}/></div>
           <h1 className="mt-5 text-4xl font-black text-slate-900 sm:text-5xl">{t.title}</h1>
           <p className="mt-5 text-lg font-black tracking-wide text-purple-700">{t.coming}</p>
           <p className="mx-auto mt-4 max-w-[1400px] text-lg leading-8 text-slate-600">{t.body}</p>
-          <div className="mx-auto mt-7 max-w-[1400px] rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-3 sm:px-5 py-5 text-xl font-black text-slate-500">{t.check}</div>
+          <div className="mx-auto mt-7 max-w-[1400px] rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-3 sm:px-5 py-3 text-xl font-black text-slate-500">{t.check}</div>
         </div>
         <div className="border-t border-slate-100 bg-gradient-to-r from-purple-50 to-blue-50 p-7 sm:p-9">
           <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-5 text-center sm:flex-row sm:text-left">

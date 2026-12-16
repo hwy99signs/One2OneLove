@@ -171,7 +171,7 @@ export default function PrivacyPolicy() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card className="shadow-2xl">
-            <CardContent className="p-8 md:p-10">
+            <CardContent className="p-6 md:p-8">
               <div className="prose prose-lg max-w-none">
                 {t.sections.map((section, index) => (
                   <div key={index} className="mb-9">

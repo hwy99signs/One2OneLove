@@ -205,7 +205,7 @@ export default function LeaveReview() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
+      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-8">
         <div className="max-w-[1400px] mx-auto">
           <Link to={createPageUrl("Reviews")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 rounded-xl mb-6">
             <ArrowLeft size={20} className="mr-2" />{t.back}
@@ -224,7 +224,7 @@ export default function LeaveReview() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 px-4 py-8">
       <div className="max-w-[1400px] mx-auto">
         <Link to={createPageUrl("Reviews")} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-xl mb-6 transition-all">
           <ArrowLeft size={20} className="mr-2" />{t.back}

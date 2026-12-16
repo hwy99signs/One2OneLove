@@ -935,7 +935,7 @@ export default function LikeMinded() {
       </section>
 
       <section className="border-t border-white/10 bg-white text-slate-950">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-14 sm:py-20">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-8 sm:py-10">
           <div className="text-center">
             <h2 className="text-4xl font-black tracking-tight sm:text-5xl">{t.how}</h2>
             <p className="mx-auto mt-3 max-w-[1400px] text-base text-slate-600">{t.intro}</p>
