@@ -75,3 +75,7 @@ requested_by_owner=2026-12-15
 promotion=o2ol-wstd-voting-and-report-tabs-20261216
 source_commit=c0be1b453e46c4f21ff2caecbe10df7e705bb4e2
 requested_by_owner=2026-12-16
+
+promotion=report-problem-pill-placement-fix-20261216
+source_commit=31df20d8
+requested_by_owner=2026-12-16
