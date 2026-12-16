@@ -10,7 +10,6 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import GameCard from "../components/activities/GameCard";
 import { getCooperativeGameHistory } from "@/lib/activityService";
-import OpenHouseBrowseNotice from "@/components/launch/OpenHouseBrowseNotice";
 import { apiRequest } from "@/lib/apiClient";
 
 const translations = {
@@ -161,7 +160,6 @@ export default function CooperativeGames() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
-      {!freeMemberAccess && <div className="mx-auto max-w-7xl px-4 pt-8"><OpenHouseBrowseNotice /></div>}
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="mb-6">
           <Link to={createPageUrl("CoupleActivities")} className="inline-flex items-center text-gray-600 hover:text-green-600">

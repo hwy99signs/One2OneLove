@@ -9,7 +9,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { addMonths, subMonths } from "date-fns";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import OpenHouseBrowseNotice from "@/components/launch/OpenHouseBrowseNotice";
 import { hasFullMemberAccess, openHouseProtectedDestination } from "@/lib/openHouseAccess";
 
 import CalendarEventForm from "../components/calendar/CalendarEventForm";
@@ -338,7 +337,6 @@ export default function CouplesCalendar() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-4 py-12">
-        {!fullMemberAccess && <div className="mb-8"><OpenHouseBrowseNotice /></div>}
 
         <motion.div
           initial={{ opacity: 0, y: -20 }}

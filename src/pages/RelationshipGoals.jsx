@@ -10,7 +10,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import goalsService from "@/lib/goalsService";
 import { useAuth } from "@/contexts/AuthContext";
-import OpenHouseBrowseNotice from "@/components/launch/OpenHouseBrowseNotice";
 import { hasFullMemberAccess, openHouseProtectedDestination } from "@/lib/openHouseAccess";
 
 import GoalForm from "../components/goals/GoalForm";
@@ -270,7 +269,6 @@ export default function RelationshipGoals() {
           </Link>
         </div>
 
-        {!fullMemberAccess && <div className="mb-8"><OpenHouseBrowseNotice /></div>}
 
         <motion.div
           initial={{ opacity: 0, y: -20 }}
