@@ -12,7 +12,7 @@ const languages = [
 
 export default function LanguageSection({ onLanguageSelect, selectedLanguage }) {
   return (
-    <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-16">
+    <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {languages.map((lang) => (
           <button

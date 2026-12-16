@@ -4,8 +4,8 @@ import { Heart, Save, Send } from "lucide-react";
 
 export default function LoveNoteDemo() {
   return (
-    <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-20">
-      <div className="bg-gradient-to-br from-pink-100 via-purple-50 to-pink-50 rounded-3xl p-8 md:p-12 shadow-2xl border-2 border-pink-200">
+    <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-10">
+      <div className="bg-gradient-to-br from-pink-100 via-purple-50 to-pink-50 rounded-3xl p-6 md:p-8 shadow-2xl border-2 border-pink-200">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Love Note Preview */}
           <div className="relative">

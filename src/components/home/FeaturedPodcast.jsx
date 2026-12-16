@@ -4,7 +4,7 @@ import { Headphones, Gift } from "lucide-react";
 
 export default function FeaturedPodcast() {
   return (
-    <div className="bg-white py-20">
+    <div className="bg-white py-10">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-5">
         <h2 className="text-4xl sm:text-5xl font-bold text-center text-gray-900 mb-16">
           Everything You Need for a <br />Perfect Relationship
