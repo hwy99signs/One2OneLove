@@ -189,31 +189,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Games showcase (owner directive, 2026-12-16): a compact card
-          under the hero showing the actual games with their card art.
-          Every tile links to the site's own Games page
-          (/CooperativeGames) — retargeted 2026-12-16 from the
-          /games-apps/ download list on the owner's order. */}
+      {/* Games + World What Say You (owner layout ruling, 2026-12-16):
+          the space under the hero is TWO moderate-size cards SIDE BY
+          SIDE — Games on the left, the voting card ("World What Say
+          You") on the right — replacing the two stacked full-width
+          cards that wasted space. Stacked on phone, half width each on
+          desktop, one row at the standard locked width. Every game
+          tile links to the site's own Games page (/CooperativeGames)
+          — retargeted 2026-12-16 from the /games-apps/ download list
+          on the owner's order. */}
       <section className="mx-auto w-full max-w-[1400px] px-3 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
-        <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
-          <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
-          <p className="mx-auto mt-1 max-w-3xl text-center text-sm font-semibold leading-snug text-[#f7f2e7]/85 sm:text-base">{gamesCopy.line}</p>
-          <div className="mt-3 flex gap-3 overflow-x-auto pb-1 lg:justify-between">
-            {GAMES_SHOWCASE_TILES.map((game) => (
-              <a key={game.name} href={GAMES_LIST_URL} className="group w-24 shrink-0 sm:w-28" aria-label={game.name}>
-                <img src={game.art} alt={game.name} loading="lazy" className="h-28 w-24 rounded-lg border-2 border-white/70 object-cover shadow transition group-hover:brightness-110 sm:h-32 sm:w-28" />
-                <span className="mt-1 block text-center text-[13px] font-bold leading-tight text-[#f7f2e7]">{game.name}</span>
-              </a>
-            ))}
+        <div className="grid items-stretch gap-3 lg:grid-cols-2">
+          <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
+            <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
+            <p className="mx-auto mt-1 text-center text-sm font-semibold leading-snug text-[#f7f2e7]/85 sm:text-base">{gamesCopy.line}</p>
+            <div className="mt-3 grid grid-cols-4 gap-3">
+              {GAMES_SHOWCASE_TILES.map((game) => (
+                <a key={game.name} href={GAMES_LIST_URL} className="group w-full" aria-label={game.name}>
+                  <img src={game.art} alt={game.name} loading="lazy" className="h-24 w-full rounded-lg border-2 border-white/70 object-cover shadow transition group-hover:brightness-110 sm:h-28" />
+                  <span className="mt-1 block text-center text-[13px] font-bold leading-tight text-[#f7f2e7]">{game.name}</span>
+                </a>
+              ))}
+            </div>
           </div>
+          <ClickToVoteCard language={currentLanguage} embedded />
         </div>
       </section>
-
-      {/* Click-to-Vote (owner directive, 2026-12-16): below the games
-          card — out of the header, heading greets first. */}
-      <div className="pt-3">
-        <ClickToVoteCard language={currentLanguage} />
-      </div>
 
       {/* Founding Member Giveaway strip RETIRED 2026-11-25 (owner ruling:
           "no credit prizes or offers"). The strip component and its copy
@@ -244,7 +245,7 @@ export default function Home() {
             <div className="flex flex-col justify-center p-6 sm:p-8">
               <div className="text-xs font-black uppercase tracking-[.2em] text-rose-600">{amora.eyebrow}</div>
               <h3 className="mt-2 text-3xl font-black text-slate-950">{amora.title}</h3>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">{amora.body}</p>
+              <p className="mt-3 max-w-[1400px] text-base leading-7 text-slate-600">{amora.body}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-5 py-2.5 text-sm font-black text-white shadow-md">{amora.cta}</span>
                 <span className="text-xs font-black uppercase tracking-wide text-emerald-700">{amora.token}</span>
@@ -279,7 +280,7 @@ export default function Home() {
             <div className="relative flex aspect-[16/9] min-h-[300px] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 px-6 py-8 text-center">
               <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-blue-600 px-3.5 py-1.5 text-[0.68rem] font-black uppercase tracking-[0.18em] text-white shadow-lg sm:text-xs">{studioE2.badge}</span>
               <div className="mt-4 text-[0.7rem] font-black uppercase tracking-[0.22em] text-cyan-200 sm:text-sm">{studioE2.season}</div>
-              <div className="mt-3 max-w-4xl text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">{studioE2.title}</div>
+              <div className="mt-3 max-w-[1400px] text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">{studioE2.title}</div>
               <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-wide text-white/90 sm:text-sm">{studioE2.lockNote}</div>
             </div>
             <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-5 py-4 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
@@ -290,7 +291,7 @@ export default function Home() {
                     <span className="text-[0.64rem] font-black uppercase tracking-[0.16em] text-cyan-200 sm:text-xs">{studioE2.season}</span>
                   </div>
                   <div className="mt-2 text-xl font-black leading-tight sm:text-2xl lg:text-3xl">{studioE2.title}</div>
-                  <p className="mt-1.5 hidden max-w-3xl text-sm leading-5 text-white/80 md:block">{studioE2.body}</p>
+                  <p className="mt-1.5 hidden max-w-[1400px] text-sm leading-5 text-white/80 md:block">{studioE2.body}</p>
                 </div>
                 <button
                   type="button"
@@ -328,7 +329,7 @@ export default function Home() {
                     <span className="text-[0.64rem] font-black uppercase tracking-[0.16em] text-cyan-200 sm:text-xs">{studio.season}</span>
                   </div>
                   <div className="mt-2 text-xl font-black leading-tight sm:text-2xl lg:text-3xl">{studio.title}</div>
-                  <p className="mt-1.5 hidden max-w-3xl text-sm leading-5 text-white/80 md:block">{studio.body}</p>
+                  <p className="mt-1.5 hidden max-w-[1400px] text-sm leading-5 text-white/80 md:block">{studio.body}</p>
                 </div>
                 <button
                   type="button"

@@ -38,16 +38,16 @@ export default function Amora(){
  async function remove(id){if(!id||!window.confirm(t.confirm))return;setLoading(true);try{await deleteCoachConversation(id);const next=conversations.filter(x=>x.id!==id);setConversations(next);setMessages([]);setActiveId(next[0]?.id||null);}catch(e){handleError(e);}finally{setLoading(false);}}
 
  if(!isAuthenticated)return <main className="min-h-screen bg-[#120508] px-4 py-12 text-white" style={{backgroundImage:'radial-gradient(circle at 15% 0%, #7f1d1d 0%, transparent 32%), radial-gradient(circle at 90% 10%, #3b0764 0%, transparent 30%)'}}>
-  <section className="mx-auto max-w-3xl rounded-[2rem] border border-rose-200/20 bg-black/25 p-8 text-center shadow-2xl backdrop-blur">
+  <section className="mx-auto max-w-[1400px] rounded-[2rem] border border-rose-200/20 bg-black/25 p-8 text-center shadow-2xl backdrop-blur">
    <img src="/assets/amora-relationship-coach-official.webp" alt="Amora" className="mx-auto w-56 rounded-3xl border border-white/15 shadow-xl"/>
-   <p className="mt-6 text-xs font-black uppercase tracking-[.22em] text-rose-200">{t.eyebrow}</p><h1 className="mt-2 text-4xl font-black">{t.title}</h1><p className="mx-auto mt-4 max-w-2xl text-white/75">{t.intro}</p>
-   <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-amber-200/20 bg-amber-950/25 p-4 text-sm leading-6 text-amber-50"><Coins className="mx-auto mb-2 h-5 w-5"/>{t.tokenNote}</div>
+   <p className="mt-6 text-xs font-black uppercase tracking-[.22em] text-rose-200">{t.eyebrow}</p><h1 className="mt-2 text-4xl font-black">{t.title}</h1><p className="mx-auto mt-4 max-w-[1400px] text-white/75">{t.intro}</p>
+   <div className="mx-auto mt-6 max-w-[1400px] rounded-2xl border border-amber-200/20 bg-amber-950/25 p-4 text-sm leading-6 text-amber-50"><Coins className="mx-auto mb-2 h-5 w-5"/>{t.tokenNote}</div>
    {<div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/SignIn?source=amora" className="rounded-full border border-white/30 bg-white/10 px-6 py-3 font-black">{t.signIn}</Link><Link to="/SignUp?source=amora&type=individual" className="rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-6 py-3 font-black">{t.create}</Link></div>}
   </section>
  </main>;
 
  return <main className="min-h-screen bg-[#120508] px-3 py-5 text-white sm:px-6 sm:py-8" style={{backgroundImage:'radial-gradient(circle at 12% 0%, #7f1d1d 0%, transparent 30%), radial-gradient(circle at 88% 12%, #4a044e 0%, transparent 28%)'}}>
-  <section className="mx-auto max-w-7xl">
+  <section className="mx-auto max-w-[1400px]">
    <Link to="/Home" className="mb-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-bold text-white/75"><ArrowLeft className="h-4 w-4"/>Home</Link>
    <div className="grid gap-5 lg:grid-cols-[310px_1fr]">
     <aside className="rounded-[1.75rem] border border-rose-200/20 bg-black/35 p-5 shadow-xl backdrop-blur">
@@ -59,7 +59,7 @@ export default function Amora(){
     </aside>
     <section className="flex min-h-[72vh] flex-col overflow-hidden rounded-[1.75rem] border border-white/15 bg-black/35 shadow-2xl backdrop-blur">
      <div className="border-b border-white/10 px-5 py-4"><div className="flex items-center gap-3"><HeartHandshake className="h-6 w-6 text-rose-200"/><div><h2 className="font-black">{active?.title||t.eyebrow}</h2><p className="text-xs text-white/55">{t.privacy}</p></div></div></div>
-     <div className="flex-1 space-y-4 overflow-y-auto p-5">{!messages.length&&<div className="mx-auto mt-20 max-w-md text-center text-white/55"><MessageCircle className="mx-auto h-10 w-10 text-rose-300"/><p className="mt-3">{t.empty}</p></div>}{messages.map(m=><div key={m.id} className={`flex ${m.is_user||m.role==='user'?'justify-end':'justify-start'}`}><div className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.is_user||m.role==='user'?'bg-rose-600 text-white':'border border-white/10 bg-white/10 text-white/90'}`}>{m.text||m.content}</div></div>)}<div ref={bottomRef}/></div>
+     <div className="flex-1 space-y-4 overflow-y-auto p-5">{!messages.length&&<div className="mx-auto mt-20 max-w-[1400px] px-3 sm:px-5 text-center text-white/55"><MessageCircle className="mx-auto h-10 w-10 text-rose-300"/><p className="mt-3">{t.empty}</p></div>}{messages.map(m=><div key={m.id} className={`flex ${m.is_user||m.role==='user'?'justify-end':'justify-start'}`}><div className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.is_user||m.role==='user'?'bg-rose-600 text-white':'border border-white/10 bg-white/10 text-white/90'}`}>{m.text||m.content}</div></div>)}<div ref={bottomRef}/></div>
      {(error)&&<div className="mx-5 mb-3 rounded-xl border border-amber-200/25 bg-amber-950/25 p-3 text-sm text-amber-50">{error}{tokenPrompt&&<Link to="/Credit?return=/Amora" className="ml-3 inline-flex items-center gap-1 rounded-lg bg-amber-300 px-3 py-1.5 font-black text-amber-950"><Coins className="h-4 w-4"/>{t.buy}</Link>}</div>}
      <div className="border-t border-white/10 p-4">
       <div className="mb-3 flex flex-wrap gap-2" aria-label="Choose Amora response length">

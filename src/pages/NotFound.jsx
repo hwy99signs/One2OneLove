@@ -13,11 +13,11 @@ const COPY={
 export default function NotFound(){
  const {currentLanguage}=useLanguage(); const t=COPY[currentLanguage]||COPY.en; const location=useLocation();
  return <main className="min-h-[68vh] bg-gradient-to-b from-rose-50 via-white to-purple-50 px-4 py-16">
-  <section className="mx-auto max-w-2xl rounded-3xl border border-rose-100 bg-white p-8 text-center shadow-xl">
+  <section className="mx-auto max-w-[1400px] rounded-3xl border border-rose-100 bg-white p-8 text-center shadow-xl">
    <SearchX className="mx-auto h-14 w-14 text-rose-500"/>
    <h1 className="mt-5 text-4xl font-black text-slate-950">{t.title}</h1>
-   <p className="mx-auto mt-3 max-w-xl text-slate-600">{t.body}</p>
-   <div className="mx-auto mt-5 max-w-xl rounded-xl bg-slate-50 px-4 py-3 text-left text-xs text-slate-500"><strong>{t.path}:</strong> <span className="break-all font-mono">{location.pathname}</span></div>
+   <p className="mx-auto mt-3 max-w-[1400px] text-slate-600">{t.body}</p>
+   <div className="mx-auto mt-5 max-w-[1400px] rounded-xl bg-slate-50 px-3 sm:px-5 py-3 text-left text-xs text-slate-500"><strong>{t.path}:</strong> <span className="break-all font-mono">{location.pathname}</span></div>
    <div className="mt-7 flex flex-wrap justify-center gap-3">
     <button type="button" onClick={()=>window.history.back()} className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 font-bold text-slate-700"><ArrowLeft className="h-4 w-4"/>{t.back}</button>
     <Link to="/Home" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-5 py-3 font-black text-white"><Home className="h-4 w-4"/>{t.home}</Link>

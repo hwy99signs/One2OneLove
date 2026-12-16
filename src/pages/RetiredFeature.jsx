@@ -31,12 +31,12 @@ const ACCOUNTS_COPY = {
 export default function RetiredFeature({ feature, variant }) {
   const { currentLanguage } = useLanguage(); const t = (variant === 'accounts' ? (ACCOUNTS_COPY[currentLanguage] || ACCOUNTS_COPY.en) : (COPY[currentLanguage] || COPY.en));
   return <main className="min-h-[68vh] bg-gradient-to-b from-rose-50 via-white to-sky-50 px-4 py-16">
-    <section className="mx-auto max-w-2xl rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-xl">
+    <section className="mx-auto max-w-[1400px] rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-xl">
       <Heart className="mx-auto h-14 w-14 text-rose-500" />
       <p className="mt-4 text-xs font-black uppercase tracking-[.18em] text-rose-700">{t.eyebrow}</p>
       <h1 className="mt-2 text-3xl font-black text-slate-950">{t.title}</h1>
       {feature && <p className="mt-2 text-sm font-bold text-slate-500">{feature}</p>}
-      <p className="mx-auto mt-4 max-w-xl leading-7 text-slate-600">{t.body}</p>
+      <p className="mx-auto mt-4 max-w-[1400px] leading-7 text-slate-600">{t.body}</p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <button type="button" onClick={() => window.history.back()} className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 font-bold text-slate-700"><ArrowLeft className="h-4 w-4" />{t.back}</button>
         <Link to="/FeaturePricing" className="inline-flex items-center gap-2 rounded-full border border-rose-300 px-5 py-3 font-black text-rose-700">{t.features}</Link>

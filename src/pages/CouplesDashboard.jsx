@@ -37,7 +37,7 @@ export default function CouplesDashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-8">
         <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} className="mb-8">
           <div className="flex items-center justify-between gap-4"><div><h1 className="text-4xl font-black text-gray-900 md:text-5xl">{t.welcome}{user?.name ? `, ${user.name}` : ''}! 💕</h1><p className="mt-2 text-xl text-gray-600">{t.subtitle}</p></div><div className="hidden h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 shadow-xl md:flex"><Heart className="h-10 w-10 fill-white text-white"/></div></div>
         </motion.div>

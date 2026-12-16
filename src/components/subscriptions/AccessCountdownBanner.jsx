@@ -100,7 +100,7 @@ export default function AccessCountdownBanner() {
 
   return (
     <div className="sticky top-0 z-[80] border-b border-pink-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-semibold text-gray-800">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-semibold text-gray-800">
         <span className="inline-flex items-center gap-1.5 text-pink-700">
           <Clock3 className="h-4 w-4" />
           {state.label}

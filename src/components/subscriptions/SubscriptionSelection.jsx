@@ -38,7 +38,7 @@ export default function SubscriptionSelection({ onBack, onSelectPlan }) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50">
-      <div className="container mx-auto px-6 py-16">
+      <div className="mx-auto w-full max-w-[1400px] px-3 py-16 sm:px-5">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }} className="mb-8">
           <Button variant="ghost" onClick={onBack} className="gap-2 hover:bg-white/50">
             <ArrowLeft className="w-4 h-4" /> Back
@@ -51,10 +51,10 @@ export default function SubscriptionSelection({ onBack, onSelectPlan }) {
             <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Create Your One2OneLove Account</h1>
             <Heart className="w-8 h-8 text-pink-500" />
           </div>
-          <p className="text-xl text-gray-700 max-w-3xl mx-auto">{copy.subtitle}</p>
+          <p className="text-xl text-gray-700 max-w-[1400px] mx-auto">{copy.subtitle}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-10">
+        <div className="grid md:grid-cols-2 gap-8 max-w-[1400px] mx-auto mb-10">
           {tiers.map((tier, index) => (
             <TierCard
               key={tier.name}
@@ -75,7 +75,7 @@ export default function SubscriptionSelection({ onBack, onSelectPlan }) {
           </motion.div>
         )}
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.4 }} className="mt-12 mx-auto max-w-4xl rounded-2xl border border-purple-200 bg-white p-6 text-sm leading-6 text-gray-700">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.4 }} className="mt-12 mx-auto max-w-[1400px] rounded-2xl border border-purple-200 bg-white p-6 text-sm leading-6 text-gray-700">
           <p className="font-semibold text-gray-900">Founding Members launch terms apply while the offer is available.</p>
           <p>A credit or debit card is required for membership signup and for Open House actions that create paid delivery, AI, messaging, or other billable usage.</p>
           <p className="text-xs text-gray-500">All prices are shown in U.S. dollars (US$). Applicable charges are shown before a billable action is confirmed. Cancel anytime under the current membership terms.</p>

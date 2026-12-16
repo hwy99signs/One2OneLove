@@ -658,11 +658,11 @@ export default function LikeMinded() {
   const modeHeader = (
     <>
       <ReportProblem game="like-minded" gameLabel="Like Minded?" />
-      <div className="mx-auto mb-4 flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto mb-4 flex max-w-[1400px] items-center justify-between gap-4 px-3 sm:px-5">
         <button onClick={goHome} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-950"><ArrowLeft className="h-4 w-4" /> {t.back}</button>
         <div className="rounded-full bg-slate-900 px-3 py-1.5 text-xs font-black tracking-wide text-white">LIKE MINDED?</div>
       </div>
-      <div className="mx-auto mb-6 max-w-6xl px-4 sm:px-6"><GameLeaderboard game="like_minded"/></div>
+      <div className="mx-auto mb-6 max-w-[1400px] px-3 sm:px-5"><GameLeaderboard game="like_minded"/></div>
     </>
   );
 
@@ -670,7 +670,7 @@ export default function LikeMinded() {
     return withPremiumDialog(
       <div className="min-h-screen bg-[#f8f5ff] py-8">
         {modeHeader}
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5">
           <div className="rounded-[32px] border border-slate-200 bg-white p-5 shadow-xl sm:p-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -738,7 +738,7 @@ export default function LikeMinded() {
     return withPremiumDialog(
       <div className="min-h-screen bg-[#f7f4ff] py-8">
         {modeHeader}
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5">
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-[30px] bg-gradient-to-br from-slate-950 via-violet-950 to-fuchsia-950 p-7 text-white shadow-2xl">
               <Users className="h-10 w-10 text-fuchsia-300" /><h1 className="mt-5 text-3xl font-black">{t.invite}</h1><p className="mt-3 leading-7 text-slate-200">{t.inviteBody}</p>
@@ -781,7 +781,7 @@ export default function LikeMinded() {
     return withPremiumDialog(
       <div className="min-h-screen bg-[#f7f4ff] py-8">
         {modeHeader}
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5">
           <div className="rounded-[32px] border border-slate-200 bg-white p-5 shadow-xl sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div><div className="text-xs font-black uppercase tracking-[0.2em] text-fuchsia-600">{t.room}</div><h1 className="mt-1 text-2xl font-black">{t.question} {current.current_question_no || questionNo}/21</h1></div>
@@ -831,11 +831,11 @@ export default function LikeMinded() {
     return withPremiumDialog(
       <div className="min-h-screen bg-[#f7f4ff] py-8">
         {modeHeader}
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5">
           {!isAuthenticated ? (
-            <div className="mx-auto max-w-xl rounded-[30px] bg-white p-8 text-center shadow-xl"><UserRound className="mx-auto h-12 w-12 text-violet-600"/><h1 className="mt-4 text-2xl font-black">{t.signin}</h1><p className="mt-2 text-slate-600">{t.signinBody}</p><button onClick={startSolo} className="mt-6 inline-flex rounded-2xl bg-slate-950 px-6 py-4 font-black text-white">{t.solo}</button></div>
+            <div className="mx-auto max-w-[1400px] px-3 sm:px-5 rounded-[30px] bg-white p-8 text-center shadow-xl"><UserRound className="mx-auto h-12 w-12 text-violet-600"/><h1 className="mt-4 text-2xl font-black">{t.signin}</h1><p className="mt-2 text-slate-600">{t.signinBody}</p><button onClick={startSolo} className="mt-6 inline-flex rounded-2xl bg-slate-950 px-6 py-4 font-black text-white">{t.solo}</button></div>
           ) : !inLobby ? (
-            <div className="mx-auto max-w-xl rounded-[30px] bg-white p-8 shadow-xl">
+            <div className="mx-auto max-w-[1400px] rounded-[30px] bg-white p-8 shadow-xl">
               <Users className="h-10 w-10 text-violet-600"/><h1 className="mt-4 text-3xl font-black">{t.lobby}</h1><p className="mt-2 text-slate-600">{t.locationNote}</p>
               <div className="mt-6 grid gap-4"><label className="text-sm font-black">{t.city}<input value={city} onChange={e=>setCity(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 p-3 font-normal"/></label><label className="text-sm font-black">{t.state}<input value={stateRegion} onChange={e=>setStateRegion(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 p-3 font-normal"/></label><label className="text-sm font-black">{t.country}<input value={country} onChange={e=>setCountry(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 p-3 font-normal"/></label></div>
               <button onClick={enterLobby} disabled={!city.trim() || !country.trim()} className="mt-6 w-full rounded-2xl bg-gradient-to-r from-fuchsia-600 to-violet-600 px-5 py-4 font-black text-white disabled:opacity-40">{t.enterLobby}</button>
@@ -878,8 +878,8 @@ export default function LikeMinded() {
           <img src="/game-cards/card-like-minded.jpg" alt="Like Minded?" className="mx-auto block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         </div>
         <div className="flex flex-1 flex-col px-3 pb-5 pt-6 sm:px-5 sm:pb-7">
-          <div className="mx-auto mb-6 w-full max-w-3xl"><GameLeaderboard game="like_minded"/></div>
-          <div className="mx-auto w-full max-w-5xl text-center">
+          <div className="mx-auto mb-6 w-full max-w-[1400px]"><GameLeaderboard game="like_minded"/></div>
+          <div className="mx-auto w-full max-w-[1400px] text-center">
             <h1 className="text-[31px] font-black leading-[1.08] tracking-tight text-white sm:text-4xl">
               {t.tagline.split('. ').map((part,i,arr) => (
                 <React.Fragment key={part}>
@@ -888,11 +888,11 @@ export default function LikeMinded() {
                 </React.Fragment>
               ))}
             </h1>
-            <p className="mx-auto mt-3 hidden max-w-2xl text-sm leading-6 text-slate-300 sm:block">{t.intro}</p>
+            <p className="mx-auto mt-3 hidden max-w-[1400px] text-sm leading-6 text-slate-300 sm:block">{t.intro}</p>
           </div>
 
           {isAuthenticated && (
-            <div className="mx-auto mt-3 flex max-w-3xl items-center justify-center gap-2 text-xs text-slate-300">
+            <div className="mx-auto mt-3 flex max-w-[1400px] items-center justify-center gap-2 text-xs text-slate-300">
               <button
                 onClick={toggleAvailability}
                 disabled={inLobby}
@@ -905,7 +905,7 @@ export default function LikeMinded() {
             </div>
           )}
 
-          <div className="mx-auto mt-4 grid w-full max-w-5xl grid-cols-1 gap-3 min-[560px]:grid-cols-3 sm:mt-6 sm:gap-4">
+          <div className="mx-auto mt-4 grid w-full max-w-[1400px] grid-cols-1 gap-3 min-[560px]:grid-cols-3 sm:mt-6 sm:gap-4">
             <ModeCard
               icon={UserRound}
               title={t.solo}
@@ -935,10 +935,10 @@ export default function LikeMinded() {
       </section>
 
       <section className="border-t border-white/10 bg-white text-slate-950">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 py-14 sm:py-20">
           <div className="text-center">
             <h2 className="text-4xl font-black tracking-tight sm:text-5xl">{t.how}</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base text-slate-600">{t.intro}</p>
+            <p className="mx-auto mt-3 max-w-[1400px] text-base text-slate-600">{t.intro}</p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {[[Sparkles,t.choose,t.how1],[ShieldCheck,t.lock,t.how2],[CheckCircle2,t.reveal,t.how3],[HeartHandshake,t.connect,t.how4]].map(([Icon,title,body],i)=>(
@@ -956,7 +956,7 @@ export default function LikeMinded() {
       </section>
 
       <section className="bg-[#07112f]">
-        <div className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-2">
+        <div className="mx-auto grid max-w-[1400px] gap-5 px-3 sm:px-5 py-14 md:grid-cols-2">
           <div className="rounded-[28px] border border-white/10 bg-white/[0.06] p-7">
             <ShieldCheck className="h-9 w-9 text-pink-300"/>
             <h3 className="mt-4 text-2xl font-black">{t.mature}</h3>

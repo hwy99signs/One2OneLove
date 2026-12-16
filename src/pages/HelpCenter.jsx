@@ -258,7 +258,7 @@ export default function HelpCenter() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           {selectedCategory || selectedArticle ? (
             <button data-local-back="true" onClick={handleBack} className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
@@ -278,11 +278,11 @@ export default function HelpCenter() {
             <HelpCircle className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
+          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
         {!selectedArticle && (
-          <div className="max-w-2xl mx-auto mb-12">
+          <div className="max-w-[1400px] mx-auto mb-12">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input aria-label={t.searchPlaceholder} placeholder={t.searchPlaceholder} value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setSelectedCategory(null); }} className="pl-12 h-14 text-lg shadow-lg" />
@@ -291,7 +291,7 @@ export default function HelpCenter() {
         )}
 
         {selectedArticle ? (
-          <div className="max-w-4xl mx-auto mb-16">
+          <div className="max-w-[1400px] mx-auto mb-16">
             {selectedCategory && SelectedIcon && (
               <div className={`inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-br ${selectedCategory.color} rounded-2xl shadow-lg mb-6`}>
                 <SelectedIcon className="w-7 h-7 text-white" />
@@ -319,7 +319,7 @@ export default function HelpCenter() {
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">{t.searchResults}</h2>
             {searchResults.length ? (
-              <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-6 max-w-[1400px] mx-auto">
                 {searchResults.map((article, index) => <ArticleCard key={`${article.categoryId}-${article.articleIndex}`} article={article} categoryId={article.categoryId} index={index} />)}
               </div>
             ) : (
@@ -359,7 +359,7 @@ export default function HelpCenter() {
                 </div>
               </div>
             </div>
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
+            <div className="grid md:grid-cols-2 gap-6 max-w-[1400px]">
               {(t.articles?.[selectedCategory.id] || []).map((article, index) => <ArticleCard key={`${selectedCategory.id}-${index}`} article={article} categoryId={selectedCategory.id} index={index} />)}
             </div>
           </div>
