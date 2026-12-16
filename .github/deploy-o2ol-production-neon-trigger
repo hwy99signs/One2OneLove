@@ -85,3 +85,6 @@ requested_by_owner=2026-12-16
 promotion=remove-open-house-notices-20261216
 source_commit=28b406af593f0eb1dd6f8fa1fdc4ccc8e70fd3da
 requested_by_owner=2026-12-16
+promotion=remove-free-launch-lines-20261216
+source_commit=bb8e42c6949bf795906bf0c8d470ce7c7e4b85ee
+requested_by_owner=2026-12-16
