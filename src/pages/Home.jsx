@@ -32,13 +32,6 @@ const GAMES_SHOWCASE_TILES = [
   { name:'Like Minded?', art:'/game-cards/card-like-minded.jpg' },
 ];
 const GAMES_LIST_URL = 'https://one2onelove.com/games-apps/';
-const OPEN_HOUSE_COPY = {
-  en:{eyebrow:'LIMITED-TIME ONE2ONELOVE OPEN HOUSE',title:'Explore One2OneLove FREE',body:'No account is required to browse. Look around first; create an account only when you want to save, post, or use protected member features.',explore:'Explore Free Tools',studio:'Watch O2OL Studio'},
-  es:{eyebrow:'JORNADA DE PUERTAS ABIERTAS ONE2ONELOVE — TIEMPO LIMITADO',title:'Explora One2OneLove GRATIS',body:'No necesitas una cuenta para navegar. Explora primero; crea una cuenta solo cuando quieras guardar, publicar o usar funciones protegidas para miembros.',explore:'Ver Herramientas Gratis',studio:'Ver O2OL Studio'},
-  fr:{eyebrow:'PORTES OUVERTES ONE2ONELOVE — DURÉE LIMITÉE',title:'Explorez One2OneLove GRATUITEMENT',body:'Aucun compte n’est nécessaire pour parcourir le site. Explorez d’abord; créez un compte seulement pour enregistrer, publier ou utiliser des fonctions membres protégées.',explore:'Voir les Outils Gratuits',studio:'Voir O2OL Studio'},
-  it:{eyebrow:'OPEN HOUSE ONE2ONELOVE — TEMPO LIMITATO',title:'Esplora One2OneLove GRATIS',body:'Non serve un account per navigare. Esplora prima; crea un account solo quando vuoi salvare, pubblicare o usare funzioni protette per i membri.',explore:'Vedi Strumenti Gratuiti',studio:'Guarda O2OL Studio'},
-  de:{eyebrow:'ONE2ONELOVE OPEN HOUSE — NUR FÜR KURZE ZEIT',title:'One2OneLove KOSTENLOS Erkunden',body:'Zum Stöbern ist kein Konto erforderlich. Sieh dich zuerst um; erstelle erst dann ein Konto, wenn du speichern, posten oder geschützte Mitgliederfunktionen nutzen möchtest.',explore:'Kostenlose Tools Ansehen',studio:'O2OL Studio Ansehen'}
-};
 
 const AMORA_COPY = {
   en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is now 100% free during our launch period: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s free during launch',token:'AI CHAT RETIRED — EVERYTHING ELSE IS FREE DURING LAUNCH'},

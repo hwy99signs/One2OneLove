@@ -11,7 +11,6 @@ import JournalForm from '../components/activities/JournalForm';
 import JournalEntry from '../components/activities/JournalEntry';
 import * as journalService from '@/lib/journalService';
 import { useAuth } from '@/contexts/AuthContext';
-import OpenHouseBrowseNotice from '@/components/launch/OpenHouseBrowseNotice';
 import { hasFullMemberAccess, openHouseProtectedDestination } from '@/lib/openHouseAccess';
 
 const translations = {
@@ -87,7 +86,6 @@ export default function SharedJournals() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-cyan-50 to-purple-50">
       <div className="mx-auto max-w-6xl px-4 py-12">
-        {!fullMemberAccess && <div className="mb-8"><OpenHouseBrowseNotice /></div>}
         <div className="mb-6"><Link to={createPageUrl('CoupleActivities')} className="inline-flex items-center text-gray-600 hover:text-blue-600"><ArrowLeft className="mr-2 h-4 w-4"/>{t.back}</Link></div>
 
         <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} className="mb-12 text-center">

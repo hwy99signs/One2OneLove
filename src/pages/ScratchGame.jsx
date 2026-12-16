@@ -9,7 +9,6 @@ import ReportProblem from "@/components/games/ReportProblem";
 import { apiRequest } from "@/lib/apiClient";
 import { useAuth } from "@/contexts/AuthContext";
 import { hasFullMemberAccess } from "@/lib/openHouseAccess";
-import OpenHouseBrowseNotice from "@/components/launch/OpenHouseBrowseNotice";
 import { trackFeatureActionEvent } from '@/lib/interactionAnalytics';
 import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 
@@ -51,7 +50,6 @@ export default function ScratchGame(){
         <InviteButton game="scratch"/>
         {displayedGameUrl&&<a href={displayedGameUrl} target="_blank" rel="noopener noreferrer"><Button variant="outline" className="gap-2"><ExternalLink className="h-4 w-4"/>{t.full}</Button></a>}
       </div>
-      {!fullMemberAccess&&<div className="mb-4"><OpenHouseBrowseNotice/></div>}
       <img src="/game-cards/card-love-scratch.jpg" alt="LOVE SCRATCH GAME" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15"/>
       <section aria-label={t.howTitle} className="mx-auto mb-5 max-w-3xl rounded-2xl border border-pink-300/30 bg-white/10 px-6 py-4 text-white">
         <h2 className="mb-2 text-xl font-black">{t.howTitle}</h2><p className="text-sm leading-7 text-white/90">{t.howTo}</p>
