@@ -1,4 +1,4 @@
 name = "alpha-numeric-prelaunch"
-main = "worker.js"
+main = "arena-v15.js"
 compatibility_date = "2026-12-16"
 workers_dev = true
