@@ -115,3 +115,6 @@ requested_by_owner=2026-12-16
 promotion=o2ol-home-sections-fit-20261216
 source_commit=93fee258
 requested_by_owner=2026-12-16
+promotion=o2ol-home-card-width-20261216
+source_commit=64b4b3dda7904132be423b93a3bf20812107c225
+requested_by_owner=2026-12-16
