@@ -363,16 +363,16 @@ function LanguageContent({ children, currentPageName }) {
 
       {/* Header */}
       <header className={`${'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'} text-white shadow-md sticky top-0 z-50`}>
-        <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative h-[96px] flex items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
-          <Link to={createPageUrl("Home")} className="w-[168px] sm:w-[190px] 2xl:w-[220px] h-[88px] shrink-0 hover:opacity-90 transition-opacity flex items-center">
+        <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative min-h-[120px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
+          <Link to={createPageUrl("Home")} className="h-28 w-auto shrink-0 hover:opacity-90 transition-opacity flex items-center">
             <img 
               src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-header-logo-display.webp' : '/assets/o2ol-header-logo.png'}
               fetchPriority="high"
               decoding="async"
               alt={'One2One Love Logo'}
-              width="220"
-              height="88"
-              className={'h-[88px] w-[168px] sm:w-[190px] 2xl:w-[220px] object-contain object-left'}
+              width="299"
+              height="112"
+              className={'h-28 w-auto object-contain object-left'}
               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
             />
           </Link>
@@ -458,7 +458,7 @@ function LanguageContent({ children, currentPageName }) {
           </nav>
           
           {/* Mobile header controls */}
-          <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden">
+          <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden max-sm:w-full max-sm:justify-between">
             <Select value={currentLanguage} onValueChange={changeLanguage}>
               <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-[76px] sm:w-[112px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
                 <SelectValue placeholder={t.nav.language} />
@@ -518,7 +518,7 @@ function LanguageContent({ children, currentPageName }) {
               id="responsive-navigation-menu"
               ref={mobileMenuRef}
               onMouseLeave={closeResponsiveMenuOnHoverAway}
-              className={`lg:hidden absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-[240px] sm:w-[260px] max-w-[calc(100vw-1rem)] rounded-2xl border border-white/25 ${'bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600'} px-2.5 py-2.5 shadow-2xl max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain`}
+              className={`lg:hidden absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-[240px] sm:w-[260px] max-w-[calc(100vw-1rem)] rounded-2xl border border-white/25 ${'bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600'} px-2.5 py-2.5 shadow-2xl max-h-[calc(100dvh-8rem)] max-sm:max-h-[calc(100dvh-13.5rem)] overflow-y-auto overscroll-contain`}
             >
               <nav className="flex flex-col gap-1 text-[15px] leading-5">
                 <Link
