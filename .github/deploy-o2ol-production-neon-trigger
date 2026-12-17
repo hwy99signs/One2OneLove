@@ -121,3 +121,6 @@ requested_by_owner=2026-12-16
 promotion=o2ol-header-logo-size-20261216
 source_commit=e34c2558a9312c4212bbc8287d11b86de4ae7566
 requested_by_owner=2026-12-16
+promotion=o2ol-alpha-numeric-card-20261217
+source_commit=6e4361d4532943ab6f216b62a3ad13695539a17f
+requested_by_owner=2026-12-17
