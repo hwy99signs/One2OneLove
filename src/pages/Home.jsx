@@ -1,5 +1,7 @@
 import StudioVideo from '@/components/StudioVideo.jsx';
-import WorldWhatSayYouPlay from '@/components/games/WorldWhatSayYouPlay';
+import { WWSY_COPY } from '@/components/games/WorldWhatSayYouPlay';
+import { apiRequest } from '@/lib/apiClient';
+import { Check, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -11,12 +13,10 @@ import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 const LOGO = '/assets/o2ol-approved-logo.png';
 const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-hero-display.webp' : '/assets/o2ol-hero.png';
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
-// Games showcase card (owner directive, 2026-12-16): directly under the
-// hero, the games greet the visitor; every tile links to the games
-// page at /CooperativeGames (owner retarget, 2026-12-16: the card
-// takes people into the site's own Games page, not the download
-// list). Copy follows the site's 5-language system; free wording
-// stays launch-scoped.
+// Games label copy — used by the hero's compact Games button, which
+// takes people to the site's Games page (/CooperativeGames). The
+// Games showcase card that used to sit under the hero (tiles + this
+// copy's line) was removed on the owner's order of 2026-12-16.
 const GAMES_SHOWCASE_COPY = {
   en:{heading:'Games', line:'Our game apps — tap any game to see them all and download.'},
   es:{heading:'Juegos', line:'Nuestros juegos — toca un juego para verlos todos y descargarlos.'},
@@ -24,17 +24,20 @@ const GAMES_SHOWCASE_COPY = {
   it:{heading:'Giochi', line:'I nostri giochi — tocca un gioco per vederli e scaricarli tutti.'},
   de:{heading:'Spiele', line:'Unsere Spiele — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
 };
-const GAMES_SHOWCASE_TILES = [
-  { name:'Scrabluko', art:'/game-cards/card-scrabluko.jpg' },
-  { name:'Love Scratch', art:'/game-cards/card-love-scratch.jpg' },
-  { name:'I Thought So!', art:'/game-cards/card-i-thought-so.jpg' },
-  { name:'Pool Ping Pong', art:'/game-cards/card-pool-ping-pong.jpg' },
-  { name:"PEST'S", art:'/game-cards/card-pests.jpg' },
-  { name:'What Should They Do?', art:'/game-cards/card-what-should.jpg' },
-  { name:'World What Say You', art:'/game-cards/card-world-what-say-you.jpg' },
-  { name:'Like Minded?', art:'/game-cards/card-like-minded.jpg' },
-];
-const GAMES_LIST_URL = '/CooperativeGames';
+
+// World What Say You TEASER card copy (owner refinement, 2026-12-16):
+// his card stays on Home showing the current question, but nobody
+// plays on the home screen — the small YES/NO tabs are links INTO
+// the game page, where the vote happens. The YES/NO labels and the
+// "choose one" line come from the game's own copy (WWSY_COPY); this
+// map carries only the teaser's hint line.
+const WWSY_TEASER_COPY = {
+  en:{hint:'Tap an answer to go into the game and vote.'},
+  es:{hint:'Toca una respuesta para entrar al juego y votar.'},
+  fr:{hint:'Touchez une réponse pour entrer dans le jeu et voter.'},
+  it:{hint:'Tocca una risposta per entrare nel gioco e votare.'},
+  de:{hint:'Tippe auf eine Antwort, um ins Spiel zu gehen und abzustimmen.'},
+};
 
 const AMORA_COPY = {
   en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is open to everyone: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s included',token:'AI CHAT RETIRED — EVERYTHING ELSE IS OPEN TO EVERYONE'},
@@ -116,6 +119,18 @@ export default function Home() {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const gamesCopy = GAMES_SHOWCASE_COPY[currentLanguage] || GAMES_SHOWCASE_COPY.en;
+  const wwsy = WWSY_COPY[currentLanguage] || WWSY_COPY.en;
+  const wwsyTeaser = WWSY_TEASER_COPY[currentLanguage] || WWSY_TEASER_COPY.en;
+  // The teaser's current question — the same first question a fresh
+  // visitor meets in the game, from the same endpoint the game uses.
+  const [teaserQuestion, setTeaserQuestion] = useState(null);
+  useEffect(() => {
+    let active = true;
+    apiRequest('/api/world-what-say-you/questions?limit=200')
+      .then(payload => { if (active) setTeaserQuestion(payload?.questions?.[0] || null); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
   const { isAuthenticated } = useAuth();
   const t = COPY[currentLanguage] || COPY.en;
   const studio = STUDIO_COPY[currentLanguage] || STUDIO_COPY.en;
@@ -149,10 +164,13 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
       {/* Home top order (owner directive, 2026-12-16): the hero
-          heading greets people first, then the two-card row (Games +
-          World What Say You). The old Click-to-Vote card used to
-          render inside the site header and filled the whole first
-          phone screen; it no longer sits in this area at all. */}
+          heading greets people first. Under it sits only the World
+          What Say You teaser card — the showcase banner and the
+          playable voting panel that used to live here were removed
+          on the owner's orders the same day. The old Click-to-Vote
+          card used to render inside the site header and filled the
+          whole first phone screen; it no longer sits in this area
+          at all. */}
       <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
         <div className="absolute inset-0 bg-black/10"/>
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-3 pb-8 pt-8 text-center text-white sm:px-5">
@@ -195,44 +213,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Games + World What Say You (owner layout ruling, 2026-12-16):
-          the space under the hero is TWO moderate-size cards SIDE BY
-          SIDE — Games on the left, World What Say You on the right —
-          replacing the two stacked full-width cards that wasted
-          space. Stacked on phone, half width each on desktop, one row
-          at the standard locked width. Every game tile links to the
-          site's own Games page (/CooperativeGames) — retargeted
-          2026-12-16 from the /games-apps/ download list on the
-          owner's order. The right card IS the World What Say You game
-          (owner build order, 2026-12-16): the game's own banner art
-          on top — the banner leads into the full game page — and the
-          game itself playable inside the card (current world
-          question, YES/NO vote, real server-counted results) through
-          the shared WorldWhatSayYouPlay component. The generic
-          Click-to-Vote card was removed from this area; its code is
-          untouched elsewhere. pb-10 keeps clear breathing room
-          between this row and the ALL-INCLUSIVE band at every width. */}
-      <section className="mx-auto w-full max-w-[1400px] px-3 pb-10 pt-3 sm:px-5" aria-label={gamesCopy.heading}>
-        <div className="grid items-start gap-3 lg:grid-cols-2">
-          <div className="w-full rounded-xl border-2 border-amber-300/80 bg-[linear-gradient(90deg,#7b2d8b_0%,#a832a0_55%,#c22a5e_100%)] px-3 py-3 shadow-md sm:px-4">
-            <h2 className="text-center text-2xl font-black tracking-tight text-[#f7f2e7] sm:text-3xl">🎮 {gamesCopy.heading}</h2>
-            <p className="mx-auto mt-1 text-center text-sm font-semibold leading-snug text-[#f7f2e7]/85 sm:text-base">{gamesCopy.line}</p>
-            <div className="mt-3 grid grid-cols-4 gap-3">
-              {GAMES_SHOWCASE_TILES.map((game) => (
-                <a key={game.name} href={GAMES_LIST_URL} className="group w-full" aria-label={game.name}>
-                  <img src={game.art} alt={game.name} loading="lazy" className="h-24 w-full rounded-lg border-2 border-white/70 object-cover shadow transition group-hover:brightness-110 sm:h-28" />
-                  <span className="mt-1 block text-center text-[13px] font-bold leading-tight text-[#f7f2e7]">{game.name}</span>
-                </a>
-              ))}
+      {/* World What Say You TEASER card (owner refinement,
+          2026-12-16, refining the 3:30 PM removal order): the Games
+          showcase banner/grid and the playable voting panel are OFF
+          Home for good — but his World What Say You CARD stays, as a
+          teaser: his artwork (whole, uncropped), the current
+          question, and two small YES/NO tabs. NOBODY PLAYS on the
+          home screen (owner, verbatim: "They should not be playing
+          the game on the home screen") — the tabs are links INTO
+          /WorldWhatSayYou, where the vote actually happens, "that
+          way they get to see other games that are in there." No
+          in-place voting, no results, no playable panel. Moderate,
+          content-fitted size: art beside the question on desktop,
+          stacked on phone, capped width either way — no giant box.
+          The games themselves are untouched on the Games page and
+          their own pages. */}
+      <section className="mx-auto w-full max-w-[1400px] px-3 pb-10 pt-4 sm:px-5" aria-label="World What Say You">
+        <div className="mx-auto flex w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border-2 border-amber-300/80 bg-[#081a3d] shadow-md sm:max-w-3xl sm:flex-row">
+          <Link to="/WorldWhatSayYou" aria-label="World What Say You" className="block shrink-0 sm:w-64">
+            <img src="/game-cards/card-world-what-say-you.jpg" alt="World What Say You" loading="lazy" className="block h-auto w-full" />
+          </Link>
+          <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
+            <div className="text-xs font-black uppercase tracking-[.2em] text-[#f5c542]">{wwsy.chooseOne}</div>
+            {teaserQuestion && (
+              <p className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">{teaserQuestion.question}</p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Link to="/WorldWhatSayYou" className="inline-flex items-center gap-1.5 rounded-full border-2 border-emerald-200 bg-emerald-50 px-4 py-1.5 text-base font-black text-emerald-700 transition hover:border-emerald-400">
+                <Check className="h-4 w-4" /> {wwsy.yes}
+              </Link>
+              <Link to="/WorldWhatSayYou" className="inline-flex items-center gap-1.5 rounded-full border-2 border-red-200 bg-red-50 px-4 py-1.5 text-base font-black text-red-700 transition hover:border-red-400">
+                <X className="h-4 w-4" /> {wwsy.no}
+              </Link>
             </div>
-          </div>
-          <div className="w-full overflow-hidden rounded-xl border-2 border-amber-300/80 bg-[#081a3d] shadow-md">
-            <Link to="/WorldWhatSayYou" aria-label="World What Say You" className="block">
-              <img src="/game-cards/card-world-what-say-you.jpg" alt="World What Say You" loading="lazy" className="block h-auto w-full" />
-            </Link>
-            <div className="px-3 py-3 sm:px-4">
-              <WorldWhatSayYouPlay variant="card" />
-            </div>
+            <p className="mt-3 text-xs font-semibold text-slate-300">{wwsyTeaser.hint}</p>
           </div>
         </div>
       </section>

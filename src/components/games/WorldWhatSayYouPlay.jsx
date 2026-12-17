@@ -7,12 +7,13 @@ import { useLanguage } from "@/Layout";
 import { apiRequest } from "@/lib/apiClient";
 import { getVisitorId } from "@/lib/whatShouldTheyDo";
 
-// World What Say You — the PLAY portion of the game, shared by the
-// /WorldWhatSayYou page (variant "page") and the home page card
-// (variant "card") so both run ONE implementation (owner build order
-// 2026-12-16: a play of the game lives in the home page's right-hand
-// card, under the game's own banner). Votes are REAL: the bank lives
-// in Neon (public.wwsy_questions / public.wwsy_votes) and is served by
+// World What Say You — the PLAY portion of the game, used by the
+// /WorldWhatSayYou page (variant "page"). A "card" variant briefly
+// embedded a play on the home page (owner build order 2026-12-16);
+// the owner removed the whole games block from Home the same day
+// ("People play games and go into games"), so the play now lives
+// only in the game itself. Votes are REAL: the bank lives in Neon
+// (public.wwsy_questions / public.wwsy_votes) and is served by
 // /api/world-what-say-you — one vote per visitor per question, totals
 // restored on revisit. No local or fabricated counts anywhere.
 //
@@ -20,10 +21,12 @@ import { getVisitorId } from "@/lib/whatShouldTheyDo";
 // useless — just big and ugly"): the play area is fitted to its
 // content — the question panel hugs the category chip, counter and
 // question text with normal padding (no tall empty field, no giant
-// decorative void), and the YES/NO choices and Vote button are snug
-// to their labels. Colors, art character and every function (voting,
-// results, question browser) are unchanged — only size and empty
-// space changed. No type was shrunk to fit.
+// decorative void). The YES/NO choices are two VERY SMALL tabs sized
+// to their words and Vote Now is a normal text-fitted button (owner
+// rule, 2026-12-16: "Choosing answers should be two very small tabs.
+// Very small buttons on any game."). Colors, art character and every
+// function (voting, results, question browser) are unchanged — only
+// size and empty space changed. No type was shrunk to fit.
 export const WWSY_COPY = {
   en: {
     relationshipGames: "Relationship Games", questions: "Questions",
@@ -384,34 +387,37 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
             <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-4 text-5xl opacity-15">{theme.icon}</span>
           </section>
 
-          {/* Vote panel — YES/NO and Vote snug to their labels. */}
+          {/* Vote panel — YES/NO are two VERY SMALL tabs sized to
+              their words (owner rule, 2026-12-16: "Choosing answers
+              should be two very small tabs. Very small buttons on any
+              game."). The old half-panel blocks with their big icon
+              badges are gone; the labels keep their readable size —
+              the tabs are small because they fit their words, not
+              because the type shrank. Vote Now sits on the same row
+              at normal button scale, fitted to its text. */}
           <section className="flex flex-col rounded-3xl bg-white p-4 shadow-lg sm:p-5">
             <div className="text-xs font-black uppercase tracking-[.2em] text-slate-400">{t.chooseOne}</div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedChoice("yes")}
-                className={`flex flex-col items-center justify-center gap-1 rounded-2xl border-4 px-3 py-3 transition ${selectedChoice === "yes" ? "border-emerald-600 bg-emerald-50 shadow-md" : "border-transparent bg-emerald-50/60 hover:-translate-y-0.5 hover:shadow"}`}
+                aria-pressed={selectedChoice === "yes"}
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-base font-black transition ${selectedChoice === "yes" ? "border-emerald-600 bg-emerald-500 text-white shadow" : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-400"}`}
               >
-                <span className={`grid h-9 w-9 place-items-center rounded-full ${selectedChoice === "yes" ? "bg-emerald-500 text-white" : "bg-white text-emerald-600"}`}>
-                  <Check className="h-5 w-5" />
-                </span>
-                <span className="text-lg font-black text-emerald-700">{t.yes}</span>
+                <Check className="h-4 w-4" /> {t.yes}
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedChoice("no")}
-                className={`flex flex-col items-center justify-center gap-1 rounded-2xl border-4 px-3 py-3 transition ${selectedChoice === "no" ? "border-red-600 bg-red-50 shadow-md" : "border-transparent bg-red-50/60 hover:-translate-y-0.5 hover:shadow"}`}
+                aria-pressed={selectedChoice === "no"}
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-base font-black transition ${selectedChoice === "no" ? "border-red-600 bg-red-500 text-white shadow" : "border-red-200 bg-red-50 text-red-700 hover:border-red-400"}`}
               >
-                <span className={`grid h-9 w-9 place-items-center rounded-full ${selectedChoice === "no" ? "bg-red-500 text-white" : "bg-white text-red-600"}`}>
-                  <X className="h-5 w-5" />
-                </span>
-                <span className="text-lg font-black text-red-700">{t.no}</span>
+                <X className="h-4 w-4" /> {t.no}
+              </button>
+              <button type="button" disabled={!selectedChoice || votePending} onClick={castVote} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#d92323] px-4 py-1.5 text-sm font-black uppercase text-white shadow disabled:cursor-not-allowed disabled:opacity-40">
+                <BarChart3 className="h-4 w-4" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-4 w-4" />
               </button>
             </div>
-            <button type="button" disabled={!selectedChoice || votePending} onClick={castVote} className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#d92323] px-5 text-base font-black uppercase text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
-              <BarChart3 className="h-5 w-5" /> {votePending ? t.sendingVote : t.castVote} <ArrowRight className="h-5 w-5" />
-            </button>
             {voteError ? (
               <p className="mt-3 text-center text-xs font-bold text-red-500">{t.voteError}</p>
             ) : (
