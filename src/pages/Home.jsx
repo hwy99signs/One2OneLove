@@ -2,7 +2,7 @@ import StudioVideo from '@/components/StudioVideo.jsx';
 import { WWSY_COPY } from '@/components/games/WorldWhatSayYouPlay';
 import { apiRequest } from '@/lib/apiClient';
 import { Check, X } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from './Layout';
@@ -13,6 +13,16 @@ import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 const LOGO = '/assets/o2ol-approved-logo.png';
 const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-hero-display.webp' : '/assets/o2ol-hero.png';
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
+// Site intro (owner, 2026-12-17): his logo animation — chrome
+// heart-tree over the beach, resolving to the One2OneLove wordmark
+// ("Love. Grow. Evolve Together."). Master filed byte-identical in
+// the brand-asset record (HEVC, 1920x1080, 8s, no audio); these are
+// web transcodes of that master plus its settled final frame as the
+// poster, so the band shows the clean wordmark before, during
+// load, and after the single play.
+const INTRO_VIDEO_WEBM = '/assets/o2ol-logo-animation-v1.webm';
+const INTRO_VIDEO_MP4 = '/assets/o2ol-logo-animation-v1.mp4';
+const INTRO_VIDEO_POSTER = '/assets/o2ol-logo-animation-v1-poster.jpg';
 // Games label copy — used by the hero's compact Games button, which
 // takes people to the site's Games page (/CooperativeGames). The
 // Games showcase card that used to sit under the hero (tiles + this
@@ -131,6 +141,17 @@ export default function Home() {
       .catch(() => {});
     return () => { active = false; };
   }, []);
+  // Site intro: honor reduced-motion — the poster (the settled
+  // wordmark frame) stands still instead of autoplaying.
+  const introRef = useRef(null);
+  useEffect(() => {
+    const media = introRef.current;
+    if (!media) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      media.removeAttribute('autoplay');
+      try { media.pause(); } catch { /* not playing */ }
+    }
+  }, []);
   const { isAuthenticated } = useAuth();
   const t = COPY[currentLanguage] || COPY.en;
   const studio = STUDIO_COPY[currentLanguage] || STUDIO_COPY.en;
@@ -163,6 +184,31 @@ export default function Home() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
+      {/* Site intro (owner, 2026-12-17): his logo animation opens
+          the Home page. A black band fitted exactly to the video —
+          the animation's own background is black, so the frame
+          edge disappears into the band; the band is exactly as
+          tall as the 16:9 video and carries nothing else. Muted
+          autoplay (the file has no audio track), plays ONCE, no
+          loop, no controls, and settles on the wordmark — the
+          poster is that same final frame, so the band reads as a
+          clean logo lockup before and after the play. */}
+      <section className="bg-black" aria-label="One2OneLove logo animation">
+        <video
+          ref={introRef}
+          className="mx-auto block aspect-video w-full max-w-[900px]"
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          poster={INTRO_VIDEO_POSTER}
+          aria-label="One2OneLove — Love. Grow. Evolve Together."
+        >
+          <source src={INTRO_VIDEO_WEBM} type="video/webm" />
+          <source src={INTRO_VIDEO_MP4} type="video/mp4" />
+        </video>
+      </section>
+
       {/* Home top order (owner directive, 2026-12-16): the hero
           heading greets people first. Under it sits only the World
           What Say You teaser card — the showcase banner and the
