@@ -1,0 +1,5 @@
+import {PAIRS} from './ultimate-pairs-es.js';
+// Port of English V46 selection functions: only expand the accepted alphabet for Spanish.
+export function ultimatePool(levels,level){const l=[0,1,2].includes(level)?level:2;const ranges=[[9,10],[11,12],[13,15]],pr=[[9,12],[13,13],[14,15]],len=x=>x.split('|')[0].length;const words=levels[2].filter(x=>/^[A-ZÑÜÁÉÍÓÚ]{2,15}\|/.test(x)&&len(x)>=ranges[l][0]&&len(x)<=ranges[l][1]);const pairs=PAIRS.filter(x=>len(x)>=pr[l][0]&&len(x)<=pr[l][1]);return {words,pairs}}
+
+export function ultimateSelection(levels,level,count,shuffleFn,seen=[]){const {words,pairs}=ultimatePool(levels,level),word=x=>x.split('|')[0],recent=new Set(seen),take=(pool,n)=>{const fresh=shuffleFn(pool.filter(r=>!recent.has(word(r))));const picked=fresh.slice(0,n);if(picked.length<n){const used=new Set(picked.map(word));picked.push(...shuffleFn(pool.filter(r=>!used.has(word(r)))).slice(0,n-picked.length))}return picked};const np=Math.round(count*[1/3,1/2,2/3][level]);return shuffleFn([...take(words,count-np),...take(pairs,np)])}
