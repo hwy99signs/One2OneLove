@@ -1,0 +1,50 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.one2onelove.ithoughtso",
+      "sha256_cert_fingerprints": [
+        "2F05CDCDF378052B386074BB081ADE993445DAFB5B6D94C8C66771D9F3443422"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.one2onelove.poolpingpong",
+      "sha256_cert_fingerprints": [
+        "D9625A6150087AA6AC41E1A0F731A9FBE0B8399E2BEA36E81672926FCF9DA3F5"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.one2onelove.pests",
+      "sha256_cert_fingerprints": [
+        "EAAABC7770AFAAAB4EBD98595B964C137432EB871355D8AC29620743240CFD93"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.one2onelove.scrabluko",
+      "sha256_cert_fingerprints": [
+        "B51C217CBB643B9CB919D214ADB0B470E5EC71868B11AAC6BED30A9489AA3143"
+      ]
+    }
+  }
+]
