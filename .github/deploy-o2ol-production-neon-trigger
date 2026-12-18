@@ -139,3 +139,6 @@ requested_by_owner=2026-12-17
 promotion=o2ol-alpha-numeric-logo-20261217
 source_commit=fe9fd53e
 requested_by_owner=2026-12-17
+promotion=o2ol-exact-alpha-numberic-card-20261217
+source_commit=4b3969687afaaa4c32537c943d0fa5c7d4025ba1
+requested_by_owner=2026-12-17
