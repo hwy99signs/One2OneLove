@@ -7,6 +7,7 @@ import { installStaticUiLocalization } from '@/utils/staticUiLocalization'
 import { installI18nFallbackLocalization } from '@/utils/i18nFallbackLocalization'
 import '@/index.css'
 import { installClickAnalytics, installPresenceHeartbeat } from '@/lib/interactionAnalytics'
+import { installChunkLoadRecovery } from '@/lib/chunkLoadRecovery'
 
 // One front door (2026-10-12): session cookies are host-only, so the
 // app must never RUN on www — a member signed in at the apex looked
@@ -45,6 +46,7 @@ installStaticUiLocalization()
 installI18nFallbackLocalization()
 installClickAnalytics()
 installPresenceHeartbeat()
+installChunkLoadRecovery()
 
 const BACK_LABELS = ['back', 'volver', 'retour', 'indietro', 'zurück', 'terug', 'voltar']
 
