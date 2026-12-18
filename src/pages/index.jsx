@@ -115,6 +115,7 @@ function PagesContent() {
     else if (path.startsWith('/aicontentcreator')) title = 'AI Content Creator | One2OneLove';
     else if (path.startsWith('/cooperativegames')) title = 'Games | One2OneLove';
     else if (path.startsWith('/whatshouldtheydo')) title = 'What Should They Do? | One2OneLove';
+    else if (path.startsWith('/worldwhatsayyou')) title = 'World What Say You | One2OneLove';
     else if (path.startsWith('/scrabluko')) title = 'Scrabluko | One2OneLove';
     else if (path.startsWith('/scratchgame') || path.startsWith('/scratch')) title = 'Scratch Game | One2OneLove';
     else if (path.startsWith('/pests')) title = "Pest's | One2OneLove";
