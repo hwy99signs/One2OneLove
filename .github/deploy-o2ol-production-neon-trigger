@@ -133,3 +133,6 @@ requested_by_owner=2026-12-17
 promotion=o2ol-sweep-repeats-fix-20261217
 source_commit=a888aa7c
 requested_by_owner=2026-12-17
+promotion=o2ol-all-games-play-now-20261217
+source_commit=f35d56225255b93046ac1e349fbdedb55a4bc82f
+requested_by_owner=2026-12-17
