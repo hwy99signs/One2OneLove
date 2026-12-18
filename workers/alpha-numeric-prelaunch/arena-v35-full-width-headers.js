@@ -1,3 +1,3 @@
 import base from './arena-v34-approved-headers.js';
-const css='main>.brand-crop>#brandArtwork{object-fit:fill!important;object-position:center!important}';
+const css='main>.brand-crop>img#brandArtwork{object-fit:fill!important;object-position:center!important}';
 export default {async fetch(request,env){const res=await base.fetch(request,env);const path=new URL(request.url).pathname;if(path==='/sw.js'){const s=await res.text();return new Response(s.replace(/alpha-numeric-app-v\d+/g,'alpha-numeric-app-v35'),res)}if(!(res.headers.get('content-type')||'').includes('text/html'))return res;const html=await res.text();if(!html.includes('id="play"'))return new Response(html,res);const result=html.replace('</style>','</style><style>'+css+'</style>');const headers=new Headers(res.headers);headers.delete('content-length');headers.set('cache-control','no-store');headers.set('x-alpha-interface','native-v35');return new Response(result,{status:res.status,headers})}};
