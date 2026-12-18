@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/apiClient";
 
 const translations = {
   en: {
-    alphaName: "Alpha-Numeric",
+    alphaName: "ALPHA-NUMB3R1C",
     alphaDesc: "Crack telephone-keypad codes, solve word puzzles and beat the clock at three difficulty levels. Play solo, or install the game on your device.",
     title: "Relationship Games",
     subtitle: "Play together, laugh together, grow together",
@@ -36,7 +36,7 @@ const translations = {
     likeMindedDesc: "Answer privately, lock your choice, reveal together, and see where you naturally align.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Finish the sentence, then guess how everyone else finished it. 2–6 players on one device, 800 questions in 11 categories, plus your own.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Tilt your phone or swipe to roll the 8-ball into the open pocket. Dodge the outer holes, build your streak, and beat the clock in 60-Second Challenge mode only.", publicAccess:"NO ACCOUNT",freeAccess:"FREE DURING LAUNCH",tokenAccess:"CREDIT", pestsName:"PEST'S", pestsDesc:"The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms — in Speeds up mode, it gets faster with every catch.", scrablukoName:"Scrabluko", scrablukoDesc:"Scrabble letters, crossword clues, sudoku calm. Build words, solve the clue, keep your cool.", catBrain:"Brain & Puzzle", catArcade:"Arcade & Quick Play"
   },
   es: {
-    alphaName: "Alpha-Numeric",
+    alphaName: "ALPHA-NUMB3R1C",
     alphaDesc: "Descifra códigos del teclado telefónico, resuelve acertijos de palabras y vence al reloj en tres niveles de dificultad. Juega en solitario o instala el juego en tu dispositivo.",
     title: "Juegos de Relaciones",
     subtitle: "Jueguen juntos, rían juntos, crezcan juntos",
@@ -58,7 +58,7 @@ const translations = {
     likeMindedDesc: "Respondan en privado, bloqueen su elección, revelen juntos y descubran dónde coinciden.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Completa la frase y adivina cómo la completaron los demás. De 2 a 6 jugadores en un solo dispositivo, 800 preguntas en 11 categorías y las tuyas propias.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Inclina el teléfono o desliza para llevar la bola 8 al hoyo abierto. Esquiva los hoyos exteriores y suma rachas; solo hay contrarreloj en el modo Desafío de 60 segundos.", publicAccess:"SIN CUENTA",freeAccess:"GRATIS DURANTE EL LANZAMIENTO",tokenAccess:"CRÉDITO", pestsName:"PEST'S", pestsDesc:"¡La pequeña plaga anda suelta! Persigue a la hormiga, la mosca y el mosquito por cocinas, porches y dormitorios: en el modo «Speeds up» se acelera con cada captura.", scrablukoName:"Scrabluko", scrablukoDesc:"Letras de Scrabble, pistas de crucigrama, calma de sudoku. Forma palabras, resuelve la pista, mantén la calma.", catBrain:"Mente y lógica", catArcade:"Arcade y juego rápido"
   },
   fr: {
-    alphaName: "Alpha-Numeric",
+    alphaName: "ALPHA-NUMB3R1C",
     alphaDesc: "Déchiffrez les codes du clavier téléphonique, résolvez des énigmes de mots et battez le chrono sur trois niveaux. Jouez en solo ou installez le jeu.",
     title: "Jeux Relationnels",
     subtitle: "Jouez ensemble, riez ensemble, grandissez ensemble",
@@ -80,7 +80,7 @@ const translations = {
     likeMindedDesc: "Répondez en privé, verrouillez, révélez ensemble et découvrez vos points d’accord.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Complétez la phrase, puis devinez comment les autres l’ont complétée. De 2 à 6 joueurs sur un seul appareil, 800 questions en 11 catégories, plus les vôtres.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Inclinez le téléphone ou glissez pour envoyer la boule 8 dans le trou ouvert. Évitez les trous extérieurs et enchaînez les séries ; le chrono ne compte qu'en mode Défi de 60 secondes.", publicAccess:"SANS COMPTE",freeAccess:"GRATUIT PENDANT LE LANCEMENT",tokenAccess:"CRÉDIT", pestsName:"PEST'S", pestsDesc:"Le petit nuisible est en liberté ! Poursuivez la fourmi, la mouche et le moustique dans les cuisines, les vérandas et les chambres — en mode « Speeds up », il accélère à chaque prise.", scrablukoName:"Scrabluko", scrablukoDesc:"Lettres de Scrabble, indices de mots croisés, calme du sudoku. Formez des mots, résolvez l'indice, gardez votre sang-froid.", catBrain:"Cerveau et casse-tête", catArcade:"Arcade et jeu rapide"
   },
   it: {
-    alphaName: "Alpha-Numeric",
+    alphaName: "ALPHA-NUMB3R1C",
     alphaDesc: "Decifra i codici del tastierino telefonico, risolvi enigmi di parole e batti il tempo su tre livelli. Gioca da solo o installa il gioco.",
     title: "Giochi Relazionali",
     subtitle: "Giocate insieme, ridete insieme, crescete insieme",
@@ -102,7 +102,7 @@ const translations = {
     likeMindedDesc: "Rispondete in privato, bloccate, rivelate insieme e scoprite dove siete allineati.", iThoughtSoName:"I Thought So!", iThoughtSoDesc:"Completa la frase, poi indovina come l’hanno completata gli altri. Da 2 a 6 giocatori su un solo dispositivo, 800 domande in 11 categorie, più le tue.", poolPingPongName:"Pool Ping Pong", poolPingPongDesc:"Inclina il telefono o scorri per mandare la palla 8 nella buca aperta. Evita le buche esterne e crea serie; la corsa contro il tempo è solo nella Sfida da 60 secondi.", publicAccess:"SENZA ACCOUNT",freeAccess:"GRATIS DURANTE IL LANCIO",tokenAccess:"CREDITO", pestsName:"PEST'S", pestsDesc:"Il piccolo insetto è in libertà! Insegui la formica, la mosca e la zanzara tra cucine, verande e camere da letto: in modalità «Speeds up» accelera a ogni cattura.", scrablukoName:"Scrabluko", scrablukoDesc:"Lettere dello Scarabeo, indizi da cruciverba, calma da sudoku. Componi parole, risolvi l'indizio, mantieni la calma.", catBrain:"Mente e rompicapi", catArcade:"Arcade e gioco veloce"
   },
   de: {
-    alphaName: "Alpha-Numeric",
+    alphaName: "ALPHA-NUMB3R1C",
     alphaDesc: "Entschlüssle Telefontastatur-Codes, löse Worträtsel und schlage die Uhr auf drei Schwierigkeitsstufen. Spiele allein oder installiere das Spiel.",
     title: "Beziehungsspiele",
     subtitle: "Spielt zusammen, lacht zusammen, wachst zusammen",
