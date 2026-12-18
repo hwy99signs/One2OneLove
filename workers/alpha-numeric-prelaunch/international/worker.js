@@ -20,9 +20,18 @@ const headers={"content-type":"text/html; charset=utf-8","cache-control":"no-sto
 export default {async fetch(request){
 const url=new URL(request.url);
 if(!['GET','HEAD'].includes(request.method))return new Response("Método no permitido",{status:405});
-if(url.pathname==="/health")return Response.json({status:"ok",stage:"prelaunch",build:"international-es-1",locale:"es",approvedArtwork:true,gameEngineConnected:false,adminConnected:false,wordBankConnected:false},{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
+if(url.pathname==="/health")return Response.json({status:"ok",stage:"prelaunch",build:"international-es-2",locale:"es",approvedArtwork:true,fullWidthTouchLayout:true,gameEngineConnected:false,adminConnected:false,wordBankConnected:false},{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
 if(/^\/(admin|en|api\/admin)(\/|$)/i.test(url.pathname)||url.searchParams.get("lang")==="en")return new Response("Acceso restringido",{status:403,headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
 if(url.pathname!=="/"&&url.pathname!=="/es")return new Response("No encontrado",{status:404});
-const page=template.replace("__LOCALE_JSON__",JSON.stringify(labels).replace(/</g,"\\u003c"));
+const mobileLayout = `
+/* Preserve artwork proportions, remove the desktop width cap on touch screens. */
+@media (max-width:600px), (hover:none) and (pointer:coarse), (any-pointer:coarse) and (max-width:1200px) {
+  main { width:100%; max-width:none; margin:0; }
+}
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+main.touch-full-width { width:100%; max-width:none; margin:0; }
+`;
+const touchLayout = `<script>if(navigator.maxTouchPoints>0 && (innerWidth<=1200 || matchMedia('(pointer:coarse)').matches)){document.querySelector('main').classList.add('touch-full-width');}</script>`;
+const page=template.replace("</style>",mobileLayout+"</style>").replace("</body>",touchLayout+"</body>").replace("__LOCALE_JSON__",JSON.stringify(labels).replace(/</g,"\\u003c"));
 return new Response(request.method==="HEAD"?null:page,{headers});
 }};
