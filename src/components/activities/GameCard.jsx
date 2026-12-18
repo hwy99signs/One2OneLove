@@ -34,7 +34,7 @@ export default function GameCard({ game, index }) {
       <Card className="h-full overflow-hidden hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-green-200">
         {game.image ? (<>
           <div className="relative">
-            <img src={game.image} alt={game.name} loading="lazy" style={game.imageAspect ? { aspectRatio: game.imageAspect } : undefined} className="block aspect-[1663/946] w-full object-cover" />
+            <img src={game.image} alt={game.name} loading="lazy" style={(game.imageAspect || game.imageFit) ? { ...(game.imageAspect ? { aspectRatio: game.imageAspect } : {}), ...(game.imageFit ? { objectFit: game.imageFit } : {}) } : undefined} className="block aspect-[1663/946] w-full object-cover" />
             <span className={`absolute right-3 top-3 px-3 py-1 rounded-full text-xs font-semibold shadow ${difficultyColor(game.difficulty)}`}>
               {difficultyLabel(game.difficulty)}
             </span>
