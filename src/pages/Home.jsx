@@ -20,9 +20,22 @@ const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
 // web transcodes of that master plus its settled final frame as the
 // poster, so the band shows the clean wordmark before, during
 // load, and after the single play.
-const INTRO_VIDEO_WEBM = '/assets/o2ol-logo-animation-v1.webm';
+//
+// No-black fix (owner, 2026-12-17): the animation's baked-in black
+// background is keyed OUT — the WebM carries a real alpha channel
+// (luma-keyed from the master; the master itself is untouched) and
+// the poster is the same keyed final frame, so the animation plays
+// directly on the blue header gradient with no black box, band, or
+// backdrop. Browsers that cannot decode VP9 alpha (Safari) are
+// detected by the probe below and fall back to the MP4 with a CSS
+// screen blend, which drops the black the same way.
+const INTRO_VIDEO_WEBM = '/assets/o2ol-logo-animation-v1-alpha.webm';
 const INTRO_VIDEO_MP4 = '/assets/o2ol-logo-animation-v1.mp4';
-const INTRO_VIDEO_POSTER = '/assets/o2ol-logo-animation-v1-poster.jpg';
+const INTRO_VIDEO_POSTER = '/assets/o2ol-logo-animation-v1-poster.webp';
+// Tiny VP9-alpha probe clip (8x8, left half fully transparent):
+// drawn to a canvas to learn whether this browser composites WebM
+// alpha or would render the transparent half opaque.
+const INTRO_ALPHA_PROBE = 'data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAJaEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEpTbuMU6uEHFO7a1OsggJE7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjIuMTIuMTAyV0GNTGF2ZjYyLjEyLjEwMkSJiECPQAAAAAAAFlSua8yuAQAAAAAAAEPXgQFzxYiQjoW21DY595yBACK1nIN1bmSIgQCGhVZfVlA5g4EBI+ODhB3NZQDglLCBCLqBCJqBAlPAgQFVsIRVuYEBElTDZ0CAc3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2Mi4xMi4xMDJzc9pjwItjxYiQjoW21DY592fIpUWjh0VOQ09ERVJEh5hMYXZjNjIuMTIuMTAyIGxpYnZweC12cDlnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAxLjAwMDAwMDAwMAAfQ7Z1QI/ngQCg1qGhgQAAAIJJg0IAAHAAdgA4JBwYCgAAMGAAABG////ldoAAdaGwpq7ugQGlqYJJg0IAAHAAdgA4JBwYCgAAMGAAAG1p///+ni7////VRWFP//+mXAAAoLKhk4EB9ACGAECSnABFAAADYAAAS0B1oZamlO6BAaWPhgBAkpwARQAAA2AAAEtA+4L+DBxTu2uRu4+zgQC3iveBAfGCAa/wgQM=';
 // Games label copy — used by the hero's compact Games button, which
 // takes people to the site's Games page (/CooperativeGames). The
 // Games showcase card that used to sit under the hero (tiles + this
@@ -142,15 +155,50 @@ export default function Home() {
     return () => { active = false; };
   }, []);
   // Site intro: honor reduced-motion — the poster (the settled
-  // wordmark frame) stands still instead of autoplaying.
+  // wordmark frame) stands still instead of autoplaying. Also probe
+  // VP9-alpha support: browsers without it (Safari) would render
+  // the keyed WebM's transparent areas as a black box — the exact
+  // thing the owner ordered removed — so they are switched to the
+  // MP4 under a screen blend, which drops the black identically.
   const introRef = useRef(null);
   useEffect(() => {
     const media = introRef.current;
     if (!media) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
       media.removeAttribute('autoplay');
       try { media.pause(); } catch { /* not playing */ }
     }
+    let cancelled = false;
+    const applyBlendFallback = () => {
+      const webmSource = media.querySelector('source[type="video/webm"]');
+      if (webmSource) webmSource.remove();
+      media.style.mixBlendMode = 'screen';
+      try { media.load(); } catch { /* not ready */ }
+      if (!reduceMotion) {
+        try { const p = media.play(); if (p) p.catch(() => {}); } catch { /* autoplay refused */ }
+      }
+    };
+    const probe = document.createElement('video');
+    probe.muted = true;
+    probe.playsInline = true;
+    probe.src = INTRO_ALPHA_PROBE;
+    probe.addEventListener('loadeddata', () => {
+      if (cancelled) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 8;
+        canvas.height = 8;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(probe, 0, 0);
+        // The probe's left half is fully transparent: a browser
+        // with real WebM alpha reports alpha 0 there; one without
+        // reports the opaque white it rendered instead.
+        if (ctx.getImageData(1, 4, 1, 1).data[3] >= 128) applyBlendFallback();
+      } catch { applyBlendFallback(); }
+    });
+    probe.addEventListener('error', () => { if (!cancelled) applyBlendFallback(); });
+    return () => { cancelled = true; };
   }, []);
   const { isAuthenticated } = useAuth();
   const t = COPY[currentLanguage] || COPY.en;
@@ -185,15 +233,18 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
       {/* Site intro (owner, 2026-12-17): his logo animation opens
-          the Home page. A black band fitted exactly to the video —
-          the animation's own background is black, so the frame
-          edge disappears into the band; the band is exactly as
-          tall as the 16:9 video and carries nothing else. Muted
+          the Home page. The band carries the header's own blue
+          gradient and the animation is keyed transparent (alpha
+          WebM; screen-blend MP4 fallback — see the probe above),
+          so the chrome heart-tree and wordmark play directly on
+          the blue with NO black box, band, or backdrop (owner's
+          no-black order, 2026-12-17). The band is exactly as tall
+          as the 16:9 video and carries nothing else. Muted
           autoplay (the file has no audio track), plays ONCE, no
           loop, no controls, and settles on the wordmark — the
-          poster is that same final frame, so the band reads as a
-          clean logo lockup before and after the play. */}
-      <section className="bg-black" aria-label="One2OneLove logo animation">
+          poster is that same keyed final frame, so the band reads
+          as a clean logo lockup before and after the play. */}
+      <section className="bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500" aria-label="One2OneLove logo animation">
         <video
           ref={introRef}
           className="mx-auto block aspect-video w-full max-w-[900px]"
