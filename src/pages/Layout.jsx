@@ -460,7 +460,13 @@ function LanguageContent({ children, currentPageName }) {
           {/* Mobile header controls */}
           <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden max-sm:w-full max-sm:justify-between">
             <Select value={currentLanguage} onValueChange={changeLanguage}>
-              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-[76px] sm:w-[112px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
+              {/* Width fits the full language label (owner fix,
+                  2026-12-17): at 76px the value span line-clamped
+                  mid-word on phones ("EN Eng" for "EN English",
+                  ~75px of text in a ~44px span). 128px/140px holds
+                  the longest label ("IT Italiano") plus the chevron
+                  at both phone text sizes — no type was shrunk. */}
+              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-[128px] sm:w-[140px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
                 <SelectValue placeholder={t.nav.language} />
               </SelectTrigger>
               <SelectContent data-guest-allow>
