@@ -127,3 +127,6 @@ requested_by_owner=2026-12-17
 promotion=o2ol-wwsy-vote-crash-fix-20261217
 source_commit=dbd5510b
 requested_by_owner=2026-12-17
+promotion=o2ol-header-lang-pill-20261217
+source_commit=148e01f5
+requested_by_owner=2026-12-17
