@@ -148,3 +148,6 @@ promotion=amora-reactivation-live-retry1
 source_commit=ee640b56
 requested_by_owner=2026-12-19
 note=first run failed the retired-feature contract grep, which still asserted the Credit-era Amora page; gate updated to the owner-ordered free-launch Amora contract.
+promotion=o2ol-likeminded-answers-fix-20261219
+source_commit=0245b6fc
+requested_by_owner=2026-12-19
