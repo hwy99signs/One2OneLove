@@ -22,6 +22,11 @@ export function estimateOpenAICostMicros(env,model,usage){
     inputPerMillion=numericEnv(env,'OPENAI_GPT5_MINI_INPUT_USD_PER_MILLION',0.25);
     cachedPerMillion=numericEnv(env,'OPENAI_GPT5_MINI_CACHED_INPUT_USD_PER_MILLION',0.025);
     outputPerMillion=numericEnv(env,'OPENAI_GPT5_MINI_OUTPUT_USD_PER_MILLION',2.0);
+  }else if(m.includes('gpt-6.1-terra')){
+    // OpenAI list prices for gpt-5-mini's named replacement (Dec 2026).
+    inputPerMillion=numericEnv(env,'OPENAI_GPT61_TERRA_INPUT_USD_PER_MILLION',1.0);
+    cachedPerMillion=numericEnv(env,'OPENAI_GPT61_TERRA_CACHED_INPUT_USD_PER_MILLION',0.05);
+    outputPerMillion=numericEnv(env,'OPENAI_GPT61_TERRA_OUTPUT_USD_PER_MILLION',5.0);
   }else{
     inputPerMillion=numericEnv(env,'OPENAI_DEFAULT_INPUT_USD_PER_MILLION',0);
     cachedPerMillion=numericEnv(env,'OPENAI_DEFAULT_CACHED_INPUT_USD_PER_MILLION',0);
