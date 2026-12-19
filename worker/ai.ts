@@ -367,7 +367,7 @@ export async function handleAiRequest(request, env, url) {
         const wallet=(await db.query('SELECT balance FROM public.o2ol_token_wallets WHERE user_id=$1::uuid',[auth.user.id])).rows[0];
         const coach={allowed:true,token_mode:true,token_balance:Number(wallet?.balance||0)};
         const creator = await entitlement(db, auth.user.id, 'content_creator');
-        return json({ ok: true, configured: Boolean(env.OPENAI_API_KEY), model: env.OPENAI_MODEL || 'gpt-5-mini', coach, creator });
+        return json({ ok: true, configured: Boolean(env.OPENAI_API_KEY), model: env.OPENAI_MODEL || 'gpt-6.1-terra', coach, creator });
       }
 
       if (url.pathname === '/api/ai/coach/conversations') {

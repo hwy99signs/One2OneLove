@@ -17,7 +17,9 @@ export function extractProviderText(payload) {
 }
 export function providerReasoningOptions(model) {
   // Keep compatibility with non-reasoning models if OPENAI_MODEL changes.
-  return /^gpt-5(?:-|$)/i.test(String(model || '')) ? { reasoning: { effort: 'low' } } : {};
+  // gpt-5-mini was shut down on 2026-12-11; OpenAI's named replacement is
+  // gpt-6.1-terra, which is likewise a reasoning model on the Responses API.
+  return /^gpt-[56](?:-|$)/i.test(String(model || '')) ? { reasoning: { effort: 'low' } } : {};
 }
 export function shouldRetryEmptyProviderResponse(payload) {
   if (payload?.status === 'incomplete') return payload?.incomplete_details?.reason === 'max_output_tokens';
@@ -42,7 +44,7 @@ export function providerFailureMetadata(payload) {
  */
 export async function requestProviderText(env,{instructions,input,maxOutputTokens=900},missingKeyMessage='AI service is not configured yet.') {
   if(!env.OPENAI_API_KEY)throw Object.assign(new Error(missingKeyMessage),{status:503,code:'ai_not_configured'});
-  const model=env.OPENAI_MODEL||'gpt-5-mini';
+  const model=env.OPENAI_MODEL||'gpt-6.1-terra';
   let tokenBudget=Math.min(5000,Math.max(256,Math.ceil(Number(maxOutputTokens)||900)));
   for(let attempt=0;attempt<2;attempt++){
     const response=await fetch('https://api.openai.com/v1/responses',{
