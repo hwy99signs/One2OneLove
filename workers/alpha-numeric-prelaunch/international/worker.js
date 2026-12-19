@@ -4,7 +4,8 @@ import {handleAdmin} from './admin-translations.js';
 import bank from './word-bank-es.js';
 import {PAIRS} from './ultimate-pairs-es.js';
 import {attachGuestEngine} from './guest-engine-adapter.js';
-import {handleAccount} from './shared-account-adapter.js';
+import {handleAccount,getToken} from './shared-account-adapter.js';
+import {spanishMultiplayer,spanishRankings} from './multiplayer-es.js';
 const bankStats={counts:bank.levels.map(x=>x.length),total:bank.levels.reduce((n,x)=>n+x.length,0)+PAIRS.length,pairs:PAIRS.length};
 const labels={...spanish,
 preview:"Versión de prelanzamiento · Funciones en integración",
@@ -25,11 +26,13 @@ flightPending:"La modalidad sin conexión se conectará al motor compartido ante
 const headers={"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
 export default {async fetch(request,env){
 const url=new URL(request.url);
+if(url.pathname==="/api/es/rankings")return spanishRankings(request,env);
+if(url.pathname==="/api/es/multiplayer")return multiplayerRoute(request,env);
 if(["/api/account","/api/account/logout","/api/account/directory"].includes(url.pathname))return handleAccount(request,env);
 if(url.pathname==="/intl-sw.js"&&request.method==="GET")return new Response(OFFLINE_SW,{headers:{"content-type":"application/javascript; charset=utf-8","cache-control":"no-store","service-worker-allowed":"/","x-content-type-options":"nosniff"}});
 if(url.pathname==="/admin"||url.pathname==="/admin/")return handleAdmin(request,env,labels,bankStats,renderPage,headers);
 if(!['GET','HEAD'].includes(request.method))return new Response("Método no permitido",{status:405});
-if(url.pathname==="/health")return Response.json({status:"ok",stage:"prelaunch",build:"international-es-6",locale:"es",approvedArtwork:true,fullWidthTouchLayout:true,responsiveDialogs:true,gameEngineConnected:false,guestSoloConnected:true,accountServiceBound:!!env.SHARED_PRELAUNCH_ACCOUNTS,registeredSoloConfigured:true,localRankings:true,offlinePreparation:true,spanishOnlineRoomsConnected:false,adminConnected:true,wordBankConnected:true,wordBankLoaded:true,wordCount:bankStats.total,ultimatePairs:bankStats.pairs,bilingualEditor:true},{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
+if(url.pathname==="/health")return Response.json({status:"ok",stage:"prelaunch",build:"international-es-7",locale:"es",approvedArtwork:true,fullWidthTouchLayout:true,responsiveDialogs:true,gameEngineConnected:false,guestSoloConnected:true,accountServiceBound:!!env.SHARED_PRELAUNCH_ACCOUNTS,registeredSoloConfigured:true,localRankings:true,offlinePreparation:true,spanishOnlineRoomsConnected:!!env.SPANISH_PRELAUNCH_DB,spanishOnlineRankings:!!env.SPANISH_PRELAUNCH_DB,adminConnected:true,wordBankConnected:true,wordBankLoaded:true,wordCount:bankStats.total,ultimatePairs:bankStats.pairs,bilingualEditor:true},{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
 if(/^\/(admin|en|api\/admin)(\/|$)/i.test(url.pathname)||url.searchParams.get("lang")==="en")return new Response("Acceso restringido",{status:403,headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
 if(url.pathname!=="/"&&url.pathname!=="/es")return new Response("No encontrado",{status:404});
 const page=renderPage(labels);
@@ -83,4 +86,17 @@ return attachGuestEngine(template.replace("</style>",mobileLayout+"</style>").re
 
 }
 
-const OFFLINE_SW="const CACHE='alpha-intl-es-offline-v5';\nself.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));\nself.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.pathname!=='/es'||u.search!=='?offline=1'||e.request.mode!=='navigate')return;e.respondWith((async()=>{try{return await fetch(e.request)}catch{const r=await caches.match(u.href,{cacheName:CACHE});return r||new Response('No se ha preparado el juego sin conexión.',{status:503})}})())});";
+const OFFLINE_SW="const CACHE='alpha-intl-es-offline-v7';\nself.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));\nself.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));\nself.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.pathname!=='/es'||u.search!=='?offline=1'||e.request.mode!=='navigate')return;e.respondWith((async()=>{try{return await fetch(e.request)}catch{const r=await caches.match(u.href,{cacheName:CACHE});return r||new Response('No se ha preparado el juego sin conexión.',{status:503})}})())});";
+
+async function multiplayerRoute(request,env){
+ const reply=(error,status)=>Response.json({error},{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+ if(request.method!=='POST')return reply('method',405);
+ if(request.headers.get('Origin')!==new URL(request.url).origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply('forbidden',403);
+ if(!env.SPANISH_PRELAUNCH_DB)return reply('unavailable',503);
+ let raw,b;try{raw=await request.text();if(raw.length>8192)return reply('invalidRoom',413);b=JSON.parse(raw)}catch{return reply('invalidRoom',400)}
+ if(!b||typeof b.action!=='string'||!['inviteInfo','me','directory','rooms','create','createText','redeemText','room','accept','decline','ready','suggestInvite','approveInvite','denyInvite','invite','start','cancel','begin','answer','hint','reveal','syncHistory','history'].includes(b.action))return reply('invalidRoom',400);
+ const token=getToken(request);if(!token&&b.action!=='inviteInfo')return reply('sessionExpired',401);
+ const headers=new Headers({'Content-Type':'application/json','Origin':new URL(request.url).origin});
+ if(token)headers.set('Authorization','Bearer '+token);
+ return spanishMultiplayer(new Request(request.url,{method:'POST',headers,body:raw}),env);
+}
