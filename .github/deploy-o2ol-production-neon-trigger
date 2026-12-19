@@ -144,3 +144,7 @@ source_commit=4b3969687afaaa4c32537c943d0fa5c7d4025ba1
 requested_by_owner=2026-12-17
 
 2026-12-19 amora-reactivation-live: cherry-picked Amora restore (48a5ee5e..ee640b56) onto master per owner promotion word.
+promotion=amora-reactivation-live-retry1
+source_commit=ee640b56
+requested_by_owner=2026-12-19
+note=first run failed the retired-feature contract grep, which still asserted the Credit-era Amora page; gate updated to the owner-ordered free-launch Amora contract.
