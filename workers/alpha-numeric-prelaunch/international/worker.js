@@ -29,7 +29,7 @@ if(["/api/account","/api/account/logout","/api/account/directory"].includes(url.
 if(url.pathname==="/intl-sw.js"&&request.method==="GET")return new Response(OFFLINE_SW,{headers:{"content-type":"application/javascript; charset=utf-8","cache-control":"no-store","service-worker-allowed":"/","x-content-type-options":"nosniff"}});
 if(url.pathname==="/admin"||url.pathname==="/admin/")return handleAdmin(request,env,labels,bankStats,renderPage,headers);
 if(!['GET','HEAD'].includes(request.method))return new Response("Método no permitido",{status:405});
-if(url.pathname==="/health")return Response.json({status:"ok",stage:"prelaunch",build:"international-es-5",locale:"es",approvedArtwork:true,fullWidthTouchLayout:true,gameEngineConnected:false,guestSoloConnected:true,accountServiceBound:!!env.SHARED_PRELAUNCH_ACCOUNTS,registeredSoloConfigured:true,localRankings:true,offlinePreparation:true,spanishOnlineRoomsConnected:false,adminConnected:true,wordBankConnected:true,wordBankLoaded:true,wordCount:bankStats.total,ultimatePairs:bankStats.pairs,bilingualEditor:true},{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
+if(url.pathname==="/health")return Response.json({status:"ok",stage:"prelaunch",build:"international-es-6",locale:"es",approvedArtwork:true,fullWidthTouchLayout:true,responsiveDialogs:true,gameEngineConnected:false,guestSoloConnected:true,accountServiceBound:!!env.SHARED_PRELAUNCH_ACCOUNTS,registeredSoloConfigured:true,localRankings:true,offlinePreparation:true,spanishOnlineRoomsConnected:false,adminConnected:true,wordBankConnected:true,wordBankLoaded:true,wordCount:bankStats.total,ultimatePairs:bankStats.pairs,bilingualEditor:true},{headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
 if(/^\/(admin|en|api\/admin)(\/|$)/i.test(url.pathname)||url.searchParams.get("lang")==="en")return new Response("Acceso restringido",{status:403,headers:{"cache-control":"no-store","x-robots-tag":"noindex"}});
 if(url.pathname!=="/"&&url.pathname!=="/es")return new Response("No encontrado",{status:404});
 const page=renderPage(labels);
@@ -44,8 +44,41 @@ const mobileLayout = `
 }
 html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 main.touch-full-width { width:100%; max-width:none; margin:0; }
+
+/* Dialogs live outside main and must use the same responsive scale as the dashboard. */
+html { --panel-width: min(94vw, 480px); --panel-unit: clamp(1px, .25vw, 1.2px); }
+dialog#menuDialog, dialog#actionDialog {
+ box-sizing:border-box; width:var(--panel-width); max-width:var(--panel-width);
+ max-height:calc(100dvh - 24px); padding:calc(16 * var(--panel-unit));
+ border-radius:calc(14 * var(--panel-unit)); overflow-y:auto; overscroll-behavior:contain;
+ font-size:calc(16 * var(--panel-unit)); line-height:1.45;
+}
+#menuDialog h2,#actionDialog h2 { font-size:calc(22 * var(--panel-unit)); margin:0 0 calc(14 * var(--panel-unit)); }
+#menuDialog button,#actionDialog button {
+ box-sizing:border-box; display:block; width:100%; min-height:calc(48 * var(--panel-unit));
+ padding:calc(12 * var(--panel-unit)); margin:calc(8 * var(--panel-unit)) 0;
+ font-size:calc(16 * var(--panel-unit)); line-height:1.3; white-space:normal;
+ text-align:center; overflow-wrap:anywhere;
+}
+#menuDialog button:not(#closeMenu) {text-align:left;padding-inline:calc(16 * var(--panel-unit));background:linear-gradient(160deg,#274777,#142a52);border-color:#527bae}
+#closeMenu,#actionClose {background:#19253b;border-color:#586783}
+#actionBody p {font-size:calc(15 * var(--panel-unit));line-height:1.5;margin:0 0 calc(10 * var(--panel-unit))}
+#actionBody .intl-form {gap:calc(12 * var(--panel-unit));}
+#actionBody .intl-form label {font-size:calc(15 * var(--panel-unit));gap:calc(6 * var(--panel-unit));}
+#actionBody .intl-form input:not([type=checkbox]),#actionBody .intl-form select,#actionBody input[type=search] {
+ font-size:calc(17 * var(--panel-unit)); min-height:calc(48 * var(--panel-unit));padding:calc(12 * var(--panel-unit));
+}
+#actionBody .intl-form input[type=checkbox]{width:calc(25 * var(--panel-unit));height:calc(25 * var(--panel-unit))}
+#actionBody .intl-rank small {font-size:calc(14 * var(--panel-unit));}
+#actionBody [role=status]:empty {display:none}
+#actionBody button[type=submit]{background:linear-gradient(145deg,#237553,#164c3b);border-color:#5ab990}
+@media (max-width:600px) { html { --panel-width:calc(100vw - 24px); --panel-unit:clamp(.9px,.25vw,1.2px); } }
+@media (hover:none) and (pointer:coarse), (any-pointer:coarse) and (max-width:1200px) {
+ html { --panel-width:calc(100vw - max(24px, 6vw)); --panel-unit:clamp(.9px,.25vw,3px); }
+}
+html.touch-panel-scale {--panel-width:94vw;--panel-unit:clamp(.9px,.25vw,3px)}
 `;
-const touchLayout = `<script>if(navigator.maxTouchPoints>0 && (innerWidth<=1200 || matchMedia('(pointer:coarse)').matches)){document.querySelector('main').classList.add('touch-full-width');}</script>`;
+const touchLayout = `<script>if(navigator.maxTouchPoints>0 && (innerWidth<=1200 || matchMedia('(pointer:coarse)').matches)){document.querySelector('main').classList.add('touch-full-width');document.documentElement.classList.add('touch-panel-scale');}</script>`;
 return attachGuestEngine(template.replace("</style>",mobileLayout+"</style>").replace("</body>",touchLayout+"</body>").replace("__LOCALE_JSON__",JSON.stringify(locale).replace(/</g,"\\u003c")));
 
 }
