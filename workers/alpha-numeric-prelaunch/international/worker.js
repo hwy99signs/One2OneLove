@@ -22,7 +22,7 @@ rankPending:"Las clasificaciones en español se conectarán antes del lanzamient
 accountPending:"Usa una cuenta de prelanzamiento. La cuenta de producción permanece separada.",
 flightPending:"La modalidad sin conexión se conectará al motor compartido antes del lanzamiento."
 };
-const headers={"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
+const headers={"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
 export default {async fetch(request,env){
 const url=new URL(request.url);
 if(["/api/account","/api/account/logout","/api/account/directory"].includes(url.pathname))return handleAccount(request,env);
