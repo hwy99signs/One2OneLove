@@ -299,9 +299,14 @@ async function handleFetchV2(request, env, ctx) {
       const blocked = await saveConsentGate(request, env, url);
       if (blocked) return blocked;
     }
-    // Preview-only external delivery guard: never place live payments, SMS, AI or posts.
+    // Preview-only external delivery guard: never place live payments, SMS or posts.
+    // Amora's coach is exempt since her 2026-12-19 re-activation — her
+    // prelaunch replies run on the prelaunch environment's own OpenAI
+    // key, which is what preview verification is for. /api/ai/content
+    // (AI Content Creator) stays blocked here and retired in ai.ts.
     if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true' && request.method !== 'GET' &&
-        (/^\/api\/(phone-verification|tiktok|ai|sms|twilio|billing)(\/|$)/.test(url.pathname) ||
+        (/^\/api\/(phone-verification|tiktok|sms|twilio|billing)(\/|$)/.test(url.pathname) ||
+         url.pathname === '/api/ai/content' ||
          url.pathname === '/api/love-notes/send-sms')) {
       return new Response(JSON.stringify({ok:false,error:{code:'prelaunch_external_disabled',message:'External delivery is disabled in prelaunch.'}}),{status:503,headers:{'content-type':'application/json','cache-control':'no-store'}});
     }
