@@ -692,9 +692,9 @@ export default function LikeMinded() {
               <h2 className="text-2xl font-black leading-tight sm:text-4xl">{questionText}</h2>
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-2 gap-3">
               {answers.map((answer,index) => (
-                <button key={answer} disabled={locked} onClick={() => setSelected(index)} className={"rounded-2xl border-2 p-4 text-left text-sm font-bold transition " + (selected===index ? 'border-fuchsia-500 bg-fuchsia-50 text-fuchsia-950 shadow-md' : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300')}>
+                <button key={answer} disabled={locked} onClick={() => setSelected(index)} className={"justify-self-start rounded-2xl border-2 p-4 text-left text-sm font-bold transition " + (selected===index ? 'border-fuchsia-500 bg-fuchsia-50 text-fuchsia-950 shadow-md' : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300')}>
                   <span className="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-xs">{String.fromCharCode(65+index)}</span>{answer}
                 </button>
               ))}
@@ -801,8 +801,8 @@ export default function LikeMinded() {
               <h2 className="text-2xl font-black leading-tight sm:text-4xl">{questionText}</h2>
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {answers.map((answer,index)=><button key={answer} disabled={myLocked} onClick={()=>setSelected(index)} className={"rounded-2xl border-2 p-4 text-left font-bold " + (selected===index?'border-fuchsia-500 bg-fuchsia-50':'border-slate-200')}>{String.fromCharCode(65+index)}. {answer}</button>)}
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {answers.map((answer,index)=><button key={answer} disabled={myLocked} onClick={()=>setSelected(index)} className={"justify-self-start rounded-2xl border-2 p-4 text-left font-bold " + (selected===index?'border-fuchsia-500 bg-fuchsia-50':'border-slate-200')}>{String.fromCharCode(65+index)}. {answer}</button>)}
             </div>
 
             {!myLocked ? <button onClick={lockRoomAnswer} disabled={selected==null || !current.guest_user_id} className="mt-6 w-full rounded-2xl bg-gradient-to-r from-fuchsia-600 to-violet-600 px-5 py-4 font-black text-white disabled:opacity-40"><CheckCircle2 className="mr-2 inline h-5 w-5"/>{selected==null?t.chooseAnswer:t.lockAnswer}</button>
