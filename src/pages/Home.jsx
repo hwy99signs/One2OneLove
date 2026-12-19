@@ -63,11 +63,11 @@ const WWSY_TEASER_COPY = {
 };
 
 const AMORA_COPY = {
-  en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Amora\'s AI chat has been retired — it cost money on every message. Everything else on One2OneLove is open to everyone: tools, games, Studio, podcasts and chat rooms, with no signup, no card and no Credit.',cta:'See what\'s included',token:'AI CHAT RETIRED — EVERYTHING ELSE IS OPEN TO EVERYONE'},
-  es:{eyebrow:'CONOCE A AMORA',title:'Tu Coach de Relaciones One2OneLove',body:'El chat con IA de Amora se retiró: costaba dinero en cada mensaje. Todo lo demás en One2OneLove está abierto a todos: herramientas, juegos, Studio, podcasts y salas de chat, sin registro, sin tarjeta y sin Crédito.',cta:'Ver todo lo que está incluido',token:'CHAT CON IA RETIRADO — TODO LO DEMÁS ESTÁ ABIERTO A TODOS'},
-  fr:{eyebrow:'DÉCOUVREZ AMORA',title:'Votre Coach Relationnelle One2OneLove',body:'Le chat IA d\'Amora a été retiré — il coûtait de l\'argent à chaque message. Tout le reste sur One2OneLove est ouvert à tous : outils, jeux, Studio, podcasts et salons de discussion, sans inscription, sans carte et sans Crédit.',cta:'Voir tout ce qui est inclus',token:'CHAT IA RETIRÉ — TOUT LE RESTE EST OUVERT À TOUS'},
-  it:{eyebrow:'CONOSCI AMORA',title:'La Tua Coach Relazionale One2OneLove',body:'La chat IA di Amora è stata ritirata: costava denaro a ogni messaggio. Tutto il resto su One2OneLove è aperto a tutti: strumenti, giochi, Studio, podcast e sale chat, senza registrazione, senza carta e senza Credito.',cta:'Vedi tutto ciò che è incluso',token:'CHAT IA RITIRATA — TUTTO IL RESTO È APERTO A TUTTI'},
-  de:{eyebrow:'LERNE AMORA KENNEN',title:'Deine One2OneLove Beziehungscoachin',body:'Amoras KI-Chat wurde eingestellt — er kostete bei jeder Nachricht Geld. Alles andere auf One2OneLove ist für alle offen: Tools, Spiele, Studio, Podcasts und Chaträume — ohne Anmeldung, ohne Karte und ohne Credit.',cta:'Sieh dir an, was alles enthalten ist',token:'KI-CHAT EINGESTELLT — ALLES ANDERE IST FÜR ALLE OFFEN'}
+  en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Talk naturally with Amora about communication, conflict, boundaries, connection, expectations, or whatever is on your mind.',cta:'Talk with Amora',token:'FREE DURING LAUNCH — NO SIGNUP, NO CARD'},
+  es:{eyebrow:'CONOCE A AMORA',title:'Tu Coach de Relaciones One2OneLove',body:'Habla naturalmente con Amora sobre comunicación, conflictos, límites, conexión, expectativas o lo que tengas en mente.',cta:'Hablar con Amora',token:'GRATIS DURANTE EL LANZAMIENTO — SIN REGISTRO, SIN TARJETA'},
+  fr:{eyebrow:'DÉCOUVREZ AMORA',title:'Votre Coach Relationnelle One2OneLove',body:'Parlez naturellement avec Amora de communication, conflit, limites, connexion, attentes ou de ce qui vous préoccupe.',cta:'Parler avec Amora',token:'GRATUIT PENDANT LE LANCEMENT — SANS INSCRIPTION, SANS CARTE'},
+  it:{eyebrow:'CONOSCI AMORA',title:'La Tua Coach Relazionale One2OneLove',body:'Parla naturalmente con Amora di comunicazione, conflitti, confini, connessione, aspettative o di ciò che hai in mente.',cta:'Parla con Amora',token:'GRATIS DURANTE IL LANCIO — SENZA REGISTRAZIONE, SENZA CARTA'},
+  de:{eyebrow:'LERNE AMORA KENNEN',title:'Deine One2OneLove Beziehungscoachin',body:'Sprich natürlich mit Amora über Kommunikation, Konflikte, Grenzen, Verbindung, Erwartungen oder was dir gerade durch den Kopf geht.',cta:'Mit Amora sprechen',token:'KOSTENLOS WÄHREND DER STARTPHASE — OHNE ANMELDUNG, OHNE KARTE'}
 };
 
 const STUDIO_COPY = {
@@ -370,7 +370,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5">
           <h2 className="text-center text-5xl font-black tracking-tight md:text-6xl">{t.tools}</h2>
           <p className="mx-auto mt-3 w-full text-center text-lg text-slate-600 md:text-xl">{t.toolsBody}</p>
-          <button type="button" data-feature-status="mixed" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
+          <button type="button" data-feature-status="free" onClick={() => go('Amora')} className="group relative mx-auto mt-8 grid w-full overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-purple-50 text-left shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:grid-cols-[190px_1fr]">
             <div className="flex items-center justify-center bg-[#16070f] p-3">
               <img loading="lazy" decoding="async" src="/assets/amora-relationship-coach-official.webp" alt="Amora — One2OneLove Relationship Coach" className="h-auto w-full max-w-[150px] rounded-2xl shadow-lg" />
             </div>

@@ -27,8 +27,11 @@ export const O2OL_FREE_PROMO_MESSAGES = Object.freeze({
 });
 export const freePromoMessage = (language = 'en') => O2OL_FREE_PROMO_MESSAGES[language] || O2OL_FREE_PROMO_MESSAGE;
 
-// Every feature that still exists on the platform is free. (AI and SMS
-// features are NOT listed: they were retired, not made free.)
+// Every feature that still exists on the platform is free. (The other
+// AI and SMS features are NOT listed: they were retired, not made free.
+// Amora's coach replies were retired with them on 2026-11-25 and were
+// RE-ACTIVATED free by owner order on 2026-12-19, so her reply codes
+// are listed here; AI content generation stays retired.)
 export const O2OL_FREE_PROMO_FEATURES = Object.freeze([
   'memories_unlock', 'journals_unlock', 'milestones_unlock', 'goals_unlock', 'calendar_unlock',
   'date_idea_unlock',
@@ -38,6 +41,7 @@ export const O2OL_FREE_PROMO_FEATURES = Object.freeze([
   'studio_episode_unlock', 'podcast_episode_unlock',
   'like_minded_session', 'scratch_game_session', 'premium_game_session',
   'free_core', 'profile_photos', 'chat_presence', 'community_chat', 'communities', 'buddies',
+  'amora_response', 'amora_response_short', 'amora_response_medium', 'amora_response_long',
 ]);
 
 const freeFeatureSet = new Set(O2OL_FREE_PROMO_FEATURES);

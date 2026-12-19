@@ -131,10 +131,11 @@ const SOCIAL_PAGE_META = {
 SOCIAL_PAGE_META['/home'] = SOCIAL_PAGE_META['/'];
 
 // RETIRED 2026-11-25 (all-free conversion): features that cost money per
-// use are permanently off — AI chat/content (OpenAI), the AI support chat,
-// phone verification and Love Note SMS (Twilio), Credit/token purchases,
-// and subscription billing. Their routes answer 410 so no code path can
-// reach the providers or charge anyone.
+// use are permanently off — the AI support chat, phone verification and
+// Love Note SMS (Twilio), Credit/token purchases, and subscription
+// billing. Their routes answer 410 so no code path can reach the
+// providers or charge anyone. (Amora's AI coach chat left this list on
+// 2026-12-19 by owner order — she is back, free; see worker/ai.ts.)
 function retiredFeatureResponse() {
   return new Response(JSON.stringify({
     ok: false,
@@ -410,8 +411,14 @@ async function handleFetchV2(request, env, ctx) {
     // store, and Chat Rooms / public Communities carry their own guest
     // paths below. Review writes are refused the same way (reading
     // reviews stays public).
+    //
+    // Amora coach RE-ACTIVATED (owner order, 2026-12-19: "Put her
+    // back"): /api/ai is out of this block again. The coach runs free
+    // for guests under the browser guest identity (see worker/ai.ts);
+    // /api/ai/content (AI Content Creator / Love Note AI) stays retired
+    // and answers 410 inside worker/ai.ts. The member and Credit
+    // systems stay retired exactly as ruled above.
     if (
-      url.pathname.startsWith('/api/ai') ||
       url.pathname.startsWith('/api/support-chat') ||
       url.pathname.startsWith('/api/phone-verification') ||
       url.pathname.startsWith('/api/tokens') ||

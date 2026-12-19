@@ -283,17 +283,64 @@ async function createContent(db, env, auth, input) {
   }
 }
 
+const GUEST_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Browser guest identity — mirrors guestIdentity in worker/voting.ts and
+// worker/community-chat.ts (x-o2ol-guest-id / x-o2ol-guest-name headers).
+function guestIdentity(request) {
+  const id = String(request.headers.get('x-o2ol-guest-id') || '').trim();
+  if (!GUEST_UUID_RE.test(id)) return null;
+  const name = String(request.headers.get('x-o2ol-guest-name') || '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40);
+  return { id, name: name || 'Guest' };
+}
+
+function guestAuth(request) {
+  const guest = guestIdentity(request);
+  if (!guest) return null;
+  return { user: { id: guest.id }, session: null, guest };
+}
+
+// Amora re-activation (owner order, 2026-12-19): with the member system
+// retired, a guest's coach rows key off a public.users profile created
+// for the browser guest UUID — the same defensive multi-shape insert
+// worker/voting.ts uses for Amora's own host row, so the coach tables'
+// user references and the coaching-consent columns work unchanged.
+async function ensureGuestProfile(db, guest) {
+  const email = `guest-${guest.id}@guests.one2onelove.com`;
+  const attempts = [
+    `INSERT INTO public.users (id, email, name, user_type, is_active, subscription_plan, subscription_price, subscription_status)
+     VALUES ($1::uuid, $2, $3, 'regular', true, 'Free', 0, 'inactive') ON CONFLICT (id) DO NOTHING`,
+    `INSERT INTO public.users (id, email, name) VALUES ($1::uuid, $2, $3) ON CONFLICT (id) DO NOTHING`,
+  ];
+  for (const sql of attempts) {
+    try { await db.query(sql, [guest.id, email, guest.name]); return; }
+    catch (error) { console.error('Amora guest profile insert attempt failed:', error?.code || error); }
+  }
+  throw Object.assign(new Error('Unable to start a guest coaching session.'), { status: 500, code: 'guest_profile_failed' });
+}
+
 export async function handleAiRequest(request, env, url) {
   if (!url.pathname.startsWith('/api/ai')) return null;
-  // RETIRED 2026-11-25 (all-free conversion): AI coach/content generation
-  // costs money per use (OpenAI) — permanently off, before any provider
-  // call. index-v2 also refuses /api/ai before dispatch.
-  return fail('This feature has been retired. One2OneLove is now 100% free.', 410, 'feature_retired');
-  const auth = await session(request, env);
+  // AI Content Creator + Love Note AI stay RETIRED (2026-11-25 all-free
+  // conversion): the owner's 2026-12-19 re-activation order covers the
+  // Amora coach only, so this route keeps answering 410.
+  if (url.pathname === '/api/ai/content') {
+    return fail('This feature has been retired. One2OneLove is now 100% free.', 410, 'feature_retired');
+  }
+  // Amora RE-ACTIVATED 2026-12-19 (owner order: "Put her back"). Identity
+  // is a verified member session when one exists, otherwise the browser
+  // guest identity — the member and Credit systems stay retired; coach
+  // replies are free via O2OL_FREE_PROMO_FEATURES.
+  const auth = await session(request, env) || guestAuth(request);
   if (!auth) return fail('Authentication required.', 401, 'unauthorized');
 
   try {
     return await withDb(env, async db => {
+      if (auth.guest) await ensureGuestProfile(db, auth.guest);
       if (url.pathname.startsWith('/api/ai/coach')) await requireCurrentCoachingConsent(db,auth.user.id);
       if (url.pathname === '/api/ai/config' && request.method === 'GET') {
         const wallet=(await db.query('SELECT balance FROM public.o2ol_token_wallets WHERE user_id=$1::uuid',[auth.user.id])).rows[0];
