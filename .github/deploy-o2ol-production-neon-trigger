@@ -142,3 +142,5 @@ requested_by_owner=2026-12-17
 promotion=o2ol-exact-alpha-numberic-card-20261217
 source_commit=4b3969687afaaa4c32537c943d0fa5c7d4025ba1
 requested_by_owner=2026-12-17
+
+2026-12-19 amora-reactivation-live: cherry-picked Amora restore (48a5ee5e..ee640b56) onto master per owner promotion word.
