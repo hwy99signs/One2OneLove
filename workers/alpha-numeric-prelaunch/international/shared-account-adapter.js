@@ -3,7 +3,7 @@ const cookieName='__Host-alpha-intl-session';
 const tokenPattern=/^[0-9a-f]{64}$/;
 const json=(data,status=200,headers={})=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff',...headers}});
 const cookie=(value,max)=>cookieName+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+max;
-const getToken=req=>{const value=(req.headers.get('Cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(cookieName+'='))?.slice(cookieName.length+1);return tokenPattern.test(value||'')?value:''};
+export const getToken=req=>{const value=(req.headers.get('Cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(cookieName+'='))?.slice(cookieName.length+1);return tokenPattern.test(value||'')?value:''};
 async function account(env,req,action,body={},token=''){
  if(!env.SHARED_PRELAUNCH_ACCOUNTS)return {status:503,data:{error:'unavailable'}};
  const headers={'content-type':'application/json'};
