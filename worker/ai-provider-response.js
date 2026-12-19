@@ -19,7 +19,7 @@ export function providerReasoningOptions(model) {
   // Keep compatibility with non-reasoning models if OPENAI_MODEL changes.
   // gpt-5-mini was shut down on 2026-12-11; OpenAI's named replacement is
   // gpt-6.1-terra, which is likewise a reasoning model on the Responses API.
-  return /^gpt-[56](?:-|$)/i.test(String(model || '')) ? { reasoning: { effort: 'low' } } : {};
+  return /^gpt-[56](?:[.-]|$)/i.test(String(model || '')) ? { reasoning: { effort: 'low' } } : {};
 }
 export function shouldRetryEmptyProviderResponse(payload) {
   if (payload?.status === 'incomplete') return payload?.incomplete_details?.reason === 'max_output_tokens';
