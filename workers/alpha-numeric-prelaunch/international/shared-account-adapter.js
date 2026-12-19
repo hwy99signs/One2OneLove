@@ -23,6 +23,13 @@ export async function handleAccount(req,env){
   if(r.status!==200)return json({error:errorCode(r.status,r.data.error)},r.status);
   return json({player:r.data.player});
  }
+ if(path==='/api/account/directory'&&req.method==='GET'){
+  if(!token)return json({error:'sessionExpired'},401);
+  const search=(new URL(req.url).searchParams.get('q')||'').slice(0,24);
+  const r=await account(env,req,'directory',{search,offset:0},token);
+  if(r.status!==200)return json({error:errorCode(r.status,r.data.error)},r.status);
+  return json({players:Array.isArray(r.data.players)?r.data.players.map(p=>({name:p.name})):[],total:r.data.total||0});
+ }
  if(req.method!=='POST')return json({error:'method'},405);
  if(req.headers.get('Origin')!==new URL(req.url).origin||!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'forbidden'},403);
  const raw=await req.text();if(raw.length>2048)return json({error:'invalidAccount'},413);let b;try{b=JSON.parse(raw)}catch{return json({error:'invalidAccount'},400)}
