@@ -694,8 +694,8 @@ export default function LikeMinded() {
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               {answers.map((answer,index) => (
-                <button key={answer} disabled={locked} onClick={() => setSelected(index)} className={"justify-self-start rounded-2xl border-2 p-4 text-left text-sm font-bold transition " + (selected===index ? 'border-fuchsia-500 bg-fuchsia-50 text-fuchsia-950 shadow-md' : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300')}>
-                  <span className="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-xs">{String.fromCharCode(65+index)}</span>{answer}
+                <button key={answer} disabled={locked} onClick={() => setSelected(index)} className={"flex items-center justify-self-start rounded-2xl border-2 p-4 text-left text-sm font-bold transition " + (selected===index ? 'border-fuchsia-500 bg-fuchsia-50 text-fuchsia-950 shadow-md' : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300')}>
+                  <span className="mr-3 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs">{String.fromCharCode(65+index)}</span>{answer}
                 </button>
               ))}
             </div>
