@@ -3,7 +3,7 @@ import { Client } from 'pg';
 import { reserveTokenCharge, consumeTokenReservation, releaseTokenReservation, maybeAutoReplenish } from './o2ol-tokens';
 import { recordOpenAICostEvent } from './o2ol-cost-ledger';
 import { retrieveCoachingKnowledge, formatCoachingGrounding, O2OL_COACHING_KB_VERSION } from './coaching-knowledge';
-import { requireCurrentCoachingConsent } from './consents';
+import { requireCurrentCoachingConsent, requireGuestCoachingConsent } from './consents';
 import { requestProviderText, COACH_OUTPUT_TOKEN_BUDGETS } from './ai-provider-response.js';
 
 const HEADERS = {
@@ -76,23 +76,25 @@ async function entitlement(db,userId,feature){
 async function openAiText(env,options) {
   return requestProviderText(env,options,'AI service is not configured yet.');
 }
-async function requireConversation(db, conversationId, userId) {
+async function requireConversation(db, conversationId, owner) {
   if (!UUID.test(String(conversationId || ''))) throw Object.assign(new Error('Invalid conversation ID.'), { status: 400, code: 'bad_request' });
+  const oc = ownerClause(owner, 2);
   const result = await db.query(
-    "SELECT * FROM public.ai_coach_conversations WHERE id=$1::uuid AND user_id=$2::uuid AND product='o2ol' AND mode='amora'",
-    [conversationId, userId],
+    `SELECT * FROM public.ai_coach_conversations WHERE id=$1::uuid AND ${oc.clause} AND product='o2ol' AND mode='amora'`,
+    [conversationId, oc.value],
   );
   if (!result.rows[0]) throw Object.assign(new Error('Coaching conversation not found.'), { status: 404, code: 'not_found' });
   return result.rows[0];
 }
-async function listConversations(db, userId) {
+async function listConversations(db, owner) {
+  const oc = ownerClause(owner, 1);
   const result = await db.query(
     `SELECT c.id,c.title,c.created_at,c.updated_at,
             (SELECT content FROM public.ai_coach_messages m WHERE m.conversation_id=c.id ORDER BY m.created_at DESC LIMIT 1) AS last_message
        FROM public.ai_coach_conversations c
-      WHERE c.user_id=$1::uuid AND c.product='o2ol' AND c.mode='amora'
+      WHERE c.${oc.clause} AND c.product='o2ol' AND c.mode='amora'
       ORDER BY c.updated_at DESC,c.created_at DESC`,
-    [userId],
+    [oc.value],
   );
   return result.rows.map(row => ({
     id: row.id,
@@ -104,14 +106,15 @@ async function listConversations(db, userId) {
     last_message: row.last_message,
   }));
 }
-async function listMessages(db, conversationId, userId) {
-  await requireConversation(db, conversationId, userId);
+async function listMessages(db, conversationId, owner) {
+  await requireConversation(db, conversationId, owner);
+  const oc = ownerClause(owner, 2);
   const result = await db.query(
     `SELECT id,role,content,model,created_at
        FROM public.ai_coach_messages
-      WHERE conversation_id=$1::uuid AND user_id=$2::uuid
+      WHERE conversation_id=$1::uuid AND ${oc.clause}
       ORDER BY created_at ASC,id ASC`,
-    [conversationId, userId],
+    [conversationId, oc.value],
   );
   return result.rows.map(row => ({
     id: row.id,
@@ -129,7 +132,8 @@ const COACH_RESPONSE_LEVELS={
   long:{words:'300-400',maxOutputTokens:COACH_OUTPUT_TOKEN_BUDGETS.long},
 };
 async function sendCoachMessage(db, env, auth, conversationId, input) {
-  const conversation = await requireConversation(db, conversationId, auth.user.id);
+  const owner = coachOwner(auth);
+  const conversation = await requireConversation(db, conversationId, owner);
   const text = cleanText(input?.message, 6000, true);
   const requestId = String(input?.requestId || crypto.randomUUID()).slice(0,120);
   const responseLength=['short','medium','long'].includes(String(input?.responseLength||'').toLowerCase())?String(input.responseLength).toLowerCase():'medium';
@@ -140,11 +144,12 @@ async function sendCoachMessage(db, env, auth, conversationId, input) {
     metadata:{conversation_id:conversationId,request_id:requestId,response_length:responseLength},
   });
 
+  const histOwner = ownerClause(owner, 2);
   const historyResult = await db.query(
     `SELECT role,content FROM public.ai_coach_messages
-      WHERE conversation_id=$1::uuid AND user_id=$2::uuid
+      WHERE conversation_id=$1::uuid AND ${histOwner.clause}
       ORDER BY created_at DESC LIMIT 12`,
-    [conversationId, auth.user.id],
+    [conversationId, histOwner.value],
   );
   const history = historyResult.rows.reverse();
   const transcript = history.map(item => `${item.role === 'assistant' ? 'Amora' : 'Member'}: ${item.content}`).join('\n\n');
@@ -164,19 +169,23 @@ async function sendCoachMessage(db, env, auth, conversationId, input) {
   try {
     await db.query('BEGIN');
     userMessage = await db.query(
-      `INSERT INTO public.ai_coach_messages(conversation_id,user_id,role,content)
-       VALUES($1::uuid,$2::uuid,'user',$3) RETURNING id,role,content,created_at`,
-      [conversationId, auth.user.id, text],
+      `INSERT INTO public.ai_coach_messages(conversation_id,user_id,guest_key,role,content)
+       VALUES($1::uuid,$2::uuid,$3,'user',$4) RETURNING id,role,content,created_at`,
+      [conversationId, auth.guest ? null : auth.user.id, auth.guest ? auth.user.id : null, text],
     );
     assistantMessage = await db.query(
-      `INSERT INTO public.ai_coach_messages(conversation_id,user_id,role,content,model)
-       VALUES($1::uuid,$2::uuid,'assistant',$3,$4) RETURNING id,role,content,model,created_at`,
-      [conversationId, auth.user.id, generated.text, generated.model],
+      `INSERT INTO public.ai_coach_messages(conversation_id,user_id,guest_key,role,content,model)
+       VALUES($1::uuid,$2::uuid,$3,'assistant',$4,$5) RETURNING id,role,content,model,created_at`,
+      [conversationId, auth.guest ? null : auth.user.id, auth.guest ? auth.user.id : null, generated.text, generated.model],
     );
-    await db.query(
-      `INSERT INTO public.ai_usage_events(user_id,feature) VALUES($1::uuid,'relationship_coach')`,
-      [auth.user.id],
-    );
+    // ai_usage_events.user_id is a NOT NULL FK to public.users, which a
+    // guest can never satisfy — usage events stay member-only telemetry.
+    if (!auth.guest) {
+      await db.query(
+        `INSERT INTO public.ai_usage_events(user_id,feature) VALUES($1::uuid,'relationship_coach')`,
+        [auth.user.id],
+      );
+    }
     const nextTitle = ['Coaching Session','Chat with Amora'].includes(conversation.title) ? text.slice(0,72) : conversation.title;
     await db.query('UPDATE public.ai_coach_conversations SET title=$1,updated_at=now() WHERE id=$2::uuid',[nextTitle,conversationId]);
     await db.query('COMMIT');
@@ -184,7 +193,7 @@ async function sendCoachMessage(db, env, auth, conversationId, input) {
     try{await db.query('ROLLBACK');}catch(_){}
     await releaseTokenReservation(db,reservation.id,'message_persistence_failed').catch(()=>{});
     await recordOpenAICostEvent(db,env,{
-      userId:auth.user.id,featureCode:billingFeatureCode,payload:generated.payload,model:generated.model,
+      userId:auth.guest?null:auth.user.id,featureCode:billingFeatureCode,payload:generated.payload,model:generated.model,
       inputText:text,outputText:generated.text,contextText:instructions+'\n\n'+prompt,
       customerTokensCharged:0,metadata:{conversation_id:conversationId,request_id:requestId,response_length:responseLength,delivery_failed:true},
     }).catch(()=>{});
@@ -193,7 +202,7 @@ async function sendCoachMessage(db, env, auth, conversationId, input) {
 
   await consumeTokenReservation(db,reservation.id);
   await recordOpenAICostEvent(db,env,{
-    userId:auth.user.id,featureCode:billingFeatureCode,payload:generated.payload,model:generated.model,
+    userId:auth.guest?null:auth.user.id,featureCode:billingFeatureCode,payload:generated.payload,model:generated.model,
     inputText:text,outputText:generated.text,contextText:instructions+'\n\n'+prompt,
     walletTransactionId:reservation.transaction?.id||reservation.transaction_id||null,
     customerTokensCharged:Number(reservation.tokens||0),
@@ -302,22 +311,31 @@ function guestAuth(request) {
 }
 
 // Amora re-activation (owner order, 2026-12-19): with the member system
-// retired, a guest's coach rows key off a public.users profile created
-// for the browser guest UUID — the same defensive multi-shape insert
-// worker/voting.ts uses for Amora's own host row, so the coach tables'
-// user references and the coaching-consent columns work unchanged.
-async function ensureGuestProfile(db, guest) {
-  const email = `guest-${guest.id}@guests.one2onelove.com`;
-  const attempts = [
-    `INSERT INTO public.users (id, email, name, user_type, is_active, subscription_plan, subscription_price, subscription_status)
-     VALUES ($1::uuid, $2, $3, 'regular', true, 'Free', 0, 'inactive') ON CONFLICT (id) DO NOTHING`,
-    `INSERT INTO public.users (id, email, name) VALUES ($1::uuid, $2, $3) ON CONFLICT (id) DO NOTHING`,
-  ];
-  for (const sql of attempts) {
-    try { await db.query(sql, [guest.id, email, guest.name]); return; }
-    catch (error) { console.error('Amora guest profile insert attempt failed:', error?.code || error); }
-  }
-  throw Object.assign(new Error('Unable to start a guest coaching session.'), { status: 500, code: 'guest_profile_failed' });
+// retired, guests chat under their browser guest UUID. public.users.id
+// is an FK to neon_auth."user", so a guest can never own a users row —
+// the coach tables carry a guest_key column instead, the same pattern
+// worker/community-chat.ts and worker/voting.ts adopted for guests.
+// The lazy DDL below mirrors ensureDdl in worker/community-chat.ts.
+let guestCoachSchemaReady = false;
+async function ensureGuestCoachSchema(db) {
+  if (guestCoachSchemaReady) return;
+  await db.query(`ALTER TABLE public.ai_coach_conversations ADD COLUMN IF NOT EXISTS guest_key text`);
+  await db.query(`ALTER TABLE public.ai_coach_messages ADD COLUMN IF NOT EXISTS guest_key text`);
+  await db.query(`ALTER TABLE public.ai_coach_conversations ALTER COLUMN user_id DROP NOT NULL`);
+  await db.query(`ALTER TABLE public.ai_coach_messages ALTER COLUMN user_id DROP NOT NULL`);
+  await db.query(`CREATE INDEX IF NOT EXISTS idx_ai_coach_conversations_guest ON public.ai_coach_conversations(guest_key, updated_at DESC) WHERE guest_key IS NOT NULL`);
+  guestCoachSchemaReady = true;
+}
+
+// Who owns a coach conversation: a member user id, or a guest key.
+// auth.user.id carries the guest UUID for guest calls.
+function coachOwner(auth) {
+  return auth.guest ? { guestKey: auth.user.id } : { userId: auth.user.id };
+}
+function ownerClause(owner, paramIndex) {
+  return owner.guestKey
+    ? { clause: `guest_key=$${paramIndex}`, value: owner.guestKey }
+    : { clause: `user_id=$${paramIndex}::uuid`, value: owner.userId };
 }
 
 export async function handleAiRequest(request, env, url) {
@@ -337,8 +355,11 @@ export async function handleAiRequest(request, env, url) {
 
   try {
     return await withDb(env, async db => {
-      if (auth.guest) await ensureGuestProfile(db, auth.guest);
-      if (url.pathname.startsWith('/api/ai/coach')) await requireCurrentCoachingConsent(db,auth.user.id);
+      if (auth.guest) await ensureGuestCoachSchema(db);
+      if (url.pathname.startsWith('/api/ai/coach')) {
+        if (auth.guest) await requireGuestCoachingConsent(db, auth.user.id);
+        else await requireCurrentCoachingConsent(db, auth.user.id);
+      }
       if (url.pathname === '/api/ai/config' && request.method === 'GET') {
         const wallet=(await db.query('SELECT balance FROM public.o2ol_token_wallets WHERE user_id=$1::uuid',[auth.user.id])).rows[0];
         const coach={allowed:true,token_mode:true,token_balance:Number(wallet?.balance||0)};
@@ -347,12 +368,12 @@ export async function handleAiRequest(request, env, url) {
       }
 
       if (url.pathname === '/api/ai/coach/conversations') {
-        if (request.method === 'GET') return json({ ok: true, conversations: await listConversations(db, auth.user.id) });
+        if (request.method === 'GET') return json({ ok: true, conversations: await listConversations(db, coachOwner(auth)) });
         if (request.method === 'POST') {
           const result = await db.query(
-            `INSERT INTO public.ai_coach_conversations(user_id,title,product,mode) VALUES($1::uuid,'Chat with Amora','o2ol','amora')
+            `INSERT INTO public.ai_coach_conversations(user_id,guest_key,title,product,mode) VALUES($1::uuid,$2,'Chat with Amora','o2ol','amora')
              RETURNING id,title,created_at,updated_at`,
-            [auth.user.id],
+            [auth.guest ? null : auth.user.id, auth.guest ? auth.user.id : null],
           );
           return json({ ok: true, conversation: { ...result.rows[0], metadata: { name: result.rows[0].title }, created_date: result.rows[0].created_at } }, 201);
         }
@@ -362,16 +383,17 @@ export async function handleAiRequest(request, env, url) {
       const conversationMatch = url.pathname.match(/^\/api\/ai\/coach\/conversations\/([0-9a-f-]{36})$/i);
       if (conversationMatch) {
         if (request.method !== 'DELETE') return fail('Method not allowed.', 405, 'method_not_allowed');
+        const delOwner = ownerClause(coachOwner(auth), 2);
         const result = await db.query(
-          "DELETE FROM public.ai_coach_conversations WHERE id=$1::uuid AND user_id=$2::uuid AND product='o2ol' AND mode='amora' RETURNING id",
-          [conversationMatch[1], auth.user.id],
+          `DELETE FROM public.ai_coach_conversations WHERE id=$1::uuid AND ${delOwner.clause} AND product='o2ol' AND mode='amora' RETURNING id`,
+          [conversationMatch[1], delOwner.value],
         );
         return result.rowCount ? json({ ok: true }) : fail('Conversation not found.', 404, 'not_found');
       }
 
       const messagesMatch = url.pathname.match(/^\/api\/ai\/coach\/conversations\/([0-9a-f-]{36})\/messages$/i);
       if (messagesMatch) {
-        if (request.method === 'GET') return json({ ok: true, messages: await listMessages(db, messagesMatch[1], auth.user.id) });
+        if (request.method === 'GET') return json({ ok: true, messages: await listMessages(db, messagesMatch[1], coachOwner(auth)) });
         if (request.method === 'POST') {
           const input = await readJson(request);
           return sendCoachMessage(db, env, auth, messagesMatch[1], input);

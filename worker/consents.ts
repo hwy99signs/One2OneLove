@@ -59,20 +59,38 @@ function guestAuth(request) {
   return { user: { id: guest.id }, session: null, guest };
 }
 
-// Same defensive multi-shape guest profile insert as worker/ai.ts
-// (pattern proven by worker/voting.ts for Amora's host row).
-async function ensureGuestProfile(db, guest) {
-  const email = `guest-${guest.id}@guests.one2onelove.com`;
-  const attempts = [
-    `INSERT INTO public.users (id, email, name, user_type, is_active, subscription_plan, subscription_price, subscription_status)
-     VALUES ($1::uuid, $2, $3, 'regular', true, 'Free', 0, 'inactive') ON CONFLICT (id) DO NOTHING`,
-    `INSERT INTO public.users (id, email, name) VALUES ($1::uuid, $2, $3) ON CONFLICT (id) DO NOTHING`,
-  ];
-  for (const sql of attempts) {
-    try { await db.query(sql, [guest.id, email, guest.name]); return; }
-    catch (error) { console.error('Coaching consent guest profile insert attempt failed:', error?.code || error); }
+// Guest coaching consent lives in its own table: public.users.id is an
+// FK to neon_auth."user", so a browser guest can never own a users row
+// (the same constraint that pushed community chat and voting to guest
+// keys). The lazy CREATE mirrors ensureDdl in worker/community-chat.ts.
+let guestConsentSchemaReady = false;
+async function ensureGuestConsentSchema(db) {
+  if (guestConsentSchemaReady) return;
+  await db.query(`CREATE TABLE IF NOT EXISTS public.coaching_guest_consents(
+    guest_key text PRIMARY KEY,
+    consent_version text NOT NULL,
+    accepted_at timestamptz NOT NULL DEFAULT now(),
+    source text,
+    user_agent text
+  )`);
+  guestConsentSchemaReady = true;
+}
+
+export async function requireGuestCoachingConsent(db, guestKey){
+  await ensureGuestConsentSchema(db);
+  const r=await db.query(
+    'SELECT consent_version,accepted_at FROM public.coaching_guest_consents WHERE guest_key=$1 LIMIT 1',
+    [guestKey],
+  );
+  const row=r.rows[0];
+  if(!row || row.consent_version!==COACHING_CONSENT_VERSION || !row.accepted_at){
+    throw Object.assign(new Error('Please accept the current One2OneLove coaching disclaimer before using Amora.'),{
+      status:428,
+      code:'coaching_consent_required',
+      consentVersion:COACHING_CONSENT_VERSION,
+    });
   }
-  throw Object.assign(new Error('Unable to start a guest coaching session.'), { status: 500, code: 'guest_profile_failed' });
+  return row;
 }
 
 export async function requireCurrentCoachingConsent(db,userId){
@@ -131,13 +149,51 @@ export async function handleConsentsRequest(request, env, url) {
   const auth = await session(request, env)
     || (url.pathname === '/api/consents/coaching' ? guestAuth(request) : null);
   if (!auth) return fail('Authentication required.', 401, 'unauthorized');
-  if (auth.guest) {
-    try { await withDb(env, async db => { await ensureGuestProfile(db, auth.guest); }); }
-    catch (error) { return fail(error?.message || 'Unable to start a guest coaching session.', error?.status || 500, error?.code || 'guest_profile_failed'); }
-  }
 
   try {
     if (url.pathname === '/api/consents/coaching') {
+      if (request.method === 'GET' && auth.guest) {
+        return await withDb(env, async db => {
+          await ensureGuestConsentSchema(db);
+          const r=await db.query(
+            'SELECT consent_version,accepted_at FROM public.coaching_guest_consents WHERE guest_key=$1 LIMIT 1',
+            [auth.user.id],
+          );
+          const row=r.rows[0]||{};
+          return json({
+            ok:true,
+            version:COACHING_CONSENT_VERSION,
+            accepted:row.consent_version===COACHING_CONSENT_VERSION && Boolean(row.accepted_at),
+            acceptedVersion:row.consent_version||null,
+            acceptedAt:row.accepted_at||null,
+            copy:COACHING_CONSENT_COPY,
+          });
+        });
+      }
+      if (request.method === 'PUT' && auth.guest) {
+        const input=await readJson(request);
+        if(input?.accepted!==true || String(input?.version||'')!==COACHING_CONSENT_VERSION){
+          return fail('Current coaching disclaimer acceptance is required.',400,'coaching_consent_invalid');
+        }
+        const source=String(input?.source||'coaching_gate').slice(0,100);
+        const userAgent=String(request.headers.get('user-agent')||'').slice(0,500)||null;
+        return await withDb(env, async db => {
+          await ensureGuestConsentSchema(db);
+          const r=await db.query(
+            `INSERT INTO public.coaching_guest_consents(guest_key,consent_version,accepted_at,source,user_agent)
+             VALUES($1,$2,now(),$3,$4)
+             ON CONFLICT(guest_key) DO UPDATE SET consent_version=EXCLUDED.consent_version,accepted_at=now(),source=EXCLUDED.source,user_agent=EXCLUDED.user_agent
+             RETURNING consent_version,accepted_at`,
+            [auth.user.id,COACHING_CONSENT_VERSION,source,userAgent],
+          );
+          return json({
+            ok:true,
+            accepted:true,
+            version:COACHING_CONSENT_VERSION,
+            acceptedAt:r.rows[0].accepted_at,
+          });
+        });
+      }
       if (request.method === 'GET') {
         return await withDb(env, async db => {
           const r=await db.query(
