@@ -13,7 +13,9 @@ export default function CoachingConsentGate({children,source='coaching_gate',exi
   const [submitting,setSubmitting]=useState(false);
 
   useEffect(()=>{
-    if(!isAuthenticated){setStatus('allowed');return;}
+    // Amora re-activation (2026-12-19): guests pass through this same
+    // agreement — the consent API resolves the browser guest identity,
+    // so there is no signed-out bypass any more.
     let cancelled=false;
     (async()=>{
       try{
@@ -30,7 +32,7 @@ export default function CoachingConsentGate({children,source='coaching_gate',exi
     return()=>{cancelled=true;};
   },[isAuthenticated]);
 
-  if(!isAuthenticated || status==='allowed') return children;
+  if(status==='allowed') return children;
 
   const leave=()=>navigate(exitTo,{replace:true});
   const agree=async()=>{

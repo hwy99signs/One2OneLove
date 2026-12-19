@@ -20,7 +20,10 @@ async function readJson(request) {
   return request.json();
 }
 
-export const COACHING_CONSENT_VERSION='2026-10-10-v1';
+// Version bumped 2026-12-19: Amora re-activated free (owner order) — the
+// billing paragraph no longer describes Credit charges, so prior
+// acceptances of the Credit wording do not carry over.
+export const COACHING_CONSENT_VERSION='2026-12-19-v2';
 export const COACHING_CONSENT_COPY={
   title:'Before you chat with Amora',
   paragraphs:[
@@ -28,10 +31,49 @@ export const COACHING_CONSENT_COPY={
     'She offers relationship guidance, education, and reflection for everyday situations. Nothing she says is medical, mental-health, or legal advice, and it is not a substitute for a qualified professional.',
   ],
   crisis:'If you are in danger, thinking of harming yourself, or in crisis, stop and contact your local emergency number or a crisis line (in the U.S., call or text 988) right away. Amora is not a crisis service.',
-  billing:'How billing works: conversation replies are charged to your Credit by the length you select — Short $0.10, Medium $0.15, Long $0.20 per reply. Formal reports are $2.99 each. You are charged when a reply is generated, and your balance is shown before you send.',
-  privacy:'Your conversations are saved to your account so she can remember context and personalize replies. You must be 18 or older to use coaching.',
+  billing:'How it works: Amora is free during the One2OneLove launch period — replies are not charged, and no Credit, card or account is needed. Before you send, pick the reply length you want: Short, Medium or Long.',
+  privacy:'Your conversations are saved so she can remember context and personalize replies. You must be 18 or older to use coaching.',
   agreement:'By tapping “I agree,” you accept this disclaimer and the One2OneLove Terms of Service.',
 };
+
+const GUEST_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Browser guest identity — mirrors guestIdentity in worker/voting.ts and
+// worker/ai.ts (x-o2ol-guest-id / x-o2ol-guest-name headers). Amora runs
+// on guest identity since the 2026-12-19 re-activation; the member
+// system itself stays retired.
+function guestIdentity(request) {
+  const id = String(request.headers.get('x-o2ol-guest-id') || '').trim();
+  if (!GUEST_UUID_RE.test(id)) return null;
+  const name = String(request.headers.get('x-o2ol-guest-name') || '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40);
+  return { id, name: name || 'Guest' };
+}
+
+function guestAuth(request) {
+  const guest = guestIdentity(request);
+  if (!guest) return null;
+  return { user: { id: guest.id }, session: null, guest };
+}
+
+// Same defensive multi-shape guest profile insert as worker/ai.ts
+// (pattern proven by worker/voting.ts for Amora's host row).
+async function ensureGuestProfile(db, guest) {
+  const email = `guest-${guest.id}@guests.one2onelove.com`;
+  const attempts = [
+    `INSERT INTO public.users (id, email, name, user_type, is_active, subscription_plan, subscription_price, subscription_status)
+     VALUES ($1::uuid, $2, $3, 'regular', true, 'Free', 0, 'inactive') ON CONFLICT (id) DO NOTHING`,
+    `INSERT INTO public.users (id, email, name) VALUES ($1::uuid, $2, $3) ON CONFLICT (id) DO NOTHING`,
+  ];
+  for (const sql of attempts) {
+    try { await db.query(sql, [guest.id, email, guest.name]); return; }
+    catch (error) { console.error('Coaching consent guest profile insert attempt failed:', error?.code || error); }
+  }
+  throw Object.assign(new Error('Unable to start a guest coaching session.'), { status: 500, code: 'guest_profile_failed' });
+}
 
 export async function requireCurrentCoachingConsent(db,userId){
   const r=await db.query(
@@ -83,8 +125,16 @@ export async function recordSaveConsent(db,{userId,email,country=null,preferredL
 
 export async function handleConsentsRequest(request, env, url) {
   if (!url.pathname.startsWith('/api/consents')) return null;
-  const auth = await session(request, env);
+  // The coaching consent also accepts the browser guest identity (Amora
+  // re-activation, 2026-12-19); the other consent routes stay
+  // member-session only, as before.
+  const auth = await session(request, env)
+    || (url.pathname === '/api/consents/coaching' ? guestAuth(request) : null);
   if (!auth) return fail('Authentication required.', 401, 'unauthorized');
+  if (auth.guest) {
+    try { await withDb(env, async db => { await ensureGuestProfile(db, auth.guest); }); }
+    catch (error) { return fail(error?.message || 'Unable to start a guest coaching session.', error?.status || 500, error?.code || 'guest_profile_failed'); }
+  }
 
   try {
     if (url.pathname === '/api/consents/coaching') {

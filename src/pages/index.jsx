@@ -6,6 +6,7 @@ import PaidGameSessionGate from '@/components/pricing/PaidGameSessionGate';
 import NotFound from './NotFound';
 import FeatureUnavailable from './FeatureUnavailable';
 import RetiredFeature from './RetiredFeature';
+import CoachingConsentGate from '@/components/coaching/CoachingConsentGate.jsx';
 import LaunchAccessGate from '@/components/launch/LaunchAccessGate.jsx';
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { trackPageView } from '@/lib/interactionAnalytics';
@@ -48,6 +49,7 @@ const TermsOfService = lazy(() => import('./TermsOfService'));
 const Reviews = lazy(() => import('./Reviews'));
 const Suggestions = lazy(() => import('./Suggestions'));
 const Chat = lazy(() => import('./Chat'));
+const Amora = lazy(() => import('./Amora'));
 const TokenSystemDashboard = lazy(() => import('./TokenSystemDashboard'));
 const Professionals = lazy(() => import('./Professionals'));
 const FeaturePricing = lazy(() => import('./FeaturePricing'));
@@ -57,7 +59,7 @@ const O2OLStudioEpisodes = lazy(() => import('./O2OLStudioEpisodes'));
 const TikTokPost = lazy(() => import('./TikTokPost'));
 
 const PAGES = {
-  Home, PublicCatalog, AboutUs, AdminAccess, Admin, Analytics, TokenSystemDashboard, MemoryLane, LoveNotes, CoupleSupport,
+  Home, PublicCatalog, AboutUs, AdminAccess, Admin, Analytics, TokenSystemDashboard, Amora, MemoryLane, LoveNotes, CoupleSupport,
   LoveLanguageQuiz, DateIdeas, PodcastsSupport, ArticlesSupport, RelationshipQuizzes,
   AnniversaryTracker, RelationshipMilestones, RelationshipGoals,
   CommunicationPractice, CoupleActivities, CooperativeGames, Pests, PoolPingPong, IThoughtSo, Scrabluko, WhatShouldTheyDo, WorldWhatSayYou, ScratchGame, LikeMinded, SharedJournals,
@@ -228,7 +230,7 @@ function PagesContent() {
           <Route path="/PaymentSuccess" element={<Navigate to="/Home" replace />} />
           <Route path="/payment-success" element={<Navigate to="/Home" replace />} />
           <Route path="/Tokens" element={<Navigate to="/FeaturePricing" replace />} />
-          <Route path="/Amora" element={<RetiredFeature feature="Amora — AI Relationship Coach" />} />
+          <Route path="/Amora" element={<CoachingConsentGate source="amora" exitTo="/Home"><Amora /></CoachingConsentGate>} />
           <Route path="/Subscription" element={<Navigate to="/FeaturePricing" replace />} />
           <Route path="/MyMatchIQ/Subscription" element={<ExternalMyMatchIQRedirect />} />
           <Route path="/VerifyPhone" element={<Navigate to="/Home" replace />} />
