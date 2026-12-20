@@ -151,3 +151,6 @@ note=first run failed the retired-feature contract grep, which still asserted th
 promotion=o2ol-likeminded-answers-fix-20261219
 source_commit=0245b6fc
 requested_by_owner=2026-12-19
+promotion=o2ol-amora-wording-fix-20261220
+source_commit=8ce50853
+requested_by_owner=2026-12-20
