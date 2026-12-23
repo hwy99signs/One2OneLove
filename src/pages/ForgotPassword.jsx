@@ -32,9 +32,9 @@ const translations = {
     confirmPasswordPlaceholder: "Enter it again",
     resetPassword: "Reset Password",
     resetting: "Resetting...",
-    passwordRequirement: "Use 8 to 128 characters.",
+    passwordRequirement: "Use 8 to 15 characters.",
     passwordsDontMatch: "The passwords do not match.",
-    invalidPassword: "Your password must be between 8 and 128 characters.",
+    invalidPassword: "Your password must be between 8 and 15 characters.",
     invalidLinkTitle: "Reset Link Invalid",
     invalidLinkMessage: "This password reset link is invalid or has expired. Request a new reset link and try again.",
     requestNewLink: "Request New Reset Link",
@@ -65,9 +65,9 @@ const translations = {
     confirmPasswordPlaceholder: "Ingresa la contraseña otra vez",
     resetPassword: "Restablecer Contraseña",
     resetting: "Restableciendo...",
-    passwordRequirement: "Usa entre 8 y 128 caracteres.",
+    passwordRequirement: "Usa entre 8 y 15 caracteres.",
     passwordsDontMatch: "Las contraseñas no coinciden.",
-    invalidPassword: "Tu contraseña debe tener entre 8 y 128 caracteres.",
+    invalidPassword: "Tu contraseña debe tener entre 8 y 15 caracteres.",
     invalidLinkTitle: "Enlace No Válido",
     invalidLinkMessage: "Este enlace de restablecimiento no es válido o ha vencido. Solicita uno nuevo e inténtalo de nuevo.",
     requestNewLink: "Solicitar Nuevo Enlace",
@@ -98,9 +98,9 @@ const translations = {
     confirmPasswordPlaceholder: "Entrez-le à nouveau",
     resetPassword: "Réinitialiser le Mot de Passe",
     resetting: "Réinitialisation...",
-    passwordRequirement: "Utilisez entre 8 et 128 caractères.",
+    passwordRequirement: "Utilisez entre 8 et 15 caractères.",
     passwordsDontMatch: "Les mots de passe ne correspondent pas.",
-    invalidPassword: "Votre mot de passe doit comporter entre 8 et 128 caractères.",
+    invalidPassword: "Votre mot de passe doit comporter entre 8 et 15 caractères.",
     invalidLinkTitle: "Lien Invalide",
     invalidLinkMessage: "Ce lien de réinitialisation est invalide ou a expiré. Demandez un nouveau lien puis réessayez.",
     requestNewLink: "Demander un Nouveau Lien",
@@ -131,9 +131,9 @@ const translations = {
     confirmPasswordPlaceholder: "Inseriscila di nuovo",
     resetPassword: "Reimposta Password",
     resetting: "Reimpostazione...",
-    passwordRequirement: "Usa da 8 a 128 caratteri.",
+    passwordRequirement: "Usa da 8 a 15 caratteri.",
     passwordsDontMatch: "Le password non corrispondono.",
-    invalidPassword: "La password deve contenere da 8 a 128 caratteri.",
+    invalidPassword: "La password deve contenere da 8 a 15 caratteri.",
     invalidLinkTitle: "Link Non Valido",
     invalidLinkMessage: "Questo link di reimpostazione non è valido o è scaduto. Richiedi un nuovo link e riprova.",
     requestNewLink: "Richiedi Nuovo Link",
@@ -164,9 +164,9 @@ const translations = {
     confirmPasswordPlaceholder: "Geben Sie es erneut ein",
     resetPassword: "Passwort Zurücksetzen",
     resetting: "Wird Zurückgesetzt...",
-    passwordRequirement: "Verwenden Sie 8 bis 128 Zeichen.",
+    passwordRequirement: "Verwenden Sie 8 bis 15 Zeichen.",
     passwordsDontMatch: "Die Passwörter stimmen nicht überein.",
-    invalidPassword: "Ihr Passwort muss zwischen 8 und 128 Zeichen lang sein.",
+    invalidPassword: "Ihr Passwort muss zwischen 8 und 15 Zeichen lang sein.",
     invalidLinkTitle: "Ungültiger Link",
     invalidLinkMessage: "Dieser Link ist ungültig oder abgelaufen. Fordern Sie einen neuen Link an und versuchen Sie es erneut.",
     requestNewLink: "Neuen Link Anfordern",
@@ -197,9 +197,9 @@ const translations = {
     confirmPasswordPlaceholder: "Voer het opnieuw in",
     resetPassword: "Wachtwoord Opnieuw Instellen",
     resetting: "Opnieuw Instellen...",
-    passwordRequirement: "Gebruik 8 tot 128 tekens.",
+    passwordRequirement: "Gebruik 8 tot 15 tekens.",
     passwordsDontMatch: "De wachtwoorden komen niet overeen.",
-    invalidPassword: "Je wachtwoord moet tussen 8 en 128 tekens lang zijn.",
+    invalidPassword: "Je wachtwoord moet tussen 8 en 15 tekens lang zijn.",
     invalidLinkTitle: "Ongeldige Link",
     invalidLinkMessage: "Deze link is ongeldig of verlopen. Vraag een nieuwe link aan en probeer het opnieuw.",
     requestNewLink: "Nieuwe Link Aanvragen",
@@ -230,9 +230,9 @@ const translations = {
     confirmPasswordPlaceholder: "Digite novamente",
     resetPassword: "Redefinir Senha",
     resetting: "Redefinindo...",
-    passwordRequirement: "Use de 8 a 128 caracteres.",
+    passwordRequirement: "Use de 8 a 15 caracteres.",
     passwordsDontMatch: "As senhas não coincidem.",
-    invalidPassword: "Sua senha deve ter entre 8 e 128 caracteres.",
+    invalidPassword: "Sua senha deve ter entre 8 e 15 caracteres.",
     invalidLinkTitle: "Link Inválido",
     invalidLinkMessage: "Este link é inválido ou expirou. Solicite um novo link e tente novamente.",
     requestNewLink: "Solicitar Novo Link",
@@ -313,7 +313,7 @@ export default function ForgotPassword() {
       return;
     }
 
-    if (newPassword.length < 8 || newPassword.length > 128) {
+    if (newPassword.length < 8 || newPassword.length > 15) {
       toast.error(t.invalidPassword);
       return;
     }
@@ -419,7 +419,7 @@ export default function ForgotPassword() {
                 placeholder={t.passwordPlaceholder}
                 autoComplete="new-password"
                 minLength={8}
-                maxLength={128}
+                maxLength={15}
                 className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-400 focus:border-transparent outline-none text-gray-700 placeholder-gray-400"
                 required
                 disabled={isLoading}
@@ -440,7 +440,7 @@ export default function ForgotPassword() {
                 placeholder={t.confirmPasswordPlaceholder}
                 autoComplete="new-password"
                 minLength={8}
-                maxLength={128}
+                maxLength={15}
                 className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-400 focus:border-transparent outline-none text-gray-700 placeholder-gray-400"
                 required
                 disabled={isLoading}

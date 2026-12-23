@@ -21,8 +21,45 @@ function copyAuthResponseHeaders(upstreamHeaders: Headers) {
   return headers;
 }
 
+// Password standard (owner order, 2026-12-23): every password SET through
+// this proxy must be 8–15 characters. Neon Auth's own hosted limits are
+// 8–128, so the 15-character cap is enforced here, in the Muse-owned
+// proxy layer, for sign-up (password), reset (newPassword) and change
+// (newPassword). Out-of-range values are refused before reaching Neon Auth.
+const PASSWORD_SET_FIELDS: Record<string, string> = {
+  '/sign-up/email': 'password',
+  '/reset-password': 'newPassword',
+  '/change-password': 'newPassword',
+};
+
+async function passwordRangeViolation(request: Request, suffix: string) {
+  if (request.method !== 'POST') return null;
+  const field = PASSWORD_SET_FIELDS[suffix];
+  if (!field) return null;
+  let value: unknown = null;
+  try {
+    const text = await request.clone().text();
+    value = JSON.parse(text)?.[field];
+  } catch { return null; }
+  if (typeof value !== 'string') return null;
+  if (value.length >= 8 && value.length <= 15) return null;
+  return new Response(JSON.stringify({
+    code: 'PASSWORD_OUT_OF_RANGE',
+    message: 'Password must be 8 to 15 characters. Please use a password in that range.',
+  }), {
+    status: 400,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}
+
 async function proxyAuth(request: Request, env: { NEON_AUTH_BASE_URL: string }, url: URL) {
   const suffix = url.pathname.slice('/api/auth'.length) || '/';
+  const violation = await passwordRangeViolation(request, suffix);
+  if (violation) return violation;
   const upstream = new URL(env.NEON_AUTH_BASE_URL.replace(/\/$/, '') + suffix);
   upstream.search = url.search;
 

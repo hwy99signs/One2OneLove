@@ -17,7 +17,7 @@ const copy = {
     body:'Choose a username, enter your email, and create a password to continue.',
     username:'Username',usernamePh:'Choose a username',
     email:'Email',emailPh:'Enter your email',
-    password:'Create password',passwordPh:'8 or more characters',
+    password:'Create password',passwordPh:'8 to 15 characters',
     promo:'Yes, send me promotional emails and One2OneLove updates.',
     continue:'Create Free Account & Continue',creating:'Creating your account…',
     noCard:'No credit card required. Your current free access stays free.',
@@ -30,47 +30,47 @@ const copy = {
     invalid:'Enter the 6-digit code.',
     usernameError:'Use 3–40 letters, numbers, periods, underscores, or hyphens.',
     ageRange:'Age range',ageRangePh:'Select your age range',ageRangeError:'Please select your age range.',
-    passwordError:'Password must be at least 8 characters.',
+    passwordError:'Password must be 8 to 15 characters.',
   },
   es:{
     agreeTerms:'He leído y acepto los Términos del Servicio y el Aviso Legal de One2OneLove, y confirmo que tengo 18 años o más.',agreeError:'Acepta los Términos del Servicio y el Aviso Legal para continuar.',
     eyebrow:'Registro Gratis',title:'Crea tu cuenta gratuita de One2OneLove',body:'Elige un nombre de usuario, ingresa tu correo y crea una contraseña para continuar.',
     username:'Nombre de usuario',usernamePh:'Elige un nombre de usuario',email:'Correo electrónico',emailPh:'Ingresa tu correo',
-    password:'Crear contraseña',passwordPh:'8 caracteres o más',promo:'Sí, envíame correos promocionales y novedades de One2OneLove.',
+    password:'Crear contraseña',passwordPh:'8 a 15 caracteres',promo:'Sí, envíame correos promocionales y novedades de One2OneLove.',
     continue:'Crear Cuenta Gratis y Continuar',creating:'Creando tu cuenta…',noCard:'No se requiere tarjeta. Tu acceso gratuito actual sigue siendo gratuito.',
     terms:'Al continuar, confirmas que tienes 18+ y aceptas los Términos y la Política de Privacidad de One2OneLove.',signIn:'¿Ya tienes cuenta? Inicia sesión',
     verifyTitle:'Verifica tu correo',verifyBody:'Enviamos un código de 6 dígitos a',code:'Código de verificación',verify:'Verificar y Continuar',verifying:'Verificando…',resend:'Enviar otro código',resent:'Se envió un nuevo código.',invalid:'Ingresa el código de 6 dígitos.',usernameError:'Usa 3–40 letras, números, puntos, guiones bajos o guiones.',
-    ageRange:'Rango de edad',ageRangePh:'Selecciona tu rango de edad',ageRangeError:'Selecciona tu rango de edad.',passwordError:'La contraseña debe tener al menos 8 caracteres.',
+    ageRange:'Rango de edad',ageRangePh:'Selecciona tu rango de edad',ageRangeError:'Selecciona tu rango de edad.',passwordError:'La contraseña debe tener entre 8 y 15 caracteres.',
   },
   fr:{
     agreeTerms:'J’ai lu et j’accepte les Conditions d’utilisation et l’Avertissement de One2OneLove, et je confirme avoir 18 ans ou plus.',agreeError:'Veuillez accepter les Conditions d’utilisation et l’Avertissement pour continuer.',
     eyebrow:'Inscription Gratuite',title:'Créez votre compte One2OneLove gratuit',body:'Choisissez un nom d’utilisateur, saisissez votre e-mail et créez un mot de passe pour continuer.',
     username:'Nom d’utilisateur',usernamePh:'Choisissez un nom d’utilisateur',email:'E-mail',emailPh:'Saisissez votre e-mail',
-    password:'Créer un mot de passe',passwordPh:'8 caractères ou plus',promo:'Oui, envoyez-moi des e-mails promotionnels et les actualités One2OneLove.',
+    password:'Créer un mot de passe',passwordPh:'8 à 15 caractères',promo:'Oui, envoyez-moi des e-mails promotionnels et les actualités One2OneLove.',
     continue:'Créer un Compte Gratuit et Continuer',creating:'Création du compte…',noCard:'Aucune carte bancaire requise. Votre accès gratuit reste gratuit.',
     terms:'En continuant, vous confirmez avoir 18+ et accepter les Conditions et la Politique de confidentialité de One2OneLove.',signIn:'Vous avez déjà un compte ? Connectez-vous',
     verifyTitle:'Vérifiez votre e-mail',verifyBody:'Nous avons envoyé un code à 6 chiffres à',code:'Code de vérification',verify:'Vérifier et Continuer',verifying:'Vérification…',resend:'Renvoyer un code',resent:'Un nouveau code a été envoyé.',invalid:'Saisissez le code à 6 chiffres.',usernameError:'Utilisez 3 à 40 lettres, chiffres, points, tirets bas ou tirets.',
-    ageRange:'Tranche d’âge',ageRangePh:'Sélectionnez votre tranche d’âge',ageRangeError:'Veuillez sélectionner votre tranche d’âge.',passwordError:'Le mot de passe doit contenir au moins 8 caractères.',
+    ageRange:'Tranche d’âge',ageRangePh:'Sélectionnez votre tranche d’âge',ageRangeError:'Veuillez sélectionner votre tranche d’âge.',passwordError:'Le mot de passe doit contenir entre 8 et 15 caractères.',
   },
   it:{
     agreeTerms:'Ho letto e accetto i Termini di Servizio e l’Esclusione di responsabilità di One2OneLove e confermo di avere almeno 18 anni.',agreeError:'Accetta i Termini di Servizio e l’Esclusione di responsabilità per continuare.',
     eyebrow:'Registrazione Gratuita',title:'Crea il tuo account One2OneLove gratuito',body:'Scegli un nome utente, inserisci la tua email e crea una password per continuare.',
     username:'Nome utente',usernamePh:'Scegli un nome utente',email:'Email',emailPh:'Inserisci la tua email',
-    password:'Crea password',passwordPh:'8 o più caratteri',promo:'Sì, inviami email promozionali e aggiornamenti One2OneLove.',
+    password:'Crea password',passwordPh:'8 a 15 caratteri',promo:'Sì, inviami email promozionali e aggiornamenti One2OneLove.',
     continue:'Crea Account Gratuito e Continua',creating:'Creazione account…',noCard:'Nessuna carta richiesta. Il tuo accesso gratuito resta gratuito.',
     terms:'Continuando, confermi di avere 18+ anni e di accettare Termini e Privacy di One2OneLove.',signIn:'Hai già un account? Accedi',
     verifyTitle:'Verifica la tua email',verifyBody:'Abbiamo inviato un codice di 6 cifre a',code:'Codice di verifica',verify:'Verifica e Continua',verifying:'Verifica…',resend:'Invia un nuovo codice',resent:'È stato inviato un nuovo codice.',invalid:'Inserisci il codice di 6 cifre.',usernameError:'Usa 3–40 lettere, numeri, punti, underscore o trattini.',
-    ageRange:'Fascia di età',ageRangePh:'Seleziona la tua fascia di età',ageRangeError:'Seleziona la tua fascia di età.',passwordError:'La password deve contenere almeno 8 caratteri.',
+    ageRange:'Fascia di età',ageRangePh:'Seleziona la tua fascia di età',ageRangeError:'Seleziona la tua fascia di età.',passwordError:'La password deve contenere da 8 a 15 caratteri.',
   },
   de:{
     agreeTerms:'Ich habe die Nutzungsbedingungen und den Haftungsausschluss von One2OneLove gelesen, stimme zu und bestätige, dass ich mindestens 18 Jahre alt bin.',agreeError:'Bitte akzeptieren Sie die Nutzungsbedingungen und den Haftungsausschluss, um fortzufahren.',
     eyebrow:'Kostenlos Registriert',title:'Erstellen Sie Ihr kostenloses One2OneLove-Konto',body:'Wählen Sie einen Benutzernamen, geben Sie Ihre E-Mail ein und erstellen Sie ein Passwort.',
     username:'Benutzername',usernamePh:'Benutzernamen wählen',email:'E-Mail',emailPh:'E-Mail eingeben',
-    password:'Passwort erstellen',passwordPh:'8 oder mehr Zeichen',promo:'Ja, senden Sie mir Werbe-E-Mails und One2OneLove-Updates.',
+    password:'Passwort erstellen',passwordPh:'8 bis 15 Zeichen',promo:'Ja, senden Sie mir Werbe-E-Mails und One2OneLove-Updates.',
     continue:'Kostenloses Konto Erstellen & Weiter',creating:'Konto wird erstellt…',noCard:'Keine Kreditkarte erforderlich. Ihr aktueller kostenloser Zugang bleibt kostenlos.',
     terms:'Mit dem Fortfahren bestätigen Sie, dass Sie 18+ sind und den One2OneLove-Bedingungen und der Datenschutzrichtlinie zustimmen.',signIn:'Schon ein Konto? Anmelden',
     verifyTitle:'E-Mail bestätigen',verifyBody:'Wir haben einen 6-stelligen Code gesendet an',code:'Bestätigungscode',verify:'Bestätigen & Weiter',verifying:'Bestätigung…',resend:'Neuen Code senden',resent:'Ein neuer Code wurde gesendet.',invalid:'Geben Sie den 6-stelligen Code ein.',usernameError:'3–40 Buchstaben, Zahlen, Punkte, Unterstriche oder Bindestriche verwenden.',
-    ageRange:'Altersgruppe',ageRangePh:'Wählen Sie Ihre Altersgruppe',ageRangeError:'Bitte wählen Sie Ihre Altersgruppe.',passwordError:'Das Passwort muss mindestens 8 Zeichen haben.',
+    ageRange:'Altersgruppe',ageRangePh:'Wählen Sie Ihre Altersgruppe',ageRangeError:'Bitte wählen Sie Ihre Altersgruppe.',passwordError:'Das Passwort muss zwischen 8 und 15 Zeichen haben.',
   },
 };
 
@@ -114,7 +114,7 @@ export default function QuickAccountGate({ intendedPath='/' }) {
     e.preventDefault();
     setError('');
     if(!/^[A-Za-z0-9._-]{3,40}$/.test(username.trim())) return setError(t.usernameError);
-    if(password.length<8) return setError(t.passwordError);
+    if(password.length<8||password.length>15) return setError(t.passwordError);
     if(!AGE_RANGES.includes(ageRange)) return setError(t.ageRangeError);
     if(!agreeTerms) return setError(t.agreeError);
     setBusy(true);
@@ -174,7 +174,7 @@ export default function QuickAccountGate({ intendedPath='/' }) {
           <Input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder={t.emailPh} className="mt-1.5" required/>
         </label>
         <label className="block text-sm font-bold text-slate-700">{t.password}
-          <Input type="password" autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={t.passwordPh} className="mt-1.5" required/>
+          <Input type="password" autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={t.passwordPh} className="mt-1.5" minLength={8} maxLength={15} required/>
         </label>
         <label className="block text-sm font-bold text-slate-700">{t.ageRange}
           <select value={ageRange} onChange={e=>setAgeRange(e.target.value)} className="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">

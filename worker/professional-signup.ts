@@ -138,7 +138,7 @@ export async function handleProfessionalSignup(request, env, url) {
     const email = clean(account.email, 320, true)?.toLowerCase();
     const password = String(account.password || '');
     if (!/^\S+@\S+\.\S+$/.test(email || '')) return fail('Please enter a valid email address.');
-    if (password.length < 8) return fail('Password must contain at least 8 characters.');
+    if (password.length < 8 || password.length > 15) return fail('Password must be 8 to 15 characters. Please use a password in that range.');
     const user = await signUp(request, env, email, password, `${firstName} ${lastName}`.trim());
     const profile = await withDb(env, async db => {
       await db.query('BEGIN');

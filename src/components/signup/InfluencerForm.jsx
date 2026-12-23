@@ -348,7 +348,7 @@ export default function InfluencerForm({ onBack }) {
                 placeholder={t.passwordPlaceholder}
                 className="pl-12 pr-12"
                 required
-                minLength={8}
+                minLength={8} maxLength={15}
               />
               <button
                 type="button"

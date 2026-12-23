@@ -462,7 +462,7 @@ async function registerLaunchUser(request, env) {
     return fail(error?.message || 'Registration details are invalid.', 400, 'invalid_registration');
   }
   const password = String(body.password || '');
-  if (password.length < 8) return fail('Password must contain at least 8 characters.');
+  if (password.length < 8 || password.length > 15) return fail('Password must be 8 to 15 characters. Please use a password in that range.');
 
   if (registration.username) {
     const taken = await withDb(env, async db => {

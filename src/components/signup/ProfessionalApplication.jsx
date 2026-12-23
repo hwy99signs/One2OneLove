@@ -184,7 +184,7 @@ export default function ProfessionalApplication({ mode }) {
     }
 
     const hasCustomSentinel = [form.region, ...additionalLocations.map((item) => item.region)].includes(CUSTOM_JURISDICTION);
-    const baseComplete = form.firstName && form.lastName && form.email && form.password.length >= 8 && form.phone && form.country && form.region && form.city && languages.length && form.bio.trim().length >= 100;
+    const baseComplete = form.firstName && form.lastName && form.email && form.password.length >= 8 && form.password.length <= 15 && form.phone && form.country && form.region && form.city && languages.length && form.bio.trim().length >= 100;
     if (!baseComplete || !requiredCategoryFieldsComplete() || hasCustomSentinel || !accurate || !termsAccepted) {
       setErrorMessage(c.incomplete);
       return;
@@ -308,8 +308,8 @@ export default function ProfessionalApplication({ mode }) {
               {mode !== "organization" && <Field label={c.displayName}><input className="field" value={form.professionalDisplayName} onChange={(e) => update("professionalDisplayName", e.target.value)} /></Field>}
               <Field label={c.phone} required><input className="field" type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} required /></Field>
               <Field label={c.email} required><input className="field" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} required /></Field>
-              <Field label={c.password} required><input className="field" type="password" minLength={8} value={form.password} onChange={(e) => update("password", e.target.value)} required /></Field>
-              <Field label={c.confirmPassword} required><input className="field" type="password" minLength={8} value={form.confirmPassword} onChange={(e) => update("confirmPassword", e.target.value)} required /></Field>
+              <Field label={c.password} required><input className="field" type="password" minLength={8} maxLength={15} value={form.password} onChange={(e) => update("password", e.target.value)} required /></Field>
+              <Field label={c.confirmPassword} required><input className="field" type="password" minLength={8} maxLength={15} value={form.confirmPassword} onChange={(e) => update("confirmPassword", e.target.value)} required /></Field>
               <Field label={c.photo}><input type="file" accept="image/*" onChange={(e) => setProfilePhotoFile(e.target.files?.[0] || null)} className="block w-full text-sm text-gray-600" /><p className="hint">{c.photoOptional}</p></Field>
             </div>
           </Section>
