@@ -154,3 +154,6 @@ requested_by_owner=2026-12-19
 promotion=o2ol-amora-wording-fix-20261220
 source_commit=8ce50853
 requested_by_owner=2026-12-20
+promotion=o2ol-pool-ping-pong-panel-fix-20261225
+source_commit=38efac29
+requested_by_owner=2026-12-25
