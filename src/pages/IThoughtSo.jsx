@@ -31,7 +31,11 @@ export default function IThoughtSo() {
           </Link>
           <InviteButton game="i_thought_so" className="w-full sm:w-auto"/>
         </div>
-        <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+        {/* Panel fitted to the game column: the game's own content column
+            (.app) is capped at 642px inside i-thought-so.html, so a
+            full-width panel left ~290px of dead white space on each side
+            at desktop width (sweep check 2026-12-25). Game unchanged. */}
+        <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ maxWidth: "642px" }}>
           <iframe title="I Thought So!" src="/games-src/i-thought-so.html" onLoad={(event) => {
             // Display-only correction for the embedded legacy footer; game logic unchanged.
             try {
