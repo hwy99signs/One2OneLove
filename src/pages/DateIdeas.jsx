@@ -12,6 +12,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import CustomDateForm from "../components/dateideas/CustomDateForm";
+import EmailListSignup from "../components/dateideas/EmailListSignup";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
 import { DATE_IDEAS_UI } from "../components/dateideas/dateIdeasUiCopy";
@@ -473,6 +474,8 @@ export default function DateIdeas() {
           <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
           <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
+
+        <EmailListSignup />
 
         <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
