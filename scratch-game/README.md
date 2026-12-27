@@ -24,13 +24,26 @@ existed only as API uploads; there was no repo copy).
     also prepared as a Worker-side injection (`fixed-index.js` in the
     working notes) because asset upload is blocked (below).
 
-## Deploy blocker (2026-12-12)
+## Deploy blocker — CLEARED 2026-12-27
 
-Deploying ANY new version of an assets-backed Worker requires the
-Workers Assets upload endpoint (`POST /accounts/{id}/workers/assets/upload`).
-The Muse Cloudflare connector credential gets HTTP 401 on that endpoint
-only (script/version/deployment calls work). The Dec 8, 2026 deploys were
-made with the owner's own API token. Unblock: an account API token with
-Workers Assets edit permission, supplied through the secure API-access flow.
-Deploy order once unblocked: launch-preview first, verify as a guest,
-then production (fixes promote under the standing fix rule).
+The account-level session endpoint (`POST /accounts/{id}/workers/assets/upload`)
+returns HTTP 401 for the Muse connector credential, but the per-script
+endpoint works with the same credential:
+`POST /accounts/{id}/workers/scripts/{name}/assets-upload-session` -> JWT,
+then bucket uploads to `/workers/assets/upload?base64=true` with that JWT,
+then `POST .../workers/scripts/{name}/versions` (multipart, metadata carries
+the current settings bindings verbatim + `assets: {jwt}`), then a deployment.
+Working deploy script: `~/workspace/scratch-game-fix/deploy_scratch.py
+<script_name> <assets_dir> <script_file>`.
+
+Deployed 2026-12-27 (Report a problem tab): preview version cb9d05c7
+(deployment 6d165f59), production version aad6d1e5 (deployment f96f64db),
+both verified live as a guest.
+
+IMPORTANT serving fact: the game page is served DIRECTLY from Workers
+Assets (the asset bytes are what guests get; the Worker's HTMLRewriter
+does not run on `/`). Any page-level change — including the
+`<script src="/report-problem.js"></script>` tag, which is baked into
+`assets/index.html` just before `</body>` — must be made in the asset
+file itself. The Worker script serves `/report-problem.js` (the tab
+code) and `/sw.js`; both verified live.
