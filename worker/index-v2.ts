@@ -51,6 +51,7 @@ import { handleFoundingPerksRequest } from './founding-perks';
 import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
 import { handleWorldWhatSayYouRequest } from './world-what-say-you';
 import { handleReportProblemRequest } from './report-problem';
+import { handleEmailListRequest } from './email-list';
 import { handleSuggestQuestionRequest } from './suggest-question';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
@@ -590,6 +591,14 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/report-problem') {
       const response = await handleReportProblemRequest(request, env, url);
+      if (response) return response;
+    }
+
+    // Guest email-list signup for the 52 Dates in 52 Weeks Challenge
+    // (owner order 2026-12-27). Public by design — no account or session:
+    // subscribe (double opt-in), confirm and unsubscribe links.
+    if (url.pathname.startsWith('/api/email-list/')) {
+      const response = await handleEmailListRequest(request, env, url);
       if (response) return response;
     }
 
