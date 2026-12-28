@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react';
+import CampaignMembershipPreview from '../dateideas/CampaignMembershipPreview';
 
 const tz='America/Chicago';
 const time=new Intl.DateTimeFormat('en-US',{timeZone:tz,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
@@ -44,6 +45,7 @@ export default function BonusCampaignAdmin(){
       {[['Planned weeks',52],['Planned flyers',156],['Planned emails',52],['Released dates',state.status==='ready'?state.rows.filter(r=>r.published_at&&Date.parse(r.published_at)<=Date.now()).length:'—']].map(([label,value])=><div key={label} className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-sm font-semibold text-slate-600">{label}</p><p className="mt-1 text-3xl font-bold text-slate-900">{value}</p></div>)}
     </div>
     {state.status==='loading'&&<p role="status">Checking secure schedule access…</p>}
+    <CampaignMembershipPreview admin />
     {(state.status==='locked'||state.status==='unavailable')&&<div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-5"><h3 className="flex items-center gap-2 text-lg font-bold"><LockKeyhole size={20}/>Schedule protected</h3><p className="mt-2">{state.status==='locked'?'Administrator authorization is required.':'The secure schedule service is not available. No confidential date titles have been loaded.'}</p><button type="button" onClick={()=>setAttempt(x=>x+1)} className="mt-4 flex items-center gap-2 rounded-lg border border-slate-400 px-4 py-2 font-semibold"><RefreshCw size={16}/>Retry</button></div>}
     {state.status==='ready'&&<div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <h3 className="flex items-center gap-2 text-xl font-bold"><CalendarDays size={20}/>Official campaign calendar</h3>
