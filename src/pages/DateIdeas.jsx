@@ -13,6 +13,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import CustomDateForm from "../components/dateideas/CustomDateForm";
 import BonusCampaignSignup from "../components/dateideas/BonusCampaignSignup";
+import ChallengePassport from "../components/dateideas/ChallengePassport";
 import BonusDates2027 from "../components/dateideas/BonusDates2027";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
@@ -478,6 +479,7 @@ export default function DateIdeas() {
 
         <BonusDates2027 />
         <BonusCampaignSignup />
+        <ChallengePassport />
 
         <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
