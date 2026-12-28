@@ -1,0 +1,25 @@
+{
+  "directory": "public/assets/approved-brand",
+  "assets": {
+    "one2onelove-stacked.webp": {
+      "sha256": "df29db63108b476f4fdfd8836f71deb3d0deae15cec003958ba8653d0c373dcb",
+      "width": 1254,
+      "height": 1254
+    },
+    "mymatchiq-icon.webp": {
+      "sha256": "124f62d422adb3dafb9bbf20f806ef928d8cd61762b84bbb3eb267248058f29e",
+      "width": 1254,
+      "height": 1254
+    },
+    "one2onelove-horizontal.webp": {
+      "sha256": "2f130759294ed0ff190825f84ab789a7871900e907b63d6489969bb7263b21ec",
+      "width": 2048,
+      "height": 768
+    },
+    "mymatchiq-horizontal.webp": {
+      "sha256": "9902ba0cc0e9c66107f3890953aceeb107b8810b843624c6485199616c4b59a9",
+      "width": 1774,
+      "height": 887
+    }
+  }
+}
