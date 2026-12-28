@@ -619,6 +619,17 @@ async function handleFetchV2(request, env, ctx) {
       if (response) return response;
     }
 
+    // Only the isolated, allowlisted test signup service may write campaign consent.
+    if (url.pathname === '/api/bonus-campaign/subscribe') {
+      const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+      if (request.method !== 'POST') return new Response(JSON.stringify({ok:false}),{status:405,headers});
+      if (env.O2OL_DEPLOYMENT_ENV !== 'prelaunch' || env.O2OL_PRELAUNCH_NO_OUTBOUND !== 'true' || env.BONUS_CAMPAIGN_TEST_SIGNUP_ENABLED !== 'true' || !env.BONUS_SIGNUP_SERVICE) return new Response(JSON.stringify({ok:false,error:'Registration unavailable'}),{status:503,headers});
+      if(request.headers.get('origin')!==url.origin) return new Response(JSON.stringify({ok:false}),{status:403,headers});
+      try {
+        return await env.BONUS_SIGNUP_SERVICE.fetch(new Request('https://signup.internal/api/bonus-campaign/subscribe',{method:'POST',headers:{'content-type':request.headers.get('content-type')||''},body:request.body}));
+      } catch { return new Response(JSON.stringify({ok:false,error:'Registration unavailable'}),{status:503,headers}); }
+    }
+    
     // Guest email-list signup for the 52 Dates in 52 Weeks Challenge
     // (owner order 2026-12-27). Public by design — no account or session:
     // subscribe (double opt-in), confirm and unsubscribe links.
