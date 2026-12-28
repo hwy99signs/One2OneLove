@@ -481,6 +481,7 @@ export default function DateIdeas() {
         <BonusDates2027 />
         <BonusCampaignSignup />
         <ChallengePassport />
+        <ChallengePassport solo />
         <CampaignMembershipPreview />
 
         <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">
