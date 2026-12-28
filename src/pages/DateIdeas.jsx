@@ -13,6 +13,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import CustomDateForm from "../components/dateideas/CustomDateForm";
 import EmailListSignup from "../components/dateideas/EmailListSignup";
+import BonusDateIdeas from "../components/dateideas/BonusDateIdeas";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
 import { DATE_IDEAS_UI } from "../components/dateideas/dateIdeasUiCopy";
@@ -615,6 +616,8 @@ export default function DateIdeas() {
             );
           })}
         </div>
+
+        <BonusDateIdeas />
 
         <AnimatePresence>
           {selectedIdea && (
