@@ -1,4 +1,6 @@
-// PREVIEW ONLY: unified prelaunch settings (preview Neon branch, preview R2, no crons/outbound).
+// PREVIEW ONLY: unified prelaunch settings (preview Neon branch, preview R2, no outbound).
+// One daily cron is armed for the 52 Dates weekly email: the runner honors
+// O2OL_PRELAUNCH_NO_OUTBOUND and only records what would have been sent.
 // Use: npx wrangler versions upload -c cloudflare/wrangler.unified-prelaunch.jsonc --preview-alias prelaunch-o2ol-unified-20261030
 // NEVER use this file for a production deploy.
 {
@@ -32,12 +34,13 @@
     "PRELAUNCH_ENVIRONMENT": "true",
     "O2OL_EPSCIE_ENABLED": "false",
     "O2OL_DEPLOYMENT_ID": "o2ol-prelaunch-unified-20261030",
+    "EMAIL_LIST_WEEKLY_TOKEN": "e7953235d7b6f40c7ce9e16a679191aa8ec019b02364cb09",
     "O2OL_EPSCIE_SITE_ENABLED": "false",
     "O2OL_EPSCIE_SITE_KEY_ID": "o2ol-site-health-20261013-v1"
   },
   "services": [],
   "hyperdrive": [{"binding": "HYPERDRIVE","id": "0a1440e83906496eac5ff276baca17ee"}],
-  "triggers": {"crons": []},
+  "triggers": {"crons": ["0 12 * * *"]},
   "r2_buckets": [
     {"binding": "MEDIA","bucket_name": "one2onelove-prelaunch-unified-20261030"},
     {"binding": "STUDIO_MEDIA","bucket_name": "one2onelove-media"}

@@ -52,6 +52,8 @@ import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
 import { handleWorldWhatSayYouRequest } from './world-what-say-you';
 import { handleReportProblemRequest } from './report-problem';
 import { handleEmailListRequest } from './email-list';
+import { handleEmailListWeeklyRequest, maybeRunWeeklyDateEmailForToday } from './email-list-weekly';
+import { handleDateIdeaBonusRequest } from './date-idea-bonus';
 import { handleSuggestQuestionRequest } from './suggest-question';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
@@ -600,6 +602,17 @@ async function handleFetchV2(request, env, ctx) {
     if (url.pathname.startsWith('/api/email-list/')) {
       const response = await handleEmailListRequest(request, env, url);
       if (response) return response;
+      // Weekly date-idea send: token-gated run trigger + run records
+      // (owner approved the mailing system 2026-12-28).
+      const weeklyResponse = await handleEmailListWeeklyRequest(request, env, url);
+      if (weeklyResponse) return weeklyResponse;
+    }
+
+    // Bonus Date Ideas (owner design 2026-12-28): public list serves
+    // published bonuses only; create/publish are token-gated.
+    if (url.pathname.startsWith('/api/date-idea-bonus')) {
+      const response = await handleDateIdeaBonusRequest(request, env, url);
+      if (response) return response;
     }
 
     if (url.pathname === '/api/suggest-question') {
@@ -732,6 +745,14 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
+    // Weekly date-idea email (52 Dates challenge): the runner itself
+    // honors O2OL_PRELAUNCH_NO_OUTBOUND — in prelaunch it records what
+    // WOULD have been sent instead of sending — so it runs before the
+    // prelaunch early return below. It only acts on a campaign Monday.
+    ctx.waitUntil(
+      maybeRunWeeklyDateEmailForToday(env, 'https://one2onelove.com')
+        .catch(() => console.error('O2OL weekly date-email run failed')),
+    );
     if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true') return;
     // The separately staged aggregate telemetry pipeline is wired but remains disabled in prelaunch.
     if (String(env.O2OL_EPSCIE_ENABLED || '').toLowerCase() === 'true') {

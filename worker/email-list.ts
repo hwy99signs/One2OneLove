@@ -21,7 +21,10 @@
 // prelaunch.
 import { Client } from 'pg';
 
-const LIST_FROM = 'One2OneLove Date Ideas <dates@one2onelove.com>';
+// Sender identity for every email this list sends (confirmations and the
+// weekly date-idea email). Exported so worker/email-list-weekly.ts sends
+// from exactly the same address.
+export const LIST_FROM = 'One2OneLove Date Ideas <dates@one2onelove.com>';
 const SOURCE = 'date-ideas';
 const MAX_PER_HOUR = 10;
 
