@@ -626,6 +626,9 @@ async function handleFetchV2(request, env, ctx) {
     }
 
     // Only the isolated, allowlisted test signup service may write campaign consent.
+    if (url.pathname === '/api/bonus-campaign/early-access' || url.pathname.startsWith('/api/bonus-campaign/early-access/')) {
+      return new Response(JSON.stringify({ok:false,error:request.method==='POST'?'Early access not activated':'POST required'}),{status:request.method==='POST'?503:405,headers:{'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','referrer-policy':'no-referrer'}});
+    }
     // Reserved subscriber lifecycle routes: no GET mutation, no activation before isolated credential verification.
     if (url.pathname === '/api/bonus-campaign/confirm' || url.pathname === '/api/bonus-campaign/unsubscribe') {
       return new Response(JSON.stringify({ok:false,error:request.method==='POST'?'Subscriber actions not activated':'POST required'}),{status:request.method==='POST'?503:405,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer'}});
