@@ -1,4 +1,4 @@
-import {CampaignBrandStrip} from './ApprovedCampaignLogo';
+import ApprovedCampaignLogo, {CampaignBrandStrip} from './ApprovedCampaignLogo';
 import React, { useEffect, useState } from 'react';
 import { CalendarHeart, LockKeyhole, Mail, Heart, RefreshCw } from 'lucide-react';
 
@@ -52,23 +52,34 @@ export default function BonusDates2027() {
           <div className="mt-6 flex items-center justify-between gap-3"><p className="font-semibold text-[#102454]">{released} of 52 weekly pairs revealed</p><span className="text-sm text-slate-600">{52-released} upcoming</span></div>
           <progress aria-label="Dates revealed" value={released} max={52} className="mt-2 h-3 w-full accent-red-700"/>
           {released===0 && <p className="mt-4 rounded-xl bg-blue-50 p-4 text-slate-800">The first public reveal is scheduled for Monday, January 4, 2027, subject to confirmed publication.</p>}
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {Array.from({length:52},(_,i)=>i+1).map(week=>{
-              const idea=weeks.get(week);
-              return idea ? <article key={week} className="rounded-xl border border-blue-200 p-4">
-                <p className="flex items-center gap-2 text-sm font-bold text-red-700"><Heart size={16} aria-hidden="true"/> Week {week}</p>
-                <p className="mt-2 text-xs font-bold uppercase text-blue-900">Couples · One2OneLove</p><h4 className="mt-1 text-lg font-bold text-[#102454]">{idea.title}</h4>
-                {idea.content?.summary && <p className="mt-2 text-slate-700">{idea.content.summary}</p>}
-                <details className="mt-3"><summary className="cursor-pointer font-semibold text-blue-800">Date details</summary>
-                  {idea.content?.duration && <p className="mt-2">Duration: {idea.content.duration}</p>}
-                  {idea.content?.budget && <p>Budget: {idea.content.budget}</p>}
-                  {idea.content?.steps?.length>0 && <ol className="mt-2 list-decimal space-y-1 pl-5">{idea.content.steps.map((step,i)=><li key={i}>{step}</li>)}</ol>}
-                  {idea.content?.conversation?.length>0 && <><h5 className="mt-2 font-bold">Conversation starters</h5><ul className="list-disc pl-5">{idea.content.conversation.map((item,i)=><li key={i}>{item}</li>)}</ul></>}
-                  {idea.content?.affordableAlternative && <p className="mt-2">Affordable alternative: {idea.content.affordableAlternative}</p>}
-                </details><div className="mt-4 border-t border-amber-300 pt-4"><p className="text-xs font-bold uppercase text-red-800">I DATE ME! · MyMatchIQ</p><h4 className="mt-1 text-lg font-bold text-[#102454]">{idea.solo.title}</h4><p className="mt-2 text-slate-700">{idea.solo.activity}</p></div>
-              </article> : <div key={week} className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="flex items-center gap-2 text-sm font-semibold text-slate-700"><LockKeyhole size={16} aria-hidden="true"/> Week {week}</p><p className="mt-2 font-medium text-slate-600">Mystery couples + solo dates</p></div>;
-            })}
-          </div>
+          {['couples','solo'].map(track=>{
+            const solo=track==='solo';
+            return <section key={track} id={solo?'solo-date-list':'couples-date-list'} aria-labelledby={track+'-date-list-heading'} className="mt-8 overflow-hidden rounded-2xl border border-blue-200">
+              <header className="flex items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
+                <div className="flex shrink-0 items-center justify-center rounded-xl bg-white p-2"><ApprovedCampaignLogo brand={solo?'mymatchiq':'one2onelove'} compact /></div>
+                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-amber-200">{solo?'MyMatchIQ · I DATE ME!':'One2OneLove · Our Challenge'}</p><h3 id={track+'-date-list-heading'} className="mt-1 text-xl font-bold sm:text-2xl">{solo?'I DATE ME! Date List':'COUPLES Date List'}</h3><p className="mt-1 text-sm text-blue-100">{released} of 52 dates revealed</p></div>
+              </header>
+              <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+                {Array.from({length:52},(_,i)=>i+1).map(week=>{
+                  const idea=weeks.get(week);
+                  return idea ? <article key={week} className="rounded-xl border border-blue-200 p-4">
+                    <p className="flex items-center gap-2 text-sm font-bold text-red-700"><Heart size={16} aria-hidden="true"/> Week {week}</p>
+                    <h4 className="mt-2 text-lg font-bold text-[#102454]">{solo?idea.solo.title:idea.title}</h4>
+                    {solo?<p className="mt-2 text-slate-700">{idea.solo.activity}</p>:<>
+                      {idea.content?.summary && <p className="mt-2 text-slate-700">{idea.content.summary}</p>}
+                      <details className="mt-3"><summary className="cursor-pointer font-semibold text-blue-800">Date details</summary>
+                        {idea.content?.duration && <p className="mt-2">Duration: {idea.content.duration}</p>}
+                        {idea.content?.budget && <p>Budget: {idea.content.budget}</p>}
+                        {idea.content?.steps?.length>0 && <ol className="mt-2 list-decimal space-y-1 pl-5">{idea.content.steps.map((step,i)=><li key={i}>{step}</li>)}</ol>}
+                        {idea.content?.conversation?.length>0 && <><h5 className="mt-2 font-bold">Conversation starters</h5><ul className="list-disc pl-5">{idea.content.conversation.map((item,i)=><li key={i}>{item}</li>)}</ul></>}
+                        {idea.content?.affordableAlternative && <p className="mt-2">Affordable alternative: {idea.content.affordableAlternative}</p>}
+                      </details>
+                    </>}
+                  </article>:<div key={week} className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="flex items-center gap-2 text-sm font-semibold text-slate-700"><LockKeyhole size={16} aria-hidden="true"/> Week {week}</p><p className="mt-2 font-medium text-slate-600">{solo?'Mystery solo date':'Mystery couples date'}</p></div>;
+                })}
+              </div>
+            </section>;
+          })}
         </>}
         <p className="mt-6 font-semibold text-red-700">#TwoWaysToDate &nbsp; #52Dates52Weeks &nbsp; #IDateMe</p>
       </div>
