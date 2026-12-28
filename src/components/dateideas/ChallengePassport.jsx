@@ -1,22 +1,25 @@
 import { useEffect,useState } from 'react';
 import { BookHeart,LockKeyhole,Trophy,Compass,HeartHandshake,Mountain } from 'lucide-react';
-const achievements=[{count:13,title:'Love Explorers',Icon:Compass},{count:26,title:'Connection Champions',Icon:HeartHandshake},{count:39,title:'Relationship Adventurers',Icon:Mountain},{count:52,title:'2027 Challenge Champions',Icon:Trophy}];
-export default function ChallengePassport(){
+const coupleAchievements=[{count:13,title:'Love Explorers',Icon:Compass},{count:26,title:'Connection Champions',Icon:HeartHandshake},{count:39,title:'Relationship Adventurers',Icon:Mountain},{count:52,title:'2027 Challenge Champions',Icon:Trophy}];
+const soloAchievements=[{count:13,title:'Self-Love Explorer',Icon:Compass},{count:26,title:'Confidence Champion',Icon:HeartHandshake},{count:39,title:'Independent Adventurer',Icon:Mountain},{count:52,title:'I Date Me Ambassador',Icon:Trophy}];
+export default function ChallengePassport({solo=false}){
+ const achievements=solo?soloAchievements:coupleAchievements;
+ const headingId=solo?'solo-passport-heading':'passport-heading';
  const [state,setState]=useState({status:'loading',count:0});
  useEffect(()=>{
   const controller=new AbortController();
   (async()=>{try{
-   const r=await fetch('/api/bonus-campaign/passport',{credentials:'same-origin',cache:'no-store',signal:controller.signal});
+   const r=await fetch(solo?'/api/bonus-campaign/solo/passport':'/api/bonus-campaign/passport',{credentials:'same-origin',cache:'no-store',signal:controller.signal});
    if(!r.ok)throw Error('Locked');
    const body=await r.json();
    if(body.ok!==true||!Number.isInteger(body.completedWeeks)||body.completedWeeks<0||body.completedWeeks>52)throw Error('Invalid progress');
    if(!controller.signal.aborted)setState({status:'ready',count:body.completedWeeks});
   }catch{if(!controller.signal.aborted)setState({status:'locked',count:0});}})();
   return()=>controller.abort();
- },[]);
+ },[solo]);
  const ready=state.status==='ready';
- return <section className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-sm" aria-labelledby="passport-heading">
-  <header className="bg-[#102454] p-6 text-white sm:p-8"><BookHeart className="text-amber-200" size={36} aria-hidden="true"/><h2 id="passport-heading" className="mt-3 text-3xl font-bold">Our Challenge Passport</h2><p className="mt-2 text-blue-100">52 shared experiences. Four achievement milestones. One year of memories.</p></header>
+ return <section className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-sm" aria-labelledby={headingId}>
+  <header className="bg-[#102454] p-6 text-white sm:p-8"><BookHeart className="text-amber-200" size={36} aria-hidden="true"/><h2 id={headingId} className="mt-3 text-3xl font-bold">{solo?'I DATE ME! Passport':'Our Challenge Passport'}</h2><p className="mt-2 text-blue-100">{solo?'52 solo experiences. Four achievement milestones. One year of personal discovery.':'52 shared experiences. Four achievement milestones. One year of memories.'}</p></header>
   <div className="p-5 sm:p-8">
    <div className="flex items-center justify-between gap-3"><h3 className="text-2xl font-bold text-[#102454]">{ready?state.count+' / 52':'— / 52'}</h3><span className="font-medium text-slate-700">Dates completed</span></div>
    <progress aria-label="Dates completed" max={52} value={ready?state.count:0} className="mt-3 h-3 w-full accent-red-700"/>
