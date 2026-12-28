@@ -1,3 +1,4 @@
+import {CampaignBrandStrip} from './ApprovedCampaignLogo';
 import React, { useEffect, useState } from 'react';
 import { CalendarHeart, LockKeyhole, Mail, Heart, RefreshCw } from 'lucide-react';
 
@@ -30,6 +31,7 @@ export default function BonusDates2027() {
   const weeks=new Map(state.ideas.map(idea=>[idea.week,idea]));
   return (
     <section aria-labelledby="bonus-dates-heading" className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
+      <CampaignBrandStrip />
       <div className="bg-[#102454] px-5 py-8 text-white sm:p-10">
         <div className="flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-200"><CalendarHeart aria-hidden="true" size={20}/>2027 Challenge</div>
         <h2 id="bonus-dates-heading" className="mt-3 text-3xl font-bold sm:text-5xl">Two Ways to Date This Week</h2>
