@@ -484,6 +484,21 @@ async function handleFetchV2(request, env, ctx) {
       if (response) return response;
     }
 
+    // The separate campaign Worker has only a read-only Hyperdrive binding.
+    // Never pass session cookies, caller URLs or user-controlled headers into it.
+    if (url.pathname === '/api/bonus-dates-2027') {
+      const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+      if (request.method !== 'GET') return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers});
+      if (env.O2OL_DEPLOYMENT_ENV !== 'prelaunch' || env.O2OL_PRELAUNCH_NO_OUTBOUND !== 'true' || env.BONUS_CAMPAIGN_ENABLED !== 'true' || !env.BONUS_CAMPAIGN_SERVICE) {
+        return new Response(JSON.stringify({error:'Campaign unavailable'}),{status:503,headers});
+      }
+      try {
+        return await env.BONUS_CAMPAIGN_SERVICE.fetch(new Request('https://campaign.internal/api/bonus-dates-2027',{method:'GET'}));
+      } catch {
+        return new Response(JSON.stringify({error:'Campaign temporarily unavailable'}),{status:503,headers});
+      }
+    }
+
     if (url.pathname.startsWith('/api/date-idea-library')) return handleDateIdeaLibraryRequest(request,env,url);
 
     if (url.pathname.startsWith('/api/love-note-library')) {
