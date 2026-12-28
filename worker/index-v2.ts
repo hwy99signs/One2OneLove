@@ -621,7 +621,7 @@ async function handleFetchV2(request, env, ctx) {
 
     // Passport and photo APIs are reserved, but cannot expose personal data until
     // the confirmed-subscriber authentication and private storage contract is verified.
-    if (url.pathname === '/api/bonus-campaign/passport' || url.pathname.startsWith('/api/bonus-campaign/passport/') || url.pathname === '/api/bonus-campaign/experiences' || url.pathname.startsWith('/api/bonus-campaign/experiences/') || url.pathname === '/api/bonus-campaign/photos' || url.pathname.startsWith('/api/bonus-campaign/photos/')) {
+    if (url.pathname === '/api/bonus-campaign/solo' || url.pathname.startsWith('/api/bonus-campaign/solo/') || url.pathname === '/api/bonus-campaign/membership' || url.pathname.startsWith('/api/bonus-campaign/membership/') || url.pathname === '/api/bonus-campaign/passport' || url.pathname.startsWith('/api/bonus-campaign/passport/') || url.pathname === '/api/bonus-campaign/experiences' || url.pathname.startsWith('/api/bonus-campaign/experiences/') || url.pathname === '/api/bonus-campaign/photos' || url.pathname.startsWith('/api/bonus-campaign/photos/')) {
       return new Response(JSON.stringify({ok:false,error:'Authenticated campaign participation not activated'}),{status:503,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
     }
 
