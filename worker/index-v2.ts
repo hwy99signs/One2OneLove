@@ -536,6 +536,16 @@ async function handleFetchV2(request, env, ctx) {
       if (response) return response;
     }
 
+    // Reserve the confidential campaign namespace. It must never fall through
+    // to generic admin handlers or the legacy preview authentication bypass.
+    // Enable only after the EPSCIE identity/device/MFA contract and protected
+    // schedule service are verified end to end.
+    if (url.pathname === '/api/admin/bonus-campaign' || url.pathname.startsWith('/api/admin/bonus-campaign/')) {
+      const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+      if (request.method !== 'GET') return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers});
+      return new Response(JSON.stringify({error:'Secure campaign administration not activated'}),{status:503,headers});
+    }
+
     if (url.pathname === '/api/admin/report') {
       const response = await handleAdminReportRequest(request, env, url);
       if (response) return response;
