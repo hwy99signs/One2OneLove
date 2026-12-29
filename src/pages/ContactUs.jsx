@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React, { useState } from "react";
 import { useLanguage } from "@/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -111,6 +112,7 @@ const translations = {
 export default function ContactUs() {
   const { currentLanguage } = useLanguage();
   const t = translations[currentLanguage] || translations.en;
+  const tr=key=>websiteText(key,currentLanguage);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitting,setSubmitting]=useState(false);
   const [submitted,setSubmitted]=useState(false);
@@ -183,10 +185,10 @@ export default function ContactUs() {
                     <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-2">{t.message}</label>
                     <Textarea id="contact-message" value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} required className="h-32" />
                   </div>
-                  <p className="text-sm text-gray-500 leading-relaxed">This message is submitted securely inside One2OneLove. You do not need a mail app. General support: <strong>support@one2onelove.com</strong>.</p>
+                  <p className="text-sm text-gray-500 leading-relaxed">{tr("This message is submitted securely inside One2OneLove. You do not need a mail app. General support:")} <strong>support@one2onelove.com</strong>.</p>
                   <Button type="submit" disabled={submitting} className="w-full h-12 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-lg">
                     {submitting?<Loader2 className="w-5 h-5 mr-2 animate-spin"/>:<Send className="w-5 h-5 mr-2" />}
-                    {submitting?'Sending…':'Send Message'}
+                    {submitting?tr('Sending…'):tr('Send Message')}
                   </Button>
                 </form>
               </CardContent>

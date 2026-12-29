@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React, { useState } from "react";
 import { useLanguage } from "@/Layout";
 import { useAuth } from "@/contexts/AuthContext";
@@ -128,6 +129,7 @@ const translations = {
 export default function CooperativeGames() {
   const { currentLanguage } = useLanguage();
   const t = translations[currentLanguage] || translations.en;
+  const tr=key=>websiteText(key,currentLanguage);
   const queryClient = useQueryClient();
 
   const { user } = useAuth();
@@ -211,9 +213,9 @@ export default function CooperativeGames() {
         </motion.div>
 
         <div className="mb-8 rounded-2xl border border-emerald-300 bg-white p-5 text-center shadow-sm">
-          <div className="font-black text-emerald-900">🗳️ Global Voting — Prelaunch Preview</div>
-          <p className="mt-1 text-sm text-slate-600">Test the staged country-by-country voting game separately from the current What Should They Do? experience.</p>
-          <Link to="/WhatShouldTheyDoGlobalPreview" className="mt-3 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white hover:bg-emerald-700">Open Global Voting Preview</Link>
+          <div className="font-black text-emerald-900">{tr("🗳️ Global Voting — Prelaunch Preview")}</div>
+          <p className="mt-1 text-sm text-slate-600">{tr("Test the staged country-by-country voting game separately from the current What Should They Do? experience.")}</p>
+          <Link to="/WhatShouldTheyDoGlobalPreview" className="mt-3 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white hover:bg-emerald-700">{tr("Open Global Voting Preview")}</Link>
         </div>
 
         {games.length > 0 && (

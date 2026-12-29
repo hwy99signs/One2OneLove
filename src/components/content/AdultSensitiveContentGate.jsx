@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Loader2 } from "lucide-react";
@@ -298,7 +299,7 @@ export default function AdultSensitiveContentGate({ children }) {
           </div>
           <div>
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">{t.title}</h2>
-            <p className="mt-1 text-xs text-gray-500">Agreement version {ADULT_SENSITIVE_CONTENT_CONSENT_VERSION}</p>
+            <p className="mt-1 text-xs text-gray-500">{websiteText("Agreement version",currentLanguage)} {ADULT_SENSITIVE_CONTENT_CONSENT_VERSION}</p>
           </div>
         </div>
 

@@ -239,3 +239,13 @@ test('campaign text catalog covers all four non-English languages and interpolat
  const signup=readFileSync(new URL('../src/components/dateideas/BonusCampaignSignup.jsx',import.meta.url),'utf8');
  assert.ok(signup.includes("registrationSupported=['en','es'].includes(lang)"));
 });
+
+test('site audit translations cover all four languages and preserve feature data IDs and prices',async()=>{
+ const {websiteText,websiteTranslations}=await import('../src/utils/website-translations.mjs');
+ for(const [key,values] of Object.entries(websiteTranslations))for(const lang of ['es','fr','it','de'])assert.ok(values[lang]?.trim(),key+' '+lang);
+ assert.equal(websiteText('{n} titles · {c} categories','de',{n:2,c:1}),'2 Titel · 1 Kategorien');
+ const pricing=readFileSync(new URL('../src/pages/FeaturePricing.jsx',import.meta.url),'utf8');
+ assert.ok(pricing.includes('{tr(row.feature)}'));assert.ok(pricing.includes('{tr(row.free)}'));assert.ok(pricing.includes('{tr(row.priceLabel)}'));
+ const coaching=readFileSync(new URL('../src/components/coaching/CoachingConsentGate.jsx',import.meta.url),'utf8');
+ assert.ok(coaching.includes('{tr(copy.crisis)}'));assert.ok(coaching.includes('acceptCoachingConsent({version:consent.version,source})'));
+});
