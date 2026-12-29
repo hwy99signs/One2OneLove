@@ -14,9 +14,8 @@ export default function DateListBanner({track,language='en',title}){
  return <section data-date-list-banner={track} className={'date-list-banner '+(solo?'date-list-banner-solo':'date-list-banner-couples')} aria-label={title}>
   <img className="date-list-banner-photo" src={'/assets/campaign/'+(solo?'solo':'couples')+'-date-list-photo.webp'} alt="" width={solo?718:1400} height={solo?887:631} decoding="async"/>
   <div className="date-list-banner-copy">
-   <p className="date-list-banner-challenge">{copy.challenge}</p>
-   <h1 data-campaign-section={track}>{title}</h1>
-   <p className="date-list-banner-description">{solo?copy.soloLine:copy.coupleLine}</p>
+   <p className="date-list-banner-challenge" aria-label={copy.challenge}><span className="date-list-gold-number">52</span><span>{language==='en'?'DATES IN':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line1}</span><span className="date-list-gold-number">52</span><span>{language==='en'?'WEEKS':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line2}</span></p>
+   <h1 data-campaign-section={track} aria-label={title}><span className="date-list-title-ribbon">{solo?'I DATE ME!':(language==='en'?'Couples':copy.couple)}</span><span className="date-list-gold-ribbon">{({en:'DATE LIST',es:'LISTA DE CITAS',fr:'LISTE DE RENDEZ-VOUS',it:'LISTA APPUNTAMENTI',de:'DATE-LISTE'})[language]||'DATE LIST'}</span></h1>
   </div>
  </section>;
 }

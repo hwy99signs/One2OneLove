@@ -118,3 +118,13 @@ test('shared root enforces one desktop width and responsive mobile format across
  assert.ok(layout.includes('data-site-shell'));
  assert.ok(layout.includes('data-site-main'));
 });
+
+test('reference style differentiates solo burgundy and couples navy with gold text ribbons',()=>{
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ const banner=readFileSync(new URL('../src/components/dateideas/DateListBanner.jsx',import.meta.url),'utf8');
+ assert.ok(css.includes('.date-list-banner-solo'));
+ assert.ok(css.includes('.date-list-gold-ribbon'));
+ assert.ok(css.includes('object-position:center 13%'));
+ assert.ok(banner.includes('date-list-title-ribbon'));
+ assert.ok(banner.includes('date-list-gold-number'));
+});

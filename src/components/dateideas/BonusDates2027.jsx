@@ -31,10 +31,10 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
   const released=state.ideas.length;
   const weeks=new Map(state.ideas.map(idea=>[idea.week,idea]));
   return (
-    <section aria-label="2027 date challenge" className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
+    <section aria-label="2027 date challenge" className="date-list-panel mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
       {track==='overview' && <CampaignReelHero language={language}/>}
       <div className="p-5 sm:p-8">
-        <h3 className="text-2xl font-bold text-[#102454]">Your year of connection</h3>
+        <h3 className="text-2xl font-bold text-[#102454]">{track==='solo'?'Your 52-Week Self-Dating Journey':track==='couples'?'Your 52-Week Couples Journey':'Your year of connection'}</h3>
         <p className="mt-2 text-slate-700">Both weekly experiences are revealed together after their official social media announcement. Subscribe for the planned Sunday early-access email.</p>
         {state.status==='loading' && <p role="status" className="mt-5 text-slate-700">Checking the campaign calendar…</p>}
         {state.status==='error' && <div role="alert" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-slate-900"><p>The bonus calendar is temporarily unavailable. No unreleased dates are displayed.</p><button type="button" onClick={()=>setAttempt(x=>x+1)} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-slate-400 px-4 py-2 font-semibold"><RefreshCw size={16} aria-hidden="true"/> Try again</button></div>}
@@ -45,11 +45,11 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
           {track!=='overview' && [track].map(track=>{
             const solo=track==='solo';
             return <section key={track} id={solo?'solo-date-list':'couples-date-list'} aria-labelledby={track+'-date-list-heading'} className="mt-8 overflow-hidden rounded-2xl border border-blue-200">
-              <header className="flex items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
+              <header className="date-list-heading flex items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
                 <div className="flex shrink-0 items-center justify-center rounded-xl bg-white p-2"><ApprovedCampaignLogo brand={solo?'mymatchiq':'one2onelove'} compact /></div>
                 <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-amber-200">{solo?'MyMatchIQ · I DATE ME!':'One2OneLove · Our Challenge'}</p><h3 id={track+'-date-list-heading'} className="mt-1 text-xl font-bold sm:text-2xl">{solo?'I DATE ME! Date List':'COUPLES Date List'}</h3><p className="mt-1 text-sm text-blue-100">{released} of 52 dates revealed</p></div>
               </header>
-              <nav aria-label="Date list pages" className="flex flex-wrap gap-2 p-4">{[1,2,3,4].map(q=><a key={q} href={'?section='+track+'&quarter='+q} aria-current={q===quarter?'page':undefined} className={'rounded-lg border px-3 py-3 font-semibold '+(q===quarter?'bg-blue-900 text-white':'text-blue-900')}>Weeks {(q-1)*13+1}–{q*13}</a>)}</nav>
+              <nav aria-label="Date list pages" className="date-list-week-nav flex flex-wrap gap-2 p-4">{[1,2,3,4].map(q=><a key={q} href={'?section='+track+'&quarter='+q} aria-current={q===quarter?'page':undefined} className={'rounded-lg border px-3 py-3 font-semibold '+(q===quarter?'bg-blue-900 text-white':'text-blue-900')}>Weeks {(q-1)*13+1}–{q*13}</a>)}</nav>
               <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({length:13},(_,i)=>(quarter-1)*13+i+1).map(week=>{
                   const idea=weeks.get(week);
@@ -66,7 +66,7 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
                         {idea.content?.affordableAlternative && <p className="mt-2">Affordable alternative: {idea.content.affordableAlternative}</p>}
                       </details>
                     </>}
-                  </article>:<div key={week} className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="flex items-center gap-2 text-sm font-semibold text-slate-700"><LockKeyhole size={16} aria-hidden="true"/> Week {week}</p><p className="mt-2 font-medium text-slate-600">{solo?'Mystery solo date':'Mystery couples date'}</p></div>;
+                  </article>:<div key={week} className="date-list-locked-card rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="flex items-center gap-2 text-sm font-semibold text-slate-700"><LockKeyhole size={16} aria-hidden="true"/> Week {week}</p><p className="mt-2 font-medium text-slate-600">{solo?'Mystery solo date':'Mystery couples date'}</p></div>;
                 })}
               </div>
             </section>;

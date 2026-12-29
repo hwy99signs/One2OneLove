@@ -476,7 +476,7 @@ export default function DateIdeas() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+    <div data-campaign-track={campaignSection} className="date-campaign-page min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link
@@ -493,7 +493,7 @@ export default function DateIdeas() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-6"
         >
-          <div data-campaign-header-logos className="mx-auto mb-4 grid w-full max-w-[580px] grid-cols-2 items-center gap-3 rounded-xl bg-white px-3 py-3 sm:gap-6 sm:px-5">
+          <div data-campaign-header-logos className="mx-auto mb-0 grid w-full max-w-[760px] grid-cols-2 items-center gap-3 rounded-xl bg-white px-3 py-3 sm:gap-6 sm:px-5">
             <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="one2onelove"/></div>
             <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="mymatchiq"/></div>
           </div>
