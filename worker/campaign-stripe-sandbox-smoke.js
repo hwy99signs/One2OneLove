@@ -1,7 +1,7 @@
 // Runs only in an explicitly selected Stripe sandbox, using dedicated CI secrets.
 export async function runSandboxSmoke(env,fetcher=fetch){
  const key=env.STRIPE_CAMPAIGN_SANDBOX_SECRET_KEY||'',account=env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID||'',priceId=env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID||'',runId=env.GITHUB_RUN_ID||'manual',attempt=env.GITHUB_RUN_ATTEMPT||'1';
- const checks={credential:false,account:false,price:false,customer:false,paymentMethod:false,subscription:false,invoicePaid:false,cleanup:false};
+ const checks={credential:false,account:false,price:false,customer:false,paymentMethod:false,subscription:false,invoicePaid:false,subscriptionCanceled:false,customerDeleted:false,cleanup:false};
  if(!key||!account||!priceId)return {status:'blocked',reason:'dedicated_sandbox_configuration_missing',checks};
  if(!/^(sk|rk)_test_[A-Za-z0-9_]+$/.test(key)||!/^acct_[A-Za-z0-9]+$/.test(account)||!/^price_[A-Za-z0-9]+$/.test(priceId)||!/^[A-Za-z0-9_-]{1,80}$/.test(runId)||!/^[0-9]{1,10}$/.test(attempt))return {status:'blocked',reason:'not_valid_sandbox_configuration',checks};
  checks.credential=true;let stage='account',customerId=null,subId=null;
@@ -31,7 +31,10 @@ export async function runSandboxSmoke(env,fetcher=fetch){
   if(!checks.invoicePaid)throw Error('invoice_not_verified');
  }catch{ /* Only sanitized stage is reported. Never log provider body, credentials or identifiers. */ }
  finally{
-  if(subId){try{const canceled=requireTest(await call('DELETE','/subscriptions/'+subId),/^sub_[A-Za-z0-9]+$/);checks.cleanup=canceled.id===subId&&canceled.status==='canceled';}catch{}}
+  // Only clean up IDs returned from this verified sandbox run. Stripe customer deletion also cancels subscriptions if creation returned an ambiguous result.
+  if(subId){try{const canceled=requireTest(await call('DELETE','/subscriptions/'+subId),/^sub_[A-Za-z0-9]+$/);checks.subscriptionCanceled=canceled.id===subId&&canceled.status==='canceled';}catch{}}
+  if(customerId){try{const deleted=await call('DELETE','/customers/'+customerId);checks.customerDeleted=deleted?.id===customerId&&deleted?.object==='customer'&&deleted?.deleted===true;}catch{}}
+  checks.cleanup=checks.customerDeleted&&(!subId||checks.subscriptionCanceled);
  }
- return {status:checks.invoicePaid&&checks.cleanup?'passed':'failed',reason:checks.invoicePaid?(checks.cleanup?'sandbox_invoice_paid_and_subscription_canceled':'sandbox_subscription_cleanup_unverified'):'failed_at_'+stage,checks};
+ return {status:checks.invoicePaid&&checks.cleanup?'passed':'failed',reason:checks.invoicePaid?(checks.cleanup?'sandbox_invoice_paid_subscription_canceled_customer_deleted':'sandbox_cleanup_unverified'):'failed_at_'+stage,checks};
 }
