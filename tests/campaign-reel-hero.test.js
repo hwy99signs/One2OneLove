@@ -201,3 +201,11 @@ test('date-list headline lines center independently and logos have explicit sepa
  assert.ok(css.includes('.date-list-banner .date-list-challenge-line{display:flex;align-items:center;justify-content:center'));
  assert.ok(css.includes('.date-list-banner .date-list-title-ribbon{box-sizing:border-box;max-width:100%'));
 });
+
+test('owner-approved headline increase is 75 percent on desktop and mobile without changing logo sizing or title ribbons',()=>{
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ assert.ok(css.includes('text-align:center;font-size:clamp(24.5px,3.15vw,49px)'));
+ assert.ok(css.includes('.date-list-banner .date-list-banner-challenge{font-size:clamp(24.5px,6.65vw,35px)}'));
+ assert.ok(css.includes('.date-list-banner .date-list-gold-number{flex-shrink:0;font-size:1.55em}'));
+ assert.ok(css.includes('.date-list-banner .date-list-challenge-line>span:last-child{min-width:0;overflow-wrap:anywhere}'));
+});

@@ -12,7 +12,7 @@ const LIST_COPY={
 export default function DateListBanner({track,language='en',title}){
  const solo=track==='solo';
  const copy=LIST_COPY[language]||LIST_COPY.en;
- return <section data-date-list-banner={track} className={'date-list-banner '+(solo?'date-list-banner-solo':'date-list-banner-couples')} aria-label={title}>
+ return <section lang={language} data-date-list-banner={track} className={'date-list-banner '+(solo?'date-list-banner-solo':'date-list-banner-couples')} aria-label={title}>
   <img className="date-list-banner-photo" src={'/assets/campaign/'+(solo?'solo':'couples')+'-date-list-photo.webp'} alt="" width={solo?718:1400} height={solo?887:631} decoding="async"/>
   <div className="date-list-banner-copy">
   <CampaignBannerLogos>
