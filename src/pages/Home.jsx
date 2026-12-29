@@ -1,4 +1,5 @@
 import StudioVideo from '@/components/StudioVideo.jsx';
+import CampaignReelHero from '@/components/dateideas/CampaignReelHero';
 import { WWSY_COPY } from '@/components/games/WorldWhatSayYouPlay';
 import { apiRequest } from '@/lib/apiClient';
 import { Check, X } from 'lucide-react';
@@ -232,8 +233,12 @@ export default function Home() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
+      {/* 2027 campaign: first homepage feature, directly below the site header. */}
+      <div className="mx-auto w-full max-w-[1440px] px-2 pb-4 pt-2 sm:px-4 sm:pt-4">
+        <CampaignReelHero compact language={currentLanguage}/>
+      </div>
       {/* Site intro (owner, 2026-12-17): his logo animation opens
-          the Home page. The band carries the header's own blue
+          the original homepage content below the 2027 campaign. The band carries the header's own blue
           gradient and the animation is keyed transparent (alpha
           WebM; screen-blend MP4 fallback — see the probe above),
           so the chrome heart-tree and wordmark play directly on
