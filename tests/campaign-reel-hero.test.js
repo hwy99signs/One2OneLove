@@ -73,3 +73,14 @@ test('owner markup requires full-width campaign and ordered compact feature stri
  assert.ok(css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'));
  assert.ok(css.includes('.home-feature-shortcuts{width:100%;margin:0;padding:8px 12px;'));
 });
+
+test('all four languages translate the first line on both campaign surfaces',async()=>{
+ const {LOCALIZED_HERO_COPY}=await import('../src/components/home/localized-campaign-copy.mjs');
+ assert.deepEqual(Object.fromEntries(Object.entries(LOCALIZED_HERO_COPY).map(([k,v])=>[k,v.line1])),{es:'CITAS EN',fr:'RENDEZ-VOUS EN',it:'APPUNTAMENTI IN',de:'VERABREDUNGEN IN'});
+ const shared=readFileSync(new URL('../src/components/home/LocalizedHomeCampaignHero.jsx',import.meta.url),'utf8');
+ assert.ok(shared.includes('export function LocalizedCampaignMedia'));
+ assert.ok(shared.includes('<Letter value={copy.line1} box={scene.first}/>'));
+ assert.ok(shared.includes('<LocalizedCampaignMedia language={language}/>'));
+ assert.ok(source.includes('<LocalizedCampaignMedia language={language}/>'));
+ assert.ok(source.includes('<EnglishCampaignReelHero compact={compact} language="en"/>'));
+});

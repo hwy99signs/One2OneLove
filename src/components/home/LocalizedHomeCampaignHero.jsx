@@ -11,7 +11,7 @@ function Letter({value,box,kind='title'}){
  const stretch=Math.min(width-6,Math.round(fontSize*length*average));
  return <text x={x} y={y} textAnchor="middle" fill={color||'#fffdf7'} fontSize={fontSize} fontFamily={kind==='challenge'?'Arial, sans-serif':'Georgia, Times New Roman, serif'} fontWeight={kind==='presented'?'500':'700'} fontStyle={kind==='presented'?'italic':'normal'} transform={rotate?'rotate('+rotate+' '+x+' '+y+')':undefined} textLength={stretch} lengthAdjust={stretch?'spacingAndGlyphs':undefined} className={kind==='title'?'localized-campaign-title':undefined}>{value}</text>;
 }
-export default function LocalizedHomeCampaignHero({language}){
+export function LocalizedCampaignMedia({language}){
  const copy=LOCALIZED_HERO_COPY[language];
  const [active,setActive]=useState(0);
  const [ready,setReady]=useState([]);
@@ -27,9 +27,7 @@ export default function LocalizedHomeCampaignHero({language}){
   return()=>window.clearInterval(timer);
  },[paused,ready.length]);
  if(!copy)return null;
- return <section lang={language} className="approved-home-campaign-hero localized-campaign-hero" aria-labelledby="approved-home-campaign-heading">
-  <h2 id="approved-home-campaign-heading" className="sr-only">{copy.heading}</h2>
-  <div className="approved-home-campaign-media localized-campaign-media" data-active-scene={active+1} data-playing={!paused}>
+ return <div className="approved-home-campaign-media localized-campaign-media" data-active-scene={active+1} data-playing={!paused}>
    {HERO_SCENES.map((scene,index)=><div key={scene.id} className={'localized-campaign-scene'+(active===index?' is-active':'')} aria-hidden="true">
     <img src={scene.src} alt="" onLoad={()=>setReady(items=>items.includes(scene.id)?items:[...items,scene.id])} decoding="async"/>
     <svg className="localized-campaign-overlay" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
@@ -40,7 +38,15 @@ export default function LocalizedHomeCampaignHero({language}){
     </svg>
    </div>)}
    <button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?copy.playLabel:copy.pauseLabel}>{paused?'▶ '+copy.play:'Ⅱ '+copy.pause}</button>
-  </div>
+  </div>;
+}
+
+export default function LocalizedHomeCampaignHero({language}){
+ const copy=LOCALIZED_HERO_COPY[language];
+ if(!copy)return null;
+ return <section lang={language} className="approved-home-campaign-hero localized-campaign-hero" aria-labelledby="approved-home-campaign-heading">
+  <h2 id="approved-home-campaign-heading" className="sr-only">{copy.heading}</h2>
+  <LocalizedCampaignMedia language={language}/>
   <nav aria-label={copy.nav} className="approved-home-campaign-actions">
    <Link className="approved-home-campaign-couple" to="/DateIdeas?section=couples">♡ {copy.couple}</Link>
    <Link className="approved-home-campaign-solo" aria-label={copy.soloLabel+' — '+copy.solo} to="/DateIdeas?section=solo">✦ {copy.solo}</Link>
