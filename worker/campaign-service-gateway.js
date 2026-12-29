@@ -23,6 +23,36 @@ async function boundedBody(request,max=4096){
  try{while(true){const {done,value}=await reader.read();if(done)break;if(n+value.length>max){await reader.cancel();throw Error('Too large');}bytes.set(value,n);n+=value.length;}}finally{reader.releaseLock();}
  return bytes.subarray(0,n);
 }
+async function handlePrivateRoute(request,env,url){
+ const m=url.pathname.match(/^\/api\/bonus-campaign\/(couples|solo)\/(journal|photos)(?:\/(week\/([1-9]|[1-4][0-9]|5[0-2])|([0-9a-f]{36})))?$/);
+ if(!m)return null;
+ const [,track,kind,suffix,week,id]=m,method=request.method;
+ const photoRead=kind==='photos'&&id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)&&method==='GET';
+ const upload=kind==='photos'&&week&&method==='POST';
+ const journal=kind==='journal'&&!suffix&&['GET','POST'].includes(method);
+ const photoList=kind==='photos'&&!suffix&&method==='GET';
+ if(!photoRead&&!upload&&!journal&&!photoList)return reply(405,'Method not allowed');
+ if(!isolated(env)||env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true'||env.BONUS_CAMPAIGN_PRIVATE_VERIFIED!=='true'||typeof env.BONUS_PRIVATE_SERVICE?.fetch!=='function')return reply(503,'Private memories not activated');
+ const a=request.headers.get('authorization')||'';
+ if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
+ if(method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
+ const forwarded=new Headers({authorization:a});let body;
+ const photoTypes=new Set(['image/jpeg','image/png','image/webp']);
+ if(method==='POST'){
+  const type=request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if(upload?!photoTypes.has(type):type!=='application/json')return reply(400,'Invalid content type');
+  try{body=await boundedBody(request,upload?10485760:65536);}catch{return reply(400,'Invalid request');}
+  forwarded.set('content-type',type);
+ }
+ try{
+  const res=await env.BONUS_PRIVATE_SERVICE.fetch(new Request('https://private.internal'+url.pathname,{method,headers:forwarded,...(body===undefined?{}:{body})}));
+  const type=res.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if(photoRead&&res.status===200&&photoTypes.has(type))return new Response(res.body,{status:200,headers:{...headers,'content-type':type,'content-disposition':'inline','content-security-policy':"default-src 'none'; sandbox"}});
+  if(type!=='application/json')return reply(503,'Private service unavailable');
+  return new Response(res.body,{status:res.status,headers});
+ }catch{return reply(503,'Private service unavailable');}
+}
+
 export async function handleCampaignGateway(request,env,url=new URL(request.url)){
  const path=url.pathname;
  if(path!=='/api/bonus-campaign'&&!path.startsWith('/api/bonus-campaign/')&&path!=='/api/admin/bonus-campaign'&&!path.startsWith('/api/admin/bonus-campaign/'))return null;
@@ -30,6 +60,8 @@ export async function handleCampaignGateway(request,env,url=new URL(request.url)
   if(request.method!=='GET')return reply(405,'Method not allowed');
   return new Response(JSON.stringify({ok:true,environment:isolated(env)?'prelaunch':'unavailable',testRegistrationConfigured:configured(env,routes.get('/api/bonus-campaign/subscribe')),outbound:false}),{headers});
  }
+ const privateResponse=await handlePrivateRoute(request,env,url);
+ if(privateResponse)return privateResponse;
  const r=routes.get(path);
  if(!r)return reply(503,'Campaign feature not activated');
  if(request.method!==r[0])return reply(405,'Method not allowed');
