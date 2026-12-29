@@ -52,7 +52,7 @@
     "O2OL_EPSCIE_SITE_ENABLED": "false",
     "O2OL_EPSCIE_SITE_KEY_ID": "o2ol-site-health-20261013-v1"
   },
-  "services": [{"binding":"BONUS_IDENTITY_SERVICE","service":"one2onelove-campaign-auth-prelaunch"},{"binding":"BONUS_CAMPAIGN_SERVICE","service":"one2onelove-bonus-dates-2027-prelaunch"},{"binding":"BONUS_PRIVATE_SERVICE","service":"one2onelove-bonus-campaign-private-prelaunch"},{"binding":"BONUS_BILLING_SERVICE","service":"one2onelove-campaign-billing-prelaunch"}],
+  "services": [{"binding":"BONUS_IDENTITY_SERVICE","service":"one2onelove-campaign-auth-prelaunch"},{"binding":"BONUS_MEMBER_SERVICE","service":"one2onelove-campaign-member-prelaunch"},{"binding":"BONUS_PASSPORT_SERVICE","service":"one2onelove-campaign-passport-prelaunch"},{"binding":"BONUS_ADMIN_SERVICE","service":"one2onelove-campaign-admin-prelaunch"},{"binding":"BONUS_CAMPAIGN_SERVICE","service":"one2onelove-bonus-dates-2027-prelaunch"},{"binding":"BONUS_PRIVATE_SERVICE","service":"one2onelove-bonus-campaign-private-prelaunch"},{"binding":"BONUS_BILLING_SERVICE","service":"one2onelove-campaign-billing-prelaunch"}],
   "hyperdrive": [{"binding": "HYPERDRIVE","id": "0a1440e83906496eac5ff276baca17ee"}],
   "triggers": {"crons": ["0 12 * * *"]},
   "r2_buckets": [
