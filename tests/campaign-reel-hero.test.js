@@ -261,3 +261,11 @@ test('shared footer ends just below the copyright without excess bottom padding'
  assert.ok(layout.includes('<footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white pt-10 pb-1">'));
  assert.ok(layout.includes('{fT.copyright}'));
 });
+
+test('relationship support cards fit their content without stretching to the Amora portrait',()=>{
+ const support=readFileSync(new URL('../src/pages/CoupleSupport.jsx',import.meta.url),'utf8');
+ assert.ok(support.includes('data-support-resource-grid className="grid items-start gap-3'));
+ assert.ok(support.includes('style={{width:72,height:72,maxWidth:72}}'));
+ assert.ok(!support.includes('group flex h-full flex-col'));
+ assert.ok(support.includes('to={createPageUrl(item.link)}'));
+});
