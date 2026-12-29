@@ -79,10 +79,18 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
    if(a==='/status'){const r=await op('status');if(!r)return res(403,{ok:false,error:'Verified campaign member required'});return res(200,{ok:true,mode:'sandbox',state:r.state,sandboxPremier:r.sandboxPremier===true,paidUntil:r.paidUntil??null,liveEntitlement:false});}
    if(a==='/portal'){
     const r=await op('status');if(!r||!id(r.customerId,'cus_'))return res(403,{ok:false,error:'No sandbox subscription'});
-    const portal=await api('POST','/billing_portal/sessions',{customer:r.customerId,return_url:BASE+'/DateIdeas'});const l=new URL(portal.url);if(l.protocol!=='https:'||l.hostname!=='billing.stripe.com')throw Error();return res(200,{ok:true,url:l.href,mode:'sandbox'});
+    const portal=await api('POST','/billing_portal/sessions',{customer:r.customerId,return_url:BASE+'/DateIdeas?section=membership'});const l=new URL(portal.url);if(l.protocol!=='https:'||l.hostname!=='billing.stripe.com')throw Error();return res(200,{ok:true,url:l.href,mode:'sandbox'});
    }
-   const r=await op('reserve',{attemptId:crypto.randomUUID()});if(!r||r.state!=='pending'||!r.attemptId)return res(409,{ok:false,error:'Sandbox subscription already exists or member unavailable'});
-   const s=r.sessionId?await api('GET','/checkout/sessions/'+r.sessionId):await api('POST','/checkout/sessions',{mode:'subscription','line_items[0][price]':price,'line_items[0][quantity]':'1',success_url:BASE+'/DateIdeas?premier=sandbox-return',cancel_url:BASE+'/DateIdeas?premier=sandbox-canceled','metadata[venture]':'o2ol','metadata[campaign]':'52-dates-2027','metadata[environment]':'sandbox','subscription_data[metadata][venture]':'o2ol','subscription_data[metadata][campaign]':'52-dates-2027','subscription_data[metadata][environment]':'sandbox',integration_identifier:'o2ol-premier-qa-'+r.attemptId.replaceAll('-','').slice(0,8)},'o2ol-premier-'+r.attemptId);
+   let r=await op('reserve',{attemptId:crypto.randomUUID()});if(!r||r.state!=='pending'||!r.attemptId)return res(409,{ok:false,error:'Sandbox subscription already exists or member unavailable'});
+   let session=r.sessionId?await api('GET','/checkout/sessions/'+r.sessionId):null;
+   if(session&&session.livemode===false&&session.mode==='subscription'&&session.id===r.sessionId&&session.status==='expired'){
+    // A new attempt is allowed only after Stripe confirms the exact mapped session expired.
+    const retry=await op('retry_expired',{expiredSessionId:r.sessionId,attemptId:crypto.randomUUID()});
+    if(!retry||retry.state!=='pending'||!retry.attemptId||retry.sessionId)return res(409,{ok:false,error:'Checkout reservation changed; refresh status'});
+    r=retry;session=null;
+   }
+   if(session&&session.status==='complete')return res(409,{ok:false,error:'Payment confirmation pending; refresh status'});
+   const s=session||await api('POST','/checkout/sessions',{mode:'subscription','line_items[0][price]':price,'line_items[0][quantity]':'1',success_url:BASE+'/DateIdeas?premier=sandbox-return',cancel_url:BASE+'/DateIdeas?premier=sandbox-canceled','metadata[venture]':'o2ol','metadata[campaign]':'52-dates-2027','metadata[environment]':'sandbox','subscription_data[metadata][venture]':'o2ol','subscription_data[metadata][campaign]':'52-dates-2027','subscription_data[metadata][environment]':'sandbox',integration_identifier:'o2ol-premier-qa-'+r.attemptId.replaceAll('-','').slice(0,8)},'o2ol-premier-'+r.attemptId);
    if(s.livemode!==false||s.mode!=='subscription'||s.status!=='open'||!id(s.id,'cs_test_'))throw Error('Invalid session');
    const location=new URL(s.url);if(location.protocol!=='https:'||location.hostname!=='checkout.stripe.com')throw Error();
    if(!await op('attach',{attemptId:r.attemptId,sessionId:s.id}))throw Error('Mapping failed');
