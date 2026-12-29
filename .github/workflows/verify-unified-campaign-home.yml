@@ -12,6 +12,12 @@ on:
       - 'src/components/home/approved-home-campaign-hero.css'
       - 'src/pages/DateIdeas.jsx'
       - 'src/components/dateideas/**'
+      - 'src/components/admin/BonusCampaignAdmin.jsx'
+      - 'src/components/admin/CampaignSandboxBillingReport.jsx'
+      - 'worker/bonus-campaign-admin-prelaunch.js'
+      - 'worker/campaign-service-gateway.js'
+      - 'db/migrations/*campaign*sandbox*billing*'
+      - 'tests/bonus-campaign-admin.test.js'
       - 'public/assets/approved-brand/**'
       - 'public/assets/campaign/**'
       - 'docs/approved-campaign-*.json'
@@ -32,7 +38,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --test tests/campaign-reel-hero.test.js
+      - run: node --test tests/campaign-reel-hero.test.js tests/bonus-campaign-admin.test.js
       - run: npx --no-install vite build
   launch-artwork:
     runs-on: ubuntu-latest
