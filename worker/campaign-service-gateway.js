@@ -54,9 +54,31 @@ async function handlePrivateRoute(request,env,url){
  }catch{return reply(503,'Private service unavailable');}
 }
 
+async function handleBillingRoute(request,env,url){
+ const root='/api/bonus-campaign/billing';if(url.pathname!==root&&!url.pathname.startsWith(root+'/'))return null;
+ const action=url.pathname.slice(root.length),method=action==='/status'?'GET':'POST';
+ if(!['/status','/checkout','/portal','/webhook'].includes(action))return reply(404,'Not found');
+ if(request.method!==method)return reply(405,'Method not allowed');
+ if(url.origin!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||!isolated(env)||env.BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||env.BONUS_CAMPAIGN_BILLING_VERIFIED!=='true'||typeof env.BONUS_BILLING_SERVICE?.fetch!=='function')return reply(503,'Premier sandbox billing not connected');
+ const h=new Headers();let body;
+ if(action==='/webhook'){
+  const sig=request.headers.get('stripe-signature')||'';if(!sig||sig.length>4096)return reply(400,'Invalid webhook signature');
+  try{body=await boundedBody(request,262144);}catch{return reply(400,'Invalid webhook body');}
+  h.set('stripe-signature',sig);h.set('content-type','application/json');
+ }else{
+  if(env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true')return reply(503,'Identity not connected');
+  if(method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
+  const a=request.headers.get('authorization')||'';if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
+  h.set('authorization',a);if(method==='POST'){if(request.body!==null)return reply(400,'Unexpected request body');h.set('origin',url.origin);}
+ }
+ try{const r=await env.BONUS_BILLING_SERVICE.fetch(new Request('https://billing.internal'+url.pathname,{method,headers:h,...(body===undefined?{}:{body})}));if(!r.headers.get('content-type')?.toLowerCase().includes('application/json'))return reply(503,'Billing service unavailable');return new Response(r.body,{status:r.status,headers});}catch{return reply(503,'Billing service unavailable');}
+}
+
 export async function handleCampaignGateway(request,env,url=new URL(request.url)){
  const qa=await handleCampaignStripeQa(request,env,url);
  if(qa)return qa;
+ const billing=await handleBillingRoute(request,env,url);
+ if(billing)return billing;
  const path=url.pathname;
  if(path!=='/api/bonus-campaign'&&!path.startsWith('/api/bonus-campaign/')&&path!=='/api/admin/bonus-campaign'&&!path.startsWith('/api/admin/bonus-campaign/'))return null;
  if(path==='/api/bonus-campaign/status'){
