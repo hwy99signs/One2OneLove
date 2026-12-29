@@ -114,6 +114,7 @@ export default function DateIdeas() {
   const requestedSection=campaignParams.get('section')||'overview';
   const campaignSection=campaignTabs.some(([key])=>key===requestedSection)?requestedSection:'overview';
   const quarter=/^[1-4]$/.test(campaignParams.get('quarter')||'')?Number(campaignParams.get('quarter')):1;
+  const passportView=['progress','record','album','journal','memory-book'].includes(campaignParams.get('view'))?campaignParams.get('view'):'progress';
 
   const { currentLanguage } = useLanguage();
   const t = DATE_IDEAS_UI[currentLanguage] || DATE_IDEAS_UI.en;
@@ -489,8 +490,8 @@ export default function DateIdeas() {
         </nav>
         {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter}/>}
         {campaignSection==='subscribe' && <BonusCampaignSignup />}
-        {campaignSection==='couple-passport' && <ChallengePassport key="couple" />}
-        {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo />}
+        {campaignSection==='couple-passport' && <ChallengePassport key="couple" view={passportView} />}
+        {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} />}
         {campaignSection==='membership' && <CampaignMembershipPreview />}
         {campaignSection==='library' && <>
 
