@@ -1,3 +1,4 @@
+import {handleCampaignBrowserAuth,campaignAuthorization} from './campaign-browser-auth.js';
 // Prelaunch campaign gateway. No route trusts client identity or opens a production path.
 import {handleCampaignStripeQa} from './campaign-stripe-qa.js';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
@@ -35,7 +36,7 @@ async function handlePrivateRoute(request,env,url){
  const photoList=kind==='photos'&&!suffix&&method==='GET';
  if(!photoRead&&!upload&&!journal&&!photoList)return reply(405,'Method not allowed');
  if(!isolated(env)||env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true'||env.BONUS_CAMPAIGN_PRIVATE_VERIFIED!=='true'||typeof env.BONUS_PRIVATE_SERVICE?.fetch!=='function')return reply(503,'Private memories not activated');
- const a=request.headers.get('authorization')||'';
+ const a=campaignAuthorization(request,env);
  if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
  if(method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
  const forwarded=new Headers({authorization:a});let body;
@@ -69,13 +70,15 @@ async function handleBillingRoute(request,env,url){
  }else{
   if(env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true')return reply(503,'Identity not connected');
   if(method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
-  const a=request.headers.get('authorization')||'';if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
+  const a=campaignAuthorization(request,env);if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
   h.set('authorization',a);if(method==='POST'){if(request.body!==null)return reply(400,'Unexpected request body');h.set('origin',url.origin);}
  }
  try{const r=await env.BONUS_BILLING_SERVICE.fetch(new Request('https://billing.internal'+url.pathname,{method,headers:h,...(body===undefined?{}:{body})}));if(!r.headers.get('content-type')?.toLowerCase().includes('application/json'))return reply(503,'Billing service unavailable');return new Response(r.body,{status:r.status,headers});}catch{return reply(503,'Billing service unavailable');}
 }
 
 export async function handleCampaignGateway(request,env,url=new URL(request.url)){
+ const browserAuth=await handleCampaignBrowserAuth(request,env,url);
+ if(browserAuth)return browserAuth;
  const qa=await handleCampaignStripeQa(request,env,url);
  if(qa)return qa;
  const billing=await handleBillingRoute(request,env,url);
@@ -99,7 +102,7 @@ export async function handleCampaignGateway(request,env,url=new URL(request.url)
   try{body=await boundedBody(request,path.endsWith('/subscribe')?4096:512);}catch{return reply(400,'Invalid request');}
   forwarded.set('content-type','application/json');
  }else if(r[4]==='bearer'||r[4]==='member-body'){
-  const a=request.headers.get('authorization')||'';
+  const a=campaignAuthorization(request,env);
   if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
   forwarded.set('authorization',a);
   if(r[4]==='member-body'){
