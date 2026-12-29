@@ -18,8 +18,13 @@ export default function WorldWhatSayYou() {
   const t = WWSY_COPY[currentLanguage] || WWSY_COPY.en;
   const [browserSignal, setBrowserSignal] = useState(0);
 
+  // No min-h-screen on the page root (owner no-wasted-space fix,
+  // 2026-12-17): the dark section hugs its content. A full-viewport
+  // minimum stretched a large empty dark band below the game on tall
+  // windows (measured 824px of void at 1920x2160) and pushed the site
+  // footer far below the game's own content.
   return (
-    <div className="min-h-screen bg-[#081a3d] text-slate-900">
+    <div className="bg-[#081a3d] text-slate-900">
       <ReportProblem game="world-what-say-you" gameLabel="World What Say You" />
 
       <div className="border-b bg-white">

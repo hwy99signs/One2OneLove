@@ -1,4 +1,5 @@
 import React from 'react'
+import { isChunkLoadError, recoverFromChunkLoadError } from '@/lib/chunkLoadRecovery'
 
 // RootErrorBoundary — the app's last line of defense.
 //
@@ -16,7 +17,7 @@ import React from 'react'
 class RootErrorBoundary extends React.Component {
   constructor(props) {
     super(props)
-    this.state = { hasError: false }
+    this.state = { hasError: false, recovering: false }
   }
 
   static getDerivedStateFromError() {
@@ -33,6 +34,17 @@ class RootErrorBoundary extends React.Component {
         path: window.location.pathname,
       }
     }
+    // Stale-chunk failure (a deploy replaced the hashed page files
+    // while this tab was open): not a crash in the visitor's page —
+    // reload once onto the current build instead of stranding the
+    // visitor on the error screen. Fixed 2026-12-17 after the owner
+    // hit this answering the World What Say You voting game.
+    if (isChunkLoadError(error)) {
+      if (recoverFromChunkLoadError(error)) {
+        this.setState({ recovering: true })
+        return
+      }
+    }
     console.error('[One2OneLove] Unhandled rendering error:', error, info)
   }
 
@@ -47,6 +59,42 @@ class RootErrorBoundary extends React.Component {
   render() {
     if (!this.state.hasError) {
       return this.props.children
+    }
+
+    if (this.state.recovering) {
+      // A recovery reload is already underway (see componentDidCatch):
+      // show a brief holding note, never the dead-end error screen.
+      return (
+        <div
+          style={{
+            minHeight: '100vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: '#f7f2e7',
+            padding: '24px',
+            boxSizing: 'border-box',
+            fontFamily:
+              '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+          }}
+        >
+          <div style={{ maxWidth: '440px', textAlign: 'center', color: '#1c2b4a' }}>
+            <img
+              src="/assets/o2ol-approved-logo.png"
+              alt="One2OneLove"
+              width="120"
+              height="120"
+              style={{ width: '120px', height: '120px', objectFit: 'contain' }}
+            />
+            <h1 style={{ fontSize: '26px', lineHeight: 1.25, margin: '20px 0 10px' }}>
+              One moment&hellip;
+            </h1>
+            <p style={{ fontSize: '16px', lineHeight: 1.55, margin: '0', color: '#44506a' }}>
+              We just updated the site &mdash; reloading this page with the latest version.
+            </p>
+          </div>
+        </div>
+      )
     }
 
     return (

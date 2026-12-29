@@ -231,7 +231,8 @@ jobs:
           set -euo pipefail
           grep -F "/api/love-notes/categories" worker/love-note-entitlements.ts >/dev/null
           grep -F "/api/love-notes/send-sms" worker/love-note-entitlements.ts >/dev/null
-          grep -F "Each Amora response uses Credit." src/pages/Amora.jsx >/dev/null
+          grep -F "Start a conversation with Amora." src/pages/Amora.jsx >/dev/null
+          grep -F "Amora is free during the One2OneLove launch period" worker/consents.ts >/dev/null
           grep -F "Credit" src/pages/LikeMinded.jsx >/dev/null
           grep -F "code: 'email_verification_required'" worker/identity-gate.ts >/dev/null
           grep -F "feature_retired" worker/love-note-entitlements.ts >/dev/null

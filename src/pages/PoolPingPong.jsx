@@ -80,8 +80,14 @@ export default function PoolPingPong({gameSessionRef}) {
         </div>
         <img src="/game-cards/card-pool-ping-pong.jpg" alt="game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         <GameLeaderboard game="pool_ping_pong" className="mb-4"/>
-        <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
-          <iframe ref={iframeRef} title="Pool Ping Pong" src={`/games-src/pool-ping-pong.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="w-full border-0" style={{ height: "min(62vh, 760px)", minHeight: "520px" }} allow="fullscreen; accelerometer; gyroscope" />
+        {/* Panel fitted to the game: the Pool Ping Pong world is a 1120x2240
+            (1:2 portrait) canvas, so a full-width panel left ~500px of dead
+            white space on each side of the board (sweep finding 2026-12-25
+            07:39 CT). Width is locked to height/2 so the board fills the
+            panel exactly; the 340px floor is the narrowest width at which
+            the game's start screen renders unclipped (measured). */}
+        <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ height: "max(680px, min(85vh, 1000px))", width: "min(100%, max(340px, min(42.5vh, 500px)))" }}>
+          <iframe ref={iframeRef} title="Pool Ping Pong" src={`/games-src/pool-ping-pong.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="block h-full w-full border-0" allow="fullscreen; accelerometer; gyroscope" />
         </div>
         <EndOfRoundInvite game="pool_ping_pong" finished={roundFinished}/>
         <p className="mt-4 text-center text-xs text-white/50">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
