@@ -27,7 +27,7 @@ test('home uses the exact approved reel composition with two buttons and no subs
  const css=readFileSync(new URL('../src/components/home/approved-home-campaign-hero.css',import.meta.url),'utf8');
  for(const part of ['/assets/campaign/52_dates_hero_optimized.mp4','/assets/campaign/52_dates_hero_poster.webp','muted loop playsInline','prefers-reduced-motion','/DateIdeas?section=couples','/DateIdeas?section=solo','if(!media.video&&!media.poster)return null'])assert.ok(component.includes(part),part);
  assert.ok(!component.includes('CampaignBrandStrip'));assert.ok(!component.includes('/DateIdeas?section=subscribe'));
- for(const part of ['aspect-ratio:16/9','object-fit:contain','#781e36','#172b50','#fff9ed','#c6a05e'])assert.ok(css.includes(part),part);
+ for(const part of ['aspect-ratio:16/9','object-fit:contain','#8b1246','#f4d38d','#fff9ed','#c6a05e'])assert.ok(css.includes(part),part);
 });
 
 test('owner-marked homepage removal retains only language notice and five shortcuts from old hero',()=>{
@@ -138,4 +138,17 @@ test('solo list and passport share burgundy theme; couples share navy; disabled 
  assert.ok(css.includes('[data-campaign-theme="couples"]{--date-accent:#102454'));
  for(const name of ['date-passport-header','date-passport-nav','date-passport-card','date-theme-progress','date-theme-notice'])assert.ok(passport.includes(name));
  assert.equal((passport.match(/type="button" disabled/g)||[]).length,4);
+});
+
+test('campaign entry links, list tabs and passport tabs use consistent solo burgundy and couples cream-gold actions',()=>{
+ const home=readFileSync(new URL('../src/components/home/approved-home-campaign-hero.css',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ assert.ok(home.includes('--o2ol-solo-button:#8b1246'));
+ assert.ok(home.includes('--o2ol-couples-button:#f4d38d'));
+ assert.ok(home.includes('.approved-home-campaign-couple,.campaign-choice-couples{background:var(--o2ol-couples-button)'));
+ assert.ok(home.includes('.approved-home-campaign-solo,.campaign-choice-solo{background:var(--o2ol-solo-button)'));
+ assert.equal((source.match(/rounded-xl campaign-choice-couples/g)||[]).length,2);
+ assert.equal((source.match(/rounded-xl campaign-choice-solo/g)||[]).length,2);
+ assert.ok(page.includes('data-date-track={key'));
+ assert.ok(css.includes('background:var(--date-action,#102454);color:var(--date-action-text,#fff)'));
 });

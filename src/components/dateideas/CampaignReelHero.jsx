@@ -49,8 +49,8 @@ function EnglishCampaignReelHero({compact=false,language='en'}){
   </div>:!posterFailed?<img src={POSTER} alt="52 Dates in 52 Weeks campaign artwork" className="mx-auto block w-full max-w-[1400px] object-contain" onError={()=>setPosterFailed(true)}/>:null}
   <div className="px-4 pb-7 pt-5 text-center sm:px-8">
    <nav aria-label={es?'Elige tu experiencia':'Choose your date experience'} className="mx-auto grid max-w-[780px] grid-cols-1 gap-3 sm:grid-cols-2">
-    <Link to="/DateIdeas?section=couples" className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#a91d35] px-5 py-3 text-lg font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{es?'Citas en pareja':'Couples Dating'}</Link>
-    <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#f4d38d] px-5 py-3 text-lg font-bold text-[#102454] hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">I DATE ME! — {es?'Citas individuales':'Solo Dating'}</Link>
+    <Link to="/DateIdeas?section=couples" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-couples px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{es?'Citas en pareja':'Couples Dating'}</Link>
+    <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-solo px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">I DATE ME! — {es?'Citas individuales':'Solo Dating'}</Link>
    </nav>
    <p className="mt-4 text-blue-100">{es?'52 citas. 52 semanas. Un año. Innumerables recuerdos.':'52 Dates. 52 Weeks. 1 Year. Countless Memories.'}</p>
    <p className="mt-2 font-semibold text-white">Love. Grow. Evolve. Together.</p>
@@ -78,8 +78,8 @@ function LocalizedDateIdeasHero({compact,language}){
   <div className="mx-auto w-full max-w-[1400px]"><LocalizedCampaignMedia language={language}/></div>
   <div className="px-4 pb-7 pt-5 text-center sm:px-8">
    <nav aria-label={copy.nav} className="mx-auto grid max-w-[780px] grid-cols-1 gap-3 sm:grid-cols-2">
-    <Link to="/DateIdeas?section=couples" className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#a91d35] px-5 py-3 text-lg font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{copy.couple}</Link>
-    <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#f4d38d] px-5 py-3 text-lg font-bold text-[#102454] hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{copy.solo}</Link>
+    <Link to="/DateIdeas?section=couples" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-couples px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{copy.couple}</Link>
+    <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-solo px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{copy.solo}</Link>
    </nav>
    <p className="mt-4 text-blue-100">{panel.memories}</p>
    <p className="mt-2 font-semibold text-white">{panel.motto}</p>
