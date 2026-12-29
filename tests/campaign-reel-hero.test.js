@@ -152,3 +152,5 @@ test('campaign entry links, list tabs and passport tabs use consistent solo burg
  assert.ok(page.includes('data-date-track={key'));
  assert.ok(css.includes('background:var(--date-action,#102454);color:var(--date-action-text,#fff)'));
 });
+
+test('track navigation overrides generic active and inactive section colors on every theme',()=>{const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');for(const track of ['solo','couples'])assert.ok(css.includes('.date-campaign-page[data-campaign-theme] [data-campaign-navigation] a[data-date-track="'+track+'"]{background:var(--o2ol-'+track+'-button)'));});
