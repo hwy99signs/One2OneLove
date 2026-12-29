@@ -1,0 +1,3 @@
+# Owner approval — 2026-12-29
+
+The owner approved activation of the campaign Premier membership ($5.99 USD/month). Approval is recorded separately from technical release verification. No legacy Premiere/Exclusive or Credit functionality is restored. This branch implements sandbox-only billing, signed webhook processing and a separate sandbox membership ledger. No live entitlements are modified. Real sandbox credentials, active recurring price, verified identity, secure database connection, signed webhook registration and end-to-end testing are required before enabling the billing verification flag. Live deployment remains subject to release gates.
