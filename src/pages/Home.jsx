@@ -1,10 +1,7 @@
 import StudioVideo from '@/components/StudioVideo.jsx';
 import ApprovedHomeCampaignHero from '@/components/home/ApprovedHomeCampaignHero';
-import { WWSY_COPY } from '@/components/games/WorldWhatSayYouPlay';
-import { apiRequest } from '@/lib/apiClient';
-import { Check, X } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from './Layout';
 import { useAuth } from '@/contexts/AuthContext';
@@ -12,7 +9,6 @@ import { isO2OLPromoFreeFeature } from '@/lib/o2olFreePromo2026';
 import { isGuestBrowseEnabled } from '@/lib/guestAccessPolicy';
 
 const LOGO = '/assets/o2ol-approved-logo.png';
-const HERO = import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-hero-display.webp' : '/assets/o2ol-hero.png';
 const STUDIO_VIDEO = '/studio-media/season-1-episode-1.mp4';
 // Site intro (owner, 2026-12-17): his logo animation — chrome
 // heart-tree over the beach, resolving to the One2OneLove wordmark
@@ -47,20 +43,6 @@ const GAMES_SHOWCASE_COPY = {
   fr:{heading:'Jeux', line:'Nos jeux — touchez un jeu pour tous les voir et les télécharger.'},
   it:{heading:'Giochi', line:'I nostri giochi — tocca un gioco per vederli e scaricarli tutti.'},
   de:{heading:'Spiele', line:'Unsere Spiele — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
-};
-
-// World What Say You TEASER card copy (owner refinement, 2026-12-16):
-// his card stays on Home showing the current question, but nobody
-// plays on the home screen — the small YES/NO tabs are links INTO
-// the game page, where the vote happens. The YES/NO labels and the
-// "choose one" line come from the game's own copy (WWSY_COPY); this
-// map carries only the teaser's hint line.
-const WWSY_TEASER_COPY = {
-  en:{hint:'Tap an answer to go into the game and vote.'},
-  es:{hint:'Toca una respuesta para entrar al juego y votar.'},
-  fr:{hint:'Touchez une réponse pour entrer dans le jeu et voter.'},
-  it:{hint:'Tocca una risposta per entrare nel gioco e votare.'},
-  de:{hint:'Tippe auf eine Antwort, um ins Spiel zu gehen und abzustimmen.'},
 };
 
 const AMORA_COPY = {
@@ -143,18 +125,6 @@ export default function Home() {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const gamesCopy = GAMES_SHOWCASE_COPY[currentLanguage] || GAMES_SHOWCASE_COPY.en;
-  const wwsy = WWSY_COPY[currentLanguage] || WWSY_COPY.en;
-  const wwsyTeaser = WWSY_TEASER_COPY[currentLanguage] || WWSY_TEASER_COPY.en;
-  // The teaser's current question — the same first question a fresh
-  // visitor meets in the game, from the same endpoint the game uses.
-  const [teaserQuestion, setTeaserQuestion] = useState(null);
-  useEffect(() => {
-    let active = true;
-    apiRequest('/api/world-what-say-you/questions?limit=200')
-      .then(payload => { if (active) setTeaserQuestion(payload?.questions?.[0] || null); })
-      .catch(() => {});
-    return () => { active = false; };
-  }, []);
   // Site intro: honor reduced-motion — the poster (the settled
   // wordmark frame) stands still instead of autoplaying. Also probe
   // VP9-alpha support: browsers without it (Safari) would render
@@ -210,31 +180,28 @@ export default function Home() {
   const amora = AMORA_COPY[currentLanguage] || AMORA_COPY.en;
   const [selectedTool, setSelectedTool] = useState(0);
   const toolIsFree = (page,status) => status === 'free' || isO2OLPromoFreeFeature(HOME_PROMO_TOOL_CODES[page]);
-  const [publicStats, setPublicStats] = useState(null);
   const go = page => navigate(createPageUrl(page));
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/public-stats', { credentials:'same-origin', headers:{ accept:'application/json' } })
-      .then(response => response.ok ? response.json() : null)
-      .then(payload => { if (active && payload?.ok) setPublicStats(payload); })
-      .catch(() => {});
-    return () => { active = false; };
-  }, []);
-
-  const heroStats = [
-    { value: Number(publicStats?.notesCreated || 0), label: t.stats.loveNotesCreated, white:true },
-    { value: Number(publicStats?.happyCouples || 0), label: t.stats.happyCouples, white:true, accent:'purple' },
-    { value: Number(publicStats?.mostNotesWeek || 0), label: t.stats.mostWeek, tone:'orange', trophy:true },
-    { value: Number(publicStats?.mostNotesMonth || 0), label: t.stats.mostMonth, tone:'blue', trophy:true },
-    { value: Number(publicStats?.mostNotesYear || 0), label: t.stats.mostYear, tone:'green', trophy:true },
-  ].filter(item => item.value > 0);
-  const showHeroStats = publicStats?.hasDisplayableData === true && heroStats.length > 0;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-slate-950">
       {/* 2027 campaign: first homepage feature, directly below the site header. */}
       <ApprovedHomeCampaignHero language={currentLanguage}/>
+      {/* Owner markup: retain only the language notice and the five shortcuts from the retired beach hero. */}
+      <section id="home-feature-shortcuts" aria-label="One2OneLove feature shortcuts" className="bg-white px-3 py-5 text-center sm:px-5 sm:py-6">
+        <h1 className="sr-only">{t.h1}</h1>
+        <p className="text-base font-black text-[#102454] sm:text-xl">{t.langs}</p>
+        <div className="text-white">
+          <div className="mx-auto mt-4 w-fit max-w-full">
+            <div className="grid grid-cols-2 gap-2">
+              <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
+              <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl border border-pink-200 bg-white px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
+              <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
+              <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
+            </div>
+            <button data-analytics-id="home-hero-games" data-analytics-destination="/CooperativeGames" onClick={() => go('CooperativeGames')} className="mt-2 block w-full rounded-2xl bg-purple-600 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-purple-700">🎮 {gamesCopy.heading}</button>
+          </div>
+        </div>
+      </section>
       {/* Site intro (owner, 2026-12-17): his logo animation opens
           the original homepage content below the 2027 campaign. The band carries the header's own blue
           gradient and the animation is keyed transparent (alpha
@@ -261,94 +228,6 @@ export default function Home() {
           <source src={INTRO_VIDEO_WEBM} type="video/webm" />
           <source src={INTRO_VIDEO_MP4} type="video/mp4" />
         </video>
-      </section>
-
-      {/* Home top order (owner directive, 2026-12-16): the hero
-          heading greets people first. Under it sits only the World
-          What Say You teaser card — the showcase banner and the
-          playable voting panel that used to live here were removed
-          on the owner's orders the same day. The old Click-to-Vote
-          card used to render inside the site header and filled the
-          whole first phone screen; it no longer sits in this area
-          at all. */}
-      <section className="relative flex min-h-[900px] items-end justify-center bg-slate-900 bg-cover bg-center" style={{backgroundImage:`url(${HERO})`}}>
-        <div className="absolute inset-0 bg-black/10"/>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-3 pb-8 pt-8 text-center text-white sm:px-5">
-          <h1 className="text-4xl font-black leading-tight drop-shadow md:text-5xl lg:text-6xl">{t.h1}</h1>
-          <div className="mt-2 text-3xl font-black italic text-yellow-300 drop-shadow md:text-4xl">{t.slogan}</div>
-          <p className="mx-auto mt-8 w-full text-xl font-extrabold leading-snug drop-shadow md:text-2xl">{t.mission}</p>
-          <p className="mx-auto mt-5 w-full text-lg leading-relaxed drop-shadow md:text-xl">{t.support}</p>
-          <p className="mt-7 text-xl font-black text-yellow-300 drop-shadow md:text-2xl">{t.langs}</p>
-
-          {/* Hero carries NO Browse button (owner directive,
-              2026-12-16): "Browse all feature titles & categories"
-              moved to the dropdown menu in Layout (t.nav.browseCatalog
-              → /Catalog). */}
-          {/* Hero button set (owner directives, 2026-12-16): COMPACT —
-              buttons sized to their labels, tight padding and gaps,
-              the set only as wide as it needs to be (label text size
-              unchanged). Fifth button "Games" sits under the 2x2 as a
-              block-level w-full button inside the same w-fit wrapper,
-              so it is EXACTLY the width of the button block above it
-              — no overhang on either side (owner annotation,
-              2026-12-16) — and goes to the site's Games page,
-              /CooperativeGames. */}
-          <div className="mx-auto mt-7 w-fit max-w-full">
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-              <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
-              <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl bg-white px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
-              <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
-              <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
-            </div>
-            <button data-analytics-id="home-hero-games" data-analytics-destination="/CooperativeGames" onClick={() => go('CooperativeGames')} className="mt-2 block w-full rounded-2xl bg-purple-600 px-4 py-1 text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-purple-700">🎮 {gamesCopy.heading}</button>
-          </div>
-
-          {showHeroStats && (
-            <div className="mt-16 flex flex-wrap justify-center gap-2 text-slate-900">
-              {heroStats.map((item) => (
-                <Stat key={item.label} value={item.value.toLocaleString()} label={item.label} white={item.white} accent={item.accent} tone={item.tone} trophy={item.trophy} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* World What Say You TEASER card (owner refinement,
-          2026-12-16, refining the 3:30 PM removal order): the Games
-          showcase banner/grid and the playable voting panel are OFF
-          Home for good — but his World What Say You CARD stays, as a
-          teaser: his artwork (whole, uncropped), the current
-          question, and two small YES/NO tabs. NOBODY PLAYS on the
-          home screen (owner, verbatim: "They should not be playing
-          the game on the home screen") — the tabs are links INTO
-          /WorldWhatSayYou, where the vote actually happens, "that
-          way they get to see other games that are in there." No
-          in-place voting, no results, no playable panel. Moderate,
-          content-fitted size: art beside the question on desktop,
-          stacked on phone, capped width either way — no giant box.
-          The games themselves are untouched on the Games page and
-          their own pages. */}
-      <section className="mx-auto w-full max-w-[1400px] px-3 pb-10 pt-4 sm:px-5" aria-label="World What Say You">
-        <div className="mx-auto flex w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border-2 border-amber-300/80 bg-[#081a3d] shadow-md sm:max-w-3xl sm:flex-row">
-          <Link to="/WorldWhatSayYou" aria-label="World What Say You" className="block shrink-0 sm:w-64">
-            <img src="/game-cards/card-world-what-say-you.jpg" alt="World What Say You" loading="lazy" className="block h-auto w-full" />
-          </Link>
-          <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
-            <div className="text-xs font-black uppercase tracking-[.2em] text-[#f5c542]">{wwsy.chooseOne}</div>
-            {teaserQuestion && (
-              <p className="mt-2 text-xl font-black leading-tight text-white sm:text-2xl">{teaserQuestion.question}</p>
-            )}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Link to="/WorldWhatSayYou" className="inline-flex items-center gap-1.5 rounded-full border-2 border-emerald-200 bg-emerald-50 px-4 py-1.5 text-base font-black text-emerald-700 transition hover:border-emerald-400">
-                <Check className="h-4 w-4" /> {wwsy.yes}
-              </Link>
-              <Link to="/WorldWhatSayYou" className="inline-flex items-center gap-1.5 rounded-full border-2 border-red-200 bg-red-50 px-4 py-1.5 text-base font-black text-red-700 transition hover:border-red-400">
-                <X className="h-4 w-4" /> {wwsy.no}
-              </Link>
-            </div>
-            <p className="mt-3 text-xs font-semibold text-slate-300">{wwsyTeaser.hint}</p>
-          </div>
-        </div>
       </section>
 
       {/* Founding Member Giveaway strip RETIRED 2026-11-25 (owner ruling:

@@ -29,3 +29,16 @@ test('home uses the exact approved reel composition with two buttons and no subs
  assert.ok(!component.includes('CampaignBrandStrip'));assert.ok(!component.includes('/DateIdeas?section=subscribe'));
  for(const part of ['aspect-ratio:16/9','object-fit:contain','#781e36','#172b50','#fff9ed','#c6a05e'])assert.ok(css.includes(part),part);
 });
+
+test('owner-marked homepage removal retains only language notice and five shortcuts from old hero',()=>{
+ const home=readFileSync(new URL('../src/pages/Home.jsx',import.meta.url),'utf8');
+ assert.ok(!home.includes('url(${HERO})'));
+ assert.ok(!home.includes('aria-label="World What Say You"'));
+ assert.ok(!home.includes('/api/world-what-say-you/questions'));
+ assert.ok(home.includes('{t.langs}'));
+ const hero=home.indexOf('<ApprovedHomeCampaignHero');
+ const shortcuts=home.indexOf('id="home-feature-shortcuts"');
+ const intro=home.indexOf('aria-label="One2OneLove logo animation"');
+ assert.ok(hero>=0&&shortcuts>hero&&intro>shortcuts);
+ for(const id of ['home-hero-love-language','home-hero-love-notes','home-hero-podcasts','home-hero-date-ideas','home-hero-games'])assert.equal(home.split('data-analytics-id="'+id+'"').length,2);
+});
