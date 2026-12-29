@@ -1,0 +1,1 @@
+{"name":"one2onelove-campaign-auth-prelaunch","main":"../worker/evg-campaign-identity-prelaunch.mjs","compatibility_date":"2026-09-11","workers_dev":true,"preview_urls":false,"vars":{"CAMPAIGN_ENV":"prelaunch","CAMPAIGN_PLATFORM":"one2onelove","CAMPAIGN_AUTH_ORIGIN":"https://one2onelove-campaign-auth-prelaunch.hwy99signs.workers.dev","CAMPAIGN_IDENTITY_ADAPTER_ENABLED":"false"}}

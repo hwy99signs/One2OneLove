@@ -1,0 +1,46 @@
+// Isolated EVG ONE LOGIN campaign verifier. No local user or role creation.
+const ISSUER='https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech/evg_user_central/auth';
+const RESOURCE='https://one2onelove-campaign-auth-prelaunch.hwy99signs.workers.dev';
+const CLIENT='oaCeTHJeOIuDHESnCDblfLrccsiDOXPL';
+const AUDIENCE='one2onelove-campaign-prelaunch';
+const HEADERS={'cache-control':'private, no-store','content-type':'application/json; charset=utf-8','x-content-type-options':'nosniff','x-robots-tag':'noindex, nofollow','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"};
+const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:HEADERS});
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const unb64=s=>{if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Invalid encoding');return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))};
+const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor(Date.now()/1000)){
+ async function verify(token){
+  const parts=token.split('.');if(parts.length!==3)throw Error('Invalid token');
+  const header=JSON.parse(dec.decode(unb64(parts[0])));if(header.alg!=='EdDSA'||typeof header.kid!=='string'||header.kid.length>255||header.crit!==undefined)throw Error('Invalid header');
+  const r=await fetcher(ISSUER+'/.well-known/jwks.json',{redirect:'error',signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('Key service unavailable');
+  const j=await r.json();const keys=Array.isArray(j.keys)?j.keys.filter(k=>k.kid===header.kid&&k.kty==='OKP'&&k.crv==='Ed25519'&&(!k.alg||k.alg==='EdDSA')&&(!k.use||k.use==='sig')):[];
+  if(keys.length!==1)throw Error('Invalid signing key');
+  const key=await crypto.subtle.importKey('jwk',keys[0],{name:'Ed25519'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'Ed25519'},key,unb64(parts[2]),enc.encode(parts[0]+'.'+parts[1])))throw Error('Invalid signature');
+  const c=JSON.parse(dec.decode(unb64(parts[1]))),now=clock();
+  if(c.iss!==ISSUER||!(Array.isArray(c.aud)?c.aud:[c.aud]).includes(RESOURCE)||c.client_id!==CLIENT||!uuid(c.sub)||!Number.isSafeInteger(c.exp)||c.exp<=now||!Number.isSafeInteger(c.iat)||c.iat>now+60||(c.nbf!==undefined&&(!Number.isSafeInteger(c.nbf)||c.nbf>now))||!String(c.scope||'').split(' ').includes('openid'))throw Error('Invalid claims');
+  const u=await fetcher(ISSUER+'/oauth2/userinfo',{headers:{authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(8000)});
+  if(!u.ok)throw Error('Identity not active');const user=await u.json();
+  if(user.sub!==c.sub||user.email_verified!==true||c.exp<=clock())throw Error('Identity not verified');
+  return {active:true,issuer:ISSUER,audience:AUDIENCE,subject:c.sub,expiresAt:c.exp};
+ }
+ return async(request,env)=>{
+  const url=new URL(request.url);
+  if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_PLATFORM!=='one2onelove'||env.CAMPAIGN_AUTH_ORIGIN!==RESOURCE)return reply({ok:false,error:'Not found'},404);
+  // Only callers with a Cloudflare service binding can address the internal hostname.
+  if(url.origin==='https://identity.internal'&&url.pathname==='/v1/member/session'){
+   if(request.method!=='GET')return reply({ok:false,error:'Method not allowed'},405);
+   if(env.CAMPAIGN_IDENTITY_ADAPTER_ENABLED!=='true')return reply({ok:false,error:'Identity verification not activated'},503);
+   const authorization=request.headers.get('authorization')||'';
+   if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(authorization))return reply({ok:false,error:'Authentication required'},401);
+   try{return reply(await verify(authorization.slice(7)))}catch{return reply({ok:false,error:'Authentication required'},401)}
+  }
+  if(url.origin!==RESOURCE)return reply({ok:false,error:'Not found'},404);
+  if(request.method!=='GET')return reply({ok:false,error:'Method not allowed'},405);
+  if(url.pathname==='/health')return reply({ok:true,platform:'one2onelove',environment:'prelaunch',oauth:'staged',loginEnabled:false,callbackEnabled:false,identityAdapterInstalled:true});
+  if(url.pathname==='/evg-auth/start'||url.pathname==='/evg-auth/callback')return reply({ok:false,error:'Central sign-in is staged but not activated'},503);
+  return reply({ok:false,error:'Not found'},404);
+ };
+}
+export default {fetch:createCampaignIdentityHandler()};
