@@ -178,3 +178,17 @@ test('approved diverse photo scenes cover every passport view and shared banner;
  assert.ok(css.includes('background:transparent;border:0;border-radius:0'));
  assert.ok(!page.includes('data-campaign-header-logos'));
 });
+
+test('original date library compacts both promo cards and centers existing controls without removing signup or bonus features',()=>{
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ const email=readFileSync(new URL('../src/components/dateideas/EmailListSignup.jsx',import.meta.url),'utf8');
+ const bonus=readFileSync(new URL('../src/components/dateideas/BonusDateIdeas.jsx',import.meta.url),'utf8');
+ assert.ok(page.includes('<div className="date-library-promo-grid">'));
+ assert.ok(page.includes('date-library-actions flex flex-wrap gap-2 justify-center items-center'));
+ assert.ok(css.includes('.date-library-promo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)'));
+ assert.ok(css.includes('@media(max-width:767px){.date-library-promo-grid{grid-template-columns:1fr'));
+ assert.ok(email.includes('onSubmit={handleSubmit}'));
+ assert.ok(email.includes('fetch("/api/email-list/subscribe"'));
+ assert.ok(bonus.includes('fetch("/api/date-idea-bonus")'));
+ assert.ok(bonus.includes('href="#email-list-signup"'));
+});

@@ -88,11 +88,11 @@ export default function BonusDateIdeas() {
   }, []);
 
   return (
-    <section aria-label={t.title} className="mt-12">
-      <div className="rounded-3xl bg-gradient-to-r from-amber-400 to-yellow-500 p-[2px] shadow-xl">
-        <div className="rounded-[calc(1.5rem-2px)] bg-white px-5 py-7 sm:px-8">
-          <div className="flex flex-col items-center gap-4 text-center">
-            <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full shadow-lg shrink-0">
+    <section aria-label={t.title} className="date-library-bonus-card mt-12">
+      <div className="date-library-card-frame rounded-3xl bg-gradient-to-r from-amber-400 to-yellow-500 p-[2px] shadow-xl">
+        <div className="date-library-card-body rounded-[calc(1.5rem-2px)] bg-white px-5 py-7 sm:px-8">
+          <div className="date-library-card-heading flex flex-col items-center gap-4 text-center">
+            <div className="date-library-card-icon inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full shadow-lg shrink-0">
               <Gift className="w-7 h-7 text-white" />
             </div>
             <div>
@@ -110,7 +110,7 @@ export default function BonusDateIdeas() {
           {ideas === null ? null : ideas.length === 0 ? (
             <p className="text-center text-gray-500 mt-6">{t.empty}</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-7 text-left">
+            <div className="date-library-bonus-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-7 text-left">
               {ideas.map((idea) => (
                 <article
                   key={idea.id}

@@ -492,11 +492,13 @@ export default function DateIdeas() {
         {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} />}
         {campaignSection==='membership' && <CampaignMembershipPreview />}
         {campaignSection==='library' && <>
-        <EmailListSignup />
-        <BonusDateIdeas />
+        <div className="date-library-promo-grid">
+          <EmailListSignup />
+          <BonusDateIdeas />
+        </div>
 
-        <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">
-          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+        <div className="date-library-actions flex flex-wrap gap-2 justify-center items-center">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button
               onClick={() => setViewMode('all')}
               variant={viewMode === 'all' ? 'default' : 'outline'}

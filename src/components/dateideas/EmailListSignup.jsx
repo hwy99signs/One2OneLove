@@ -189,11 +189,11 @@ export default function EmailListSignup() {
   };
 
   return (
-    <section id="email-list-signup" aria-label={t.title} className="mb-10">
-      <div className="rounded-3xl bg-gradient-to-r from-pink-500 to-purple-600 p-[2px] shadow-xl">
-        <div className="rounded-[calc(1.5rem-2px)] bg-white px-5 py-7 sm:px-8">
-          <div className="flex flex-col items-center gap-5 text-center">
-            <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full shadow-lg shrink-0">
+    <section id="email-list-signup" aria-label={t.title} className="date-library-email-card mb-10">
+      <div className="date-library-card-frame rounded-3xl bg-gradient-to-r from-pink-500 to-purple-600 p-[2px] shadow-xl">
+        <div className="date-library-card-body rounded-[calc(1.5rem-2px)] bg-white px-5 py-7 sm:px-8">
+          <div className="date-library-card-heading flex flex-col items-center gap-5 text-center">
+            <div className="date-library-card-icon inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full shadow-lg shrink-0">
               <Mail className="w-7 h-7 text-white" />
             </div>
             <div>
@@ -203,8 +203,8 @@ export default function EmailListSignup() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6" noValidate>
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr_auto] gap-3 items-end max-w-3xl mx-auto">
+          <form onSubmit={handleSubmit} className="date-library-signup-form mt-6" noValidate>
+            <div className="date-library-form-grid grid grid-cols-1 md:grid-cols-[1fr_1.4fr_auto] gap-3 items-end max-w-3xl mx-auto">
               <div className="text-left">
                 <label htmlFor="email-list-first-name" className="block text-base font-semibold text-gray-800 mb-1">
                   {t.firstNameLabel}
