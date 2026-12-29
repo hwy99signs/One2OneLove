@@ -5,9 +5,9 @@ const source=readFileSync(new URL('../src/components/dateideas/CampaignReelHero.
 const overview=readFileSync(new URL('../src/components/dateideas/BonusDates2027.jsx',import.meta.url),'utf8');
 const page=readFileSync(new URL('../src/pages/DateIdeas.jsx',import.meta.url),'utf8');
 test('campaign hero uses approved brand strip and existing separate routes',()=>{
- assert.match(source,/CampaignBrandStrip/);
+ assert.ok(!source.includes("<CampaignBrandStrip />"));
  for(const key of ['couples','solo','subscribe'])assert.ok(source.includes('/DateIdeas?section='+key));
- assert.ok(overview.includes("<CampaignReelHero language={language}/>"));
+ assert.ok(page.includes("<CampaignReelHero language={currentLanguage}/>"));
  assert.ok(page.includes('language={currentLanguage}'));
 });
 test('reel includes loop, muted inline playback, accessible control, reduced motion and safe media availability check',()=>{
@@ -85,15 +85,14 @@ test('all four languages translate the first line on both campaign surfaces',asy
  assert.ok(source.includes('<EnglishCampaignReelHero compact={compact} language="en"/>'));
 });
 
-test('campaign page header uses both approved logos and matches each active section',()=>{
- assert.ok(page.includes('data-campaign-header-logos'));
- assert.ok(page.includes('<ApprovedCampaignLogo brand="one2onelove" header/>'));
- assert.ok(page.includes('<ApprovedCampaignLogo brand="mymatchiq" header/>'));
- assert.ok(page.includes('data-campaign-section={campaignSection}>{sectionTitle}'));
- assert.ok(page.includes("const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)]"));
- assert.ok(page.includes('I DATE ME! — Solo Date List'));
+test('campaign page banner replaces duplicate logo row and matches active section',()=>{
+ const banner=readFileSync(new URL('../src/components/dateideas/CampaignPageBanner.jsx',import.meta.url),'utf8');
+ assert.ok(!page.includes('data-campaign-header-logos'));
+ assert.ok(banner.includes('<ApprovedCampaignLogo brand="one2onelove" header/>'));
+ assert.ok(banner.includes('<ApprovedCampaignLogo brand="mymatchiq" header/>'));
+ assert.ok(page.includes('<CampaignPageBanner section={campaignSection} view={passportView}'));
+ assert.ok(page.includes('const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)]'));
  assert.ok(page.includes('data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2"'));
- assert.ok(!page.includes('<h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>'));
 });
 
 test('couples and solo sections use distinct photo banners and live translated text',()=>{
@@ -165,6 +164,17 @@ test('all eight campaign tabs share the exact two supplied logos independent of 
   const bundled=readFileSync(new URL('../src/components/dateideas/brand-masters/'+file,import.meta.url));
   assert.deepEqual(bundled,original);
  }
- assert.equal((page.match(/data-campaign-header-logos/g)||[]).length,1);
- assert.ok(page.indexOf('data-campaign-header-logos')<page.indexOf('data-campaign-navigation'));
+ assert.ok(!page.includes('data-campaign-header-logos'));
+ assert.ok(page.indexOf('<CampaignPageBanner')<page.indexOf('data-campaign-navigation'));
+});
+
+test('approved diverse photo scenes cover every passport view and shared banner; no extra vertical spacer',()=>{
+ const banner=readFileSync(new URL('../src/components/dateideas/CampaignPageBanner.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ assert.ok(banner.includes("solo:{progress:0,record:3,album:4,journal:1,'memory-book':2}"));
+ assert.ok(banner.includes("couples:{progress:5,record:6,album:7,journal:8,'memory-book':9}"));
+ assert.ok(banner.includes('membership:10,subscribe:11,library:6'));
+ assert.ok(css.includes('.date-campaign-page{min-height:0!important}'));
+ assert.ok(css.includes('background:transparent;border:0;border-radius:0'));
+ assert.ok(!page.includes('data-campaign-header-logos'));
 });

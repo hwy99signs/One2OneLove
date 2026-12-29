@@ -1,5 +1,3 @@
-import ApprovedCampaignLogo from './ApprovedCampaignLogo';
-import CampaignReelHero from './CampaignReelHero';
 import React, { useEffect, useState } from 'react';
 import { LockKeyhole, Heart, RefreshCw } from 'lucide-react';
 
@@ -31,9 +29,8 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
   const released=state.ideas.length;
   const weeks=new Map(state.ideas.map(idea=>[idea.week,idea]));
   return (
-    <section aria-label="2027 date challenge" className="date-list-panel mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
-      {track==='overview' && <CampaignReelHero language={language}/>}
-      <div className="p-5 sm:p-8">
+    <section aria-label="2027 date challenge" className="date-list-panel mb-0 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
+      <div className="campaign-content-padding">
         <h3 className="date-theme-heading text-2xl font-bold text-[#102454]">{track==='solo'?'Your 52-Week Self-Dating Journey':track==='couples'?'Your 52-Week Couples Journey':'Your year of connection'}</h3>
         <p className="mt-2 text-slate-700">Both weekly experiences are revealed together after their official social media announcement. Subscribe for the planned Sunday early-access email.</p>
         {state.status==='loading' && <p role="status" className="mt-5 text-slate-700">Checking the campaign calendar…</p>}
@@ -45,8 +42,7 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
           {track!=='overview' && [track].map(track=>{
             const solo=track==='solo';
             return <section key={track} id={solo?'solo-date-list':'couples-date-list'} aria-labelledby={track+'-date-list-heading'} className="mt-8 overflow-hidden rounded-2xl border border-blue-200">
-              <header className="date-list-heading flex items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
-                <div className="flex shrink-0 items-center justify-center rounded-xl bg-white p-2"><ApprovedCampaignLogo brand={solo?'mymatchiq':'one2onelove'} compact /></div>
+              <header className="date-list-heading flex justify-center text-center items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
                 <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-amber-200">{solo?'MyMatchIQ · I DATE ME!':'One2OneLove · Our Challenge'}</p><h3 id={track+'-date-list-heading'} className="mt-1 text-xl font-bold sm:text-2xl">{solo?'I DATE ME! Date List':'COUPLES Date List'}</h3><p className="mt-1 text-sm text-blue-100">{released} of 52 dates revealed</p></div>
               </header>
               <nav aria-label="Date list pages" className="date-list-week-nav flex flex-wrap gap-2 p-4">{[1,2,3,4].map(q=><a key={q} href={'?section='+track+'&quarter='+q} aria-current={q===quarter?'page':undefined} className={'rounded-lg border px-3 py-3 font-semibold '+(q===quarter?'bg-blue-900 text-white':'text-blue-900')}>Weeks {(q-1)*13+1}–{q*13}</a>)}</nav>

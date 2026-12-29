@@ -1,6 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
-import {CampaignBrandStrip} from './ApprovedCampaignLogo';
 import {LocalizedCampaignMedia} from '../home/LocalizedHomeCampaignHero';
 import {LOCALIZED_HERO_COPY} from '../home/localized-campaign-copy.mjs';
 import '../home/approved-home-campaign-hero.css';
@@ -37,8 +36,7 @@ function EnglishCampaignReelHero({compact=false,language='en'}){
  };
  const showVideo=available&&!failed;
  return <section aria-label={es?'Reto de 52 citas en 52 semanas':'52 Dates in 52 Weeks campaign'} className="overflow-hidden rounded-2xl bg-[#102454] text-white">
-  <CampaignBrandStrip />
-  <div className="px-4 pb-4 pt-6 text-center sm:px-8">
+  <div className="px-3 py-2 text-center">
    <p className="text-sm font-bold uppercase tracking-wider text-amber-200">{es?'Reto 2027':'2027 Challenge'}</p>
    {compact?<h2 className="mt-2 text-3xl font-black sm:text-5xl">52 Dates in 52 Weeks</h2>:<h2 id="bonus-dates-heading" className="mt-2 text-3xl font-black sm:text-5xl">52 Dates in 52 Weeks</h2>}
    <p className="mt-2 text-lg text-blue-100">{es?'Dos maneras de disfrutar una cita':'Two Ways to Date This Week'}</p>
@@ -47,7 +45,7 @@ function EnglishCampaignReelHero({compact=false,language='en'}){
    <video ref={video} autoPlay={!reduceMotion} muted loop playsInline preload="metadata" src={VIDEO} poster={posterFailed?undefined:POSTER} className="block aspect-video w-full object-contain" aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ" onError={()=>{setFailed(true);setPaused(true);}} onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}/>
    <button type="button" onClick={toggle} className="absolute bottom-3 right-3 min-h-[44px] rounded-xl bg-slate-950/90 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={paused?(es?'Reproducir video':'Play campaign video'):(es?'Pausar video':'Pause campaign video')}>{paused?(es?'Reproducir':'Play'):(es?'Pausar':'Pause')}</button>
   </div>:!posterFailed?<img src={POSTER} alt="52 Dates in 52 Weeks campaign artwork" className="mx-auto block w-full max-w-[1400px] object-contain" onError={()=>setPosterFailed(true)}/>:null}
-  <div className="px-4 pb-7 pt-5 text-center sm:px-8">
+  <div className="px-3 py-3 text-center">
    <nav aria-label={es?'Elige tu experiencia':'Choose your date experience'} className="mx-auto grid max-w-[780px] grid-cols-1 gap-3 sm:grid-cols-2">
     <Link to="/DateIdeas?section=couples" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-couples px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{es?'Citas en pareja':'Couples Dating'}</Link>
     <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-solo px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">I DATE ME! — {es?'Citas individuales':'Solo Dating'}</Link>
@@ -69,14 +67,13 @@ const CAMPAIGN_PANEL_COPY={
 function LocalizedDateIdeasHero({compact,language}){
  const copy=LOCALIZED_HERO_COPY[language],panel=CAMPAIGN_PANEL_COPY[language];
  return <section lang={language} aria-label={copy.heading} className="overflow-hidden rounded-2xl bg-[#102454] text-white">
-  <CampaignBrandStrip />
-  <div className="px-4 pb-4 pt-6 text-center sm:px-8">
+  <div className="px-3 py-2 text-center">
    <p className="text-sm font-bold uppercase tracking-wider text-amber-200">{copy.challenge}</p>
    <h2 id={compact?undefined:'bonus-dates-heading'} className="mt-2 text-3xl font-black sm:text-5xl">{copy.title}</h2>
    <p className="mt-2 text-lg text-blue-100">{panel.ways}</p>
   </div>
   <div className="mx-auto w-full max-w-[1400px]"><LocalizedCampaignMedia language={language}/></div>
-  <div className="px-4 pb-7 pt-5 text-center sm:px-8">
+  <div className="px-3 py-3 text-center">
    <nav aria-label={copy.nav} className="mx-auto grid max-w-[780px] grid-cols-1 gap-3 sm:grid-cols-2">
     <Link to="/DateIdeas?section=couples" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-couples px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{copy.couple}</Link>
     <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl campaign-choice-solo px-5 py-3 text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{copy.solo}</Link>

@@ -20,7 +20,7 @@ export default function BonusCampaignSignup(){
    setNotice({ok:true,text:t.success});setName('');setEmail('');setConsent(false);
   }catch{setNotice({ok:false,text:t.error});}finally{setBusy(false);}
  }
- return <section id="bonus-email-signup" aria-labelledby="bonus-signup-heading" className="mb-10 scroll-mt-24 rounded-3xl border border-blue-200 bg-white p-5 shadow-sm sm:p-8">
+ return <section id="bonus-email-signup" aria-labelledby="bonus-signup-heading" className="mb-0 scroll-mt-24 rounded-3xl border border-blue-200 bg-white campaign-content-padding shadow-sm">
   <Mail className="text-red-700" size={30} aria-hidden="true"/>
   <h2 id="bonus-signup-heading" className="mt-3 text-2xl font-bold text-[#102454]">{t.title}</h2><p className="mt-2 text-slate-700">{t.body}</p>
   <form onSubmit={submit} className="mt-5 space-y-4">

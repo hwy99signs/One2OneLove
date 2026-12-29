@@ -48,3 +48,40 @@
 .date-campaign-page[data-campaign-theme] [data-campaign-navigation] a[data-date-track][aria-current=page]{box-shadow:inset 0 0 0 2px currentColor,0 0 0 2px #b58c4d;text-decoration:underline;text-underline-offset:3px}
 .date-campaign-page[data-campaign-theme] .date-passport-nav [aria-current=page],.date-campaign-page[data-campaign-theme] .date-list-week-nav [aria-current=page]{background:var(--date-action,#102454);color:var(--date-action-text,#fff);border-color:var(--date-action,#102454)}
 .date-campaign-page[data-campaign-theme="couples"] .date-theme-progress{accent-color:var(--o2ol-couples-button)}
+
+/* Owner-approved compact campaign page standard: one branded banner, no duplicate logo strip. */
+.date-campaign-page{min-height:0!important}
+.campaign-page-inner{padding-top:6px;padding-bottom:12px}
+.campaign-back-link{display:inline-flex;align-items:center;gap:5px;min-height:36px;margin:0 0 4px;color:#46505d;font-size:14px}
+.date-campaign-page [data-campaign-navigation]{margin:10px 0 12px}
+.campaign-content-padding{padding:clamp(12px,1.7vw,24px)}
+.campaign-page-banner{display:grid;grid-template-columns:minmax(0,34%) minmax(0,66%);align-items:stretch;overflow:hidden;border-radius:12px;border-bottom:3px solid #d8af58;background:#f8e8c8;color:#102454}
+.campaign-page-banner-solo{background:#fae7ee;color:#8b1246;border-bottom-color:#8b1246}
+.campaign-page-photo{display:block;width:100%;height:100%;min-height:142px;max-height:220px;object-fit:cover;aspect-ratio:2/1}
+.campaign-banner-branding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);align-items:center;gap:8px;padding:12px;min-width:0;background:transparent;text-align:center}
+.campaign-banner-branding img{display:block;width:100%;max-width:104px;height:auto;aspect-ratio:1;object-fit:contain;justify-self:center;background:transparent;border:0;border-radius:0}
+.campaign-banner-title{min-width:0;text-align:center}
+.campaign-banner-title h1{font-size:clamp(22px,2.7vw,38px);font-weight:800;line-height:1.13;overflow-wrap:anywhere;margin:0}
+.campaign-banner-title p{font-size:clamp(13px,1.3vw,18px);margin:6px 0 0;line-height:1.35}
+.date-list-banner .campaign-banner-branding{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);padding:12px 4px;gap:6px;align-items:center}
+.date-list-banner .campaign-banner-branding img{max-width:92px}
+.date-list-banner .date-list-banner-copy{padding:12px 10px;background:linear-gradient(100deg,#fff2d9,#f8e8c8);color:#102454}
+.date-list-banner-solo .date-list-banner-copy{background:linear-gradient(100deg,#fcecf2,#f8dfe9);color:#8b1246}
+.date-list-banner .date-list-banner-challenge{font-size:clamp(16px,2vw,32px);text-shadow:none;margin:0;color:inherit}
+.date-list-banner .date-list-gold-number{color:#a97821;text-shadow:none}
+.date-list-banner .date-list-title-ribbon{font-size:clamp(20px,2.25vw,34px);padding:8px 6px}
+.date-list-banner .date-list-gold-ribbon{font-size:clamp(14px,1.5vw,23px);padding:6px 12px}
+.date-list-banner{min-height:clamp(230px,27vw,370px)}
+.campaign-overview-banner{margin:0}
+.date-campaign-page .date-list-panel,.date-campaign-page .date-passport-panel{margin-bottom:0}
+@media(max-width:640px){
+ .campaign-page-inner{padding-top:4px;padding-bottom:8px}
+ .campaign-page-banner{grid-template-columns:1fr}
+ .campaign-page-photo{max-height:175px;min-height:0}
+ .campaign-banner-branding{padding:8px 5px;gap:5px;grid-template-columns:64px minmax(0,1fr) 64px}
+ .campaign-banner-branding img,.date-list-banner .campaign-banner-branding img{max-width:64px}
+ .campaign-banner-title h1{font-size:clamp(19px,5vw,28px)}
+ .date-list-banner .campaign-banner-branding{grid-template-columns:64px minmax(0,1fr) 64px}
+ .date-list-banner .date-list-banner-photo{height:clamp(170px,54vw,260px)}
+ .date-list-banner .date-list-banner-copy{padding:6px}
+}

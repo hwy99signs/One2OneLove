@@ -18,7 +18,8 @@ import BonusCampaignSignup from "../components/dateideas/BonusCampaignSignup";
 import ChallengePassport from "../components/dateideas/ChallengePassport";
 import CampaignMembershipPreview from "../components/dateideas/CampaignMembershipPreview";
 import BonusDates2027 from "../components/dateideas/BonusDates2027";
-import ApprovedCampaignLogo from "../components/dateideas/ApprovedCampaignLogo";
+import CampaignPageBanner from "../components/dateideas/CampaignPageBanner";
+import CampaignReelHero from "../components/dateideas/CampaignReelHero";
 import DateListBanner from "../components/dateideas/DateListBanner";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
@@ -476,33 +477,12 @@ export default function DateIdeas() {
   };
 
   return (
-    <div data-campaign-track={campaignSection} data-campaign-theme={campaignSection==='solo'||campaignSection==='solo-passport'?'solo':campaignSection==='couples'||campaignSection==='couple-passport'?'couples':'shared'} className="date-campaign-page min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
-        <div className="mb-6">
-          <Link
-            to={createPageUrl("Home")}
-            className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all"
-          >
-            <ArrowLeft size={20} className="mr-2" />
-            {t.back}
-          </Link>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-6"
-        >
-          <div data-campaign-header-logos className="mx-auto mb-0 grid w-full max-w-[760px] grid-cols-2 items-center gap-3 rounded-xl bg-white px-3 py-3 sm:gap-6 sm:px-5">
-            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="one2onelove" header/></div>
-            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="mymatchiq" header/></div>
-          </div>
-          {['couples','solo'].includes(campaignSection)?<DateListBanner track={campaignSection} language={currentLanguage} title={sectionTitle}/>:<>
-            <h1 className="mb-3 text-3xl font-bold text-gray-900 sm:text-5xl" data-campaign-section={campaignSection}>{sectionTitle}</h1>
-            <p className="mx-auto max-w-[1400px] text-base text-gray-600 sm:text-xl">{campaignHeader.subtitle}</p>
-          </>}
-        </motion.div>
-
+    <div data-campaign-track={campaignSection} data-campaign-theme={campaignSection==='solo'||campaignSection==='solo-passport'?'solo':campaignSection==='couples'||campaignSection==='couple-passport'?'couples':'shared'} className="date-campaign-page bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+      <div className="campaign-page-inner max-w-[1400px] mx-auto px-3 sm:px-5">
+        <Link to={createPageUrl("Home")} className="campaign-back-link"><ArrowLeft size={16} aria-hidden="true"/> {t.back}</Link>
+        {campaignSection==='overview'?<div className="campaign-overview-banner"><h1 className="sr-only" data-campaign-section={campaignSection}>{sectionTitle}</h1><CampaignReelHero language={currentLanguage}/></div>:
+          ['couples','solo'].includes(campaignSection)?<DateListBanner track={campaignSection} language={currentLanguage} title={sectionTitle}/>:
+          <CampaignPageBanner section={campaignSection} view={passportView} language={currentLanguage} title={sectionTitle} subtitle={campaignHeader.subtitle}/>}
         <nav aria-label={campaignHeader.nav} data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2">
           {campaignTabs.map(([key,label])=><Link key={key} to={'?section='+key} data-date-track={key==='solo'||key==='solo-passport'?'solo':key==='couples'||key==='couple-passport'?'couples':undefined} aria-current={campaignSection===key?'page':undefined} className={'rounded-xl border px-4 py-3 text-center text-sm font-semibold '+(campaignSection===key?'bg-blue-900 text-white':'bg-white text-blue-900')}>{label}</Link>)}
         </nav>
