@@ -215,3 +215,15 @@ test('membership navy heading centers the label, title and tagline',()=>{
  assert.ok(membership.includes('<header className="rounded-2xl bg-[#102454] p-6 text-center text-white">'));
  assert.ok(membership.includes("price:'$5.99'"));
 });
+
+test('shared footer company column starts inward and every company link is left justified',()=>{
+ const layout=readFileSync(new URL('../src/pages/Layout.jsx',import.meta.url),'utf8');
+ assert.ok(layout.includes('data-site-footer-columns'));
+ assert.ok(layout.includes('data-footer-company className="min-w-0 text-left md:justify-self-start"'));
+ const company=layout.slice(layout.indexOf('data-footer-company'),layout.indexOf('</div>',layout.indexOf('data-footer-company')));
+ assert.ok(company.includes('text-left'));
+ assert.ok(company.includes('href="https://mymatchiq.com"'));
+ assert.ok(!company.includes('text-right'));
+ assert.ok(!company.includes('alignRight'));
+ assert.ok(layout.includes('className="block py-1 text-left hover:text-yellow-200"'));
+});
