@@ -476,7 +476,7 @@ export default function DateIdeas() {
   };
 
   return (
-    <div data-campaign-track={campaignSection} className="date-campaign-page min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+    <div data-campaign-track={campaignSection} data-campaign-theme={campaignSection==='solo'||campaignSection==='solo-passport'?'solo':campaignSection==='couples'||campaignSection==='couple-passport'?'couples':'shared'} className="date-campaign-page min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
         <div className="mb-6">
           <Link

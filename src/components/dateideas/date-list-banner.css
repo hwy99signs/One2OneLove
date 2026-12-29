@@ -12,13 +12,29 @@
 .date-list-title-ribbon{display:block;width:100%;padding:12px 10px;background:linear-gradient(110deg,#123361,#091a3a);border-top:2px solid #e1b650;border-bottom:2px solid #e1b650;color:#fff;font-size:clamp(25px,3.1vw,48px);font-style:italic;overflow-wrap:anywhere}
 .date-list-banner-solo .date-list-title-ribbon{background:linear-gradient(110deg,#a20c51,#730e38)}
 .date-list-gold-ribbon{display:block;padding:9px 20px;max-width:100%;background:linear-gradient(110deg,#b8781c,#ffe3a0 40%,#e6b449 80%,#b8781c);color:#301a18;font-size:clamp(16px,2vw,29px);letter-spacing:.05em;overflow-wrap:anywhere}
-.date-campaign-page[data-campaign-track="solo"]{--date-accent:#8b1246;--date-card-border:#e6c7d4;--date-card-bg:#fffaf6;color:#431128;background:#faf3e9}
-.date-campaign-page[data-campaign-track="couples"]{--date-accent:#102454;--date-card-border:#ddd1bd;--date-card-bg:#fffaf6;background:#faf3e9}
-.date-campaign-page[data-campaign-track="solo"] [data-campaign-navigation] [aria-current=page],.date-campaign-page[data-campaign-track="couples"] [data-campaign-navigation] [aria-current=page]{background:var(--date-accent);color:#fff;border-color:var(--date-accent)}
+.date-campaign-page[data-campaign-theme="solo"]{--date-accent:#8b1246;--date-accent-dark:#58112d;--date-accent-light:#f8e8ef;--date-gold:#d8af58;--date-card-border:#e6c7d4;--date-card-bg:#fffaf6;color:#431128;background:#faf3e9}
+.date-campaign-page[data-campaign-theme="couples"]{--date-accent:#102454;--date-accent-dark:#091a3a;--date-accent-light:#eaf0fa;--date-gold:#d8af58;--date-card-border:#ddd1bd;--date-card-bg:#fffaf6;background:#faf3e9}
+.date-campaign-page[data-campaign-theme="solo"] [data-campaign-navigation] [aria-current=page],.date-campaign-page[data-campaign-theme="couples"] [data-campaign-navigation] [aria-current=page]{background:var(--date-accent);color:#fff;border-color:var(--date-accent)}
 .date-campaign-page [data-campaign-header-logos]{border-radius:0;border-bottom:1px solid #ddc89f;background:#fffdf6}
-.date-campaign-page[data-campaign-track="solo"] .date-list-panel,.date-campaign-page[data-campaign-track="couples"] .date-list-panel{background:#fffdf8;border-color:var(--date-card-border)}
+.date-campaign-page[data-campaign-theme="solo"] .date-list-panel,.date-campaign-page[data-campaign-theme="couples"] .date-list-panel{background:#fffdf8;border-color:var(--date-card-border)}
 .date-campaign-page .date-list-heading{background:var(--date-accent,#102454)}
 .date-campaign-page .date-list-week-nav{justify-content:center}
 .date-campaign-page .date-list-week-nav [aria-current=page]{background:var(--date-accent,#102454);color:white;border-color:var(--date-accent,#102454)}
 .date-campaign-page .date-list-locked-card{background:var(--date-card-bg,#f8fafc);border-color:var(--date-card-border,#e2e8f0);color:var(--date-accent,#102454)}
 @media(max-width:640px){.date-list-banner{min-height:0;display:flex;flex-direction:column}.date-list-banner-photo,.date-list-banner-solo .date-list-banner-photo{position:relative;z-index:0;width:100%;height:clamp(230px,73vw,350px);object-position:center 23%}.date-list-banner:before{display:none}.date-list-banner-copy{padding:18px 14px 24px}.date-list-banner-challenge{font-size:clamp(23px,7vw,36px)}.date-list-title-ribbon{font-size:30px}.date-list-gold-ribbon{font-size:19px}}
+
+/* One theme per campaign track, shared by list and every passport view. */
+.date-campaign-page[data-campaign-theme="solo"] h1[data-campaign-section="solo-passport"],.date-campaign-page[data-campaign-theme="couples"] h1[data-campaign-section="couple-passport"]{color:var(--date-accent)}
+.date-campaign-page[data-campaign-theme="solo"] [data-campaign-navigation] a:not([aria-current=page]),.date-campaign-page[data-campaign-theme="couples"] [data-campaign-navigation] a:not([aria-current=page]){color:var(--date-accent);border-color:var(--date-card-border);background:#fffdf8}
+.date-campaign-page .date-passport-panel{border-color:var(--date-card-border,#bfdbfe);background:#fffdf8}
+.date-campaign-page .date-passport-header{background:linear-gradient(115deg,var(--date-accent-dark,#091a3a),var(--date-accent,#102454));border-bottom:3px solid var(--date-gold,#d8af58)}
+.date-campaign-page .date-passport-header-description{color:#fff9ed}
+.date-campaign-page .date-passport-nav{justify-content:center}
+.date-campaign-page .date-passport-nav a,.date-campaign-page .date-list-week-nav a{border-color:var(--date-card-border,#bfdbfe);color:var(--date-accent,#102454);background:#fffdf8}
+.date-campaign-page .date-passport-nav [aria-current=page],.date-campaign-page .date-list-week-nav [aria-current=page]{background:var(--date-accent,#102454);border-color:var(--date-accent,#102454);color:white}
+.date-campaign-page .date-passport-card{background:var(--date-card-bg,#fffaf6);border-color:var(--date-card-border,#e2e8f0);color:var(--date-accent-dark,#091a3a)}
+.date-campaign-page .date-passport-card h3,.date-campaign-page .date-passport-card h4,.date-campaign-page .date-theme-heading{color:var(--date-accent,#102454)}
+.date-campaign-page .date-theme-progress{accent-color:var(--date-accent,#102454)}
+.date-campaign-page .date-theme-notice{background:var(--date-accent-light,#eaf0fa);color:var(--date-accent-dark,#091a3a)}
+.date-campaign-page .date-theme-achieved{color:var(--date-accent,#102454)}
+.date-campaign-page .date-passport-card button:disabled{background:#ece6e7;color:#655862;cursor:not-allowed;opacity:.85}

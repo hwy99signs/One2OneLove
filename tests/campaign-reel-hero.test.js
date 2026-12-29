@@ -128,3 +128,14 @@ test('reference style differentiates solo burgundy and couples navy with gold te
  assert.ok(banner.includes('date-list-title-ribbon'));
  assert.ok(banner.includes('date-list-gold-number'));
 });
+
+test('solo list and passport share burgundy theme; couples share navy; disabled passport controls remain disabled',()=>{
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ const passport=readFileSync(new URL('../src/components/dateideas/ChallengePassport.jsx',import.meta.url),'utf8');
+ assert.ok(page.includes("campaignSection==='solo'||campaignSection==='solo-passport'?'solo'"));
+ assert.ok(page.includes("campaignSection==='couples'||campaignSection==='couple-passport'?'couples'"));
+ assert.ok(css.includes('[data-campaign-theme="solo"]{--date-accent:#8b1246'));
+ assert.ok(css.includes('[data-campaign-theme="couples"]{--date-accent:#102454'));
+ for(const name of ['date-passport-header','date-passport-nav','date-passport-card','date-theme-progress','date-theme-notice'])assert.ok(passport.includes(name));
+ assert.equal((passport.match(/type="button" disabled/g)||[]).length,4);
+});

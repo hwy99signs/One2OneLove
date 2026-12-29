@@ -34,14 +34,14 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
     <section aria-label="2027 date challenge" className="date-list-panel mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
       {track==='overview' && <CampaignReelHero language={language}/>}
       <div className="p-5 sm:p-8">
-        <h3 className="text-2xl font-bold text-[#102454]">{track==='solo'?'Your 52-Week Self-Dating Journey':track==='couples'?'Your 52-Week Couples Journey':'Your year of connection'}</h3>
+        <h3 className="date-theme-heading text-2xl font-bold text-[#102454]">{track==='solo'?'Your 52-Week Self-Dating Journey':track==='couples'?'Your 52-Week Couples Journey':'Your year of connection'}</h3>
         <p className="mt-2 text-slate-700">Both weekly experiences are revealed together after their official social media announcement. Subscribe for the planned Sunday early-access email.</p>
         {state.status==='loading' && <p role="status" className="mt-5 text-slate-700">Checking the campaign calendar…</p>}
         {state.status==='error' && <div role="alert" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-slate-900"><p>The bonus calendar is temporarily unavailable. No unreleased dates are displayed.</p><button type="button" onClick={()=>setAttempt(x=>x+1)} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-slate-400 px-4 py-2 font-semibold"><RefreshCw size={16} aria-hidden="true"/> Try again</button></div>}
         {ready && <>
           <div className="mt-6 flex items-center justify-between gap-3"><p className="font-semibold text-[#102454]">{released} of 52 weekly pairs revealed</p><span className="text-sm text-slate-600">{52-released} upcoming</span></div>
-          <progress aria-label="Dates revealed" value={released} max={52} className="mt-2 h-3 w-full accent-red-700"/>
-          {released===0 && <p className="mt-4 rounded-xl bg-blue-50 p-4 text-slate-800">The first public reveal is scheduled for Monday, January 4, 2027, subject to confirmed publication.</p>}
+          <progress aria-label="Dates revealed" value={released} max={52} className="date-theme-progress mt-2 h-3 w-full accent-red-700"/>
+          {released===0 && <p className="date-theme-notice mt-4 rounded-xl bg-blue-50 p-4 text-slate-800">The first public reveal is scheduled for Monday, January 4, 2027, subject to confirmed publication.</p>}
           {track!=='overview' && [track].map(track=>{
             const solo=track==='solo';
             return <section key={track} id={solo?'solo-date-list':'couples-date-list'} aria-labelledby={track+'-date-list-heading'} className="mt-8 overflow-hidden rounded-2xl border border-blue-200">
@@ -53,7 +53,7 @@ export default function BonusDates2027({track='overview',quarter=1,language='en'
               <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({length:13},(_,i)=>(quarter-1)*13+i+1).map(week=>{
                   const idea=weeks.get(week);
-                  return idea ? <article key={week} className="rounded-xl border border-blue-200 p-4">
+                  return idea ? <article key={week} className="date-passport-card rounded-xl border border-blue-200 p-4">
                     <p className="flex items-center gap-2 text-sm font-bold text-red-700"><Heart size={16} aria-hidden="true"/> Week {week}</p>
                     <h4 className="mt-2 text-lg font-bold text-[#102454]">{solo?idea.solo.title:idea.title}</h4>
                     {solo?<p className="mt-2 text-slate-700">{idea.solo.activity}</p>:<>
