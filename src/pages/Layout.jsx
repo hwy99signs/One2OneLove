@@ -634,7 +634,7 @@ function LanguageContent({ children, currentPageName }) {
               <p className="text-slate-600 w-full mx-auto mt-1">{fT.footerBody}</p>
             </div>
           </section>
-          <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white py-10">
+          <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white pt-10 pb-1">
             {/* Three consistent columns; Company starts at the third column, with all labels left aligned. */}
             <div data-site-footer-columns className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-6 px-3 sm:px-5 md:grid-cols-3 md:gap-8">
               <div>

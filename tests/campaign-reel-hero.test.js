@@ -255,3 +255,9 @@ test('game support dialogs are localized without changing their submission endpo
  assert.ok(report.includes('tr("Report a problem")'));assert.ok(suggestion.includes('tr("Suggest a Question")'));
  assert.ok(report.includes('fetch("/api/report-problem"'));assert.ok(suggestion.includes('fetch("/api/suggest-question"'));
 });
+
+test('shared footer ends just below the copyright without excess bottom padding',()=>{
+ const layout=readFileSync(new URL('../src/pages/Layout.jsx',import.meta.url),'utf8');
+ assert.ok(layout.includes('<footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white pt-10 pb-1">'));
+ assert.ok(layout.includes('{fT.copyright}'));
+});
