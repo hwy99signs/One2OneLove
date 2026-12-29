@@ -494,8 +494,8 @@ export default function DateIdeas() {
           className="text-center mb-6"
         >
           <div data-campaign-header-logos className="mx-auto mb-0 grid w-full max-w-[760px] grid-cols-2 items-center gap-3 rounded-xl bg-white px-3 py-3 sm:gap-6 sm:px-5">
-            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="one2onelove"/></div>
-            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="mymatchiq"/></div>
+            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="one2onelove" header/></div>
+            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="mymatchiq" header/></div>
           </div>
           {['couples','solo'].includes(campaignSection)?<DateListBanner track={campaignSection} language={currentLanguage} title={sectionTitle}/>:<>
             <h1 className="mb-3 text-3xl font-bold text-gray-900 sm:text-5xl" data-campaign-section={campaignSection}>{sectionTitle}</h1>

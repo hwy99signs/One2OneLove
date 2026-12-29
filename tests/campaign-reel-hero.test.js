@@ -87,8 +87,8 @@ test('all four languages translate the first line on both campaign surfaces',asy
 
 test('campaign page header uses both approved logos and matches each active section',()=>{
  assert.ok(page.includes('data-campaign-header-logos'));
- assert.ok(page.includes('<ApprovedCampaignLogo brand="one2onelove"/>'));
- assert.ok(page.includes('<ApprovedCampaignLogo brand="mymatchiq"/>'));
+ assert.ok(page.includes('<ApprovedCampaignLogo brand="one2onelove" header/>'));
+ assert.ok(page.includes('<ApprovedCampaignLogo brand="mymatchiq" header/>'));
  assert.ok(page.includes('data-campaign-section={campaignSection}>{sectionTitle}'));
  assert.ok(page.includes("const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)]"));
  assert.ok(page.includes('I DATE ME! — Solo Date List'));
@@ -154,3 +154,17 @@ test('campaign entry links, list tabs and passport tabs use consistent solo burg
 });
 
 test('track navigation overrides generic active and inactive section colors on every theme',()=>{const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');for(const track of ['solo','couples'])assert.ok(css.includes('.date-campaign-page[data-campaign-theme] [data-campaign-navigation] a[data-date-track="'+track+'"]{background:var(--o2ol-'+track+'-button)'));});
+
+test('all eight campaign tabs share the exact two supplied logos independent of public asset URLs',()=>{
+ const component=readFileSync(new URL('../src/components/dateideas/ApprovedCampaignLogo.jsx',import.meta.url),'utf8');
+ assert.ok(component.includes("one2onelove-stacked.webp?inline"));
+ assert.ok(component.includes("mymatchiq-icon.webp?inline"));
+ assert.ok(component.includes('const useCompact=compact||header||fallback'));
+ for(const file of ['one2onelove-stacked.webp','mymatchiq-icon.webp']){
+  const original=readFileSync(new URL('../public/assets/approved-brand/'+file,import.meta.url));
+  const bundled=readFileSync(new URL('../src/components/dateideas/brand-masters/'+file,import.meta.url));
+  assert.deepEqual(bundled,original);
+ }
+ assert.equal((page.match(/data-campaign-header-logos/g)||[]).length,1);
+ assert.ok(page.indexOf('data-campaign-header-logos')<page.indexOf('data-campaign-navigation'));
+});
