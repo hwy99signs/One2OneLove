@@ -9,14 +9,7 @@ BEGIN
  IF p_action='reserve' THEN
   INSERT INTO public.bonus_campaign_sandbox_memberships(member_id,attempt_id) VALUES(mid,(p_payload->>'attemptId')::uuid) ON CONFLICT(member_id) DO NOTHING;
  ELSIF p_action='retry_expired' THEN
-  IF p_payload->>'expiredSessionId' IS NULL OR p_payload->>'expiredSessionId' !~ '^cs_test_[A-Za-z0-9_]+
-  UPDATE public.bonus_campaign_sandbox_memberships SET checkout_session_id=p_payload->>'sessionId',updated_at=now() WHERE member_id=mid AND attempt_id=(p_payload->>'attemptId')::uuid AND (checkout_session_id IS NULL OR checkout_session_id=p_payload->>'sessionId') AND state='pending';
-  IF NOT FOUND THEN RETURN NULL; END IF;
- END IF;
- SELECT * INTO row FROM public.bonus_campaign_sandbox_memberships WHERE member_id=mid;
- IF row.member_id IS NULL THEN RETURN jsonb_build_object('state','none','sandboxPremier',false); END IF;
- RETURN jsonb_build_object('state',row.state,'attemptId',row.attempt_id,'sessionId',row.checkout_session_id,'customerId',row.customer_id,'subscriptionId',row.subscription_id,'sandboxPremier',row.state='active' AND NOT row.risk_hold AND row.paid_until>now(),'paidUntil',row.paid_until);
-END $$; OR p_payload->>'attemptId' IS NULL THEN RETURN NULL; END IF;
+  IF p_payload->>'expiredSessionId' IS NULL OR p_payload->>'expiredSessionId' !~ '^cs_test_[A-Za-z0-9_]+$' OR p_payload->>'attemptId' IS NULL THEN RETURN NULL; END IF;
   UPDATE public.bonus_campaign_sandbox_memberships SET attempt_id=(p_payload->>'attemptId')::uuid,checkout_session_id=NULL,updated_at=now()
    WHERE member_id=mid AND state='pending' AND NOT risk_hold AND customer_id IS NULL AND subscription_id IS NULL AND paid_until IS NULL AND checkout_session_id=p_payload->>'expiredSessionId';
   IF NOT FOUND THEN RETURN NULL; END IF;
