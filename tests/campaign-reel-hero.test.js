@@ -62,3 +62,14 @@ test('translated ribbon and caption are also fitted inside original lettering bo
  assert.ok(localized.includes('Math.min(width-6,Math.round(fontSize*length*average))'));
  assert.ok(localized.includes('lengthAdjust={stretch?\'spacingAndGlyphs\':undefined}'));
 });
+
+test('owner markup requires full-width campaign and ordered compact feature strip',()=>{
+ const home=readFileSync(new URL('../src/pages/Home.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/home/approved-home-campaign-hero.css',import.meta.url),'utf8');
+ assert.ok(css.includes('.approved-home-campaign-hero{width:100%;max-width:none;margin:0;'));
+ const strip=home.slice(home.indexOf('id="home-feature-shortcuts"'),home.indexOf('aria-label="One2OneLove logo animation"'));
+ const order=[...strip.matchAll(/data-analytics-id="home-hero-([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(order,['podcasts','love-language','games','love-notes','date-ideas']);
+ assert.ok(css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'));
+ assert.ok(css.includes('.home-feature-shortcuts{width:100%;margin:0;padding:8px 12px;'));
+});

@@ -187,19 +187,15 @@ export default function Home() {
       {/* 2027 campaign: first homepage feature, directly below the site header. */}
       <ApprovedHomeCampaignHero language={currentLanguage}/>
       {/* Owner markup: retain only the language notice and the five shortcuts from the retired beach hero. */}
-      <section id="home-feature-shortcuts" aria-label="One2OneLove feature shortcuts" className="bg-white px-3 py-5 text-center sm:px-5 sm:py-6">
+      <section id="home-feature-shortcuts" aria-label="One2OneLove feature shortcuts" className="home-feature-shortcuts">
         <h1 className="sr-only">{t.h1}</h1>
-        <p className="text-base font-black text-[#102454] sm:text-xl">{t.langs}</p>
-        <div className="text-white">
-          <div className="mx-auto mt-4 w-fit max-w-full">
-            <div className="grid grid-cols-2 gap-2">
-              <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="rounded-2xl bg-pink-500 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-pink-600">♡ {t.toolLabels.loveLanguage}</button>
-              <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="rounded-2xl border border-pink-200 bg-white px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold text-pink-600 shadow-xl hover:bg-slate-50">♡ {t.toolLabels.loveNotes}</button>
-              <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="rounded-2xl bg-orange-500 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-orange-600">🎙 {t.podcast}</button>
-              <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="rounded-2xl bg-teal-600 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-teal-700">▣ {t.toolLabels.dateIdeas}</button>
-            </div>
-            <button data-analytics-id="home-hero-games" data-analytics-destination="/CooperativeGames" onClick={() => go('CooperativeGames')} className="mt-2 block w-full rounded-2xl bg-purple-600 px-3 py-2 sm:px-4 text-sm sm:text-[1.375rem]/[1.925rem] font-extrabold shadow-xl hover:bg-purple-700">🎮 {gamesCopy.heading}</button>
-          </div>
+        <p className="home-shortcut-language">{t.langs}</p>
+        <div className="home-shortcut-row">
+          <button data-analytics-id="home-hero-podcasts" data-analytics-destination="/PodcastsSupport" onClick={() => go('PodcastsSupport')} className="home-shortcut-button home-shortcut-podcasts">🎙 {t.podcast}</button>
+          <button data-analytics-id="home-hero-love-language" data-analytics-destination="/LoveLanguageQuiz" onClick={() => go('LoveLanguageQuiz')} className="home-shortcut-button home-shortcut-love-language">♡ {t.toolLabels.loveLanguage}</button>
+          <button data-analytics-id="home-hero-games" data-analytics-destination="/CooperativeGames" onClick={() => go('CooperativeGames')} className="home-shortcut-button home-shortcut-games">🎮 {gamesCopy.heading}</button>
+          <button data-analytics-id="home-hero-love-notes" data-analytics-destination="/LoveNotes" onClick={() => go('LoveNotes')} className="home-shortcut-button home-shortcut-love-notes">♡ {t.toolLabels.loveNotes}</button>
+          <button data-analytics-id="home-hero-date-ideas" data-analytics-destination="/DateIdeas" onClick={() => go('DateIdeas')} className="home-shortcut-button home-shortcut-date-ideas">▣ {t.toolLabels.dateIdeas}</button>
         </div>
       </section>
       {/* Site intro (owner, 2026-12-17): his logo animation opens
