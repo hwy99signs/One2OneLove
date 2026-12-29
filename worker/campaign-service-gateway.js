@@ -13,6 +13,7 @@ const routes=new Map([
  ['/api/bonus-campaign/experiences',['POST','BONUS_CAMPAIGN_PASSPORT_VERIFIED','BONUS_PASSPORT_SERVICE','passport.internal','member-body']],
  ['/api/bonus-campaign/solo/experiences',['POST','BONUS_CAMPAIGN_PASSPORT_VERIFIED','BONUS_PASSPORT_SERVICE','passport.internal','member-body']],
  ['/api/admin/bonus-campaign/schedule',['GET','BONUS_CAMPAIGN_ADMIN_VERIFIED','BONUS_ADMIN_SERVICE','admin.internal','assertion']],
+ ['/api/admin/bonus-campaign/billing-report',['GET','BONUS_CAMPAIGN_ADMIN_VERIFIED','BONUS_ADMIN_SERVICE','admin.internal','assertion']],
  ['/api/admin/bonus-campaign/readiness',['GET','BONUS_CAMPAIGN_ADMIN_VERIFIED','BONUS_ADMIN_SERVICE','admin.internal','assertion']],
  ['/api/admin/bonus-campaign/pause',['POST','BONUS_CAMPAIGN_ADMIN_VERIFIED','BONUS_ADMIN_SERVICE','admin.internal','assertion']]
 ]);

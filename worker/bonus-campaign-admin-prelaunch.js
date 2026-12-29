@@ -2,7 +2,7 @@
 import {Client} from 'pg';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
-const paths=new Map([['/api/admin/bonus-campaign/schedule',{method:'GET',action:'schedule_read',scope:'campaign:read',field:'schedule'}],['/api/admin/bonus-campaign/readiness',{method:'GET',action:'readiness_read',scope:'campaign:read',field:'readiness'}],['/api/admin/bonus-campaign/pause',{method:'POST',action:'publication_pause',scope:'campaign:pause',field:'publication'}]]);
+const paths=new Map([['/api/admin/bonus-campaign/billing-report',{method:'GET',action:'billing_report_read',scope:'campaign:billing:read',field:'billingReport'}],['/api/admin/bonus-campaign/schedule',{method:'GET',action:'schedule_read',scope:'campaign:read',field:'schedule'}],['/api/admin/bonus-campaign/readiness',{method:'GET',action:'readiness_read',scope:'campaign:read',field:'readiness'}],['/api/admin/bonus-campaign/pause',{method:'POST',action:'publication_pause',scope:'campaign:pause',field:'publication'}]]);
 const validRef=v=>typeof v==='string'&&v.trim().length>0&&v.length<=255;
 export function createCampaignAdminHandler(makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  return async(request,env)=>{
@@ -22,9 +22,10 @@ export function createCampaignAdminHandler(makeClient=connectionString=>new Clie
    if(u.active!==true||u.issuer!==env.EPSCIE_ADMIN_ISSUER||u.audience!=='one2onelove-campaign-prelaunch'||!['owner','admin'].includes(u.role)||!validRef(u.subject)||!validRef(u.deviceRef)||!validRef(u.sessionRef)||u.deviceApproved!==true||u.mfaVerified!==true||!Number.isSafeInteger(u.expiresAt)||u.expiresAt<=now||!Array.isArray(u.scopes)||!u.scopes.includes(route.scope))return reply({ok:false,error:'Administrator access denied'},403);
    if(route.action==='publication_pause'&&(u.role!=='owner'||!Number.isSafeInteger(u.stepUpAt)||u.stepUpAt>now||now-u.stepUpAt>300))return reply({ok:false,error:'Fresh owner authentication required'},403);
    db=makeClient(env.ADMIN_DB.connectionString);await db.connect();
-   const result=await db.query('SELECT public.bonus_campaign_admin_operation($1,$2,$3,$4,$5) AS result',[u.subject,u.deviceRef,u.sessionRef,crypto.randomUUID(),route.action]);
+   const result=route.action==='billing_report_read'?await db.query('SELECT public.bonus_campaign_sandbox_billing_report($1,$2,$3,$4) AS result',[u.subject,u.deviceRef,u.sessionRef,crypto.randomUUID()]):await db.query('SELECT public.bonus_campaign_admin_operation($1,$2,$3,$4,$5) AS result',[u.subject,u.deviceRef,u.sessionRef,crypto.randomUUID(),route.action]);
    const value=result.rows[0]?.result;
    if(value==null||(route.field==='schedule'&&(!Array.isArray(value)||value.length!==52))||(route.field==='publication'&&value.paused!==true)||(route.field==='readiness'&&(!Number.isInteger(value.planned_flyers)||value.planned_flyers!==156)))throw Error('Operation not verified');
+   if(route.field==='billingReport'&&(value.environment!=='sandbox'||value.excludedFromLive!==true||value.monthlyPriceCents!==599||value.currency!=='USD'||['activeMemberships','pendingMemberships','suspendedMemberships','canceledMemberships','riskHolds','estimatedMrrCents','recordedEvents','invoicePaidEvents','invoiceFailedEvents','refundEvents','disputeEvents','fraudWarningEvents','heldEvents','ignoredEvents'].some(k=>!Number.isSafeInteger(value[k])||value[k]<0)||value.estimatedMrrCents!==599*value.activeMemberships||value.webhookFailureTrackingAvailable!==false||value.webhookFailureCount!==null))throw Error('Invalid sandbox report');
    return reply({ok:true,[route.field]:value});
   }catch{return reply({ok:false,error:'Administrative operation unavailable'},503);}
   finally{if(db)await db.end().catch(()=>{});}
