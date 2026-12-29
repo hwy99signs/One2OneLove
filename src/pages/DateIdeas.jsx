@@ -488,7 +488,7 @@ export default function DateIdeas() {
         <nav aria-label="Date campaign pages" className="mb-6 flex flex-wrap gap-2">
           {campaignTabs.map(([key,label])=><Link key={key} to={'?section='+key} aria-current={campaignSection===key?'page':undefined} className={'rounded-xl border px-4 py-3 text-sm font-semibold '+(campaignSection===key?'bg-blue-900 text-white':'bg-white text-blue-900')}>{label}</Link>)}
         </nav>
-        {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter}/>}
+        {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter} language={currentLanguage}/>}
         {campaignSection==='subscribe' && <BonusCampaignSignup />}
         {campaignSection==='couple-passport' && <ChallengePassport key="couple" view={passportView} />}
         {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} />}

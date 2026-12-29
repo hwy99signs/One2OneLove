@@ -1,8 +1,9 @@
-import ApprovedCampaignLogo, {CampaignBrandStrip} from './ApprovedCampaignLogo';
+import ApprovedCampaignLogo from './ApprovedCampaignLogo';
+import CampaignReelHero from './CampaignReelHero';
 import React, { useEffect, useState } from 'react';
-import { CalendarHeart, LockKeyhole, Mail, Heart, RefreshCw } from 'lucide-react';
+import { LockKeyhole, Heart, RefreshCw } from 'lucide-react';
 
-export default function BonusDates2027({track='overview',quarter=1}) {
+export default function BonusDates2027({track='overview',quarter=1,language='en'}) {
   const [state,setState] = useState({status:'loading',ideas:[]});
   const [attempt,setAttempt] = useState(0);
   useEffect(()=>{
@@ -31,18 +32,7 @@ export default function BonusDates2027({track='overview',quarter=1}) {
   const weeks=new Map(state.ideas.map(idea=>[idea.week,idea]));
   return (
     <section aria-label="2027 date challenge" className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
-      {track==='overview' && <><CampaignBrandStrip />
-      <div className="bg-[#102454] px-5 py-8 text-white sm:p-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-200"><CalendarHeart aria-hidden="true" size={20}/>2027 Challenge</div>
-        <h2 id="bonus-dates-heading" className="mt-3 text-3xl font-bold sm:text-5xl">Two Ways to Date This Week</h2>
-        <p className="mt-3 text-xl font-semibold">52 Dates in 52 Weeks · I DATE ME!</p>
-        <p className="mt-2 text-base text-blue-100">52 Dates. 52 Weeks. 1 Year. Countless Memories.</p>
-        <p className="mt-4 text-base text-white">Love. Grow. Evolve. Together.</p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a href="?section=subscribe" className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><Mail size={20} aria-hidden="true"/> Subscribe free</a>
-          <span className="text-sm text-blue-100">Subscribe Today. Discover Tomorrow.</span>
-        </div>
-      </div></>}
+      {track==='overview' && <CampaignReelHero language={language}/>}
       <div className="p-5 sm:p-8">
         <h3 className="text-2xl font-bold text-[#102454]">Your year of connection</h3>
         <p className="mt-2 text-slate-700">Both weekly experiences are revealed together after their official social media announcement. Subscribe for the planned Sunday early-access email.</p>
