@@ -56,3 +56,9 @@ test('non-English hero uses three shared backgrounds, translated overlays and or
  assert.equal(manifest.assets['52_dates_hero_optimized.mp4'].sha256,'4e36dcfd4705bb703929645e1c5a7668c5d68c8961d476ce0017967cfdf28981');
  assert.equal(Object.keys(manifest.localized_backgrounds).length,3);
 });
+
+test('translated ribbon and caption are also fitted inside original lettering bounds',()=>{
+ const localized=readFileSync(new URL('../src/components/home/LocalizedHomeCampaignHero.jsx',import.meta.url),'utf8');
+ assert.ok(localized.includes('Math.min(width-6,Math.round(fontSize*length*average))'));
+ assert.ok(localized.includes('lengthAdjust={stretch?\'spacingAndGlyphs\':undefined}'));
+});

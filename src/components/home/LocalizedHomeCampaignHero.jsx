@@ -6,8 +6,9 @@ function Letter({value,box,kind='title'}){
  const {x,y,width,font,color,rotate=0}=box;
  // Longer translations are fitted, never clipped or allowed over the people or logos.
  const length=Array.from(value).length;
- const fontSize=Math.min(font,Math.floor(width/(Math.max(length,1)*(kind==='presented'?0.45:0.55))));
- const stretch=kind==='title'?Math.min(width,Math.round(fontSize*length*0.60)):undefined;
+ const average=kind==='presented'?0.56:kind==='challenge'?0.70:0.60;
+ const fontSize=Math.min(font,Math.floor((width-6)/(Math.max(length,1)*average)));
+ const stretch=Math.min(width-6,Math.round(fontSize*length*average));
  return <text x={x} y={y} textAnchor="middle" fill={color||'#fffdf7'} fontSize={fontSize} fontFamily={kind==='challenge'?'Arial, sans-serif':'Georgia, Times New Roman, serif'} fontWeight={kind==='presented'?'500':'700'} fontStyle={kind==='presented'?'italic':'normal'} transform={rotate?'rotate('+rotate+' '+x+' '+y+')':undefined} textLength={stretch} lengthAdjust={stretch?'spacingAndGlyphs':undefined} className={kind==='title'?'localized-campaign-title':undefined}>{value}</text>;
 }
 export default function LocalizedHomeCampaignHero({language}){
