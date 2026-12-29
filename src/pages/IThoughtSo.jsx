@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -44,7 +45,7 @@ export default function IThoughtSo() {
             } catch (_) {}
           }} className="w-full border-0" style={{ height: "min(85vh, 1000px)", minHeight: "620px" }} allow="fullscreen; clipboard-write" />
         </div>
-        <p className="mt-4 text-center text-xs text-white/50">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+        <p className="mt-4 text-center text-xs text-white/50">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
       </div>
     </div>
   );

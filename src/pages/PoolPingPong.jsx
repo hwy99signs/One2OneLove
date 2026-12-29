@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React,{useEffect,useRef,useState} from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -90,7 +91,7 @@ export default function PoolPingPong({gameSessionRef}) {
           <iframe ref={iframeRef} title="Pool Ping Pong" src={`/games-src/pool-ping-pong.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="block h-full w-full border-0" allow="fullscreen; accelerometer; gyroscope" />
         </div>
         <EndOfRoundInvite game="pool_ping_pong" finished={roundFinished}/>
-        <p className="mt-4 text-center text-xs text-white/50">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+        <p className="mt-4 text-center text-xs text-white/50">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
       </div>
     </div>
   );

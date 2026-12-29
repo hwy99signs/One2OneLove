@@ -249,3 +249,9 @@ test('site audit translations cover all four languages and preserve feature data
  const coaching=readFileSync(new URL('../src/components/coaching/CoachingConsentGate.jsx',import.meta.url),'utf8');
  assert.ok(coaching.includes('{tr(copy.crisis)}'));assert.ok(coaching.includes('acceptCoachingConsent({version:consent.version,source})'));
 });
+
+test('game support dialogs are localized without changing their submission endpoints',()=>{
+ const report=readFileSync(new URL('../src/components/games/ReportProblem.jsx',import.meta.url),'utf8');const suggestion=readFileSync(new URL('../src/components/games/SuggestQuestion.jsx',import.meta.url),'utf8');
+ assert.ok(report.includes('tr("Report a problem")'));assert.ok(suggestion.includes('tr("Suggest a Question")'));
+ assert.ok(report.includes('fetch("/api/report-problem"'));assert.ok(suggestion.includes('fetch("/api/suggest-question"'));
+});

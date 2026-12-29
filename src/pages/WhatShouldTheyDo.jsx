@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -690,7 +691,7 @@ export default function WhatShouldTheyDo() {
           <MessageCircleQuestion className="h-4 w-4" />
           {t.footer(QUESTIONS.length, Object.keys(CATEGORY).length)}
         </div>
-        <p className="mt-3 text-center text-xs font-semibold text-slate-400">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+        <p className="mt-3 text-center text-xs font-semibold text-slate-400">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
       </main>
     </div>
   );

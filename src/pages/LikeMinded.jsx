@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -969,7 +970,7 @@ export default function LikeMinded() {
           </div>
         </div>
       </section>
-      <p className="pb-8 text-center text-xs text-slate-400">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+      <p className="pb-8 text-center text-xs text-slate-400">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
     </div>
   );
 }
