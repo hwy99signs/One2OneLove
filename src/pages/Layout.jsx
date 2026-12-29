@@ -333,7 +333,7 @@ function LanguageContent({ children, currentPageName }) {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white">
+    <div className="o2ol-site-shell min-h-screen bg-white" data-site-shell>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Kalam:wght@300;400;700&family=Comic+Neue:wght@300;400;700&display=swap');
         
@@ -622,7 +622,7 @@ function LanguageContent({ children, currentPageName }) {
           far right edge. */}
 
       {/* Main Content */}
-      <main>{children}</main>
+      <main className="o2ol-site-main" data-site-main>{children}</main>
 
       {/* Footer */}
         <>

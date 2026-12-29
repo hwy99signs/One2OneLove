@@ -1,0 +1,17 @@
+/* One2OneLove site-wide width contract. Desktop: 1400 CSS px at 100% zoom.
+   Mobile and smaller PC windows: fit the available viewport; no zoom or content scaling.
+   Root also covers protected Admin and Analytics routes which bypass Layout. */
+:root{--o2ol-site-width:1400px}
+html{scrollbar-gutter:stable}
+body{margin:0;min-width:0}
+#root{box-sizing:border-box;width:100%;max-width:var(--o2ol-site-width);min-width:0;margin-inline:auto;min-height:100vh;overflow-x:clip}
+.o2ol-site-shell,.o2ol-site-main{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-inline:auto}
+.o2ol-site-shell>header,.o2ol-site-shell>footer{box-sizing:border-box;width:100%;max-width:100%;margin-inline:auto}
+.o2ol-site-main>:where(div,main,section,article):not(.fixed):not(.absolute){box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-inline:auto}
+.o2ol-site-main img,.o2ol-site-main video,.o2ol-site-main iframe{max-width:100%}
+@media(max-width:767px){
+ #root{width:100%;max-width:100%}
+ .o2ol-site-shell,.o2ol-site-main{max-width:100%}
+ .o2ol-site-main>:where(div,main,section,article):not(.fixed):not(.absolute){max-width:100%}
+}
+/* Intentional internal reading columns, modal portals, game controls and scrollable tables retain their own sizing. */

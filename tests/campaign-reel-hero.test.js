@@ -105,3 +105,16 @@ test('couples and solo sections use distinct photo banners and live translated t
  assert.ok(banner.includes('LIST_COPY[language]'));
  for(const name of ['solo-date-list-photo.webp','couples-date-list-photo.webp'])assert.ok(readFileSync(new URL('../public/assets/campaign/'+name,import.meta.url)).length>1000);
 });
+
+test('shared root enforces one desktop width and responsive mobile format across every route',()=>{
+ const css=readFileSync(new URL('../src/site-width.css',import.meta.url),'utf8');
+ const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+ const layout=readFileSync(new URL('../src/pages/Layout.jsx',import.meta.url),'utf8');
+ assert.ok(main.includes("import '@/site-width.css'"));
+ assert.ok(css.includes('--o2ol-site-width:1400px'));
+ assert.ok(css.includes('#root{box-sizing:border-box;width:100%;max-width:var(--o2ol-site-width)'));
+ assert.ok(css.includes('@media(max-width:767px)'));
+ assert.ok(css.includes('overflow-x:clip'));
+ assert.ok(layout.includes('data-site-shell'));
+ assert.ok(layout.includes('data-site-main'));
+});
