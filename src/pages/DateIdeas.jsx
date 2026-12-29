@@ -14,6 +14,10 @@ import { toast } from "sonner";
 import CustomDateForm from "../components/dateideas/CustomDateForm";
 import EmailListSignup from "../components/dateideas/EmailListSignup";
 import BonusDateIdeas from "../components/dateideas/BonusDateIdeas";
+import BonusCampaignSignup from "../components/dateideas/BonusCampaignSignup";
+import ChallengePassport from "../components/dateideas/ChallengePassport";
+import CampaignMembershipPreview from "../components/dateideas/CampaignMembershipPreview";
+import BonusDates2027 from "../components/dateideas/BonusDates2027";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
 import { DATE_IDEAS_UI } from "../components/dateideas/dateIdeasUiCopy";
@@ -617,6 +621,11 @@ export default function DateIdeas() {
           })}
         </div>
 
+        <BonusDates2027 />
+        <BonusCampaignSignup />
+        <ChallengePassport />
+        <ChallengePassport solo />
+        <CampaignMembershipPreview />
         <BonusDateIdeas />
 
         <AnimatePresence>

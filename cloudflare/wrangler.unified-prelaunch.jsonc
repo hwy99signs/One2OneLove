@@ -24,6 +24,8 @@
   "vars": {
     "NEON_AUTH_BASE_URL": "https://ep-quiet-meadow-arq3q1vh.neonauth.c-4.us-west-2.aws.neon.tech/one2onelove/auth",
     "O2OL_PRELAUNCH_NO_OUTBOUND": "true",
+    "BONUS_CAMPAIGN_ENABLED": "true",
+    "BONUS_CAMPAIGN_TEST_SIGNUP_ENABLED": "false",
     "STRIPE_PRICE_PREMIERE": "price_1UFUSDCoKDheG1AS2AgFooh0",
     "STRIPE_PRICE_EXCLUSIVE": "price_1UFUSKCoKDheG1ASG5zk97Ph",
     "SCHEDULED_SMS_ENABLED": "false",
@@ -34,11 +36,11 @@
     "PRELAUNCH_ENVIRONMENT": "true",
     "O2OL_EPSCIE_ENABLED": "false",
     "O2OL_DEPLOYMENT_ID": "o2ol-prelaunch-unified-20261030",
-    "EMAIL_LIST_WEEKLY_TOKEN": "e7953235d7b6f40c7ce9e16a679191aa8ec019b02364cb09",
+
     "O2OL_EPSCIE_SITE_ENABLED": "false",
     "O2OL_EPSCIE_SITE_KEY_ID": "o2ol-site-health-20261013-v1"
   },
-  "services": [],
+  "services": [{"binding":"BONUS_CAMPAIGN_SERVICE","service":"one2onelove-bonus-dates-2027-prelaunch"}],
   "hyperdrive": [{"binding": "HYPERDRIVE","id": "0a1440e83906496eac5ff276baca17ee"}],
   "triggers": {"crons": ["0 12 * * *"]},
   "r2_buckets": [
