@@ -1,4 +1,5 @@
 // Prelaunch campaign gateway. No route trusts client identity or opens a production path.
+import {handleCampaignStripeQa} from './campaign-stripe-qa.js';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const reply=(status,error)=>new Response(JSON.stringify({ok:false,error}),{status,headers});
 const routes=new Map([
@@ -54,6 +55,8 @@ async function handlePrivateRoute(request,env,url){
 }
 
 export async function handleCampaignGateway(request,env,url=new URL(request.url)){
+ const qa=await handleCampaignStripeQa(request,env,url);
+ if(qa)return qa;
  const path=url.pathname;
  if(path!=='/api/bonus-campaign'&&!path.startsWith('/api/bonus-campaign/')&&path!=='/api/admin/bonus-campaign'&&!path.startsWith('/api/admin/bonus-campaign/'))return null;
  if(path==='/api/bonus-campaign/status'){
