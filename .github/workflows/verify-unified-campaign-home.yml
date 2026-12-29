@@ -1,0 +1,42 @@
+name: Verify unified campaign homepage
+on:
+  push:
+    branches:
+      - prelaunch/o2ol-unified-20261030
+    paths:
+      - 'src/pages/Home.jsx'
+      - 'src/pages/DateIdeas.jsx'
+      - 'src/components/dateideas/**'
+      - 'public/assets/approved-brand/**'
+      - 'public/assets/campaign/**'
+      - 'docs/approved-campaign-*.json'
+      - 'tests/campaign-reel-hero.test.js'
+      - 'scripts/verify-campaign-launch-assets.mjs'
+      - '.github/workflows/verify-unified-campaign-home.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/campaign-reel-hero.test.js
+      - run: npx --no-install vite build
+  launch-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-campaign-launch-assets.mjs

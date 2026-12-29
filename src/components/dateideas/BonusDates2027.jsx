@@ -1,8 +1,9 @@
-import ApprovedCampaignLogo, {CampaignBrandStrip} from './ApprovedCampaignLogo';
+import ApprovedCampaignLogo from './ApprovedCampaignLogo';
+import CampaignReelHero from './CampaignReelHero';
 import React, { useEffect, useState } from 'react';
-import { CalendarHeart, LockKeyhole, Mail, Heart, RefreshCw } from 'lucide-react';
+import { LockKeyhole, Heart, RefreshCw } from 'lucide-react';
 
-export default function BonusDates2027() {
+export default function BonusDates2027({track='overview',quarter=1,language='en'}) {
   const [state,setState] = useState({status:'loading',ideas:[]});
   const [attempt,setAttempt] = useState(0);
   useEffect(()=>{
@@ -30,19 +31,8 @@ export default function BonusDates2027() {
   const released=state.ideas.length;
   const weeks=new Map(state.ideas.map(idea=>[idea.week,idea]));
   return (
-    <section aria-labelledby="bonus-dates-heading" className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
-      <CampaignBrandStrip />
-      <div className="bg-[#102454] px-5 py-8 text-white sm:p-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-200"><CalendarHeart aria-hidden="true" size={20}/>2027 Challenge</div>
-        <h2 id="bonus-dates-heading" className="mt-3 text-3xl font-bold sm:text-5xl">Two Ways to Date This Week</h2>
-        <p className="mt-3 text-xl font-semibold">52 Dates in 52 Weeks · I DATE ME!</p>
-        <p className="mt-2 text-base text-blue-100">52 Dates. 52 Weeks. 1 Year. Countless Memories.</p>
-        <p className="mt-4 text-base text-white">Love. Grow. Evolve. Together.</p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a href="#bonus-email-signup" className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><Mail size={20} aria-hidden="true"/> Subscribe free</a>
-          <span className="text-sm text-blue-100">Subscribe Today. Discover Tomorrow.</span>
-        </div>
-      </div>
+    <section aria-label="2027 date challenge" className="mb-10 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
+      {track==='overview' && <CampaignReelHero language={language}/>}
       <div className="p-5 sm:p-8">
         <h3 className="text-2xl font-bold text-[#102454]">Your year of connection</h3>
         <p className="mt-2 text-slate-700">Both weekly experiences are revealed together after their official social media announcement. Subscribe for the planned Sunday early-access email.</p>
@@ -52,15 +42,16 @@ export default function BonusDates2027() {
           <div className="mt-6 flex items-center justify-between gap-3"><p className="font-semibold text-[#102454]">{released} of 52 weekly pairs revealed</p><span className="text-sm text-slate-600">{52-released} upcoming</span></div>
           <progress aria-label="Dates revealed" value={released} max={52} className="mt-2 h-3 w-full accent-red-700"/>
           {released===0 && <p className="mt-4 rounded-xl bg-blue-50 p-4 text-slate-800">The first public reveal is scheduled for Monday, January 4, 2027, subject to confirmed publication.</p>}
-          {['couples','solo'].map(track=>{
+          {track!=='overview' && [track].map(track=>{
             const solo=track==='solo';
             return <section key={track} id={solo?'solo-date-list':'couples-date-list'} aria-labelledby={track+'-date-list-heading'} className="mt-8 overflow-hidden rounded-2xl border border-blue-200">
               <header className="flex items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
                 <div className="flex shrink-0 items-center justify-center rounded-xl bg-white p-2"><ApprovedCampaignLogo brand={solo?'mymatchiq':'one2onelove'} compact /></div>
                 <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-amber-200">{solo?'MyMatchIQ · I DATE ME!':'One2OneLove · Our Challenge'}</p><h3 id={track+'-date-list-heading'} className="mt-1 text-xl font-bold sm:text-2xl">{solo?'I DATE ME! Date List':'COUPLES Date List'}</h3><p className="mt-1 text-sm text-blue-100">{released} of 52 dates revealed</p></div>
               </header>
+              <nav aria-label="Date list pages" className="flex flex-wrap gap-2 p-4">{[1,2,3,4].map(q=><a key={q} href={'?section='+track+'&quarter='+q} aria-current={q===quarter?'page':undefined} className={'rounded-lg border px-3 py-3 font-semibold '+(q===quarter?'bg-blue-900 text-white':'text-blue-900')}>Weeks {(q-1)*13+1}–{q*13}</a>)}</nav>
               <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-                {Array.from({length:52},(_,i)=>i+1).map(week=>{
+                {Array.from({length:13},(_,i)=>(quarter-1)*13+i+1).map(week=>{
                   const idea=weeks.get(week);
                   return idea ? <article key={week} className="rounded-xl border border-blue-200 p-4">
                     <p className="flex items-center gap-2 text-sm font-bold text-red-700"><Heart size={16} aria-hidden="true"/> Week {week}</p>
