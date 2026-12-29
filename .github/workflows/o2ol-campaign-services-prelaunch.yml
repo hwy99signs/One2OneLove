@@ -1,0 +1,31 @@
+name: O2OL isolated campaign member passport and admin services
+on:
+  push:
+    branches: [prelaunch/o2ol-unified-20261030]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: contains(github.event.head_commit.message, '[campaign-services-prelaunch-deploy]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/bonus-campaign-member.test.js tests/bonus-campaign-passport.test.js tests/bonus-campaign-admin.test.js
+      - name: Validate service isolation and deploy
+        run: |
+          set -euo pipefail
+          for kind in member passport admin; do
+            CFG="cloudflare/wrangler.campaign-$kind-prelaunch.jsonc"
+            node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));if(c.name!==("one2onelove-campaign-"+process.argv[2]+"-prelaunch")||c.workers_dev!==false||c.preview_urls!==false||c.routes||c.triggers||c.vars.CAMPAIGN_ENV!=="prelaunch"||c.vars.CAMPAIGN_OUTBOUND_DISABLED!=="true"||Object.entries(c.vars).some(([k,v])=>k.endsWith("VERIFIED")&&v!=="false"))process.exit(1)' "$CFG" "$kind"
+            npx --yes wrangler@4 deploy --config "$CFG"
+          done
