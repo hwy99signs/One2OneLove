@@ -227,3 +227,15 @@ test('shared footer company column starts inward and every company link is left 
  assert.ok(!company.includes('alignRight'));
  assert.ok(layout.includes('className="block py-1 text-left hover:text-yellow-200"'));
 });
+
+test('campaign text catalog covers all four non-English languages and interpolates counts',async()=>{
+ const {campaignText,campaignTranslations}=await import('../src/components/dateideas/campaign-translations.mjs');
+ for(const [key,translations] of Object.entries(campaignTranslations))for(const lang of ['es','fr','it','de'])assert.ok(translations[lang]?.trim(),key+' '+lang);
+ assert.equal(campaignText('{n} of 52 weekly pairs revealed','es',{n:0}),'0 de 52 pares semanales revelados');
+ const calendar=readFileSync(new URL('../src/components/dateideas/BonusDates2027.jsx',import.meta.url),'utf8');
+ assert.ok(calendar.includes('t("{n} upcoming"'));
+ const passport=readFileSync(new URL('../src/components/dateideas/ChallengePassport.jsx',import.meta.url),'utf8');
+ assert.ok(passport.includes('campaignText(key,language,values)'));
+ const signup=readFileSync(new URL('../src/components/dateideas/BonusCampaignSignup.jsx',import.meta.url),'utf8');
+ assert.ok(signup.includes("registrationSupported=['en','es'].includes(lang)"));
+});

@@ -1,3 +1,4 @@
+import {campaignText} from '../components/dateideas/campaign-translations.mjs';
 
 import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
 
@@ -174,7 +175,8 @@ function LanguageContent({ children, currentPageName }) {
     if (['en','es','fr','it','de'].includes(langFromUrl) && langFromUrl !== currentLanguage) {
       changeLanguage(langFromUrl);
     }
-  }, [location.search, currentLanguage, changeLanguage]);
+  }, [location.search]);
+  useEffect(()=>{document.documentElement.lang=currentLanguage;},[currentLanguage]);
 
   const shareCurrentPage = async () => {
     const url = new URL(window.location.href);
@@ -646,7 +648,7 @@ function LanguageContent({ children, currentPageName }) {
                   <a href="https://www.pinterest.com/One2onelovers" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><PinterestIcon /></a>
                 </div>
               </div>
-              <div className="md:justify-self-center"><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature List</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
+              <div className="md:justify-self-center"><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>{campaignText("Feature List",currentLanguage)}</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
               <div data-footer-company className="min-w-0 text-left md:justify-self-start"><h4 className="text-xl font-black mb-4 text-left">{fT.company}</h4><FooterLink guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink><a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="block py-1 text-left hover:text-yellow-200">MyMatchIQ</a></div>
             </div>
             <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 border-t border-white/25 mt-8 pt-4 text-center text-sm">{fT.copyright}</div>

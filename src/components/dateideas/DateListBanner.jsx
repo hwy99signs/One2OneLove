@@ -1,4 +1,6 @@
 import './date-list-banner.css';
+import {campaignText} from './campaign-translations.mjs';
+
 import {CampaignBannerLogos} from './CampaignPageBanner';
 import {LOCALIZED_HERO_COPY} from '../home/localized-campaign-copy.mjs';
 
@@ -20,7 +22,7 @@ export default function DateListBanner({track,language='en',title}){
     <div className="date-list-challenge-line"><span className="date-list-gold-number">52</span><span>{language==='en'?'DATES IN':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line1}</span></div>
     <div className="date-list-challenge-line"><span className="date-list-gold-number">52</span><span>{language==='en'?'WEEKS':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line2}</span></div>
    </div>
-   <h1 data-campaign-section={track} aria-label={title}><span className="date-list-title-ribbon">{solo?'I DATE ME!':(language==='en'?'Couples':copy.couple)}</span><span className="date-list-gold-ribbon">{({en:'DATE LIST',es:'LISTA DE CITAS',fr:'LISTE DE RENDEZ-VOUS',it:'LISTA APPUNTAMENTI',de:'DATE-LISTE'})[language]||'DATE LIST'}</span></h1>
+   <h1 data-campaign-section={track} aria-label={title}><span className="date-list-title-ribbon">{solo?campaignText('I DATE ME!',language):(language==='en'?'Couples':copy.couple)}</span><span className="date-list-gold-ribbon">{({en:'DATE LIST',es:'LISTA DE CITAS',fr:'LISTE DE RENDEZ-VOUS',it:'LISTA APPUNTAMENTI',de:'DATE-LISTE'})[language]||'DATE LIST'}</span></h1>
   </CampaignBannerLogos>
   </div>
  </section>;

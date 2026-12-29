@@ -1,16 +1,15 @@
+import {campaignText} from './campaign-translations.mjs';
 import { useState } from 'react';
 import { Mail, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/Layout';
-const copy={
- en:{title:'Subscribe Today. Discover Tomorrow.',body:'Join the free 2027 challenge email list for weekly bonus date ideas and planned Sunday early access.',name:'First name',email:'Email address',consent:'I agree to receive the weekly One2OneLove 2027 challenge email. I can unsubscribe at any time.',submit:'Join the free email list',pending:'Submitting…',success:'Your registration request was accepted. Prelaunch confirmation emails are disabled; your subscription is not confirmed.',error:'Registration is not available yet. No confirmation email has been sent.',invalid:'Enter a valid name and email and agree to receive the weekly challenge email.',privacy:'Privacy policy'},
- es:{title:'Suscríbete hoy. Descubre mañana.',body:'Únete gratis a la lista de correo del reto de 2027 para recibir ideas semanales y acceso anticipado previsto los domingos.',name:'Nombre',email:'Correo electrónico',consent:'Acepto recibir el correo semanal del reto One2OneLove 2027. Puedo cancelar mi suscripción en cualquier momento.',submit:'Unirme a la lista gratuita',pending:'Enviando…',success:'Se aceptó tu solicitud de registro. Los correos de confirmación están desactivados durante las pruebas; tu suscripción no está confirmada.',error:'El registro aún no está disponible. No se ha enviado ningún correo de confirmación.',invalid:'Introduce un nombre y correo válidos y acepta recibir el correo semanal del reto.',privacy:'Política de privacidad'}
-};
+const copyKeys={"title":"Subscribe Today. Discover Tomorrow.","body":"Join the free 2027 challenge email list for weekly bonus date ideas and planned Sunday early access.","name":"First name","email":"Email address","consent":"I agree to receive the weekly One2OneLove 2027 challenge email. I can unsubscribe at any time.","submit":"Join the free email list","pending":"Submitting…","success":"Your registration request was accepted. Prelaunch confirmation emails are disabled; your subscription is not confirmed.","error":"Registration is not available yet. No confirmation email has been sent.","invalid":"Enter a valid name and email and agree to receive the weekly challenge email.","privacy":"Privacy policy"};
 export default function BonusCampaignSignup(){
  const {currentLanguage}=useLanguage();
- const lang=currentLanguage==='es'?'es':'en', t=copy[lang];
+ const lang=['en','es','fr','it','de'].includes(currentLanguage)?currentLanguage:'en', t=Object.fromEntries(Object.entries(copyKeys).map(([k,v])=>[k,campaignText(v,lang)]));
+ const registrationSupported=['en','es'].includes(lang);
  const [name,setName]=useState(''),[email,setEmail]=useState(''),[consent,setConsent]=useState(false),[website,setWebsite]=useState(''),[busy,setBusy]=useState(false),[notice,setNotice]=useState(null);
  async function submit(e){
-  e.preventDefault();if(busy)return;setNotice(null);
+  e.preventDefault();if(busy||!registrationSupported)return;setNotice(null);
   if(!name.trim()||name.trim().length>80||email.trim().length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())||!consent){setNotice({ok:false,text:t.invalid});return;}
   setBusy(true);
   try{
@@ -31,7 +30,8 @@ export default function BonusCampaignSignup(){
    <label className="flex items-start gap-3 text-slate-800"><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)} disabled={busy} className="mt-1 h-5 w-5 shrink-0 accent-red-700"/><span>{t.consent}</span></label>
    <div aria-hidden="true" className="absolute -left-[9999px]"><input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></div>
    <a href="/PrivacyPolicy" className="block text-sm font-semibold text-blue-800 underline">{t.privacy}</a>
-   <button disabled={busy||!consent} className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-bold text-white disabled:opacity-50">{busy&&<Loader2 size={18} className="animate-spin"/>}{busy?t.pending:t.submit}</button>
+   <button disabled={busy||!consent||!registrationSupported} className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-bold text-white disabled:opacity-50">{busy&&<Loader2 size={18} className="animate-spin"/>}{busy?t.pending:t.submit}</button>
+   {!registrationSupported&&<p role="status" className="rounded-xl bg-amber-50 p-3 text-slate-800">{campaignText("Campaign email registration in this language is not available yet. No email will be sent.",lang)}</p>}
    {notice&&<p role="status" className={'rounded-xl border p-4 '+(notice.ok?'border-green-300 bg-green-50 text-green-900':'border-red-300 bg-red-50 text-red-900')}>{notice.text}</p>}
   </form>
  </section>;

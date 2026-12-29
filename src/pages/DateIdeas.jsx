@@ -1,3 +1,4 @@
+import {campaignText} from '../components/dateideas/campaign-translations.mjs';
 import React, { useEffect, useState } from "react";
 import { Heart, Coffee, Utensils, Film, Music, MapPin, Star, Sparkles, Home, TreePine, Waves, Mountain, Plus, Filter, ArrowLeft, Bookmark, Share2, Check, X, CalendarDays, Clock, Coins, Loader2, Lock, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -132,8 +133,8 @@ export default function DateIdeas() {
   const { currentLanguage } = useLanguage();
   const t = DATE_IDEAS_UI[currentLanguage] || DATE_IDEAS_UI.en;
   const campaignHeader=CAMPAIGN_HEADER_COPY[currentLanguage]||CAMPAIGN_HEADER_COPY.en;
-  const campaignTabs=CAMPAIGN_SECTIONS.map((key,i)=>[key,campaignHeader.tabs[i]]);
-  const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)];
+  const campaignTabs=CAMPAIGN_SECTIONS.map((key,i)=>[key,campaignHeader.tabs[i].replace("I DATE ME!",campaignText("I DATE ME!",currentLanguage))]);
+  const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)].replace("I DATE ME!",campaignText("I DATE ME!",currentLanguage));
   const queryClient = useQueryClient();
 
   const { data: publicIdeaCatalog } = useQuery({queryKey:['date-idea-library',currentLanguage],queryFn:()=>apiRequest('/api/date-idea-library?lang='+encodeURIComponent(currentLanguage))});
@@ -488,9 +489,9 @@ export default function DateIdeas() {
         </nav>
         {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter} language={currentLanguage}/>}
         {campaignSection==='subscribe' && <BonusCampaignSignup />}
-        {campaignSection==='couple-passport' && <ChallengePassport key="couple" view={passportView} />}
-        {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} />}
-        {campaignSection==='membership' && <CampaignMembershipPreview />}
+        {campaignSection==='couple-passport' && <ChallengePassport key="couple" view={passportView} language={currentLanguage} />}
+        {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} language={currentLanguage} />}
+        {campaignSection==='membership' && <CampaignMembershipPreview language={currentLanguage} />}
         {campaignSection==='library' && <>
         <div className="date-library-promo-grid">
           <EmailListSignup />
