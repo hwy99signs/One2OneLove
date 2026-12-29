@@ -5,6 +5,8 @@ on:
       - prelaunch/o2ol-unified-20261030
     paths:
       - 'src/pages/Home.jsx'
+      - 'src/components/home/ApprovedHomeCampaignHero.jsx'
+      - 'src/components/home/approved-home-campaign-hero.css'
       - 'src/pages/DateIdeas.jsx'
       - 'src/components/dateideas/**'
       - 'public/assets/approved-brand/**'

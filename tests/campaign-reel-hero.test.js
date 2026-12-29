@@ -17,7 +17,15 @@ test('reel includes loop, muted inline playback, accessible control, reduced mot
 
 test('homepage renders campaign hero before original introduction and preserves original feature links',()=>{
  const home=readFileSync(new URL('../src/pages/Home.jsx',import.meta.url),'utf8');
- assert.ok(home.includes('<CampaignReelHero compact language={currentLanguage}/>'));
- assert.ok(home.indexOf('<CampaignReelHero compact')<home.indexOf('aria-label="One2OneLove logo animation"'));
+ assert.ok(home.includes('<ApprovedHomeCampaignHero language={currentLanguage}/>'));
+ assert.ok(home.indexOf('<ApprovedHomeCampaignHero')<home.indexOf('aria-label="One2OneLove logo animation"'));
  for(const id of ['home-hero-love-language','home-hero-love-notes','home-hero-podcasts','home-hero-date-ideas','home-hero-games'])assert.ok(home.includes(id));
+});
+
+test('home uses the exact approved reel composition with two buttons and no substitute artwork',()=>{
+ const component=readFileSync(new URL('../src/components/home/ApprovedHomeCampaignHero.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/home/approved-home-campaign-hero.css',import.meta.url),'utf8');
+ for(const part of ['/assets/campaign/52_dates_hero_optimized.mp4','/assets/campaign/52_dates_hero_poster.webp','muted loop playsInline','prefers-reduced-motion','/DateIdeas?section=couples','/DateIdeas?section=solo','if(!media.video&&!media.poster)return null'])assert.ok(component.includes(part),part);
+ assert.ok(!component.includes('CampaignBrandStrip'));assert.ok(!component.includes('/DateIdeas?section=subscribe'));
+ for(const part of ['aspect-ratio:16/9','object-fit:contain','#781e36','#172b50','#fff9ed','#c6a05e'])assert.ok(css.includes(part),part);
 });
