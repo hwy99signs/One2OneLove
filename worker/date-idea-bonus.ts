@@ -20,6 +20,7 @@
 // same EMAIL_LIST_WEEKLY_TOKEN as the weekly run trigger; the endpoints
 // are inert when that var is unset.
 import { Client } from 'pg';
+import { campaignPublicationAllowed } from './campaign-release-guards.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -163,6 +164,7 @@ async function handleCreate(request, env) {
 
 async function handlePublish(request, env) {
   if (!tokenOk(request, env)) return fail('Not found.', 404, 'not_found');
+  if (!campaignPublicationAllowed(env)) return fail('Campaign publication is locked.', 503, 'publication_locked');
   const body = await request.json().catch(() => null);
   const id = clean(body?.id, 64);
   if (!/^[0-9a-fA-F-]{36}$/.test(id)) return fail('A valid bonus idea id is required.', 400, 'invalid_id');
@@ -176,6 +178,8 @@ async function handlePublish(request, env) {
       // The owner's flow: subscribers first. A draft cannot jump the queue.
       return { status: 409, payload: { ok: false, error: { code: 'not_emailed_yet', message: 'This bonus idea has not been emailed to subscribers yet. It must go out in a weekly email before it can be published to the page.' } } };
     }
+    const proof = await db.query(`SELECT 1 FROM public.email_list_weekly_runs r WHERE r.id=$1 AND r.mode='sent' AND r.title_mismatch=false AND r.completed_at IS NOT NULL AND r.recipients_total>0 AND r.sent_count=r.recipients_total AND r.stubbed_count=0 AND r.failed_count=0 AND (SELECT count(*) FROM public.email_list_weekly_sends s WHERE s.run_id=r.id AND s.state='sent' AND s.resend_id IS NOT NULL)=r.recipients_total`, [row.emailed_run_id]);
+    if (!proof.rows.length) return {status:409,payload:{ok:false,error:{code:'delivery_not_verified',message:'Verified subscriber delivery is required before publication.'}}};
     const updated = await db.query(
       `UPDATE public.date_idea_bonus_ideas
           SET status='published', published_at=now(), updated_at=now()

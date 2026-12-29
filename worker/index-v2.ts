@@ -54,6 +54,7 @@ import { handleReportProblemRequest } from './report-problem';
 import { handleEmailListRequest } from './email-list';
 import { handleEmailListWeeklyRequest, maybeRunWeeklyDateEmailForToday } from './email-list-weekly';
 import { handleDateIdeaBonusRequest } from './date-idea-bonus';
+import { handleCampaignGateway } from './campaign-service-gateway.js';
 import { handleSuggestQuestionRequest } from './suggest-question';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
@@ -501,40 +502,9 @@ async function handleFetchV2(request, env, ctx) {
       }
     }
 
-    // Reserve the confidential campaign namespace. It must never fall through
-    // to generic admin handlers or the legacy preview authentication bypass.
-    // Enable only after the EPSCIE identity/device/MFA contract and protected
-    // schedule service are verified end to end.
-    if (url.pathname === '/api/admin/bonus-campaign' || url.pathname.startsWith('/api/admin/bonus-campaign/')) {
-      const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
-      if (request.method !== 'GET') return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers});
-      return new Response(JSON.stringify({error:'Secure campaign administration not activated'}),{status:503,headers});
-    }
+    const campaignGateway = await handleCampaignGateway(request, env, url);
+    if (campaignGateway) return campaignGateway;
 
-    // Passport and photo APIs are reserved, but cannot expose personal data until
-    // the confirmed-subscriber authentication and private storage contract is verified.
-    if (url.pathname === '/api/bonus-campaign/solo' || url.pathname.startsWith('/api/bonus-campaign/solo/') || url.pathname === '/api/bonus-campaign/membership' || url.pathname.startsWith('/api/bonus-campaign/membership/') || url.pathname === '/api/bonus-campaign/passport' || url.pathname.startsWith('/api/bonus-campaign/passport/') || url.pathname === '/api/bonus-campaign/experiences' || url.pathname.startsWith('/api/bonus-campaign/experiences/') || url.pathname === '/api/bonus-campaign/photos' || url.pathname.startsWith('/api/bonus-campaign/photos/')) {
-      return new Response(JSON.stringify({ok:false,error:'Authenticated campaign participation not activated'}),{status:503,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
-    }
-
-    // Only the isolated, allowlisted test signup service may write campaign consent.
-    if (url.pathname === '/api/bonus-campaign/early-access' || url.pathname.startsWith('/api/bonus-campaign/early-access/')) {
-      return new Response(JSON.stringify({ok:false,error:request.method==='POST'?'Early access not activated':'POST required'}),{status:request.method==='POST'?503:405,headers:{'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','referrer-policy':'no-referrer'}});
-    }
-    // Reserved subscriber lifecycle routes: no GET mutation, no activation before isolated credential verification.
-    if (url.pathname === '/api/bonus-campaign/confirm' || url.pathname === '/api/bonus-campaign/unsubscribe') {
-      return new Response(JSON.stringify({ok:false,error:request.method==='POST'?'Subscriber actions not activated':'POST required'}),{status:request.method==='POST'?503:405,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer'}});
-    }
-    if (url.pathname === '/api/bonus-campaign/subscribe') {
-      const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
-      if (request.method !== 'POST') return new Response(JSON.stringify({ok:false}),{status:405,headers});
-      if (env.O2OL_DEPLOYMENT_ENV !== 'prelaunch' || env.O2OL_PRELAUNCH_NO_OUTBOUND !== 'true' || env.BONUS_CAMPAIGN_TEST_SIGNUP_ENABLED !== 'true' || !env.BONUS_SIGNUP_SERVICE) return new Response(JSON.stringify({ok:false,error:'Registration unavailable'}),{status:503,headers});
-      if(request.headers.get('origin')!==url.origin) return new Response(JSON.stringify({ok:false}),{status:403,headers});
-      try {
-        return await env.BONUS_SIGNUP_SERVICE.fetch(new Request('https://signup.internal/api/bonus-campaign/subscribe',{method:'POST',headers:{'content-type':request.headers.get('content-type')||''},body:request.body}));
-      } catch { return new Response(JSON.stringify({ok:false,error:'Registration unavailable'}),{status:503,headers}); }
-    }
-    
     if (url.pathname.startsWith('/api/date-idea-library')) return handleDateIdeaLibraryRequest(request,env,url);
 
     if (url.pathname.startsWith('/api/love-note-library')) {

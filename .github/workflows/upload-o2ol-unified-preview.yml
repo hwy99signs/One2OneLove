@@ -40,7 +40,7 @@ jobs:
       - name: Build
         run: |
           npm ci
-          node --test tests/bonus-dates-prelaunch.test.js tests/bonus-campaign-signup.test.js tests/bonus-championship-draft.test.js tests/bonus-campaign-member.test.js tests/bonus-campaign-subscriber-action.test.js tests/bonus-campaign-early-access.test.js tests/bonus-campaign-admin.test.js tests/weekly-date-email-content.test.js
+          node --test tests/bonus-dates-prelaunch.test.js tests/bonus-campaign-signup.test.js tests/bonus-championship-draft.test.js tests/bonus-campaign-member.test.js tests/bonus-campaign-subscriber-action.test.js tests/bonus-campaign-early-access.test.js tests/bonus-campaign-admin.test.js tests/weekly-date-email-content.test.js tests/campaign-release-guards.test.js tests/campaign-service-gateway.test.js
           npm run build
       - name: Upload preview version (no deploy)
         run: npx --yes wrangler@4 versions upload --config cloudflare/wrangler.unified-prelaunch.jsonc --preview-alias prelaunch-o2ol-unified-20261030 --message "unified prelaunch ${GITHUB_SHA::7}"

@@ -20,6 +20,7 @@
 // so the whole flow can be verified without a single live email leaving
 // prelaunch.
 import { Client } from 'pg';
+import { campaignOutboundAllowed } from './campaign-release-guards.js';
 
 // Sender identity for every email this list sends (confirmations and the
 // weekly date-idea email). Exported so worker/email-list-weekly.ts sends
@@ -116,6 +117,7 @@ async function sendConfirmationEmail(env, { email, firstName, confirmUrl, unsubs
   if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true') {
     return { sent: false, state: 'stubbed_prelaunch_no_outbound' };
   }
+  if (!campaignOutboundAllowed(env)) return { sent: false, state: 'stubbed_release_locked' };
   const key = env.RESEND_API_KEY;
   if (!key) return { sent: false, state: 'stubbed_no_key' };
 

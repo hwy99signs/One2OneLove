@@ -49,6 +49,7 @@ import { Client } from 'pg';
 import { LIST_FROM } from './email-list';
 import { WEEKLY_DATE_EMAILS } from './weekly-date-email-content';
 import { getBonusIdea, markBonusIdeaEmailed } from './date-idea-bonus';
+import { campaignOutboundAllowed, canAdvanceEmailedBonus } from './campaign-release-guards.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -197,6 +198,7 @@ async function sendWeeklyEmail(env, { email, content, unsubscribeUrl, bonus = nu
   if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true') {
     return { sent: false, state: 'stubbed_prelaunch_no_outbound' };
   }
+  if (!campaignOutboundAllowed(env)) return { sent: false, state: 'stubbed_release_locked' };
   const key = env.RESEND_API_KEY;
   if (!key) return { sent: false, state: 'stubbed_no_key' };
 
@@ -221,7 +223,8 @@ async function sendWeeklyEmail(env, { email, content, unsubscribeUrl, bonus = nu
   });
   if (!res.ok) return { sent: false, state: `failed_resend_http_${res.status}` };
   const payload = await res.json().catch(() => null);
-  return { sent: true, state: 'sent', resendId: payload?.id || null };
+  if (typeof payload?.id !== 'string' || !payload.id.trim()) return { sent: false, state: 'failed_provider_receipt_missing' };
+  return { sent: true, state: 'sent', resendId: payload.id };
 }
 
 // Runs one campaign week's send. Safe to call repeatedly: a completed
@@ -232,6 +235,8 @@ async function sendWeeklyEmail(env, { email, content, unsubscribeUrl, bonus = nu
 export async function runWeeklyDateEmail(env, { week, triggerSource = 'cron', origin, bonusIdeaId = null }) {
   const content = weeklyContentFor(week);
   if (!content) return { ok: false, skipped: 'unknown_week', week };
+  const dryRun = env.O2OL_DEPLOYMENT_ENV === 'prelaunch' && env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true';
+  if (!dryRun && (!campaignOutboundAllowed(env) || content.titleMismatch !== false)) return { ok: false, skipped: 'campaign_release_or_content_not_approved', week };
 
   return withDb(env, async db => {
     await ensureWeeklySchema(db);
@@ -311,6 +316,7 @@ export async function runWeeklyDateEmail(env, { week, triggerSource = 'cron', or
     const totals = await db.query(
       `SELECT count(*)::int AS total,
               count(*) FILTER (WHERE state='sent')::int AS sent,
+              count(*) FILTER (WHERE state='sent' AND resend_id IS NOT NULL)::int AS verified_sent,
               count(*) FILTER (WHERE state LIKE 'stubbed%')::int AS stubbed,
               count(*) FILTER (WHERE state LIKE 'failed%')::int AS failed
          FROM public.email_list_weekly_sends WHERE week=$1`,
@@ -323,11 +329,9 @@ export async function runWeeklyDateEmail(env, { week, triggerSource = 'cron', or
         WHERE id=$1 RETURNING *`,
       [run.id, t.total, t.sent, t.stubbed, t.failed],
     );
-    // Subscribers have now seen the bonus (or, in no-outbound prelaunch,
-    // the recorded run stands in for the send): flip draft -> emailed so
-    // it becomes eligible for publication to the page.
+    // A simulation, zero recipients, failed send, or missing receipt is never publication evidence.
     let bonusEmailed = null;
-    if (bonus && t.failed === 0) {
+    if (bonus && canAdvanceEmailedBonus(env, run, t)) {
       bonusEmailed = await markBonusIdeaEmailed(db, bonus.id, week, run.id);
     }
     return { ok: true, alreadyRan: false, run: finished.rows[0], bonusEmailed };
