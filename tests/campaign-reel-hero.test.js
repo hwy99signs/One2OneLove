@@ -269,3 +269,5 @@ test('relationship support cards fit their content without stretching to the Amo
  assert.ok(!support.includes('group flex h-full flex-col'));
  assert.ok(support.includes('to={createPageUrl(item.link)}'));
 });
+
+test('membership uses server-verified sandbox state and does not grant access from checkout return',()=>{const actions=readFileSync(new URL('../src/components/dateideas/CampaignMemberActions.jsx',import.meta.url),'utf8');const page=readFileSync(new URL('../src/pages/DateIdeas.jsx',import.meta.url),'utf8');assert.ok(actions.includes("d.liveEntitlement===false"));assert.ok(actions.includes("request('/billing/status'"));assert.ok(actions.includes("checkout.stripe.com"));assert.ok(actions.includes("billing.stripe.com"));assert.ok(actions.includes('if(!session.available)return <button type="button" disabled'));assert.ok(page.includes("sandboxReturn?'membership':'overview'"));});

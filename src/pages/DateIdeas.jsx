@@ -125,7 +125,8 @@ const CAMPAIGN_SECTIONS=['overview','couples','solo','couple-passport','solo-pas
 
 export default function DateIdeas() {
   const [campaignParams] = useSearchParams();
-  const requestedSection=campaignParams.get('section')||'overview';
+  const sandboxReturn=['sandbox-return','sandbox-canceled'].includes(campaignParams.get('premier'))?campaignParams.get('premier'):null;
+  const requestedSection=campaignParams.get('section')||(sandboxReturn?'membership':'overview');
   const campaignSection=CAMPAIGN_SECTIONS.includes(requestedSection)?requestedSection:'overview';
   const quarter=/^[1-4]$/.test(campaignParams.get('quarter')||'')?Number(campaignParams.get('quarter')):1;
   const passportView=['progress','record','album','journal','memory-book'].includes(campaignParams.get('view'))?campaignParams.get('view'):'progress';
@@ -491,7 +492,7 @@ export default function DateIdeas() {
         {campaignSection==='subscribe' && <BonusCampaignSignup />}
         {campaignSection==='couple-passport' && <ChallengePassport key="couple" view={passportView} language={currentLanguage} />}
         {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} language={currentLanguage} />}
-        {campaignSection==='membership' && <CampaignMembershipPreview language={currentLanguage} />}
+        {campaignSection==='membership' && <CampaignMembershipPreview language={currentLanguage} returnState={sandboxReturn} />}
         {campaignSection==='library' && <>
         <div className="date-library-promo-grid">
           <EmailListSignup />
