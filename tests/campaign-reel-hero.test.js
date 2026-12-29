@@ -192,3 +192,12 @@ test('original date library compacts both promo cards and centers existing contr
  assert.ok(bonus.includes('fetch("/api/date-idea-bonus")'));
  assert.ok(bonus.includes('href="#email-list-signup"'));
 });
+
+test('date-list headline lines center independently and logos have explicit separation from ribbons',()=>{
+ const banner=readFileSync(new URL('../src/components/dateideas/DateListBanner.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/components/dateideas/date-list-banner.css',import.meta.url),'utf8');
+ assert.equal((banner.match(/className="date-list-challenge-line"/g)||[]).length,2);
+ assert.ok(css.includes('grid-template-columns:minmax(0,1fr) minmax(0,3.5fr) minmax(0,1fr);gap:clamp(12px,1.5vw,24px)'));
+ assert.ok(css.includes('.date-list-banner .date-list-challenge-line{display:flex;align-items:center;justify-content:center'));
+ assert.ok(css.includes('.date-list-banner .date-list-title-ribbon{box-sizing:border-box;max-width:100%'));
+});

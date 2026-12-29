@@ -16,7 +16,10 @@ export default function DateListBanner({track,language='en',title}){
   <img className="date-list-banner-photo" src={'/assets/campaign/'+(solo?'solo':'couples')+'-date-list-photo.webp'} alt="" width={solo?718:1400} height={solo?887:631} decoding="async"/>
   <div className="date-list-banner-copy">
   <CampaignBannerLogos>
-   <p className="date-list-banner-challenge" aria-label={copy.challenge}><span className="date-list-gold-number">52</span><span>{language==='en'?'DATES IN':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line1}</span><span className="date-list-gold-number">52</span><span>{language==='en'?'WEEKS':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line2}</span></p>
+   <div className="date-list-banner-challenge" aria-label={copy.challenge}>
+    <div className="date-list-challenge-line"><span className="date-list-gold-number">52</span><span>{language==='en'?'DATES IN':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line1}</span></div>
+    <div className="date-list-challenge-line"><span className="date-list-gold-number">52</span><span>{language==='en'?'WEEKS':(LOCALIZED_HERO_COPY[language]||LOCALIZED_HERO_COPY.es).line2}</span></div>
+   </div>
    <h1 data-campaign-section={track} aria-label={title}><span className="date-list-title-ribbon">{solo?'I DATE ME!':(language==='en'?'Couples':copy.couple)}</span><span className="date-list-gold-ribbon">{({en:'DATE LIST',es:'LISTA DE CITAS',fr:'LISTE DE RENDEZ-VOUS',it:'LISTA APPUNTAMENTI',de:'DATE-LISTE'})[language]||'DATE LIST'}</span></h1>
   </CampaignBannerLogos>
   </div>
