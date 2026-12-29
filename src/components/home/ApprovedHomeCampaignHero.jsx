@@ -1,10 +1,12 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import './approved-home-campaign-hero.css';
+import LocalizedHomeCampaignHero from './LocalizedHomeCampaignHero';
+import {LOCALIZED_HERO_COPY} from './localized-campaign-copy.mjs';
 
 const VIDEO='/assets/campaign/52_dates_hero_optimized.mp4';
 const POSTER='/assets/campaign/52_dates_hero_poster.webp';
-export default function ApprovedHomeCampaignHero({language='en'}){
+function EnglishHomeCampaignHero({language='en'}){
  const reel=useRef(null);
  const [media,setMedia]=useState({video:false,poster:false});
  const [paused,setPaused]=useState(true);
@@ -39,4 +41,9 @@ export default function ApprovedHomeCampaignHero({language='en'}){
    <Link className="approved-home-campaign-solo" to="/DateIdeas?section=solo">✦ I DATE ME! — {es?'Citas individuales':'Solo Dating'}</Link>
   </nav>
  </section>;
+}
+
+// The approved English video and its original playback path are unchanged.
+export default function ApprovedHomeCampaignHero({language='en'}){
+ return LOCALIZED_HERO_COPY[language]?<LocalizedHomeCampaignHero language={language}/>:<EnglishHomeCampaignHero language="en"/>;
 }

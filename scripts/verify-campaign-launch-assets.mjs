@@ -7,7 +7,7 @@ for(const [name,meta] of Object.entries(manifest.assets)){
  catch(e){failures++;console.error('BLOCKED',name,e.code==='ENOENT'?'missing file':e.message);}
 }
 const reelManifest=JSON.parse(await readFile(new URL('../docs/approved-campaign-reel.json',import.meta.url),'utf8'));
-for(const [name,meta] of Object.entries(reelManifest.assets)){
+for(const [name,meta] of Object.entries({...reelManifest.assets,...reelManifest.localized_backgrounds})){
  const magic=meta.format;
  try{const b=await readFile(new URL('../public/assets/campaign/'+name,import.meta.url));if(magic==='mp4'?(b.length<12||b.toString('ascii',4,8)!=='ftyp'):(b.length<12||b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP'))throw Error('incorrect file format');if(b.length!==meta.bytes||createHash('sha256').update(b).digest('hex')!==meta.sha256)throw Error('Does not match the approved reel asset');console.log('PASS',name);}
  catch(e){failures++;console.error('BLOCKED',name,e.code==='ENOENT'?'missing file':e.message);}

@@ -42,3 +42,17 @@ test('owner-marked homepage removal retains only language notice and five shortc
  assert.ok(hero>=0&&shortcuts>hero&&intro>shortcuts);
  for(const id of ['home-hero-love-language','home-hero-love-notes','home-hero-podcasts','home-hero-date-ideas','home-hero-games'])assert.equal(home.split('data-analytics-id="'+id+'"').length,2);
 });
+
+test('non-English hero uses three shared backgrounds, translated overlays and original English video path',async()=>{
+ const {LOCALIZED_HERO_COPY,HERO_SCENES}=await import('../src/components/home/localized-campaign-copy.mjs');
+ assert.deepEqual(Object.keys(LOCALIZED_HERO_COPY),['es','fr','it','de']);
+ assert.equal(HERO_SCENES.length,3);
+ for(const c of Object.values(LOCALIZED_HERO_COPY))for(const key of ['line1','line2','challenge','presented','couple','solo','heading','playLabel','pauseLabel'])assert.ok(c[key]);
+ const home=readFileSync(new URL('../src/components/home/ApprovedHomeCampaignHero.jsx',import.meta.url),'utf8');
+ assert.ok(home.includes('<EnglishHomeCampaignHero language="en"/>'));
+ const localized=readFileSync(new URL('../src/components/home/LocalizedHomeCampaignHero.jsx',import.meta.url),'utf8');
+ assert.ok(localized.includes('viewBox="0 0 1280 720"'));assert.ok(localized.includes('3000'));assert.ok(!localized.includes('.mp4'));
+ const manifest=JSON.parse(readFileSync(new URL('../docs/approved-campaign-reel.json',import.meta.url),'utf8'));
+ assert.equal(manifest.assets['52_dates_hero_optimized.mp4'].sha256,'4e36dcfd4705bb703929645e1c5a7668c5d68c8961d476ce0017967cfdf28981');
+ assert.equal(Object.keys(manifest.localized_backgrounds).length,3);
+});

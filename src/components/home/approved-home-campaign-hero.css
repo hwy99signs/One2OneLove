@@ -11,3 +11,12 @@
 .approved-home-campaign-actions a:hover{filter:brightness(1.15)}
 .approved-home-campaign-actions a:focus-visible,.approved-home-campaign-media button:focus-visible{outline:3px solid #1674b7;outline-offset:4px}
 @media(max-width:540px){.approved-home-campaign-actions{gap:9px;padding:12px 10px 16px}.approved-home-campaign-actions a{font-size:15px;min-height:64px;padding:10px 8px}.approved-home-campaign-media button{top:6px;right:6px;padding:6px 10px;font-size:12px;min-height:44px}}
+
+/* Localized layers: the same three source photographs and logos; only text is dynamic. */
+.localized-campaign-scene{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.localized-campaign-scene.is-active{opacity:1}
+.localized-campaign-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.localized-campaign-title{paint-order:stroke fill;stroke:#1a0c19;stroke-width:1.5px;stroke-linejoin:round}
+.localized-campaign-media button{z-index:3}
+.localized-campaign-hero .approved-home-campaign-actions a{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.localized-campaign-scene{transition:none}}
