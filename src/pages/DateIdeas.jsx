@@ -18,6 +18,7 @@ import BonusCampaignSignup from "../components/dateideas/BonusCampaignSignup";
 import ChallengePassport from "../components/dateideas/ChallengePassport";
 import CampaignMembershipPreview from "../components/dateideas/CampaignMembershipPreview";
 import BonusDates2027 from "../components/dateideas/BonusDates2027";
+import ApprovedCampaignLogo from "../components/dateideas/ApprovedCampaignLogo";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
 import { DATE_IDEAS_UI } from "../components/dateideas/dateIdeasUiCopy";
@@ -110,16 +111,27 @@ function mysteryTitleFragment(title) {
   return String(title || '').trim() || '•••';
 }
 
+const CAMPAIGN_HEADER_COPY = {
+ en:{tabs:['Campaign Home','Couples Date List','I DATE ME! Date List','COUPLE Passport','I DATE ME! Passport','Membership','Subscribe','Original Date Library'],titles:['52 Dates in 52 Weeks','Couples Date List','I DATE ME! — Solo Date List','COUPLE Passport','I DATE ME! Passport','Campaign Membership','Subscribe to the Campaign','Original Date Library'],subtitle:'52 weeks • Couples dating & solo dating',nav:'Date campaign pages'},
+ es:{tabs:['Inicio de campaña','Citas en pareja','I DATE ME! — Citas individuales','Pasaporte de pareja','Pasaporte individual','Membresía','Suscribirse','Biblioteca original'],titles:['52 citas en 52 semanas','Lista de citas en pareja','I DATE ME! — Lista de citas individuales','Pasaporte de pareja','I DATE ME! — Pasaporte individual','Membresía de la campaña','Suscríbete a la campaña','Biblioteca original de citas'],subtitle:'52 semanas • Citas en pareja e individuales',nav:'Páginas de la campaña'},
+ fr:{tabs:['Accueil','Rendez-vous en couple','I DATE ME! — Rendez-vous en solo','Passeport couple','Passeport solo','Abonnement','S’inscrire','Bibliothèque originale'],titles:['52 rendez-vous en 52 semaines','Liste des rendez-vous en couple','I DATE ME! — Rendez-vous en solo','Passeport couple','I DATE ME! — Passeport solo','Abonnement à la campagne','Inscription à la campagne','Bibliothèque originale de rendez-vous'],subtitle:'52 semaines • Rendez-vous en couple et en solo',nav:'Pages de la campagne'},
+ it:{tabs:['Home campagna','Appuntamenti di coppia','I DATE ME! — Appuntamenti in solitaria','Passaporto di coppia','Passaporto individuale','Abbonamento','Iscriviti','Raccolta originale'],titles:['52 appuntamenti in 52 settimane','Lista degli appuntamenti di coppia','I DATE ME! — Appuntamenti in solitaria','Passaporto di coppia','I DATE ME! — Passaporto individuale','Abbonamento alla campagna','Iscriviti alla campagna','Raccolta originale di appuntamenti'],subtitle:'52 settimane • Appuntamenti di coppia e in solitaria',nav:'Pagine della campagna'},
+ de:{tabs:['Kampagnenstart','Dates für Paare','I DATE ME! — Solo-Dates','Paar-Pass','Solo-Pass','Mitgliedschaft','Abonnieren','Originale Date-Bibliothek'],titles:['52 Verabredungen in 52 Wochen','Liste der Dates für Paare','I DATE ME! — Solo-Dates','Paar-Pass','I DATE ME! — Solo-Pass','Kampagnenmitgliedschaft','Kampagne abonnieren','Originale Date-Bibliothek'],subtitle:'52 Wochen • Dates für Paare und Solo-Dates',nav:'Kampagnenseiten'}
+};
+const CAMPAIGN_SECTIONS=['overview','couples','solo','couple-passport','solo-passport','membership','subscribe','library'];
+
 export default function DateIdeas() {
   const [campaignParams] = useSearchParams();
-  const campaignTabs=[['overview','Campaign Home'],['couples','Couples Date List'],['solo','I DATE ME! Date List'],['couple-passport','COUPLE Passport'],['solo-passport','I DATE ME! Passport'],['membership','Membership'],['subscribe','Subscribe'],['library','Original Date Library']];
   const requestedSection=campaignParams.get('section')||'overview';
-  const campaignSection=campaignTabs.some(([key])=>key===requestedSection)?requestedSection:'overview';
+  const campaignSection=CAMPAIGN_SECTIONS.includes(requestedSection)?requestedSection:'overview';
   const quarter=/^[1-4]$/.test(campaignParams.get('quarter')||'')?Number(campaignParams.get('quarter')):1;
   const passportView=['progress','record','album','journal','memory-book'].includes(campaignParams.get('view'))?campaignParams.get('view'):'progress';
 
   const { currentLanguage } = useLanguage();
   const t = DATE_IDEAS_UI[currentLanguage] || DATE_IDEAS_UI.en;
+  const campaignHeader=CAMPAIGN_HEADER_COPY[currentLanguage]||CAMPAIGN_HEADER_COPY.en;
+  const campaignTabs=CAMPAIGN_SECTIONS.map((key,i)=>[key,campaignHeader.tabs[i]]);
+  const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)];
   const queryClient = useQueryClient();
 
   const { data: publicIdeaCatalog } = useQuery({queryKey:['date-idea-library',currentLanguage],queryFn:()=>apiRequest('/api/date-idea-library?lang='+encodeURIComponent(currentLanguage))});
@@ -478,17 +490,18 @@ export default function DateIdeas() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-6"
         >
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full mb-6 shadow-xl">
-            <Heart className="w-10 h-10 text-white fill-white" />
+          <div data-campaign-header-logos className="mx-auto mb-4 grid w-full max-w-[580px] grid-cols-2 items-center gap-3 rounded-xl bg-white px-3 py-3 sm:gap-6 sm:px-5">
+            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="one2onelove"/></div>
+            <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="mymatchiq"/></div>
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
+          <h1 className="mb-3 text-3xl font-bold text-gray-900 sm:text-5xl" data-campaign-section={campaignSection}>{sectionTitle}</h1>
+          <p className="mx-auto max-w-[1400px] text-base text-gray-600 sm:text-xl">{campaignHeader.subtitle}</p>
         </motion.div>
 
-        <nav aria-label="Date campaign pages" className="mb-6 flex flex-wrap gap-2">
-          {campaignTabs.map(([key,label])=><Link key={key} to={'?section='+key} aria-current={campaignSection===key?'page':undefined} className={'rounded-xl border px-4 py-3 text-sm font-semibold '+(campaignSection===key?'bg-blue-900 text-white':'bg-white text-blue-900')}>{label}</Link>)}
+        <nav aria-label={campaignHeader.nav} data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2">
+          {campaignTabs.map(([key,label])=><Link key={key} to={'?section='+key} aria-current={campaignSection===key?'page':undefined} className={'rounded-xl border px-4 py-3 text-center text-sm font-semibold '+(campaignSection===key?'bg-blue-900 text-white':'bg-white text-blue-900')}>{label}</Link>)}
         </nav>
         {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter} language={currentLanguage}/>}
         {campaignSection==='subscribe' && <BonusCampaignSignup />}

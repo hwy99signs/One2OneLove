@@ -84,3 +84,14 @@ test('all four languages translate the first line on both campaign surfaces',asy
  assert.ok(source.includes('<LocalizedCampaignMedia language={language}/>'));
  assert.ok(source.includes('<EnglishCampaignReelHero compact={compact} language="en"/>'));
 });
+
+test('campaign page header uses both approved logos and matches each active section',()=>{
+ assert.ok(page.includes('data-campaign-header-logos'));
+ assert.ok(page.includes('<ApprovedCampaignLogo brand="one2onelove"/>'));
+ assert.ok(page.includes('<ApprovedCampaignLogo brand="mymatchiq"/>'));
+ assert.ok(page.includes('data-campaign-section={campaignSection}>{sectionTitle}'));
+ assert.ok(page.includes("const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)]"));
+ assert.ok(page.includes('I DATE ME! — Solo Date List'));
+ assert.ok(page.includes('data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2"'));
+ assert.ok(!page.includes('<h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>'));
+});
