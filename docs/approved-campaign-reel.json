@@ -33,5 +33,17 @@
       "bytes": 244756
     }
   },
-  "localized_note": "Original approved English MP4 and poster remain byte-identical. Three derived stills reconstruct only baked-in text areas; non-English slideshow uses live SVG translations and 3-second scenes."
+  "localized_note": "Original approved English MP4 and poster remain byte-identical. Three derived stills reconstruct only baked-in text areas; non-English slideshow uses live SVG translations and 3-second scenes.",
+  "date_list_photos": {
+    "couples-date-list-photo.webp": {
+      "format": "webp",
+      "sha256": "4586eb4e4a4f0343d1c42c4ac92f60c1ca8fda39899d7bb6e92194adc91d9dc9",
+      "bytes": 124564
+    },
+    "solo-date-list-photo.webp": {
+      "format": "webp",
+      "sha256": "ffb1d8314b2c5c9ef2305327736f7d1de4d33daa3ddfc77f2a737893ce08c012",
+      "bytes": 131108
+    }
+  }
 }

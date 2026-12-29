@@ -1,0 +1,22 @@
+import './date-list-banner.css';
+import {LOCALIZED_HERO_COPY} from '../home/localized-campaign-copy.mjs';
+
+const LIST_COPY={
+ en:{challenge:'52 Dates in 52 Weeks',couple:'Couples Date List',solo:'I DATE ME! — Solo Date List',coupleLine:'Make time for each other. Create 52 new memories together.',soloLine:'Make time for yourself. Discover 52 ways to enjoy your own company.'},
+ es:{challenge:LOCALIZED_HERO_COPY.es.title,couple:'Lista de citas en pareja',solo:'I DATE ME! — Citas individuales',coupleLine:'Dediquen tiempo el uno al otro. Creen 52 nuevos recuerdos juntos.',soloLine:'Dedícate tiempo. Descubre 52 maneras de disfrutar de tu propia compañía.'},
+ fr:{challenge:LOCALIZED_HERO_COPY.fr.title,couple:'Liste des rendez-vous en couple',solo:'I DATE ME! — Rendez-vous en solo',coupleLine:'Prenez du temps l’un pour l’autre. Créez 52 nouveaux souvenirs ensemble.',soloLine:'Prenez du temps pour vous. Découvrez 52 façons d’apprécier votre propre compagnie.'},
+ it:{challenge:LOCALIZED_HERO_COPY.it.title,couple:'Lista degli appuntamenti di coppia',solo:'I DATE ME! — Appuntamenti in solitaria',coupleLine:'Dedicatevi del tempo. Create insieme 52 nuovi ricordi.',soloLine:'Dedica del tempo a te. Scopri 52 modi per goderti la tua compagnia.'},
+ de:{challenge:LOCALIZED_HERO_COPY.de.title,couple:'Liste der Dates für Paare',solo:'I DATE ME! — Solo-Dates',coupleLine:'Nehmt euch Zeit füreinander. Schafft gemeinsam 52 neue Erinnerungen.',soloLine:'Nimm dir Zeit für dich. Entdecke 52 Möglichkeiten, deine eigene Gesellschaft zu genießen.'}
+};
+export default function DateListBanner({track,language='en',title}){
+ const solo=track==='solo';
+ const copy=LIST_COPY[language]||LIST_COPY.en;
+ return <section data-date-list-banner={track} className={'date-list-banner '+(solo?'date-list-banner-solo':'date-list-banner-couples')} aria-label={title}>
+  <img className="date-list-banner-photo" src={'/assets/campaign/'+(solo?'solo':'couples')+'-date-list-photo.webp'} alt="" width={solo?718:1400} height={solo?887:631} decoding="async"/>
+  <div className="date-list-banner-copy">
+   <p className="date-list-banner-challenge">{copy.challenge}</p>
+   <h1 data-campaign-section={track}>{title}</h1>
+   <p className="date-list-banner-description">{solo?copy.soloLine:copy.coupleLine}</p>
+  </div>
+ </section>;
+}

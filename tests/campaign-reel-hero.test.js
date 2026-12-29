@@ -95,3 +95,13 @@ test('campaign page header uses both approved logos and matches each active sect
  assert.ok(page.includes('data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2"'));
  assert.ok(!page.includes('<h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>'));
 });
+
+test('couples and solo sections use distinct photo banners and live translated text',()=>{
+ const banner=readFileSync(new URL('../src/components/dateideas/DateListBanner.jsx',import.meta.url),'utf8');
+ assert.ok(page.includes("<DateListBanner track={campaignSection} language={currentLanguage} title={sectionTitle}/>"));
+ assert.ok(page.includes("['couples','solo'].includes(campaignSection)?"));
+ assert.ok(banner.includes("solo?'solo':'couples'"));
+ assert.ok(banner.includes('data-campaign-section={track}'));
+ assert.ok(banner.includes('LIST_COPY[language]'));
+ for(const name of ['solo-date-list-photo.webp','couples-date-list-photo.webp'])assert.ok(readFileSync(new URL('../public/assets/campaign/'+name,import.meta.url)).length>1000);
+});

@@ -19,6 +19,7 @@ import ChallengePassport from "../components/dateideas/ChallengePassport";
 import CampaignMembershipPreview from "../components/dateideas/CampaignMembershipPreview";
 import BonusDates2027 from "../components/dateideas/BonusDates2027";
 import ApprovedCampaignLogo from "../components/dateideas/ApprovedCampaignLogo";
+import DateListBanner from "../components/dateideas/DateListBanner";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
 import { DATE_IDEAS_UI } from "../components/dateideas/dateIdeasUiCopy";
@@ -496,8 +497,10 @@ export default function DateIdeas() {
             <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="one2onelove"/></div>
             <div className="flex min-w-0 items-center justify-center"><ApprovedCampaignLogo brand="mymatchiq"/></div>
           </div>
-          <h1 className="mb-3 text-3xl font-bold text-gray-900 sm:text-5xl" data-campaign-section={campaignSection}>{sectionTitle}</h1>
-          <p className="mx-auto max-w-[1400px] text-base text-gray-600 sm:text-xl">{campaignHeader.subtitle}</p>
+          {['couples','solo'].includes(campaignSection)?<DateListBanner track={campaignSection} language={currentLanguage} title={sectionTitle}/>:<>
+            <h1 className="mb-3 text-3xl font-bold text-gray-900 sm:text-5xl" data-campaign-section={campaignSection}>{sectionTitle}</h1>
+            <p className="mx-auto max-w-[1400px] text-base text-gray-600 sm:text-xl">{campaignHeader.subtitle}</p>
+          </>}
         </motion.div>
 
         <nav aria-label={campaignHeader.nav} data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2">

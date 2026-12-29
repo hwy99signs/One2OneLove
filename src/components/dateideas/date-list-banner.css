@@ -1,0 +1,9 @@
+.date-list-banner{width:100%;min-width:0;display:grid;grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);overflow:hidden;border-radius:18px;border:1px solid #c6a05e;box-shadow:0 8px 22px #1024541a;background:#102454;color:white;text-align:left}
+.date-list-banner-photo{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;aspect-ratio:2/1}
+.date-list-banner-solo{background:linear-gradient(125deg,#58112d,#941b49)}
+.date-list-banner-solo .date-list-banner-photo{object-position:center 42%}
+.date-list-banner-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(20px,4vw,52px);min-width:0}
+.date-list-banner-challenge{color:#f7d996;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(14px,1.5vw,20px);font-weight:800;line-height:1.4}
+.date-list-banner h1{color:#fff;font-family:Georgia,serif;font-size:clamp(27px,3.2vw,48px);font-weight:800;line-height:1.13;margin:10px 0;overflow-wrap:break-word}
+.date-list-banner-description{font-size:clamp(15px,1.5vw,21px);line-height:1.5;color:#fff9ed;max-width:34ch}
+@media(max-width:640px){.date-list-banner{grid-template-columns:1fr}.date-list-banner-photo{height:clamp(170px,54vw,240px);aspect-ratio:auto}.date-list-banner-solo .date-list-banner-photo{object-position:center 39%}.date-list-banner-copy{padding:20px}.date-list-banner h1{font-size:clamp(25px,7vw,34px)}}
