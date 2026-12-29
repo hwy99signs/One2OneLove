@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/Layout";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -109,6 +109,12 @@ function mysteryTitleFragment(title) {
 }
 
 export default function DateIdeas() {
+  const [campaignParams] = useSearchParams();
+  const campaignTabs=[['overview','Campaign Home'],['couples','Couples Date List'],['solo','I DATE ME! Date List'],['couple-passport','COUPLE Passport'],['solo-passport','I DATE ME! Passport'],['membership','Membership'],['subscribe','Subscribe'],['library','Original Date Library']];
+  const requestedSection=campaignParams.get('section')||'overview';
+  const campaignSection=campaignTabs.some(([key])=>key===requestedSection)?requestedSection:'overview';
+  const quarter=/^[1-4]$/.test(campaignParams.get('quarter')||'')?Number(campaignParams.get('quarter')):1;
+
   const { currentLanguage } = useLanguage();
   const t = DATE_IDEAS_UI[currentLanguage] || DATE_IDEAS_UI.en;
   const queryClient = useQueryClient();
@@ -478,11 +484,15 @@ export default function DateIdeas() {
           <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
         </motion.div>
 
-        <BonusDates2027 />
-        <BonusCampaignSignup />
-        <ChallengePassport />
-        <ChallengePassport solo />
-        <CampaignMembershipPreview />
+        <nav aria-label="Date campaign pages" className="mb-6 flex flex-wrap gap-2">
+          {campaignTabs.map(([key,label])=><Link key={key} to={'?section='+key} aria-current={campaignSection===key?'page':undefined} className={'rounded-xl border px-4 py-3 text-sm font-semibold '+(campaignSection===key?'bg-blue-900 text-white':'bg-white text-blue-900')}>{label}</Link>)}
+        </nav>
+        {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter}/>}
+        {campaignSection==='subscribe' && <BonusCampaignSignup />}
+        {campaignSection==='couple-passport' && <ChallengePassport key="couple" />}
+        {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo />}
+        {campaignSection==='membership' && <CampaignMembershipPreview />}
+        {campaignSection==='library' && <>
 
         <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -807,6 +817,7 @@ export default function DateIdeas() {
             <p className="text-gray-500">{t.tryAdjusting}</p>
           </div>
         )}
+        </>}
       </div>
     </div>
   );
