@@ -41,7 +41,7 @@ export default function CampaignReelHero({compact=false,language='en'}){
    <p className="mt-2 text-lg text-blue-100">{es?'Dos maneras de disfrutar una cita':'Two Ways to Date This Week'}</p>
   </div>
   {showVideo?<div className="relative mx-auto w-full max-w-[1400px] bg-[#102454]">
-   <video ref={video} autoPlay={!reduceMotion} muted loop playsInline preload="metadata" poster={posterFailed?undefined:POSTER} className="block aspect-video w-full object-contain" aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ" onError={()=>{setFailed(true);setPaused(true);}} onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}><source src={VIDEO} type="video/mp4"/></video>
+   <video ref={video} autoPlay={!reduceMotion} muted loop playsInline preload="metadata" src={VIDEO} poster={posterFailed?undefined:POSTER} className="block aspect-video w-full object-contain" aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ" onError={()=>{setFailed(true);setPaused(true);}} onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}/>
    <button type="button" onClick={toggle} className="absolute bottom-3 right-3 min-h-[44px] rounded-xl bg-slate-950/90 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={paused?(es?'Reproducir video':'Play campaign video'):(es?'Pausar video':'Pause campaign video')}>{paused?(es?'Reproducir':'Play'):(es?'Pausar':'Pause')}</button>
   </div>:!posterFailed?<img src={POSTER} alt="52 Dates in 52 Weeks campaign artwork" className="mx-auto block w-full max-w-[1400px] object-contain" onError={()=>setPosterFailed(true)}/>:null}
   <div className="px-4 pb-7 pt-5 text-center sm:px-8">
@@ -50,6 +50,7 @@ export default function CampaignReelHero({compact=false,language='en'}){
     <Link to="/DateIdeas?section=solo" className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#f4d38d] px-5 py-3 text-lg font-bold text-[#102454] hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">I DATE ME! — {es?'Citas individuales':'Solo Dating'}</Link>
    </nav>
    <p className="mt-4 text-blue-100">{es?'52 citas. 52 semanas. Un año. Innumerables recuerdos.':'52 Dates. 52 Weeks. 1 Year. Countless Memories.'}</p>
+   <p className="mt-2 font-semibold text-white">Love. Grow. Evolve. Together.</p>
    <Link to="/DateIdeas?section=subscribe" className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white px-5 py-2 font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{es?'Suscríbete gratis':'Subscribe free'}</Link>
    <p className="mt-2 text-sm text-blue-100">{es?'Suscríbete hoy. Descubre mañana.':'Subscribe Today. Discover Tomorrow.'}</p>
   </div>

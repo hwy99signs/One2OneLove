@@ -19,3 +19,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test tests/bonus-dates-prelaunch.test.js tests/bonus-campaign-signup.test.js tests/bonus-championship-draft.test.js tests/bonus-campaign-member.test.js tests/bonus-campaign-subscriber-action.test.js tests/bonus-campaign-early-access.test.js tests/bonus-campaign-admin.test.js tests/premier-stripe-sandbox.test.js tests/campaign-reel-hero.test.js
       - run: npx --no-install vite build
+  launch-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-campaign-launch-assets.mjs
