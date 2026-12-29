@@ -136,7 +136,11 @@ test('solo list and passport share burgundy theme; couples share navy; disabled 
  assert.ok(css.includes('[data-campaign-theme="solo"]{--date-accent:#8b1246'));
  assert.ok(css.includes('[data-campaign-theme="couples"]{--date-accent:#102454'));
  for(const name of ['date-passport-header','date-passport-nav','date-passport-card','date-theme-progress','date-theme-notice'])assert.ok(passport.includes(name));
- assert.equal((passport.match(/type="button" disabled/g)||[]).length,4);
+ const actions=readFileSync(new URL('../src/components/dateideas/CampaignPassportActions.jsx',import.meta.url),'utf8');
+ assert.equal((passport.match(/type="button" disabled/g)||[]).length,1); // memory book remains explicitly unavailable
+ for(const component of ['ExperienceForm','JournalForm','PhotoForm'])assert.ok(passport.includes('<'+component));
+ assert.ok(actions.includes('if(!passport)return <button type="button" disabled'));
+ assert.equal((actions.match(/state.status!==\x27ready\x27\)return state.status===\x27loading\x27\?[^\n]+<button type="button" disabled/g)||[]).length,2);
 });
 
 test('campaign entry links, list tabs and passport tabs use consistent solo burgundy and couples cream-gold actions',()=>{
