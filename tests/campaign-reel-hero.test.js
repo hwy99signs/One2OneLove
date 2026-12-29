@@ -209,3 +209,9 @@ test('owner-approved headline increase is 75 percent on desktop and mobile witho
  assert.ok(css.includes('.date-list-banner .date-list-gold-number{flex-shrink:0;font-size:1.55em}'));
  assert.ok(css.includes('.date-list-banner .date-list-challenge-line>span:last-child{min-width:0;overflow-wrap:anywhere}'));
 });
+
+test('membership navy heading centers the label, title and tagline',()=>{
+ const membership=readFileSync(new URL('../src/components/dateideas/CampaignMembershipPreview.jsx',import.meta.url),'utf8');
+ assert.ok(membership.includes('<header className="rounded-2xl bg-[#102454] p-6 text-center text-white">'));
+ assert.ok(membership.includes("price:'$5.99'"));
+});
