@@ -12,7 +12,7 @@ const readCookie=(req,name)=>{const values=(req.headers.get('cookie')||'').split
 const cookie=(name,value,age)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
 const clearFlow=h=>{h.append('set-cookie',cookie(STATE,'',0));h.append('set-cookie',cookie(VERIFIER,'',0))};
 const isolated=env=>env.O2OL_DEPLOYMENT_ENV==='prelaunch'&&env.O2OL_PRELAUNCH_NO_OUTBOUND==='true';
-const enabled=env=>isolated(env)&&env.BONUS_CAMPAIGN_AUTH_FLOW_ENABLED==='true'&&env.BONUS_CAMPAIGN_IDENTITY_VERIFIED==='true'&&typeof env.BONUS_IDENTITY_SERVICE?.fetch==='function';
+const enabled=env=>isolated(env)&&env.BONUS_CAMPAIGN_AUTH_FLOW_ENABLED==='true'&&(env.BONUS_CAMPAIGN_IDENTITY_VERIFIED==='true'||env.BONUS_CAMPAIGN_AUTH_QA_ENABLED==='true')&&typeof env.BONUS_IDENTITY_SERVICE?.fetch==='function';
 const redirect=(location,h=new Headers(H))=>{h.set('location',location);return new Response(null,{status:303,headers:h})};
 const fail=()=>{const h=new Headers(H);clearFlow(h);return redirect(HOME+'&evg=failed',h)};
 export function campaignAuthorization(request,env){
