@@ -125,7 +125,7 @@ const CAMPAIGN_SECTIONS=['overview','couples','solo','couple-passport','solo-pas
 
 export default function DateIdeas() {
   const [campaignParams] = useSearchParams();
-  const sandboxReturn=['sandbox-return','sandbox-canceled'].includes(campaignParams.get('premier'))?campaignParams.get('premier'):null;
+  const sandboxReturn=['sandbox-return','sandbox-canceled','live-return','live-canceled'].includes(campaignParams.get('premier'))?campaignParams.get('premier'):null;
   const requestedSection=campaignParams.get('section')||(sandboxReturn?'membership':'overview');
   const campaignSection=CAMPAIGN_SECTIONS.includes(requestedSection)?requestedSection:'overview';
   const quarter=/^[1-4]$/.test(campaignParams.get('quarter')||'')?Number(campaignParams.get('quarter')):1;
