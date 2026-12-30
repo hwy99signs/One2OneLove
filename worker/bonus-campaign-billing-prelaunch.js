@@ -1,4 +1,4 @@
-import {workerFetch} from './campaign-worker-fetch.mjs';
+import {stripeWorkerFetch} from './campaign-stripe-transport.mjs';
 import {Client} from 'pg';
 import {connectionProof} from './campaign-connection-proof.js';
 const ROOT='/api/bonus-campaign/billing',BASE='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev';
@@ -26,7 +26,7 @@ export function subscriptionState(sub,price,now=Math.floor(Date.now()/1000)){
  const paid=inv?.livemode===false&&inv.status==='paid'&&inv.currency==='usd'&&inv.amount_paid===599&&oid(inv.customer)===oid(sub.customer)&&Number.isSafeInteger(until)&&until>now;
  return {livemode:false,customerId:oid(sub.customer),subscriptionId:sub.id,state:sub.status==='canceled'||sub.status==='incomplete_expired'?'canceled':sub.status==='active'&&paid?'active':'suspended',paidUntil:paid?until:null};
 }
-export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=workerFetch){
+export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=stripeWorkerFetch){
  return async(request,env)=>{
   const proof=await connectionProof(request,env,'billing',makeClient,fetcher);if(proof)return proof;
   const u=new URL(request.url),a=u.pathname.slice(ROOT.length);if(!u.pathname.startsWith(ROOT+'/')||!['/status','/checkout','/portal','/webhook'].includes(a))return res(404,{ok:false,error:'Not found'});
