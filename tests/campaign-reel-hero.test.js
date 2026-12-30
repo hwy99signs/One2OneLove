@@ -10,9 +10,10 @@ test('campaign hero uses approved brand strip and existing separate routes',()=>
  assert.ok(page.includes("<CampaignReelHero language={currentLanguage}/>"));
  assert.ok(page.includes('language={currentLanguage}'));
 });
-test('reel includes loop, muted inline playback, accessible control, reduced motion and safe media availability check',()=>{
- for(const required of ['muted loop playsInline','prefers-reduced-motion','autoPlay={!reduceMotion}','Pause campaign video','Play campaign video',"method:'HEAD'",'content-type','setFailed(true)','posterFailed'])assert.ok(source.includes(required),required);
+test('reel includes loop, muted inline playback, owner-approved control-free presentation, reduced motion and safe media availability check',()=>{
+ for(const required of ['muted loop playsInline','prefers-reduced-motion','autoPlay={!reduceMotion}','aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ"','video.current?.pause()',"method:'HEAD'",'content-type','setFailed(true)','posterFailed'])assert.ok(source.includes(required),required);
  assert.ok(source.includes('/assets/campaign/52_dates_hero_optimized.mp4'));
+ assert.ok(!source.includes('<button')); // Owner-approved control-free reel; retain reduced-motion behavior.
 });
 
 test('homepage renders campaign hero before original introduction and preserves original feature links',()=>{
