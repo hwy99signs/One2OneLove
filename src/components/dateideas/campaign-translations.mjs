@@ -527,6 +527,18 @@ export const campaignTranslations = {
     "it": "Pagamento non attivato",
     "de": "Bezahlvorgang nicht aktiviert"
   },
+  "Coming Soon": {
+    "es": "Muy pronto",
+    "fr": "Bientôt disponible",
+    "it": "Prossimamente",
+    "de": "Demnächst verfügbar"
+  },
+  "Everything is free right now — enjoy it all. Payment is coming soon.": {
+    "es": "Todo es gratis ahora mismo — disfrútalo todo. El pago viene pronto.",
+    "fr": "Tout est gratuit en ce moment — profitez de tout. Le paiement arrive bientôt.",
+    "it": "Tutto è gratuito in questo momento — goditi tutto. Il pagamento arriverà presto.",
+    "de": "Im Moment ist alles kostenlos — genießen Sie alles. Die Zahlung kommt bald."
+  },
   "Founding membership prelaunch. Shared login and cross-platform access require verification. Dating profiles require separate opt-in. No purchase is available, and no prize eligibility is promised.": {
     "es": "Membresía fundadora en prelanzamiento. El inicio de sesión compartido y el acceso entre plataformas requieren verificación. Los perfiles de citas requieren consentimiento separado. No hay compras disponibles ni se garantiza la elegibilidad para premios.",
     "fr": "Adhésion fondatrice en pré-lancement. La connexion partagée et l’accès interplateforme nécessitent une vérification. Les profils de rencontre nécessitent un consentement distinct. Aucun achat n’est disponible et aucune admissibilité aux prix n’est garantie.",
