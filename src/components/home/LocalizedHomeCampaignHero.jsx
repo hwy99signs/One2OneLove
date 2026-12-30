@@ -37,7 +37,9 @@ export function LocalizedCampaignMedia({language}){
      <Letter value={copy.presented} box={scene.presented} kind="presented"/>
     </svg>
    </div>)}
-   <button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?copy.playLabel:copy.pauseLabel}>{paused?'▶ '+copy.play:'Ⅱ '+copy.pause}</button>
+   {/* Owner directive (2026-12-29): the hero runs quietly — no
+       play/pause control; the scenes rotate on their own. `paused`
+       now only reflects the visitor's reduced-motion setting. */}
   </div>;
 }
 
