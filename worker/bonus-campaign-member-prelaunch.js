@@ -7,8 +7,10 @@ const allowed=new Set(['couples_dates','solo_dates','basic_passport','dating_opt
 export function createMemberHandler(makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  return async (request,env)=>{
   const proof=await connectionProof(request,env,'member',makeClient);if(proof)return proof;
-  if(new URL(request.url).pathname!=='/api/bonus-campaign/membership/status')return reply({error:'Not found'},404);
-  if(request.method!=='GET')return reply({error:'Read only'},405);
+  const path=new URL(request.url).pathname,enroll=path==='/api/bonus-campaign/membership/enroll';
+  if(path!=='/api/bonus-campaign/membership/status'&&!enroll)return reply({error:'Not found'},404);
+  if(request.method!==(enroll?'POST':'GET'))return reply({error:'Method not allowed'},405);
+  if(enroll&&(request.headers.get('origin')!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||request.body!==null))return reply({error:'Invalid enrollment'},403);
   if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_IDENTITY_VERIFIED!=='true'||!env.EVG_IDENTITY_SERVICE||!env.MEMBER_DB?.connectionString||!env.EVG_EXPECTED_ISSUER)return reply({error:'Member access not activated'},503);
   const authorization=request.headers.get('authorization')||'';
   if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(authorization))return reply({error:'Authentication required'},401);
@@ -20,7 +22,8 @@ export function createMemberHandler(makeClient=connectionString=>new Client({con
    const u=await r.json();
    if(u.active!==true||u.issuer!==env.EVG_EXPECTED_ISSUER||u.audience!=='one2onelove-campaign-prelaunch'||typeof u.subject!=='string'||u.subject.length>255||!u.subject.trim()||!Number.isSafeInteger(u.expiresAt)||u.expiresAt<=Math.floor(Date.now()/1000))return reply({error:'Authentication required'},401);
    db=makeClient(env.MEMBER_DB.connectionString);await db.connect();
-   const result=await db.query('SELECT public.bonus_campaign_member_access($1) AS access',[u.subject]);
+   if(enroll&&(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u.subject)||!['pending','active'].includes(u.centralMembershipState)||typeof u.verifiedEmail!=='string'||u.verifiedEmail.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u.verifiedEmail)))return reply({error:'Verified central membership required'},403);
+   const result=enroll?await db.query('SELECT public.bonus_campaign_sandbox_enroll($1::uuid,$2) AS access',[u.subject,u.verifiedEmail]):await db.query('SELECT public.bonus_campaign_member_access($1) AS access',[u.subject]);
    const access=result.rows[0]?.access;
    if(access?.available!==true)return reply({ok:true,available:false,plan:null,features:[],datingProfileActivation:false});
    if(!['free','premium'].includes(access.plan)||!Array.isArray(access.features)||access.features.some(f=>!allowed.has(f)))throw Error('Invalid access');

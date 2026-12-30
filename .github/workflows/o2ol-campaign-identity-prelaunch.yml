@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test tests/evg-campaign-identity.test.mjs
   deploy:
     needs: verify
@@ -36,6 +37,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: |
           CFG=cloudflare/wrangler.campaign-auth-prelaunch.jsonc
           grep -q '"name":"one2onelove-campaign-auth-prelaunch"' "$CFG"

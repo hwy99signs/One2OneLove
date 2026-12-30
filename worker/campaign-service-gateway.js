@@ -9,6 +9,7 @@ const routes=new Map([
  ['/api/bonus-campaign/unsubscribe',['POST','BONUS_CAMPAIGN_TEST_ACTIONS_ENABLED','BONUS_ACTION_SERVICE','subscriber.internal','body']],
  ['/api/bonus-campaign/early-access',['POST','BONUS_CAMPAIGN_TEST_EARLY_ACCESS_ENABLED','BONUS_EARLY_SERVICE','early.internal','body']],
  ['/api/bonus-campaign/membership/status',['GET','BONUS_CAMPAIGN_IDENTITY_VERIFIED','BONUS_MEMBER_SERVICE','member.internal','bearer']],
+ ['/api/bonus-campaign/membership/enroll',['POST','BONUS_CAMPAIGN_IDENTITY_VERIFIED','BONUS_MEMBER_SERVICE','member.internal','member-empty']],
  ['/api/bonus-campaign/passport',['GET','BONUS_CAMPAIGN_PASSPORT_VERIFIED','BONUS_PASSPORT_SERVICE','passport.internal','bearer']],
  ['/api/bonus-campaign/solo/passport',['GET','BONUS_CAMPAIGN_PASSPORT_VERIFIED','BONUS_PASSPORT_SERVICE','passport.internal','bearer']],
  ['/api/bonus-campaign/experiences',['POST','BONUS_CAMPAIGN_PASSPORT_VERIFIED','BONUS_PASSPORT_SERVICE','passport.internal','member-body']],
@@ -107,10 +108,11 @@ export async function handleCampaignGateway(request,env,url=new URL(request.url)
   if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return reply(400,'JSON required');
   try{body=await boundedBody(request,path.endsWith('/subscribe')?4096:512);}catch{return reply(400,'Invalid request');}
   forwarded.set('content-type','application/json');
- }else if(r[4]==='bearer'||r[4]==='member-body'){
+ }else if(r[4]==='bearer'||r[4]==='member-body'||r[4]==='member-empty'){
   const a=campaignAuthorization(request,env);
   if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
   forwarded.set('authorization',a);
+  if(r[4]==='member-empty'){if(request.body!==null)return reply(400,'Unexpected request body');forwarded.set('origin',url.origin);}
   if(r[4]==='member-body'){
    if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return reply(400,'JSON required');
    try{body=await boundedBody(request,24576);}catch{return reply(400,'Invalid request');}

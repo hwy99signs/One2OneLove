@@ -1,4 +1,5 @@
-// Isolated EVG ONE LOGIN campaign verifier. No local user or role creation.
+// Isolated EVG ONE LOGIN campaign verifier. Central registry verification is required.
+import {Client} from 'pg';
 const ISSUER='https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech/evg_user_central/auth';
 const RESOURCE='https://one2onelove-campaign-auth-prelaunch.hwy99signs.workers.dev';
 const CLIENT='oaCeTHJeOIuDHESnCDblfLrccsiDOXPL';
@@ -8,8 +9,8 @@ const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const unb64=s=>{if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Invalid encoding');return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))};
 const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor(Date.now()/1000)){
- async function verify(token){
+export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor(Date.now()/1000),makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
+ async function verify(token,env){
   const parts=token.split('.');if(parts.length!==3)throw Error('Invalid token');
   const header=JSON.parse(dec.decode(unb64(parts[0])));if(header.alg!=='EdDSA'||typeof header.kid!=='string'||header.kid.length>255||header.crit!==undefined)throw Error('Invalid header');
   const r=await fetcher(ISSUER+'/.well-known/jwks.json',{redirect:'error',signal:AbortSignal.timeout(8000)});
@@ -22,8 +23,14 @@ export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor
   if(c.iss!==ISSUER||!(Array.isArray(c.aud)?c.aud:[c.aud]).includes(RESOURCE)||c.client_id!==CLIENT||!uuid(c.sub)||!Number.isSafeInteger(c.exp)||c.exp<=now||!Number.isSafeInteger(c.iat)||c.iat>now+60||(c.nbf!==undefined&&(!Number.isSafeInteger(c.nbf)||c.nbf>now))||!String(c.scope||'').split(' ').includes('openid'))throw Error('Invalid claims');
   const u=await fetcher(ISSUER+'/oauth2/userinfo',{headers:{authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(8000)});
   if(!u.ok)throw Error('Identity not active');const user=await u.json();
-  if(user.sub!==c.sub||user.email_verified!==true||c.exp<=clock())throw Error('Identity not verified');
-  return {active:true,issuer:ISSUER,audience:AUDIENCE,subject:c.sub,expiresAt:c.exp};
+  if(user.sub!==c.sub||user.email_verified!==true||typeof user.email!=='string'||user.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)||c.exp<=clock()||!env.CENTRAL_IDENTITY_DB?.connectionString)throw Error('Identity not verified');
+  const email=user.email.trim().toLowerCase();let db;
+  try{
+   db=makeClient(env.CENTRAL_IDENTITY_DB.connectionString);await db.connect();
+   const r=await db.query('SELECT evg_user_id,membership_status,verified_email FROM evg_o2ol_rpc.sync_verified_identity($1::uuid,$2)',[c.sub,email]);
+   const v=r.rows[0];if(r.rows.length!==1||v?.evg_user_id!==c.sub||!['pending','active'].includes(v.membership_status)||v.verified_email!==email||c.exp<=clock())throw Error('Central account unavailable');
+   return {active:true,issuer:ISSUER,audience:AUDIENCE,subject:c.sub,expiresAt:c.exp,verifiedEmail:email,centralMembershipState:v.membership_status};
+  }finally{if(db)await db.end().catch(()=>{})}
  }
  return async(request,env)=>{
   const url=new URL(request.url);
@@ -31,10 +38,10 @@ export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor
   // Only callers with a Cloudflare service binding can address the internal hostname.
   if(url.origin==='https://identity.internal'&&url.pathname==='/v1/member/session'){
    if(request.method!=='GET')return reply({ok:false,error:'Method not allowed'},405);
-   if(env.CAMPAIGN_IDENTITY_ADAPTER_ENABLED!=='true')return reply({ok:false,error:'Identity verification not activated'},503);
+   if(env.CAMPAIGN_IDENTITY_ADAPTER_ENABLED!=='true'||!env.CENTRAL_IDENTITY_DB?.connectionString)return reply({ok:false,error:'Identity verification not activated'},503);
    const authorization=request.headers.get('authorization')||'';
    if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(authorization))return reply({ok:false,error:'Authentication required'},401);
-   try{return reply(await verify(authorization.slice(7)))}catch{return reply({ok:false,error:'Authentication required'},401)}
+   try{return reply(await verify(authorization.slice(7),env))}catch{return reply({ok:false,error:'Authentication required'},401)}
   }
   if(url.origin!==RESOURCE)return reply({ok:false,error:'Not found'},404);
   if(request.method!=='GET')return reply({ok:false,error:'Method not allowed'},405);
