@@ -45,6 +45,40 @@ const GAMES_SHOWCASE_COPY = {
   de:{heading:'Spiele', line:'Unsere Spiele — tippe auf ein Spiel, um alle zu sehen und herunterzuladen.'},
 };
 
+// Homepage games band (owner, 2026-12-30): three game teaser cards
+// across the full content width replace the single centered World
+// What Say You teaser card, whose narrow card left big empty white
+// spaces on both sides ("put three games in there"). Left to right
+// in the owner's order: Alpha-Numeric, Love Scratch Game, PEST'S.
+// Names and lines are the site's approved Games-page copy
+// (CooperativeGames), artwork is the approved game-card art, and
+// each card links to the game's own home: Alpha-Numeric to its live
+// standalone site, Love Scratch to its live app, PEST'S to the
+// in-site game route (the route is /Pests — there is no /PestsGame;
+// /AlphaNumericGame is not used because it cold-loads Page Not
+// Found, the known open fault).
+const HOME_GAME_TRIO_PLAY = { en:'Play Now', es:'Jugar ahora', fr:'Jouer maintenant', it:'Gioca ora', de:'Jetzt spielen' };
+const HOME_GAME_TRIO = [
+  { id:'alpha-numeric', name:'ALPHA-NUMB3R1C', image:'/game-cards/card-alpha-numberic-approved.webp', href:'https://alphanumberic.com', external:true, desc:{
+    en:'Crack telephone-keypad codes, solve word puzzles and beat the clock at three difficulty levels. Play solo, or install the game on your device.',
+    es:'Descifra códigos del teclado telefónico, resuelve acertijos de palabras y vence al reloj en tres niveles de dificultad. Juega en solitario o instala el juego en tu dispositivo.',
+    fr:'Déchiffrez les codes du clavier téléphonique, résolvez des énigmes de mots et battez le chrono sur trois niveaux. Jouez en solo ou installez le jeu.',
+    it:'Decifra i codici del tastierino telefonico, risolvi enigmi di parole e batti il tempo su tre livelli. Gioca da solo o installa il gioco.',
+    de:'Entschlüssle Telefontastatur-Codes, löse Worträtsel und schlage die Uhr auf drei Schwierigkeitsstufen. Spiele allein oder installiere das Spiel.' } },
+  { id:'love-scratch', name:'LOVE SCRATCH GAME', image:'/game-cards/card-love-scratch.jpg', href:'https://play.one2onelove.com', external:true, desc:{
+    en:'Scratch, reveal, and talk through meaningful questions together.',
+    es:'Rasquen, revelen y conversen juntos sobre preguntas significativas.',
+    fr:'Grattez, révélez et échangez ensemble autour de questions significatives.',
+    it:'Grattate, scoprite e parlate insieme di domande significative.',
+    de:'Rubbeln, aufdecken und gemeinsam über bedeutungsvolle Fragen sprechen.' } },
+  { id:'pests', name:"PEST'S", image:'/game-cards/card-pests.jpg', href:'/Pests', external:false, desc:{
+    en:'The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms — in Speeds up mode, it gets faster with every catch.',
+    es:'¡La pequeña plaga anda suelta! Persigue a la hormiga, la mosca y el mosquito por cocinas, porches y dormitorios: en el modo «Speeds up» se acelera con cada captura.',
+    fr:'Le petit nuisible est en liberté ! Poursuivez la fourmi, la mouche et le moustique dans les cuisines, les vérandas et les chambres — en mode « Speeds up », il accélère à chaque prise.',
+    it:'Il piccolo insetto è in libertà! Insegui la formica, la mosca e la zanzara tra cucine, verande e camere da letto: in modalità «Speeds up» accelera a ogni cattura.',
+    de:'Der kleine Plagegeist ist los! Jage die Ameise, die Fliege und die Mücke durch Küchen, Veranden und Schlafzimmer — im Modus „Speeds up“ wird er mit jedem Fang schneller.' } },
+];
+
 const AMORA_COPY = {
   en:{eyebrow:'MEET AMORA',title:'Your One2OneLove Relationship Coach',body:'Talk naturally with Amora about communication, conflict, boundaries, connection, expectations, or whatever is on your mind.',cta:'Talk with Amora',token:'FREE DURING LAUNCH — NO SIGNUP, NO CARD'},
   es:{eyebrow:'CONOCE A AMORA',title:'Tu Coach de Relaciones One2OneLove',body:'Habla naturalmente con Amora sobre comunicación, conflictos, límites, conexión, expectativas o lo que tengas en mente.',cta:'Hablar con Amora',token:'GRATIS DURANTE EL LANZAMIENTO — SIN REGISTRO, SIN TARJETA'},
@@ -224,6 +258,32 @@ export default function Home() {
           <source src={INTRO_VIDEO_WEBM} type="video/webm" />
           <source src={INTRO_VIDEO_MP4} type="video/mp4" />
         </video>
+      </section>
+
+      {/* Homepage games band (owner, 2026-12-30): the three teaser
+          cards fill the band's full width — no empty white flanks.
+          On phones they stack full-width. The whole card is the
+          link; the two cards that leave the site open in a new tab. */}
+      <section aria-label="Featured games" className="bg-white py-8">
+        <div className="mx-auto grid w-full max-w-[1400px] gap-5 px-3 sm:px-5 md:grid-cols-3">
+          {HOME_GAME_TRIO.map(game => (
+            <a
+              key={game.id}
+              href={game.href}
+              {...(game.external ? { target:'_blank', rel:'noopener noreferrer' } : {})}
+              data-analytics-id={`home-game-trio-${game.id}`}
+              data-analytics-destination={game.href}
+              className="group flex flex-col overflow-hidden rounded-3xl border-2 border-amber-300/80 bg-slate-950 text-white shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl"
+            >
+              <img loading="lazy" decoding="async" src={game.image} alt={game.name} className="block h-auto w-full" />
+              <span className="flex flex-1 flex-col px-5 pb-5 pt-4">
+                <span className="text-xl font-black leading-tight">{game.name}</span>
+                <span className="mt-2 flex-1 text-sm leading-6 text-white/80">{game.desc[currentLanguage] || game.desc.en}</span>
+                <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-4 py-2 text-sm font-black text-white shadow-md">{HOME_GAME_TRIO_PLAY[currentLanguage] || HOME_GAME_TRIO_PLAY.en}<span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+          ))}
+        </div>
       </section>
 
       {/* Founding Member Giveaway strip RETIRED 2026-11-25 (owner ruling:
