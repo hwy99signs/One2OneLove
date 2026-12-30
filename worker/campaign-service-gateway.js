@@ -114,7 +114,7 @@ export async function handleCampaignGateway(request,env,url=new URL(request.url)
   const a=campaignAuthorization(request,env);
   if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
   forwarded.set('authorization',a);
-  if(r[4]==='member-empty'){if(request.body!==null)return reply(400,'Unexpected request body');forwarded.set('origin',url.origin);}
+  if(r[4]==='member-empty'){if(request.body!==null){if(!sandboxQa(env,url)||request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return reply(400,'Unexpected request body');try{body=await boundedBody(request,2048)}catch{return reply(400,'Invalid enrollment consent')}forwarded.set('content-type','application/json')}forwarded.set('origin',url.origin);}
   if(r[4]==='member-body'){
    if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return reply(400,'JSON required');
    try{body=await boundedBody(request,24576);}catch{return reply(400,'Invalid request');}
