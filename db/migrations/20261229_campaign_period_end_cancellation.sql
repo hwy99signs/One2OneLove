@@ -20,15 +20,7 @@ BEGIN
    WHERE member_id=mid AND state='pending' AND NOT risk_hold AND customer_id IS NULL AND subscription_id IS NULL AND paid_until IS NULL AND checkout_session_id=p_payload->>'expiredSessionId';
   IF NOT FOUND THEN RETURN NULL; END IF;
  ELSIF p_action='schedule_cancel' THEN
-  IF p_payload->>'subscriptionId' IS NULL OR p_payload->>'customerId' IS NULL OR p_payload->>'cancelAtPeriodEnd' IS DISTINCT FROM 'true' OR p_payload->>'periodEnd' IS NULL OR p_payload->>'periodEnd' !~ '^[0-9]{1,12}
-  UPDATE public.bonus_campaign_sandbox_memberships SET checkout_session_id=p_payload->>'sessionId',updated_at=now() WHERE member_id=mid AND attempt_id=(p_payload->>'attemptId')::uuid AND (checkout_session_id IS NULL OR checkout_session_id=p_payload->>'sessionId') AND state='pending';
-  IF NOT FOUND THEN RETURN NULL; END IF;
- END IF;
- SELECT * INTO row FROM public.bonus_campaign_sandbox_memberships WHERE member_id=mid;
- IF row.member_id IS NULL THEN RETURN jsonb_build_object('state','none','sandboxPremier',false); END IF;
- RETURN jsonb_build_object('state',row.state,'attemptId',row.attempt_id,'sessionId',row.checkout_session_id,'customerId',row.customer_id,'subscriptionId',row.subscription_id,'sandboxPremier',row.state='active' AND NOT row.risk_hold AND row.paid_until>now(),'paidUntil',row.paid_until,'cancelAtPeriodEnd',row.cancel_at_period_end,'cancellationPeriodEnd',row.cancellation_period_end);
-END $function$
- THEN RETURN NULL; END IF;
+  IF p_payload->>'subscriptionId' IS NULL OR p_payload->>'customerId' IS NULL OR p_payload->>'cancelAtPeriodEnd' IS DISTINCT FROM 'true' OR p_payload->>'periodEnd' IS NULL OR p_payload->>'periodEnd' !~ '^[0-9]{1,12}$' THEN RETURN NULL; END IF;
   UPDATE public.bonus_campaign_sandbox_memberships SET cancel_at_period_end=true, cancellation_period_end=to_timestamp((p_payload->>'periodEnd')::bigint),updated_at=now()
    WHERE member_id=mid AND subscription_id=p_payload->>'subscriptionId' AND customer_id=p_payload->>'customerId' AND state IN ('active','suspended') AND to_timestamp((p_payload->>'periodEnd')::bigint)>now();
   IF NOT FOUND THEN RETURN NULL; END IF;
@@ -38,7 +30,7 @@ END $function$
  END IF;
  SELECT * INTO row FROM public.bonus_campaign_sandbox_memberships WHERE member_id=mid;
  IF row.member_id IS NULL THEN RETURN jsonb_build_object('state','none','sandboxPremier',false); END IF;
- RETURN jsonb_build_object('state',row.state,'attemptId',row.attempt_id,'sessionId',row.checkout_session_id,'customerId',row.customer_id,'subscriptionId',row.subscription_id,'sandboxPremier',row.state='active' AND NOT row.risk_hold AND row.paid_until>now(),'paidUntil',row.paid_until);
+ RETURN jsonb_build_object('state',row.state,'attemptId',row.attempt_id,'sessionId',row.checkout_session_id,'customerId',row.customer_id,'subscriptionId',row.subscription_id,'sandboxPremier',row.state='active' AND NOT row.risk_hold AND row.paid_until>now(),'paidUntil',row.paid_until,'cancelAtPeriodEnd',row.cancel_at_period_end,'cancellationPeriodEnd',row.cancellation_period_end);
 END $function$;
 CREATE OR REPLACE FUNCTION public.bonus_campaign_sandbox_apply_event(p_event_id text, p_type text, p_created bigint, p_payload jsonb)
  RETURNS jsonb
@@ -71,13 +63,7 @@ BEGIN
   expiry=CASE WHEN p_payload->>'paidUntil' IS NOT NULL THEN to_timestamp((p_payload->>'paidUntil')::bigint) ELSE NULL END;
   IF hold AND next_state='active' THEN next_state='suspended'; END IF;
   IF next_state='active' AND (expiry IS NULL OR expiry<=now()) THEN next_state='suspended'; END IF;
-  UPDATE public.bonus_campaign_sandbox_memberships SET customer_id=p_payload->>'customerId',subscription_id=p_payload->>'subscriptionId',state=next_state,paid_until=expiry,cancel_at_period_end=CASE WHEN next_state='canceled' THEN false WHEN p_payload->>'cancelAtPeriodEnd'='true' THEN true ELSE cancel_at_period_end END,cancellation_period_end=CASE WHEN next_state='canceled' THEN NULL WHEN p_payload->>'cancelAtPeriodEnd'='true' AND p_payload->>'periodEnd' ~ '^[0-9]{1,12},updated_at=now() WHERE member_id=mid;
-  outc=CASE WHEN hold THEN 'held' ELSE 'applied' END;
- END IF;
- INSERT INTO public.bonus_campaign_sandbox_events(event_id,event_type,member_id,event_created,outcome) VALUES(p_event_id,p_type,mid,p_created,outc);
- RETURN jsonb_build_object('outcome',outc);
-END $function$
- THEN to_timestamp((p_payload->>'periodEnd')::bigint) ELSE cancellation_period_end END,last_event_created=p_created,updated_at=now() WHERE member_id=mid;
+  UPDATE public.bonus_campaign_sandbox_memberships SET customer_id=p_payload->>'customerId',subscription_id=p_payload->>'subscriptionId',state=next_state,paid_until=expiry,cancel_at_period_end=CASE WHEN next_state='canceled' THEN false WHEN p_payload->>'cancelAtPeriodEnd'='true' THEN true ELSE cancel_at_period_end END,cancellation_period_end=CASE WHEN next_state='canceled' THEN NULL WHEN p_payload->>'cancelAtPeriodEnd'='true' AND p_payload->>'periodEnd' ~ '^[0-9]{1,12}$' THEN to_timestamp((p_payload->>'periodEnd')::bigint) ELSE cancellation_period_end END,last_event_created=p_created,updated_at=now() WHERE member_id=mid;
   outc=CASE WHEN hold THEN 'held' ELSE 'applied' END;
  END IF;
  INSERT INTO public.bonus_campaign_sandbox_events(event_id,event_type,member_id,event_created,outcome) VALUES(p_event_id,p_type,mid,p_created,outc);
