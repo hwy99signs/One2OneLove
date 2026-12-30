@@ -65,7 +65,7 @@ async function handleBillingRoute(request,env,url){
  const browserCheckout=action==='/checkout'&&url.searchParams.get('navigate')==='1';
  const returnToMembership=reason=>new Response(null,{status:303,headers:{...headers,location:PREVIEW_ORIGIN+'/DateIdeas?section=membership&billing_result='+reason}});
  const billingFailure=(status,error,reason)=>browserCheckout&&url.origin===PREVIEW_ORIGIN?returnToMembership(reason):reply(status,error);
- if(!['/status','/checkout','/portal','/webhook'].includes(action))return reply(404,'Not found');
+ if(!['/status','/checkout','/portal','/cancel','/webhook'].includes(action))return reply(404,'Not found');
  if(request.method!==method)return reply(405,'Method not allowed');
  if(url.origin!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||!isolated(env)||env.BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||(env.BONUS_CAMPAIGN_BILLING_VERIFIED!=='true'&&!sandboxQa(env,url))||typeof env.BONUS_BILLING_SERVICE?.fetch!=='function')return billingFailure(503,'Premier sandbox billing not connected','unavailable');
  const h=new Headers();let body;
