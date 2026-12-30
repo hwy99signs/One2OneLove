@@ -157,6 +157,12 @@ export async function handleGameAccessRequest(request,env,url){
 
 const GAME_FILES={pests:'/games-src/pests.html',scrabluko:'/games-src/scrabluko.html',pool_ping_pong:'/games-src/pool-ping-pong.html',i_thought_so:'/games-src/i-thought-so.html'};
 export async function handleGameFileRequest(request,env,url){
+  // Public instructions script only; no game access/session bypass.
+  if (url.pathname === '/games-src/game-howto-i18n.js') {
+    if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed.',{status:405});
+    return env.ASSETS.fetch(request);
+  }
+
   // The static-asset layer canonicalizes HTML URLs by stripping the
   // extension (Workers Assets html_handling): /games-src/scrabluko.html
   // redirects to /games-src/scrabluko. Accept BOTH forms here — with
