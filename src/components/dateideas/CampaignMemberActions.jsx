@@ -7,11 +7,11 @@ const labels={
  de:{signin:'Mit EVG ONE LOGIN anmelden',signout:'Von dieser Website abmelden',checkout:'Premier-Testzahlung starten',portal:'Testabonnement verwalten',check:'Mitgliedschaftsstatus prüfen',connected:'Sichere Anmeldung bestätigt.',unavailable:'Testabrechnung noch nicht verbunden.',active:'Premier aktiv — nur Testmodus.',pending:'Die Zahlung wartet auf eine bestätigte Prüfung.',inactive:'Keine aktive Premier-Testberechtigung.',failed:'Die Anfrage konnte nicht abgeschlossen werden. Bitte erneut versuchen.',testing:'Testumgebung — keine echten Zahlungen oder Berechtigungen.',canceled:'Zahlung abgebrochen. Durch diese Rückkehr wurde keine Mitgliedschaft gewährt.',returned:'Zahlungsrückkehr empfangen. Nur der verifizierte Abrechnungsdienst bestätigt die Mitgliedschaft.'}
 };
 const enrollmentLabels={
- en:{join:'Join the free campaign',unlinked:'Confirm your campaign email registration using the same verified email address before joining.',joined:'Campaign membership verified.',unavailable:'Campaign enrollment is not connected yet.'},
- es:{join:'Unirme gratis a la campaña',unlinked:'Confirma el registro de correo de la campaña con la misma dirección verificada antes de unirte.',joined:'Membresía de la campaña verificada.',unavailable:'La inscripción en la campaña aún no está conectada.'},
- fr:{join:'Rejoindre gratuitement la campagne',unlinked:'Confirmez votre inscription par e-mail avec la même adresse vérifiée avant de rejoindre la campagne.',joined:'Adhésion à la campagne vérifiée.',unavailable:'L’inscription à la campagne n’est pas encore connectée.'},
- it:{join:'Unisciti gratuitamente alla campagna',unlinked:'Conferma la registrazione e-mail alla campagna con lo stesso indirizzo verificato prima di iscriverti.',joined:'Iscrizione alla campagna verificata.',unavailable:'L’iscrizione alla campagna non è ancora collegata.'},
- de:{join:'Kostenlos an der Kampagne teilnehmen',unlinked:'Bestätige die Kampagnenregistrierung mit derselben verifizierten E-Mail-Adresse, bevor du teilnimmst.',joined:'Kampagnenmitgliedschaft bestätigt.',unavailable:'Die Kampagnenanmeldung ist noch nicht verbunden.'}
+ en:{join:'Join the free campaign',unlinked:'Join the campaign with your verified EVG email and explicit consent below.',joined:'Campaign membership verified.',unavailable:'Campaign enrollment is not connected yet.'},
+ es:{join:'Unirme gratis a la campaña',unlinked:'Únete con tu correo EVG verificado y tu consentimiento explícito.',joined:'Membresía de la campaña verificada.',unavailable:'La inscripción en la campaña aún no está conectada.'},
+ fr:{join:'Rejoindre gratuitement la campagne',unlinked:'Inscrivez-vous avec votre e-mail EVG vérifié et votre consentement explicite.',joined:'Adhésion à la campagne vérifiée.',unavailable:'L’inscription à la campagne n’est pas encore connectée.'},
+ it:{join:'Unisciti gratuitamente alla campagna',unlinked:'Iscriviti con la tua e-mail EVG verificata e il tuo consenso esplicito.',joined:'Iscrizione alla campagna verificata.',unavailable:'L’iscrizione alla campagna non è ancora collegata.'},
+ de:{join:'Kostenlos an der Kampagne teilnehmen',unlinked:'Tritt mit deiner verifizierten EVG-E-Mail und deiner ausdrücklichen Einwilligung bei.',joined:'Kampagnenmitgliedschaft bestätigt.',unavailable:'Die Kampagnenanmeldung ist noch nicht verbunden.'}
 };
 function memberState(d){return d?.ok===true&&typeof d.available==='boolean'&&Array.isArray(d.features)&&d.datingProfileActivation===false&&(d.available?['free','premier'].includes(d.plan):d.plan===null&&d.features.length===0)?d:null}
 const ROOT='/api/bonus-campaign';
@@ -23,10 +23,10 @@ export function useCampaignMemberSession(enabled=true){
  const [session,setSession]=useState({available:false,authenticated:false}),[billing,setBilling]=useState(null),[member,setMember]=useState(null),[busy,setBusy]=useState(false),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
  useEffect(()=>{if(!enabled)return;const controller=new AbortController();setBilling(null);setMember(null);setFailed(false);
  (async()=>{try{const r=await request('/auth/status',{signal:controller.signal});if(!r.ok)throw Error();const s=await r.json();if(s.ok!==true||typeof s.available!=='boolean'||typeof s.authenticated!=='boolean'||s.authenticated&&!s.available)throw Error();if(controller.signal.aborted)return;setSession(s);if(s.authenticated){const [membership,billing]=await Promise.all([request('/membership/status',{signal:controller.signal}).then(async r=>r.ok?memberState(await r.json()):null).catch(()=>null),request('/billing/status',{signal:controller.signal}).then(async r=>r.ok?sandboxBillingState(await r.json()):null).catch(()=>null)]);if(!controller.signal.aborted){setMember(membership);setBilling(billing)}}}catch{if(!controller.signal.aborted){setSession({available:false,authenticated:false});setBilling(null);setMember(null)}}})();return()=>controller.abort()},[enabled,attempt]);
- async function act(action){if(busy||!session.available||!session.authenticated)return;setBusy(true);setFailed(false);
+ async function act(action,payload){if(busy||!session.available||!session.authenticated)return;setBusy(true);setFailed(false);
  try{if(action==='logout'){const r=await request('/auth/logout',{method:'POST'});if(!r.ok||(await r.json()).signedOut!==true)throw Error();setSession({available:true,authenticated:false});setBilling(null);setMember(null);return}
  if(action==='enroll'){
- const r=await request('/membership/enroll',{method:'POST'});const d=r.ok?memberState(await r.json()):null;if(!d)throw Error();setMember(d);if(d.available)setAttempt(x=>x+1);return;
+ const r=await request('/membership/enroll',{method:'POST',...(payload?{headers:{'content-type':'application/json'},body:JSON.stringify(payload)}:{})});const d=r.ok?memberState(await r.json()):null;if(!d)throw Error();setMember(d);if(d.available)setAttempt(x=>x+1);return;
  }
  if(member?.available!==true||!billing||!['checkout','portal'].includes(action)||action==='checkout'&&!['none','pending'].includes(billing.state)||action==='portal'&&['none','pending'].includes(billing.state))throw Error();
  const r=await request('/billing/'+action,{method:'POST'}),d=await r.json();if(!r.ok||d.ok!==true||d.mode!=='sandbox'||typeof d.url!=='string')throw Error();
@@ -35,11 +35,27 @@ export function useCampaignMemberSession(enabled=true){
  return {session,billing,member,busy,failed,act,refresh:()=>setAttempt(x=>x+1)};
 }
 const buttonClass='mt-4 w-full rounded-lg bg-[#102454] p-3 font-semibold text-white disabled:opacity-50';
+const consentCopy={
+en:{name:'First name',emailLanguage:'Weekly email language',consent:'I agree to receive the weekly 2027 challenge email. I can unsubscribe at any time. No campaign emails are sent in prelaunch.',intro:'Join with your verified EVG email.'},
+es:{name:'Nombre',emailLanguage:'Idioma del correo semanal',consent:'Acepto recibir el correo semanal del reto 2027. Puedo cancelar la suscripción en cualquier momento. No se envían correos de campaña en las pruebas.',intro:'Únete con tu correo EVG verificado.'},
+fr:{name:'Prénom',emailLanguage:'Langue de l’e-mail hebdomadaire',consent:'J’accepte de recevoir l’e-mail hebdomadaire du défi 2027. Je peux me désabonner à tout moment. Aucun e-mail de campagne n’est envoyé en préproduction.',intro:'Inscrivez-vous avec votre e-mail EVG vérifié.'},
+it:{name:'Nome',emailLanguage:'Lingua dell’e-mail settimanale',consent:'Accetto di ricevere l’e-mail settimanale della sfida 2027. Posso annullare l’iscrizione in qualsiasi momento. Nessuna e-mail della campagna viene inviata in pre-lancio.',intro:'Iscriviti con la tua e-mail EVG verificata.'},
+de:{name:'Vorname',emailLanguage:'Sprache der wöchentlichen E-Mail',consent:'Ich möchte die wöchentliche Challenge-E-Mail 2027 erhalten. Ich kann mich jederzeit abmelden. In der Testumgebung werden keine Kampagnen-E-Mails versendet.',intro:'Tritt mit deiner verifizierten EVG-E-Mail bei.'}
+};
+function SandboxEnrollmentForm({language,busy,act,label}){
+ const t=consentCopy[language]||consentCopy.en,[name,setName]=useState(''),[emailLanguage,setEmailLanguage]=useState(language==='es'?'es':'en'),[consent,setConsent]=useState(false);
+ return <form className="mt-4 space-y-3" onSubmit={e=>{e.preventDefault();if(!busy&&consent&&name.trim()&&name.trim().length<=80)act('enroll',{firstName:name.trim(),language:emailLanguage,consent:true,consentVersion:'2027-weekly-v1'})}}>
+ <p className="text-sm text-slate-700">{t.intro}</p>
+ <label className="block text-sm font-semibold">{t.name}<input required autoComplete="given-name" maxLength={80} value={name} onChange={e=>setName(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-400 p-2"/></label>
+ <label className="block text-sm font-semibold">{t.emailLanguage}<select value={emailLanguage} onChange={e=>setEmailLanguage(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-400 p-2"><option value="en">English</option><option value="es">Español</option></select></label>
+ <label className="flex items-start gap-2 text-sm"><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1"/><span>{t.consent}</span></label>
+ <button type="submit" disabled={busy||!consent||!name.trim()} className={buttonClass}>{label}</button></form>;
+}
 export function CampaignPlanAction({plan,sessionState,language,disabledLabel}){
  const c=labels[language]||labels.en,{session,billing,member,busy,act}=sessionState,e=enrollmentLabels[language]||enrollmentLabels.en;
  if(!session.available)return <button type="button" disabled className="mt-4 w-full rounded-lg bg-slate-200 p-3 font-semibold text-slate-700">{disabledLabel}</button>;
  if(!session.authenticated)return <form action={ROOT+'/auth/start'} method="post"><button type="submit" className={buttonClass}>{c.signin}</button></form>;
- if(plan==='Free'&&member?.available===false)return <button type="button" onClick={()=>act('enroll')} disabled={busy} className={buttonClass}>{e.join}</button>;
+ if(plan==='Free'&&member?.available===false)return <SandboxEnrollmentForm language={language} busy={busy} act={act} label={e.join}/>;
  if(plan==='Free')return <button type="button" onClick={()=>act('logout')} disabled={busy} className={buttonClass}>{c.signout}</button>;
  if(member?.available!==true||!billing)return <button type="button" disabled className={buttonClass}>{c.unavailable}</button>;
  const action=['none','pending'].includes(billing.state)?'checkout':'portal';
