@@ -442,20 +442,20 @@ function LanguageContent({ children, currentPageName }) {
                 </SelectContent>
               </Select>
             </div>
-            {/* Share button, desktop (owner directive, 2026-12-16):
-                in line on the header bar beside the language selector
-                (on mobile it stacks above the menu button at the far
-                right edge). The floating row under the header is gone. */}
+            {/* Account entry + share, desktop (owner directive,
+                2026-12-29): Sign In / Sign Up sit where the Share This
+                Page pill used to be, and Share is now just a small
+                share icon — no words. */}
+            <CampaignAccountHeader language={currentLanguage} />
             {showPageShare && (
               <button
                 type="button"
                 onClick={shareCurrentPage}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/15 p-2.5 text-white transition hover:bg-white/25"
                 aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
                 title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
               >
                 {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-                <span>{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
               </button>
             )}
           </nav>
@@ -485,19 +485,24 @@ function LanguageContent({ children, currentPageName }) {
                 top-right corner of the header bar, with the menu
                 button directly below it. It used to float on its own
                 row under the header. */}
-            <div className="flex flex-col items-center gap-1">
+            <div className="flex flex-col items-end gap-1">
+            {/* Owner directive (2026-12-29), mobile: Sign In / Sign Up
+                sit in the share button's spot in this stack, and Share
+                is a small icon only — no words at any width. */}
+            <div className="flex items-center gap-1.5">
+            <CampaignAccountHeader language={currentLanguage} />
             {showPageShare && (
               <button
                 type="button"
                 onClick={shareCurrentPage}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/15 p-2.5 text-white transition hover:bg-white/25"
                 aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
                 title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
               >
                 {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-                <span className="hidden sm:inline">{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
               </button>
             )}
+            </div>
             <button
               ref={mobileMenuButtonRef}
               type="button"
@@ -617,7 +622,9 @@ function LanguageContent({ children, currentPageName }) {
             entire first screen. Home.jsx now renders it below the
             hero, so the heading greets people first. The header row
             above stays locked exactly as-is. */}
-        <CampaignAccountHeader language={currentLanguage} />
+        {/* The campaign Sign In / Sign Up strip that used to render
+            here moved into the header bar itself (owner directive,
+            2026-12-29) — see CampaignAccountHeader in the nav rows. */}
       </header>
 
       {/* The floating share row that used to sit here was removed

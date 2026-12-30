@@ -23,7 +23,11 @@ export function CampaignAccountHeader({language='en'}){
  if(!isCampaignAccountPreview())return null;
  async function logout(){if(busy)return;setBusy(true);setFailed(false);try{const r=await fetch(ROOT+'/logout',{method:'POST',credentials:'same-origin',cache:'no-store'});if(!r.ok||(await r.json()).signedOut!==true)throw Error();window.location.replace('/Home');}catch{setFailed(true);setBusy(false);}}
  const style='rounded-lg border border-white/70 bg-[#102454] px-3 py-2 text-sm font-bold text-white hover:bg-[#203b75] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white';
- return <div data-campaign-account-header className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-2 px-3 pb-2 sm:justify-end sm:px-5">
+ // Owner directive (2026-12-29): the Sign In / Sign Up buttons live in the
+ // header bar itself, where the Share This Page pill used to sit — no
+ // separate strip under the header. `contents` lets the buttons join the
+ // header row's flex layout directly.
+ return <div data-campaign-account-header className="contents">
  {state.authenticated?<button type="button" disabled={busy} onClick={logout} className={style}>{t.out}</button>:<><Link data-guest-allow to="/SignIn" className={style}>{t.in}</Link><Link data-guest-allow to="/SignUp" className={style}>{t.up}</Link></>}
  {failed&&<span role="alert" className="text-sm font-semibold text-white">{t.failed}</span>}
  </div>
