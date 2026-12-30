@@ -24,7 +24,7 @@ export function subscriptionState(sub,price,now=Math.floor(Date.now()/1000)){
  const items=sub.items?.data;if(!Array.isArray(items)||items.length!==1||oid(items[0].price)!==price||items[0].quantity!==1)return null;
  const inv=sub.latest_invoice,until=items[0].current_period_end??sub.current_period_end;
  const paid=inv?.livemode===false&&inv.status==='paid'&&inv.currency==='usd'&&inv.amount_paid===599&&oid(inv.customer)===oid(sub.customer)&&Number.isSafeInteger(until)&&until>now;
- return {livemode:false,customerId:oid(sub.customer),subscriptionId:sub.id,state:sub.status==='canceled'||sub.status==='incomplete_expired'?'canceled':sub.status==='active'&&paid?'active':'suspended',paidUntil:paid?until:null};
+ return {livemode:false,customerId:oid(sub.customer),subscriptionId:sub.id,state:sub.status==='canceled'||sub.status==='incomplete_expired'?'canceled':sub.status==='active'&&paid?'active':'suspended',paidUntil:paid?until:null,cancelAtPeriodEnd:sub.cancel_at_period_end===true,periodEnd:Number.isSafeInteger(until)?until:null};
 }
 export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=stripeWorkerFetch){
  return async(request,env)=>{
@@ -54,7 +54,7 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
    const op=async(action,payload={})=>(await db.query('SELECT public.bonus_campaign_sandbox_member($1,$2,$3::jsonb) AS result',[subject,action,JSON.stringify(payload)])).rows[0]?.result;
    // Status is the signed-webhook-backed membership ledger. A provider outage
    // must not erase a previously verified plan or disable a free member.
-   if(a==='/status'){stage='status_ledger';const r=await op('status');if(!r)return res(403,{ok:false,error:'Verified campaign member required'});return res(200,{ok:true,mode:'sandbox',state:r.state,sandboxPremier:r.sandboxPremier===true,paidUntil:r.paidUntil??null,liveEntitlement:false});}
+   if(a==='/status'){stage='status_ledger';const r=await op('status');if(!r)return res(403,{ok:false,error:'Verified campaign member required'});return res(200,{ok:true,mode:'sandbox',state:r.state,sandboxPremier:r.sandboxPremier===true,paidUntil:r.paidUntil??null,cancelAtPeriodEnd:r.cancelAtPeriodEnd===true,cancellationPeriodEnd:r.cancellationPeriodEnd??null,liveEntitlement:false});}
    stage='provider_account';const acct=await api('GET','/account');if(acct.id!==account)throw Error('Wrong account');
    stage='provider_price';const p=await api('GET','/prices/'+price);if(p.id!==price||p.livemode!==false||p.active!==true||p.currency!=='usd'||p.unit_amount!==599||p.recurring?.interval!=='month'||p.recurring?.interval_count!==1||p.recurring?.usage_type!=='licensed')throw Error('Wrong price');
    if(a==='/webhook'){
@@ -91,12 +91,17 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
     stage='cancel_lookup';const r=await op('status');if(!r||!['active','suspended','canceled'].includes(r.state)||!id(r.subscriptionId,'sub_')||!id(r.customerId,'cus_'))return res(409,{ok:false,error:'No mapped sandbox subscription'});
     stage='cancel_verify';const current=await api('GET','/subscriptions/'+r.subscriptionId+'?expand%5B%5D=latest_invoice');const verified=subscriptionState(current,price);
     if(!verified||verified.subscriptionId!==r.subscriptionId||verified.customerId!==r.customerId)return res(403,{ok:false,error:'Subscription verification failed'});
-    if(current.status!=='canceled'){
-      stage='cancel_provider';const canceled=await api('DELETE','/subscriptions/'+r.subscriptionId);
-      const confirmed=subscriptionState(canceled,price);if(!confirmed||confirmed.subscriptionId!==r.subscriptionId||confirmed.customerId!==r.customerId||canceled.status!=='canceled')throw Error('Cancellation not verified');
-    }
-    // Stripe's signed subscription.deleted event reconciles the entitlement.
-    return res(200,{ok:true,mode:'sandbox',cancellationRequested:true,liveEntitlement:false});
+    if(current.status==='canceled'||!['active','trialing','past_due','unpaid'].includes(current.status))return res(409,{ok:false,error:'No renewable sandbox subscription'});
+    // Schedule at the paid period end. Never immediately delete the subscription.
+    stage='cancel_provider';
+    if(current.cancel_at_period_end!==true)await api('POST','/subscriptions/'+r.subscriptionId,{cancel_at_period_end:'true'},'o2ol-period-end-'+r.subscriptionId+'-'+verified.periodEnd);
+    stage='cancel_readback';
+    const scheduled=await api('GET','/subscriptions/'+r.subscriptionId+'?expand%5B%5D=latest_invoice');
+    const confirmed=subscriptionState(scheduled,price);
+    if(!confirmed||confirmed.subscriptionId!==r.subscriptionId||confirmed.customerId!==r.customerId||scheduled.cancel_at_period_end!==true||scheduled.status==='canceled'||!Number.isSafeInteger(confirmed.periodEnd)||confirmed.periodEnd<=Math.floor(Date.now()/1000))throw Error('Period end cancellation not verified');
+    stage='cancel_record';const saved=await op('schedule_cancel',{subscriptionId:r.subscriptionId,customerId:r.customerId,cancelAtPeriodEnd:true,periodEnd:confirmed.periodEnd});
+    if(saved?.cancelAtPeriodEnd!==true)throw Error('Cancellation ledger not confirmed');
+    return res(200,{ok:true,mode:'sandbox',cancellationRequested:true,cancelAtPeriodEnd:true,cancellationPeriodEnd:saved.cancellationPeriodEnd,paidUntil:saved.paidUntil??null,liveEntitlement:false});
    }
    if(a==='/portal'){
     if(qa&&env.CAMPAIGN_BILLING_VERIFIED!=='true')return res(503,{ok:false,error:'Sandbox customer portal not certified'});
