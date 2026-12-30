@@ -56,7 +56,13 @@ export async function handleCampaignBrowserAuth(request,env,url=new URL(request.
   if(typeof token!=='string'||!tokenPattern.test(token)||token.length>3000)return fail('token_format');
   stage='identity_service';
   const user=await checkedIdentity(token,env,clock());if(!user)return fail('identity_rejected');
-  const ttl=Math.min(900,user.expiresAt-clock());if(ttl<1)return fail('session_expired');
+  // The session cookie carries the EVG access token itself, so it must live
+  // exactly as long as that token. A shorter cap (this was Math.min(900,…))
+  // killed the cookie after 15 minutes while the token stayed valid for an
+  // hour: the header flipped back to Sign In / Sign Up with no Sign Out
+  // offered, even though the session was still good (owner report,
+  // 2026-12-29; /status with the same token still answered authenticated).
+  const ttl=user.expiresAt-clock();if(ttl<1)return fail('session_expired');
   const h=new Headers(H);clearFlow(h);h.append('set-cookie',cookie(SESSION,token,ttl));return redirect(HOME+'&evg=connected',h);
  }catch{return fail(stage+'_error')}
 }
