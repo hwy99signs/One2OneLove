@@ -30,7 +30,11 @@ export function CampaignAccountHeader({language='en'}){
 }
 export function CampaignAccountPage({language='en',signup=false}){
  const t=COPY[language]||COPY.en,state=useAccountStatus();
- return <section className="mx-auto my-8 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm"><h1 className="text-3xl font-bold">{signup?t.up:t.in}</h1><p className="mt-3 text-base">{state.authenticated?t.connected:signup?t.signup:t.signin}</p>
+ // The card is wrapped in a plain div on purpose: site-width.css forces every
+ // direct child of <main> to width:100%/max-width:100%, which stretched this
+ // max-w-lg card to the full 1,400px page width on /SignIn and /SignUp.
+ // Nested one level down, the card keeps its designed compact width.
+ return <div><section className="mx-auto my-8 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm"><h1 className="text-3xl font-bold">{signup?t.up:t.in}</h1><p className="mt-3 text-base">{state.authenticated?t.connected:signup?t.signup:t.signin}</p>
  {!state.authenticated&&(state.available?signup?<a href="https://evg-user-central-prelaunch.hwy99signs.workers.dev/signup" className="mt-5 inline-block rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.up} · EVG ONE LOGIN</a>:<form method="post" action={ROOT+'/start'} className="mt-5"><button type="submit" className="rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.continue}</button></form>:<p role="status" className="mt-4 text-slate-700">{t.unavailable}</p>)}
- </section>
+ </section></div>
 }
