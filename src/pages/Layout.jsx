@@ -430,7 +430,7 @@ function LanguageContent({ children, currentPageName }) {
 
             <div className="relative">
               <Select value={currentLanguage} onValueChange={changeLanguage}>
-                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={'w-32 rounded-xl bg-white/15 border border-white/25 px-3 py-2.5 text-yellow-300 h-auto font-bold text-base 2xl:w-36 2xl:px-4 2xl:py-3 2xl:text-lg'}>
+                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={'w-auto whitespace-nowrap rounded-xl bg-white/15 border border-white/25 px-3 py-2 text-yellow-300 h-auto font-bold text-lg 2xl:px-3.5 2xl:text-xl'}>
                   <SelectValue placeholder={t.nav.language} />
                 </SelectTrigger>
                 <SelectContent data-guest-allow>
@@ -463,13 +463,15 @@ function LanguageContent({ children, currentPageName }) {
           {/* Mobile header controls */}
           <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden max-sm:w-full max-sm:justify-between">
             <Select value={currentLanguage} onValueChange={changeLanguage}>
-              {/* Width fits the full language label (owner fix,
-                  2026-12-17): at 76px the value span line-clamped
-                  mid-word on phones ("EN Eng" for "EN English",
-                  ~75px of text in a ~44px span). 128px/140px holds
-                  the longest label ("IT Italiano") plus the chevron
-                  at both phone text sizes — no type was shrunk. */}
-              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-[128px] sm:w-[140px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
+              {/* Width fits the full language label: the trigger is
+                  content-width (w-auto + whitespace-nowrap), so the
+                  backing hugs the label + chevron exactly — the fixed
+                  128px/140px card (2026-12-17 anti-clipping fix) left
+                  dead space around the words, which the owner flagged
+                  2026-12-29 ("big card, tiny words"). Auto width
+                  cannot clip the longest label ("IT Italiano"), and
+                  the label now renders at text-base on phones. */}
+              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-auto whitespace-nowrap rounded-xl bg-white/15 border border-white/30 px-2.5 py-2 text-yellow-300 h-auto font-black text-base">
                 <SelectValue placeholder={t.nav.language} />
               </SelectTrigger>
               <SelectContent data-guest-allow>
