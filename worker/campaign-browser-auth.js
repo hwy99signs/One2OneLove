@@ -1,4 +1,4 @@
-import {workerFetch} from './campaign-worker-fetch.mjs';
+import {evgWorkerFetch} from './campaign-evg-transport.mjs';
 // Prelaunch-only browser login; central OAuth access token stays in a host-only HttpOnly cookie.
 export const PREVIEW='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev';
 const ISSUER='https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech/evg_user_central/auth',RESOURCE='https://one2onelove-campaign-auth-prelaunch.hwy99signs.workers.dev',CLIENT='oaCeTHJeOIuDHESnCDblfLrccsiDOXPL',ROOT='/api/bonus-campaign/auth',CALLBACK=PREVIEW+ROOT+'/callback',HOME=PREVIEW+'/DateIdeas?section=membership';
@@ -29,7 +29,7 @@ async function checkedIdentity(token,env,now){
  if(u.active!==true||u.issuer!==ISSUER||u.audience!=='one2onelove-campaign-prelaunch'||typeof u.subject!=='string'||!u.subject.trim()||!Number.isSafeInteger(u.expiresAt)||u.expiresAt<=now)return null;
  return u;
 }
-export async function handleCampaignBrowserAuth(request,env,url=new URL(request.url),fetcher=workerFetch,clock=()=>Math.floor(Date.now()/1000)){
+export async function handleCampaignBrowserAuth(request,env,url=new URL(request.url),fetcher=evgWorkerFetch,clock=()=>Math.floor(Date.now()/1000)){
  if(!url.pathname.startsWith(ROOT+'/'))return null;
  const action=url.pathname.slice(ROOT.length),methods={'/status':'GET','/start':'POST','/callback':'GET','/logout':'POST'};
  if(!methods[action]||url.origin!==PREVIEW||!isolated(env))return reply({ok:false,error:'Not found'},404);
@@ -51,7 +51,7 @@ export async function handleCampaignBrowserAuth(request,env,url=new URL(request.
  let stage='token_transport';
  try{
   const body=new URLSearchParams({grant_type:'authorization_code',client_id:CLIENT,code,code_verifier:verifier,redirect_uri:CALLBACK,resource:RESOURCE});
-  const r=await fetcher(ISSUER+'/oauth2/token',{method:'POST',body,redirect:'error',timeoutMs:12000});
+  const r=await fetcher(ISSUER+'/oauth2/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body,redirect:'error',timeoutMs:12000});
   if(!r.ok)return fail('token_http_'+r.status);stage='token_response';const j=await r.json(),token=j.access_token;
   if(typeof token!=='string'||!tokenPattern.test(token)||token.length>3000)return fail('token_format');
   stage='identity_service';
