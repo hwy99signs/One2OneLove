@@ -1,0 +1,22 @@
+{
+  "compatibility_date": "2026-09-11",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "name": "one2onelove-campaign-admin-production",
+  "main": "../worker/bonus-campaign-admin-production.js",
+  "vars": {
+    "CAMPAIGN_ENV": "production",
+    "CAMPAIGN_OUTBOUND_DISABLED": "true",
+    "EPSCIE_CAMPAIGN_ADMIN_VERIFIED": "false",
+    "CAMPAIGN_ADMIN_ORIGIN": "https://one2onelove.com"
+  },
+  "services": [
+    {
+      "binding": "EPSCIE_ADMIN_SERVICE",
+      "service": "epscie-core"
+    }
+  ]
+}
