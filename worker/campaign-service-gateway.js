@@ -20,7 +20,9 @@ const routes=new Map([
  ['/api/admin/bonus-campaign/pause',['POST','BONUS_CAMPAIGN_ADMIN_VERIFIED','BONUS_ADMIN_SERVICE','admin.internal','assertion']]
 ]);
 const isolated=env=>env?.O2OL_DEPLOYMENT_ENV==='prelaunch'&&env.O2OL_PRELAUNCH_NO_OUTBOUND==='true';
-const configured=(env,r)=>isolated(env)&&env[r[1]]==='true'&&typeof env[r[2]]?.fetch==='function';
+const PREVIEW_ORIGIN='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev';
+const sandboxQa=(env,url)=>isolated(env)&&url.origin===PREVIEW_ORIGIN&&env.BONUS_CAMPAIGN_SANDBOX_QA_ENABLED==='true';
+const configured=(env,r,url)=>isolated(env)&&(env[r[1]]==='true'||(r[2]==='BONUS_MEMBER_SERVICE'&&url&&sandboxQa(env,url)))&&typeof env[r[2]]?.fetch==='function';
 async function boundedBody(request,max=4096){
  const reader=request.body?.getReader();if(!reader)throw Error('Missing body');
  const bytes=new Uint8Array(max);let n=0;
@@ -62,14 +64,14 @@ async function handleBillingRoute(request,env,url){
  const action=url.pathname.slice(root.length),method=action==='/status'?'GET':'POST';
  if(!['/status','/checkout','/portal','/webhook'].includes(action))return reply(404,'Not found');
  if(request.method!==method)return reply(405,'Method not allowed');
- if(url.origin!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||!isolated(env)||env.BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||env.BONUS_CAMPAIGN_BILLING_VERIFIED!=='true'||typeof env.BONUS_BILLING_SERVICE?.fetch!=='function')return reply(503,'Premier sandbox billing not connected');
+ if(url.origin!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||!isolated(env)||env.BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||(env.BONUS_CAMPAIGN_BILLING_VERIFIED!=='true'&&!sandboxQa(env,url))||typeof env.BONUS_BILLING_SERVICE?.fetch!=='function')return reply(503,'Premier sandbox billing not connected');
  const h=new Headers();let body;
  if(action==='/webhook'){
   const sig=request.headers.get('stripe-signature')||'';if(!sig||sig.length>4096)return reply(400,'Invalid webhook signature');
   try{body=await boundedBody(request,262144);}catch{return reply(400,'Invalid webhook body');}
   h.set('stripe-signature',sig);h.set('content-type','application/json');
  }else{
-  if(env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true')return reply(503,'Identity not connected');
+  if(env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true'&&!sandboxQa(env,url))return reply(503,'Identity not connected');
   if(method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
   const a=campaignAuthorization(request,env);if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return reply(401,'Authentication required');
   h.set('authorization',a);if(method==='POST'){if(request.body!==null)return reply(400,'Unexpected request body');h.set('origin',url.origin);}
@@ -101,7 +103,7 @@ export async function handleCampaignGateway(request,env,url=new URL(request.url)
  const r=routes.get(path);
  if(!r)return reply(503,'Campaign feature not activated');
  if(request.method!==r[0])return reply(405,'Method not allowed');
- if(!configured(env,r))return reply(503,'Campaign service unavailable');
+ if(!configured(env,r,url))return reply(503,'Campaign service unavailable');
  if(request.method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
  const forwarded=new Headers();let body;
  if(r[4]==='body'){
