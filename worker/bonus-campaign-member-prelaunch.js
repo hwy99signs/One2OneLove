@@ -11,7 +11,7 @@ export function createMemberHandler(makeClient=connectionString=>new Client({con
   if(path!=='/api/bonus-campaign/membership/status'&&!enroll)return reply({error:'Not found'},404);
   if(request.method!==(enroll?'POST':'GET'))return reply({error:'Method not allowed'},405);
   if(enroll&&(request.headers.get('origin')!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||request.body!==null))return reply({error:'Invalid enrollment'},403);
-  if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_IDENTITY_VERIFIED!=='true'||!env.EVG_IDENTITY_SERVICE||!env.MEMBER_DB?.connectionString||!env.EVG_EXPECTED_ISSUER)return reply({error:'Member access not activated'},503);
+  if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||(env.CAMPAIGN_IDENTITY_VERIFIED!=='true'&&!(env.CAMPAIGN_SANDBOX_QA_ENABLED==='true'&&new URL(request.url).origin==='https://member.internal'))||!env.EVG_IDENTITY_SERVICE||!env.MEMBER_DB?.connectionString||!env.EVG_EXPECTED_ISSUER)return reply({error:'Member access not activated'},503);
   const authorization=request.headers.get('authorization')||'';
   if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(authorization))return reply({error:'Authentication required'},401);
   let db;
