@@ -123,10 +123,13 @@ export async function handleWorldWhatSayYouRequest(request, env, url) {
 
   try {
     if (url.pathname === '/api/world-what-say-you/questions' && request.method === 'GET') {
+      const requested = url.searchParams.get('lang') || 'en';
+      const lang = ['es','fr','it','de'].includes(requested) ? requested : 'en';
+      const localizedQuestion = lang === 'en' ? 'q.question' : `COALESCE(NULLIF(BTRIM(q.question_${lang}), ''), q.question)`;
       const limit = Math.max(1, Math.min(Number(url.searchParams.get('limit') || 50), 200));
       return await withDb(env, async db => {
         const result = await db.query(
-          `SELECT q.id, q.slug, q.question, q.category, q.sort_order
+          `SELECT q.id, q.slug, ${localizedQuestion} AS question, q.category, q.sort_order
              FROM public.wwsy_questions q
             WHERE q.status='active'
             ORDER BY q.sort_order, q.id
