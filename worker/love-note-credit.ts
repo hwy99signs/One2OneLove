@@ -55,13 +55,29 @@ export async function ensureCreditSchema(db) {
   await ensureDdl(db, `
     CREATE TABLE IF NOT EXISTS public.o2ol_credit_promo_redemptions (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-      user_id uuid NOT NULL UNIQUE REFERENCES public.users(id) ON DELETE CASCADE,
-      phone_number text NOT NULL UNIQUE,
+      user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+      phone_number text NOT NULL,
       month_key text NOT NULL,
       region text,
       estimated_cost_cents integer NOT NULL CHECK (estimated_cost_cents >= 0),
       created_at timestamptz NOT NULL DEFAULT now()
     )`);
+  // Five free sends per account/phone (owner rule, 2026-12-29) replaced the
+  // original one-ever model: drop the two UNIQUE constraints on databases
+  // created under the old DDL and index the counting lookups instead. The
+  // allowance itself is enforced by count in tryRedeemFirstFreeSend.
+  await ensureDdl(db, `
+    ALTER TABLE public.o2ol_credit_promo_redemptions
+      DROP CONSTRAINT IF EXISTS o2ol_credit_promo_redemptions_user_id_key`);
+  await ensureDdl(db, `
+    ALTER TABLE public.o2ol_credit_promo_redemptions
+      DROP CONSTRAINT IF EXISTS o2ol_credit_promo_redemptions_phone_number_key`);
+  await ensureDdl(db, `
+    CREATE INDEX IF NOT EXISTS idx_o2ol_credit_promo_redemptions_user
+      ON public.o2ol_credit_promo_redemptions(user_id,created_at DESC)`);
+  await ensureDdl(db, `
+    CREATE INDEX IF NOT EXISTS idx_o2ol_credit_promo_redemptions_phone
+      ON public.o2ol_credit_promo_redemptions(phone_number,created_at DESC)`);
   await ensureDdl(db, `
     CREATE TABLE IF NOT EXISTS public.o2ol_credit_free_note_grants (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -259,11 +275,13 @@ export async function promoStatus(db) {
   };
 }
 
-// Attempts to redeem the account's one free promo send. Returns
-// { redemptionId, grantId, estimatedCostCents } or null when the promo is
-// closed/exhausted or this account/phone already redeemed. Throws only for
-// the Lookup line-eligibility failure (checked BEFORE any state changes).
-// The caller must call rollbackFirstFreeSend if the SMS delivery then fails.
+// Attempts to redeem one of the account's free promo sends (five per
+// account and per verified phone number — owner rule, 2026-12-29).
+// Returns { redemptionId, grantId, estimatedCostCents } or null when the
+// promo is closed/exhausted or this account/phone has used all five.
+// Throws only for the Lookup line-eligibility failure (checked BEFORE any
+// state changes). The caller must call rollbackFirstFreeSend if the SMS
+// delivery then fails.
 export async function grantByRequestKey(db, requestKey) {
   if (!requestKey) return null;
   return (await db.query(
@@ -276,11 +294,16 @@ export async function tryRedeemFirstFreeSend(db, env, { userId, accountPhone, re
   await ensureCreditSchema(db);
   if (!accountPhone || !recipientRegion || recipientRegion.excluded) return null;
 
-  const already = (await db.query(
-    'SELECT id FROM public.o2ol_credit_promo_redemptions WHERE user_id=$1::uuid OR phone_number=$2 LIMIT 1',
+  const freeAllowance = Math.max(1, Number(CREDIT_CONFIG.promo.freeSendsPerAccount || 1));
+  const prior = (await db.query(
+    `SELECT
+       count(*) FILTER (WHERE user_id=$1::uuid)::int AS by_user,
+       count(*) FILTER (WHERE phone_number=$2)::int AS by_phone
+       FROM public.o2ol_credit_promo_redemptions
+      WHERE user_id=$1::uuid OR phone_number=$2`,
     [userId, accountPhone],
   )).rows[0];
-  if (already) return null;
+  if (Number(prior?.by_user || 0) >= freeAllowance || Number(prior?.by_phone || 0) >= freeAllowance) return null;
 
   // Anti-farming: VoIP/recycled-number guard before the pot is touched.
   await assertFreeSendLineEligible(env, accountPhone);
@@ -350,7 +373,10 @@ export async function rollbackFirstFreeSend(db, redemptionId) {
           WHERE month_key=$2`,
         [redemption.estimated_cost_cents, redemption.month_key],
       );
-      await db.query('DELETE FROM public.o2ol_credit_free_note_grants WHERE user_id=$1::uuid AND kind=\'promo\' AND created_at>=$2', [redemption.user_id, redemption.created_at]);
+      // Remove only THIS redemption's grant (the latest promo grant at or
+      // after it) — with five free sends per account, an earlier rollback
+      // must not erase grants belonging to later redemptions.
+      await db.query('DELETE FROM public.o2ol_credit_free_note_grants WHERE id=(SELECT id FROM public.o2ol_credit_free_note_grants WHERE user_id=$1::uuid AND kind=\'promo\' AND created_at>=$2 ORDER BY created_at DESC LIMIT 1)', [redemption.user_id, redemption.created_at]);
       await db.query('DELETE FROM public.o2ol_credit_promo_redemptions WHERE id=$1::uuid', [redemptionId]);
     }
     await db.query('COMMIT');

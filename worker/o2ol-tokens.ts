@@ -447,10 +447,12 @@ async function createCheckout(request,db,env,auth,input){
   let pkg;
   if(requestedPackage==='custom_credit'){
     const amountCents=Math.floor(Number(input?.customAmountCents)||0);
-    // Stripe's USD minimum is below this; the $1 floor keeps the customer-facing
-    // custom Credit control simple. The upper bound limits accidental/abusive charges.
-    if(!Number.isInteger(amountCents)||amountCents<100||amountCents>100000){
-      return fail('Custom Credit amount must be between $1.00 and $1,000.00.',400,'invalid_custom_credit_amount');
+    // $5 minimum Credit purchase (owner rule, 2026-12-29): per-send wallet
+    // deductions are $0.29, so top-ups are never smaller than $5 — Stripe's
+    // fixed per-charge fee would eat small charges. The upper bound limits
+    // accidental/abusive charges.
+    if(!Number.isInteger(amountCents)||amountCents<500||amountCents>100000){
+      return fail('Custom Credit amount must be between $5.00 and $1,000.00.',400,'invalid_custom_credit_amount');
     }
     pkg={code:'custom_credit',label:'Custom Amount',tokens:amountCents,amount_cents:amountCents,calibration_only:false};
   }else{
