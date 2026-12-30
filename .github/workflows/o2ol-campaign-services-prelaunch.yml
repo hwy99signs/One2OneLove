@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   deploy:
-    if: contains(github.event.head_commit.message, '[campaign-services-prelaunch-deploy]')
+    if: contains(github.event.head_commit.message, '[campaign-services-prelaunch-deploy]') || contains(github.event.head_commit.message, '[member-qa-prelaunch-deploy]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -24,7 +24,9 @@ jobs:
       - name: Validate service isolation and deploy
         run: |
           set -euo pipefail
-          for kind in member passport admin; do
+          kinds='member passport admin'
+          if [ "${{ contains(github.event.head_commit.message, '[member-qa-prelaunch-deploy]') }}" = 'true' ]; then kinds=member; fi
+          for kind in $kinds; do
             CFG="cloudflare/wrangler.campaign-$kind-prelaunch.jsonc"
             node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));if(c.name!==("one2onelove-campaign-"+process.argv[2]+"-prelaunch")||c.workers_dev!==false||c.preview_urls!==false||c.routes||c.triggers||c.vars.CAMPAIGN_ENV!=="prelaunch"||c.vars.CAMPAIGN_OUTBOUND_DISABLED!=="true"||Object.entries(c.vars).some(([k,v])=>k.endsWith("VERIFIED")&&v!=="false"))process.exit(1)' "$CFG" "$kind"
             npx --yes wrangler@4 deploy --config "$CFG"
