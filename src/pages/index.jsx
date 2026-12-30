@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
-import Layout from './Layout.jsx';
+import Layout, {useLanguage} from './Layout.jsx';
+import {CampaignAccountPage,isCampaignAccountPreview} from '../components/dateideas/CampaignAccountHeader.jsx';
 import Home from './Home';
 import AdminMfaGate from '@/components/admin/AdminMfaGate.jsx';
 import PaidGameSessionGate from '@/components/pricing/PaidGameSessionGate';
@@ -83,6 +84,11 @@ function PublicAlias({ to }) {
   return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
+function AccountEntry({signup=false}) {
+  const {currentLanguage}=useLanguage();
+  return isCampaignAccountPreview()?<CampaignAccountPage language={currentLanguage} signup={signup}/>:<RetiredFeature variant="accounts"/>;
+}
+
 function PagesContent() {
   const location = useLocation();
   const currentPage = _getCurrentPage(location.pathname);
@@ -164,10 +170,10 @@ function PagesContent() {
               profile, invite and other account surfaces land on the
               accounts-off notice — the pages and systems stay in the
               codebase, switched off, for future re-activation. */}
-          <Route path="/SignIn" element={<RetiredFeature variant="accounts" />} />
-          <Route path="/login" element={<RetiredFeature variant="accounts" />} />
-          <Route path="/SignUp" element={<RetiredFeature variant="accounts" />} />
-          <Route path="/signup" element={<RetiredFeature variant="accounts" />} />
+          <Route path="/SignIn" element={<AccountEntry />} />
+          <Route path="/login" element={<AccountEntry />} />
+          <Route path="/SignUp" element={<AccountEntry signup />} />
+          <Route path="/signup" element={<AccountEntry signup />} />
           <Route path="/AdminAccess" element={<AdminAccess />} />
           <Route path="/Admin" element={<AdminMfaGate><Admin /></AdminMfaGate>} />
           <Route path="/Analytics" element={<AdminMfaGate><Analytics /></AdminMfaGate>} />
