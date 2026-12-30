@@ -9,7 +9,9 @@ const COPY={
  it:{in:'Accedi',up:'Iscriviti',out:'Esci',continue:'Continua con EVG ONE LOGIN',signup:'Crea il tuo account EVG, verifica la tua e-mail e torna su One2OneLove per accedere.',signin:'Accedi in sicurezza con il tuo account EVG verificato.',unavailable:'L’accesso non è disponibile al momento. Ricarica la pagina o riprova tra qualche minuto.',failed:'Disconnessione non riuscita. Riprova.',connected:'Hai effettuato l’accesso.'},
  de:{in:'Anmelden',up:'Registrieren',out:'Abmelden',continue:'Mit EVG ONE LOGIN fortfahren',signup:'Erstelle dein EVG-Konto, bestätige deine E-Mail-Adresse und melde dich anschließend bei One2OneLove an.',signin:'Melde dich sicher mit deinem verifizierten EVG-Konto an.',unavailable:'Die Anmeldung ist derzeit nicht verfügbar. Bitte lade die Seite neu oder versuche es in ein paar Minuten erneut.',failed:'Abmeldung fehlgeschlagen. Bitte erneut versuchen.',connected:'Du bist angemeldet.'}
 };
-export const isCampaignAccountPreview=()=>typeof window!=='undefined'&&window.location.origin===PREVIEW;
+const PRODUCTION='https://one2onelove.com';
+export const isCampaignAccountPreview=()=>typeof window!=='undefined'&&[PREVIEW,PRODUCTION].includes(window.location.origin);
+const productionAccount=()=>typeof window!=='undefined'&&window.location.origin===PRODUCTION;
 // The header used to render its guest state (Sign In / Sign Up) from the very
 // first paint, before the status check answered — a signed-in visitor saw
 // "Sign In" for as long as that one fetch took, and forever if it failed
@@ -30,7 +32,7 @@ function useAccountStatus(){
 }
 export function CampaignAccountHeader({language='en'}){
  const t=COPY[language]||COPY.en,state=useAccountStatus(),[busy,setBusy]=useState(false),[failed,setFailed]=useState(false);
- if(!isCampaignAccountPreview())return null;
+ if(!isCampaignAccountPreview()||(productionAccount()&&(!state.loaded||!state.available)))return null;
  async function logout(){if(busy)return;setBusy(true);setFailed(false);try{const r=await fetch(ROOT+'/logout',{method:'POST',credentials:'same-origin',cache:'no-store'});if(!r.ok||(await r.json()).signedOut!==true)throw Error();window.location.replace('/Home');}catch{setFailed(true);setBusy(false);}}
  const style='rounded-lg border border-white/70 bg-[#102454] px-3 py-2 text-sm font-bold text-white hover:bg-[#203b75] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white';
  // Owner directive (2026-12-29): the Sign In / Sign Up buttons live in the
@@ -49,6 +51,6 @@ export function CampaignAccountPage({language='en',signup=false}){
  // max-w-lg card to the full 1,400px page width on /SignIn and /SignUp.
  // Nested one level down, the card keeps its designed compact width.
  return <div><section className="mx-auto my-8 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm"><h1 className="text-3xl font-bold">{signup?t.up:t.in}</h1><p className="mt-3 text-base">{state.authenticated?t.connected:signup?t.signup:t.signin}</p>
- {!state.authenticated&&(state.available?signup?<a href="https://evg-user-central-prelaunch.hwy99signs.workers.dev/signup" className="mt-5 inline-block rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.up} · EVG ONE LOGIN</a>:<form method="post" action={ROOT+'/start'} className="mt-5"><button type="submit" className="rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.continue}</button></form>:<p role="status" className="mt-4 text-slate-700">{t.unavailable}</p>)}
+ {!state.authenticated&&(state.available?signup?<a href={productionAccount()?"https://evg-user-central-production.hwy99signs.workers.dev/signup":"https://evg-user-central-prelaunch.hwy99signs.workers.dev/signup"} className="mt-5 inline-block rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.up} · EVG ONE LOGIN</a>:<form method="post" action={ROOT+'/start'} className="mt-5"><button type="submit" className="rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.continue}</button></form>:<p role="status" className="mt-4 text-slate-700">{t.unavailable}</p>)}
  </section></div>
 }
