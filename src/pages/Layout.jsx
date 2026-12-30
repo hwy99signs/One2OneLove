@@ -1,4 +1,5 @@
 import {campaignText} from '../components/dateideas/campaign-translations.mjs';
+import {CampaignAccountHeader} from '../components/dateideas/CampaignAccountHeader.jsx';
 
 import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
 
@@ -616,6 +617,7 @@ function LanguageContent({ children, currentPageName }) {
             entire first screen. Home.jsx now renders it below the
             hero, so the heading greets people first. The header row
             above stays locked exactly as-is. */}
+        <CampaignAccountHeader language={currentLanguage} />
       </header>
 
       {/* The floating share row that used to sit here was removed
