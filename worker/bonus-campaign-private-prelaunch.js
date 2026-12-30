@@ -1,4 +1,5 @@
 import {Client} from 'pg';
+import {connectionProof} from './campaign-connection-proof.js';
 const MAX=10*1024*1024;
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex, nofollow'};
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers});
@@ -21,6 +22,7 @@ export function validPhoto(bytes,type){
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export function createPrivateHandler(makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  return async(request,env)=>{
+  const proof=await connectionProof(request,env,'private',makeClient);if(proof)return proof;
   const path=new URL(request.url).pathname;
   if(path==='/health'&&request.method==='GET')return reply(200,{ok:true,environment:env.CAMPAIGN_ENV==='prelaunch'?'prelaunch':'unavailable',storageBound:!!env.CAMPAIGN_PRIVATE_MEDIA,dbBound:!!env.PRIVATE_DB?.connectionString,identityVerified:env.CAMPAIGN_IDENTITY_VERIFIED==='true',activated:false});
   const m=path.match(/^\/api\/bonus-campaign\/(couples|solo)\/(journal|photos)(?:\/(week\/([1-9]|[1-4][0-9]|5[0-2])|([0-9a-f-]{36})))?$/);

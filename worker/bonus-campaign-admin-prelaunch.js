@@ -1,11 +1,13 @@
 // Proposed EPSCIE delegation contract. Not a substitute for a verified EPSCIE session.
 import {Client} from 'pg';
+import {connectionProof} from './campaign-connection-proof.js';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
 const paths=new Map([['/api/admin/bonus-campaign/billing-report',{method:'GET',action:'billing_report_read',scope:'campaign:billing:read',field:'billingReport'}],['/api/admin/bonus-campaign/schedule',{method:'GET',action:'schedule_read',scope:'campaign:read',field:'schedule'}],['/api/admin/bonus-campaign/readiness',{method:'GET',action:'readiness_read',scope:'campaign:read',field:'readiness'}],['/api/admin/bonus-campaign/pause',{method:'POST',action:'publication_pause',scope:'campaign:pause',field:'publication'}]]);
 const validRef=v=>typeof v==='string'&&v.trim().length>0&&v.length<=255;
 export function createCampaignAdminHandler(makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  return async(request,env)=>{
+  const proof=await connectionProof(request,env,'admin',makeClient);if(proof)return proof;
   const route=paths.get(new URL(request.url).pathname);
   if(!route)return reply({ok:false,error:'Not found'},404);
   if(request.method!==route.method)return reply({ok:false,error:'Method not allowed'},405);

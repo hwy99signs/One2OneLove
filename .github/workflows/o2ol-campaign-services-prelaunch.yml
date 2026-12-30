@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --test tests/bonus-campaign-member.test.js tests/bonus-campaign-passport.test.js tests/bonus-campaign-admin.test.js
+      - run: node --test tests/bonus-campaign-member.test.js tests/bonus-campaign-passport.test.js tests/bonus-campaign-admin.test.js tests/campaign-connection-proof.test.js
       - name: Validate service isolation and deploy
         run: |
           set -euo pipefail

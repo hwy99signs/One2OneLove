@@ -1,4 +1,5 @@
 import {Client} from 'pg';
+import {connectionProof} from './campaign-connection-proof.js';
 const ROOT='/api/bonus-campaign/billing',BASE='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev';
 const hdr={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const res=(status,b)=>new Response(JSON.stringify(b),{status,headers:hdr});
@@ -26,6 +27,7 @@ export function subscriptionState(sub,price,now=Math.floor(Date.now()/1000)){
 }
 export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=fetch){
  return async(request,env)=>{
+  const proof=await connectionProof(request,env,'billing',makeClient,fetcher);if(proof)return proof;
   const u=new URL(request.url),a=u.pathname.slice(ROOT.length);if(!u.pathname.startsWith(ROOT+'/')||!['/status','/checkout','/portal','/webhook'].includes(a))return res(404,{ok:false,error:'Not found'});
   if(request.method!==(a==='/status'?'GET':'POST'))return res(405,{ok:false,error:'Method not allowed'});
   const key=env.STRIPE_CAMPAIGN_SANDBOX_SECRET_KEY||'',account=env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID||'',price=env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID||'';

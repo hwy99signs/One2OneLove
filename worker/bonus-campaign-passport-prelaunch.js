@@ -1,4 +1,5 @@
 import {Client} from 'pg';
+import {connectionProof} from './campaign-connection-proof.js';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers});
 const routes=new Map([['/api/bonus-campaign/passport',['couples','status','GET']],['/api/bonus-campaign/solo/passport',['solo','status','GET']],['/api/bonus-campaign/experiences',['couples','record','POST']],['/api/bonus-campaign/solo/experiences',['solo','record','POST']]]);
@@ -13,6 +14,7 @@ async function readEntry(request){
 }
 export function createPassportHandler(makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  return async(request,env)=>{
+  const proof=await connectionProof(request,env,'passport',makeClient);if(proof)return proof;
   const route=routes.get(new URL(request.url).pathname);
   if(!route)return reply(404,{ok:false,error:'Not found'});
   if(request.method!==route[2])return reply(405,{ok:false,error:'Method not allowed'});

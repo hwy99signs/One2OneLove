@@ -1,10 +1,12 @@
 // Proposed EVG ONE LOGIN service contract, not yet bound to a verified provider.
 // This handler never trusts a client-supplied user ID, plan, or profile status.
 import {Client} from 'pg';
+import {connectionProof} from './campaign-connection-proof.js';
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const allowed=new Set(['couples_dates','solo_dates','basic_passport','dating_opt_in','basic_matching','basic_messaging','advanced_passport','amora_expanded','bianca_expanded','compatibility_insights','personalized_dates','advanced_journal','expanded_album','digital_yearbook','achievement_reports']);
 export function createMemberHandler(makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  return async (request,env)=>{
+  const proof=await connectionProof(request,env,'member',makeClient);if(proof)return proof;
   if(new URL(request.url).pathname!=='/api/bonus-campaign/membership/status')return reply({error:'Not found'},404);
   if(request.method!=='GET')return reply({error:'Read only'},405);
   if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_IDENTITY_VERIFIED!=='true'||!env.EVG_IDENTITY_SERVICE||!env.MEMBER_DB?.connectionString||!env.EVG_EXPECTED_ISSUER)return reply({error:'Member access not activated'},503);
