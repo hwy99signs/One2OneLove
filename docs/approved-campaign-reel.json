@@ -3,17 +3,17 @@
   "assets": {
     "52_dates_hero_optimized.mp4": {
       "format": "mp4",
-      "sha256": "4e36dcfd4705bb703929645e1c5a7668c5d68c8961d476ce0017967cfdf28981",
-      "bytes": 1296519,
+      "sha256": "96b4a353944b5f4f47ec9958b95a80edad81f9effb564867f5bdc74627897ef1",
+      "bytes": 1587764,
       "width": 1280,
       "height": 720,
-      "duration_seconds": 9,
+      "duration_seconds": 15,
       "audio": false
     },
     "52_dates_hero_poster.webp": {
       "format": "webp",
-      "sha256": "1b32e1c15bd8f27ec5e3d25a4944aefd06aeb990ae183bc7e50143344824fce6",
-      "bytes": 127172
+      "sha256": "b3783d9438d4fe52a033080e8cd3f6a34c8d298ac56abe3d1aa783ca6b8d8a14",
+      "bytes": 134468
     }
   },
   "localized_backgrounds": {
@@ -33,7 +33,7 @@
       "bytes": 244756
     }
   },
-  "localized_note": "Original approved English MP4 and poster remain byte-identical. Three derived stills reconstruct only baked-in text areas; non-English slideshow uses live SVG translations and 3-second scenes.",
+  "localized_note": "English reel and poster replaced with owner-provided ethnically diverse 15-second v4 reel, optimized to silent 1280x720 H.264 for web playback. Existing non-English translated slideshow backgrounds and live SVG overlays remain unchanged.",
   "date_list_photos": {
     "couples-date-list-photo.webp": {
       "format": "webp",
