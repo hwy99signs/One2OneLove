@@ -34,8 +34,8 @@ export const CREDIT_CONFIG = {
   // after the five, sends debit the Credit wallet at the regional price.
   // No burn test on the promo sends.
   promo: {
-    monthlyPotCents: 5000,
-    monthlySlots: 100,
+    monthlyPotCents: 25000,
+    monthlySlots: 500,
     freeSendsPerAccount: 5,
   },
 
