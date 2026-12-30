@@ -10,9 +10,10 @@ test('campaign hero uses approved brand strip and existing separate routes',()=>
  assert.ok(page.includes("<CampaignReelHero language={currentLanguage}/>"));
  assert.ok(page.includes('language={currentLanguage}'));
 });
-test('reel includes loop, muted inline playback, accessible control, reduced motion and safe media availability check',()=>{
- for(const required of ['muted loop playsInline','prefers-reduced-motion','autoPlay={!reduceMotion}','Pause campaign video','Play campaign video',"method:'HEAD'",'content-type','setFailed(true)','posterFailed'])assert.ok(source.includes(required),required);
+test('reel includes loop, muted inline playback, owner-approved control-free presentation, reduced motion and safe media availability check',()=>{
+ for(const required of ['muted loop playsInline','prefers-reduced-motion','autoPlay={!reduceMotion}','aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ"','video.current?.pause()',"method:'HEAD'",'content-type','setFailed(true)','posterFailed'])assert.ok(source.includes(required),required);
  assert.ok(source.includes('/assets/campaign/52_dates_hero_optimized.mp4'));
+ assert.ok(!source.includes('<button')); // Owner-approved control-free reel; retain reduced-motion behavior.
 });
 
 test('homepage renders campaign hero before original introduction and preserves original feature links',()=>{
@@ -53,7 +54,7 @@ test('non-English hero uses three shared backgrounds, translated overlays and or
  const localized=readFileSync(new URL('../src/components/home/LocalizedHomeCampaignHero.jsx',import.meta.url),'utf8');
  assert.ok(localized.includes('viewBox="0 0 1280 720"'));assert.ok(localized.includes('3000'));assert.ok(!localized.includes('.mp4'));
  const manifest=JSON.parse(readFileSync(new URL('../docs/approved-campaign-reel.json',import.meta.url),'utf8'));
- assert.equal(manifest.assets['52_dates_hero_optimized.mp4'].sha256,'4e36dcfd4705bb703929645e1c5a7668c5d68c8961d476ce0017967cfdf28981');
+ assert.equal(manifest.assets['52_dates_hero_optimized.mp4'].sha256,'96b4a353944b5f4f47ec9958b95a80edad81f9effb564867f5bdc74627897ef1');
  assert.equal(Object.keys(manifest.localized_backgrounds).length,3);
 });
 
