@@ -1,0 +1,23 @@
+name: Gate 3 campaign production candidate build ONLY
+on:
+  push:
+    branches: [candidate/campaign-production-gate3-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check production and proven prelaunch boundaries
+        run: node --test tests/campaign-production-gate3.test.mjs tests/bonus-campaign-billing.test.js tests/campaign-service-gateway.test.js tests/campaign-browser-auth.test.js
+      - name: Syntax check candidate Worker modules
+        run: |
+          for f in worker/*-production.js worker/*-production.mjs worker/campaign-evg-production-transport.mjs; do node --check "$f"; done
+      - name: Build frontend only
+        run: npm run build
