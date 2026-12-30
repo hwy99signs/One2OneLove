@@ -38,6 +38,7 @@ function EnglishHomeCampaignHero({language='en'}){
   <nav aria-label={es?'Elige tu experiencia':'Choose your dating experience'} className="approved-home-campaign-actions">
    <Link className="approved-home-campaign-couple" to="/DateIdeas?section=couples">♡ {es?'Citas en pareja':'Couples Dating'}</Link>
    <Link className="approved-home-campaign-solo" to="/DateIdeas?section=solo">✦ I DATE ME! — {es?'Citas individuales':'Solo Dating'}</Link>
+   <Link className="approved-home-campaign-mailing" to="/DateIdeas?section=library">✉ {es?'Únete a la lista de correo':'Join the Mailing List'}</Link>
   </nav>
  </section>;
 }
