@@ -28,3 +28,16 @@ test('F11 browser checkout submits empty same-origin form and redirects only to 
  assert.equal((await handleCampaignGateway(make(),{...env,O2OL_DEPLOYMENT_ENV:'production'})).status,303);
  assert.match((await handleCampaignGateway(make(),{...env,O2OL_DEPLOYMENT_ENV:'production'})).headers.get('location'),/billing_result=unavailable/);
 });
+
+test('F13 cancellation browser form redirects only after verified schedule and requires authentication',async()=>{
+ const o='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev',p='/api/bonus-campaign/billing/cancel',calls=[];let result={ok:true,mode:'sandbox',liveEntitlement:false,cancelAtPeriodEnd:true,cancellationRequested:true},status=200;
+ const env={O2OL_DEPLOYMENT_ENV:'prelaunch',O2OL_PRELAUNCH_NO_OUTBOUND:'true',BONUS_CAMPAIGN_SANDBOX_QA_ENABLED:'true',BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED:'true',BONUS_BILLING_SERVICE:{async fetch(r){calls.push({method:r.method,url:r.url,body:r.body,auth:r.headers.get('authorization')});return Response.json(result,{status})}}};
+ const make=(origin=o,auth=true,body='')=>new Request(o+p+'?navigate=1',{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded',...(auth?{authorization:'Bearer synthetic-test-token-123'}:{})},body});
+ const ok=await handleCampaignGateway(make(),env);assert.equal(ok.status,303);assert.match(ok.headers.get('location'),/billing_result=cancel_scheduled/);assert.deepEqual(calls[0],{method:'POST',url:'https://billing.internal'+p,body:null,auth:'Bearer synthetic-test-token-123'});
+ assert.match((await handleCampaignGateway(make(o,false),env)).headers.get('location'),/billing_result=sign_in/);
+ assert.equal((await handleCampaignGateway(make('https://evil.invalid'),env)).status,403);
+ assert.match((await handleCampaignGateway(make(o,true,'subscription=other'),env)).headers.get('location'),/billing_result=invalid_request/);assert.equal(calls.length,1);
+ result={...result,cancelAtPeriodEnd:false};assert.match((await handleCampaignGateway(make(),env)).headers.get('location'),/billing_result=cancel_unavailable/);
+ status=409;assert.match((await handleCampaignGateway(make(),env)).headers.get('location'),/billing_result=cancel_conflict/);
+ assert.equal((await handleCampaignGateway(new Request('https://one2onelove.com'+p+'?navigate=1',{method:'POST'}),env)).status,503);
+});
