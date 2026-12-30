@@ -1,0 +1,36 @@
+import React,{useEffect,useState} from 'react';
+import {Link,useLocation} from 'react-router-dom';
+const PREVIEW='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev';
+const ROOT='/api/bonus-campaign/auth';
+const COPY={
+ en:{in:'Sign In',up:'Sign Up',out:'Sign Out',continue:'Continue with EVG ONE LOGIN',signup:'New account registration is not enabled in this test environment. Existing verified EVG accounts can sign in.',signin:'Use your existing verified EVG account to sign in securely.',unavailable:'Sign-in is temporarily unavailable.',failed:'Sign-out failed. Please try again.',connected:'You are signed in.'},
+ es:{in:'Iniciar sesión',up:'Registrarse',out:'Cerrar sesión',continue:'Continuar con EVG ONE LOGIN',signup:'El registro de nuevas cuentas no está habilitado en este entorno de pruebas. Las cuentas EVG verificadas pueden iniciar sesión.',signin:'Usa tu cuenta EVG verificada para iniciar sesión de forma segura.',unavailable:'El inicio de sesión no está disponible temporalmente.',failed:'No se pudo cerrar la sesión. Inténtalo de nuevo.',connected:'Has iniciado sesión.'},
+ fr:{in:'Se connecter',up:"S’inscrire",out:'Se déconnecter',continue:'Continuer avec EVG ONE LOGIN',signup:"La création de nouveaux comptes n’est pas activée dans cet environnement de test. Les comptes EVG vérifiés peuvent se connecter.",signin:'Connectez-vous avec votre compte EVG vérifié.',unavailable:'La connexion est temporairement indisponible.',failed:'Échec de la déconnexion. Réessayez.',connected:'Vous êtes connecté.'},
+ it:{in:'Accedi',up:'Iscriviti',out:'Esci',continue:'Continua con EVG ONE LOGIN',signup:'La registrazione di nuovi account non è attiva in questo ambiente di prova. Gli account EVG verificati possono accedere.',signin:'Accedi in sicurezza con il tuo account EVG verificato.',unavailable:'Accesso temporaneamente non disponibile.',failed:'Disconnessione non riuscita. Riprova.',connected:'Hai effettuato l’accesso.'},
+ de:{in:'Anmelden',up:'Registrieren',out:'Abmelden',continue:'Mit EVG ONE LOGIN fortfahren',signup:'Die Registrierung neuer Konten ist in dieser Testumgebung nicht aktiviert. Verifizierte EVG-Konten können sich anmelden.',signin:'Melde dich sicher mit deinem verifizierten EVG-Konto an.',unavailable:'Die Anmeldung ist vorübergehend nicht verfügbar.',failed:'Abmeldung fehlgeschlagen. Bitte erneut versuchen.',connected:'Du bist angemeldet.'}
+};
+export const isCampaignAccountPreview=()=>typeof window!=='undefined'&&window.location.origin===PREVIEW;
+function useAccountStatus(){
+ const location=useLocation(),[state,setState]=useState({available:false,authenticated:false});
+ useEffect(()=>{if(!isCampaignAccountPreview())return;const controller=new AbortController();
+ const refresh=async()=>{try{const r=await fetch(ROOT+'/status',{credentials:'same-origin',cache:'no-store',signal:controller.signal});const d=await r.json();if(!controller.signal.aborted)setState({available:r.ok&&d.ok===true&&d.available===true,authenticated:r.ok&&d.ok===true&&d.available===true&&d.authenticated===true});}catch{if(!controller.signal.aborted)setState({available:false,authenticated:false});}};
+ refresh();window.addEventListener('focus',refresh);window.addEventListener('pageshow',refresh);
+ return()=>{controller.abort();window.removeEventListener('focus',refresh);window.removeEventListener('pageshow',refresh)};},[location.pathname,location.search]);
+ return state;
+}
+export function CampaignAccountHeader({language='en'}){
+ const t=COPY[language]||COPY.en,state=useAccountStatus(),[busy,setBusy]=useState(false),[failed,setFailed]=useState(false);
+ if(!isCampaignAccountPreview())return null;
+ async function logout(){if(busy)return;setBusy(true);setFailed(false);try{const r=await fetch(ROOT+'/logout',{method:'POST',credentials:'same-origin',cache:'no-store'});if(!r.ok||(await r.json()).signedOut!==true)throw Error();window.location.replace('/Home');}catch{setFailed(true);setBusy(false);}}
+ const style='rounded-lg border border-white/70 bg-[#102454] px-3 py-2 text-sm font-bold text-white hover:bg-[#203b75] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white';
+ return <div data-campaign-account-header className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-2 px-3 pb-2 sm:justify-end sm:px-5">
+ {state.authenticated?<button type="button" disabled={busy} onClick={logout} className={style}>{t.out}</button>:<><Link data-guest-allow to="/SignIn" className={style}>{t.in}</Link><Link data-guest-allow to="/SignUp" className={style}>{t.up}</Link></>}
+ {failed&&<span role="alert" className="text-sm font-semibold text-white">{t.failed}</span>}
+ </div>
+}
+export function CampaignAccountPage({language='en',signup=false}){
+ const t=COPY[language]||COPY.en,state=useAccountStatus();
+ return <section className="mx-auto my-8 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm"><h1 className="text-3xl font-bold">{signup?t.up:t.in}</h1><p className="mt-3 text-base">{state.authenticated?t.connected:signup?t.signup:t.signin}</p>
+ {!state.authenticated&&(state.available?<form method="post" action={ROOT+'/start'} className="mt-5"><button type="submit" className="rounded-lg bg-[#102454] px-4 py-3 font-bold text-white">{t.continue}</button></form>:<p role="status" className="mt-4 text-slate-700">{t.unavailable}</p>)}
+ </section>
+}
