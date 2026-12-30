@@ -29,12 +29,13 @@ export function subscriptionState(sub,price,now=Math.floor(Date.now()/1000)){
 export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=stripeWorkerFetch){
  return async(request,env)=>{
   const proof=await connectionProof(request,env,'billing',makeClient,fetcher);if(proof)return proof;
-  const u=new URL(request.url),a=u.pathname.slice(ROOT.length);if(!u.pathname.startsWith(ROOT+'/')||!['/status','/checkout','/portal','/webhook'].includes(a))return res(404,{ok:false,error:'Not found'});
+  const u=new URL(request.url),a=u.pathname.slice(ROOT.length);if(!u.pathname.startsWith(ROOT+'/')||!['/status','/checkout','/portal','/cancel','/webhook'].includes(a))return res(404,{ok:false,error:'Not found'});
   if(request.method!==(a==='/status'?'GET':'POST'))return res(405,{ok:false,error:'Method not allowed'});
   const qa=env.CAMPAIGN_SANDBOX_QA_ENABLED==='true'&&u.origin==='https://billing.internal'&&env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID==='acct_1Us6EzCp3TjH4wZy'&&env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID==='price_1Us6f6Cp3TjH4wZykT8iOOkR';
   const key=env.STRIPE_CAMPAIGN_SANDBOX_SECRET_KEY||'',account=env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID||'',price=env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID||'';
   if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||(env.CAMPAIGN_BILLING_VERIFIED!=='true'&&!qa)||!env.BILLING_DB?.connectionString||!/^(sk|rk)_test_[A-Za-z0-9_]+$/.test(key)||!id(account,'acct_')||!id(price,'price_')||!env.STRIPE_CAMPAIGN_SANDBOX_WEBHOOK_SECRET?.startsWith('whsec_'))return res(503,{ok:false,error:'Sandbox billing not connected'});
-  const api=async(method,path,params,idem)=>{const headers={authorization:'Bearer '+key,'Stripe-Version':'2026-12-16.endive'};if(params)headers['content-type']='application/x-www-form-urlencoded';if(idem)headers['Idempotency-Key']=idem;const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers,...(params?{body:new URLSearchParams(params)}:{}),redirect:'error',timeoutMs:15000});if(!r.ok)throw Error('Stripe request failed');return r.json();};
+  let stage='identity';
+  const api=async(method,path,params,idem)=>{const headers={authorization:'Bearer '+key,'Stripe-Version':'2026-12-16.endive'};if(params)headers['content-type']='application/x-www-form-urlencoded';if(idem)headers['Idempotency-Key']=idem;const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers,...(params?{body:new URLSearchParams(params)}:{}),redirect:'error',timeoutMs:15000});if(!r.ok){console.warn('O2OL_F11_PROVIDER',stage,r.status);throw Error('Stripe request failed')}return r.json();};
   let db;
   try{
    let subject,event;
@@ -49,10 +50,13 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
     const auth=await env.EVG_IDENTITY_SERVICE.fetch(new Request('https://identity.internal/v1/member/session',{headers:{authorization}}));if(!auth.ok)return res(401,{ok:false,error:'Authentication required'});
     const x=await auth.json();if(x.active!==true||x.issuer!==env.EVG_EXPECTED_ISSUER||x.audience!=='one2onelove-campaign-prelaunch'||typeof x.subject!=='string'||!x.subject.trim()||x.subject.length>255||!Number.isSafeInteger(x.expiresAt)||x.expiresAt<=Math.floor(Date.now()/1000))return res(401,{ok:false,error:'Authentication required'});subject=x.subject;
    }
-   const acct=await api('GET','/account');if(acct.id!==account)throw Error('Wrong account');
-   const p=await api('GET','/prices/'+price);if(p.id!==price||p.livemode!==false||p.active!==true||p.currency!=='usd'||p.unit_amount!==599||p.recurring?.interval!=='month'||p.recurring?.interval_count!==1||p.recurring?.usage_type!=='licensed')throw Error('Wrong price');
-   db=makeClient(env.BILLING_DB.connectionString);await db.connect();
+   stage='database_connect';db=makeClient(env.BILLING_DB.connectionString);await db.connect();
    const op=async(action,payload={})=>(await db.query('SELECT public.bonus_campaign_sandbox_member($1,$2,$3::jsonb) AS result',[subject,action,JSON.stringify(payload)])).rows[0]?.result;
+   // Status is the signed-webhook-backed membership ledger. A provider outage
+   // must not erase a previously verified plan or disable a free member.
+   if(a==='/status'){stage='status_ledger';const r=await op('status');if(!r)return res(403,{ok:false,error:'Verified campaign member required'});return res(200,{ok:true,mode:'sandbox',state:r.state,sandboxPremier:r.sandboxPremier===true,paidUntil:r.paidUntil??null,liveEntitlement:false});}
+   stage='provider_account';const acct=await api('GET','/account');if(acct.id!==account)throw Error('Wrong account');
+   stage='provider_price';const p=await api('GET','/prices/'+price);if(p.id!==price||p.livemode!==false||p.active!==true||p.currency!=='usd'||p.unit_amount!==599||p.recurring?.interval!=='month'||p.recurring?.interval_count!==1||p.recurring?.usage_type!=='licensed')throw Error('Wrong price');
    if(a==='/webhook'){
     const o=event.data?.object;if(!o||o.livemode!==false)return res(400,{ok:false,error:'Invalid event object'});
     let payload,subscription;
@@ -80,14 +84,27 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
     if(q.rows[0].result.outcome==='unmapped')return res(503,{ok:false,error:'Event mapping pending'});
     return res(200,{ok:true,outcome:q.rows[0].result.outcome});
    }
-   if(a==='/status'){const r=await op('status');if(!r)return res(403,{ok:false,error:'Verified campaign member required'});return res(200,{ok:true,mode:'sandbox',state:r.state,sandboxPremier:r.sandboxPremier===true,paidUntil:r.paidUntil??null,liveEntitlement:false});}
+   if(a==='/cancel'){
+    // Only the signed-in member's exact mapped sandbox subscription may be canceled.
+    // No customer/subscription identifier is accepted from the browser.
+    if(!qa||request.body!==null)return res(403,{ok:false,error:'Sandbox cancellation not available'});
+    stage='cancel_lookup';const r=await op('status');if(!r||!['active','suspended','canceled'].includes(r.state)||!id(r.subscriptionId,'sub_')||!id(r.customerId,'cus_'))return res(409,{ok:false,error:'No mapped sandbox subscription'});
+    stage='cancel_verify';const current=await api('GET','/subscriptions/'+r.subscriptionId+'?expand%5B%5D=latest_invoice');const verified=subscriptionState(current,price);
+    if(!verified||verified.subscriptionId!==r.subscriptionId||verified.customerId!==r.customerId)return res(403,{ok:false,error:'Subscription verification failed'});
+    if(current.status!=='canceled'){
+      stage='cancel_provider';const canceled=await api('DELETE','/subscriptions/'+r.subscriptionId);
+      const confirmed=subscriptionState(canceled,price);if(!confirmed||confirmed.subscriptionId!==r.subscriptionId||confirmed.customerId!==r.customerId||canceled.status!=='canceled')throw Error('Cancellation not verified');
+    }
+    // Stripe's signed subscription.deleted event reconciles the entitlement.
+    return res(200,{ok:true,mode:'sandbox',cancellationRequested:true,liveEntitlement:false});
+   }
    if(a==='/portal'){
     if(qa&&env.CAMPAIGN_BILLING_VERIFIED!=='true')return res(503,{ok:false,error:'Sandbox customer portal not certified'});
     const r=await op('status');if(!r||!id(r.customerId,'cus_'))return res(403,{ok:false,error:'No sandbox subscription'});
     const portal=await api('POST','/billing_portal/sessions',{customer:r.customerId,return_url:BASE+'/DateIdeas?section=membership'});const l=new URL(portal.url);if(l.protocol!=='https:'||l.hostname!=='billing.stripe.com')throw Error();return res(200,{ok:true,url:l.href,mode:'sandbox'});
    }
-   let r=await op('reserve',{attemptId:crypto.randomUUID()});if(!r||r.state!=='pending'||!r.attemptId)return res(409,{ok:false,error:'Sandbox subscription already exists or member unavailable'});
-   let session=r.sessionId?await api('GET','/checkout/sessions/'+r.sessionId):null;
+   stage='checkout_reserve';let r=await op('reserve',{attemptId:crypto.randomUUID()});if(!r||r.state!=='pending'||!r.attemptId)return res(409,{ok:false,error:'Sandbox subscription already exists or member unavailable'});
+   stage='checkout_lookup';let session=r.sessionId?await api('GET','/checkout/sessions/'+r.sessionId):null;
    if(session&&session.livemode===false&&session.mode==='subscription'&&session.id===r.sessionId&&session.status==='expired'){
     // A new attempt is allowed only after Stripe confirms the exact mapped session expired.
     const retry=await op('retry_expired',{expiredSessionId:r.sessionId,attemptId:crypto.randomUUID()});
@@ -95,12 +112,12 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
     r=retry;session=null;
    }
    if(session&&session.status==='complete')return res(409,{ok:false,error:'Payment confirmation pending; refresh status'});
-   const s=session||await api('POST','/checkout/sessions',{mode:'subscription','line_items[0][price]':price,'line_items[0][quantity]':'1',success_url:BASE+'/DateIdeas?premier=sandbox-return',cancel_url:BASE+'/DateIdeas?premier=sandbox-canceled','metadata[venture]':'o2ol','metadata[campaign]':'52-dates-2027','metadata[environment]':'sandbox','subscription_data[metadata][venture]':'o2ol','subscription_data[metadata][campaign]':'52-dates-2027','subscription_data[metadata][environment]':'sandbox',integration_identifier:'o2ol-premier-qa-'+r.attemptId.replaceAll('-','').slice(0,8)},'o2ol-premier-'+r.attemptId);
+   stage='checkout_create';const s=session||await api('POST','/checkout/sessions',{mode:'subscription','line_items[0][price]':price,'line_items[0][quantity]':'1',success_url:BASE+'/DateIdeas?premier=sandbox-return',cancel_url:BASE+'/DateIdeas?premier=sandbox-canceled','metadata[venture]':'o2ol','metadata[campaign]':'52-dates-2027','metadata[environment]':'sandbox','subscription_data[metadata][venture]':'o2ol','subscription_data[metadata][campaign]':'52-dates-2027','subscription_data[metadata][environment]':'sandbox',client_reference_id:'o2ol-premier-qa-'+r.attemptId.replaceAll('-','')},'o2ol-premier-'+r.attemptId);
    if(s.livemode!==false||s.mode!=='subscription'||s.status!=='open'||!id(s.id,'cs_test_'))throw Error('Invalid session');
    const location=new URL(s.url);if(location.protocol!=='https:'||location.hostname!=='checkout.stripe.com')throw Error();
-   if(!await op('attach',{attemptId:r.attemptId,sessionId:s.id}))throw Error('Mapping failed');
+   stage='checkout_attach';if(!await op('attach',{attemptId:r.attemptId,sessionId:s.id}))throw Error('Mapping failed');
    return res(201,{ok:true,url:location.href,mode:'sandbox',liveEntitlement:false});
-  }catch{return res(503,{ok:false,error:'Sandbox billing temporarily unavailable'});}finally{if(db)await db.end().catch(()=>{});}
+  }catch{console.warn('O2OL_F11_BILLING',stage);return res(503,{ok:false,error:'Sandbox billing temporarily unavailable',stage});}finally{if(db)await db.end().catch(()=>{});}
  };
 }
 export default {fetch:createBillingHandler()};
