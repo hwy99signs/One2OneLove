@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, BarChart3, Check, ChevronDown, ChevronRight, Globe2,
   MessageCircleQuestion, Search, Users, X
@@ -259,18 +259,23 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
     return { ...country, meetsMinimum: country.totalVotes >= COUNTRY_MINIMUM_VOTES };
   }, [submitted, apiResults, region]);
 
+  const questionLoad = useRef(0);
   async function loadQuestions() {
+    const requestId = ++questionLoad.current;
+    const lang = ['en','es','fr','it','de'].includes(currentLanguage) ? currentLanguage : 'en';
     setLoadFailed(false);
     try {
-      const payload = await apiRequest("/api/world-what-say-you/questions?limit=200");
+      const payload = await apiRequest(`/api/world-what-say-you/questions?limit=200&lang=${encodeURIComponent(lang)}`);
+      if (requestId !== questionLoad.current) return;
       setQuestions(payload?.questions || []);
     } catch {
+      if (requestId !== questionLoad.current) return;
       setQuestions([]);
       setLoadFailed(true);
     }
   }
 
-  useEffect(() => { loadQuestions(); }, []);
+  useEffect(() => { loadQuestions(); return () => { ++questionLoad.current; }; }, [currentLanguage]);
 
   // The game page's header "Questions" button opens the browser here.
   useEffect(() => {
