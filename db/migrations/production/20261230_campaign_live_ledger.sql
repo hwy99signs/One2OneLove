@@ -274,11 +274,7 @@ BEGIN
   outc=CASE WHEN hold THEN 'held' ELSE 'applied' END;
  END IF;
  INSERT INTO public.bonus_campaign_live_events(event_id,event_type,member_id,event_created,outcome) VALUES(p_event_id,p_type,mid,p_created,outc);
- IF p_payload->>'financialKind' IN ('invoice_paid','refund_total','dispute') AND p_payload->>'financialObjectId' ~ '^(in|ch|dp)_[A-Za-z0-9]+
-END $function$
- AND p_payload->>'financialAmountCents' ~ '^[0-9]{1,12}
-END $function$
- AND p_payload->>'financialCurrency'='usd' THEN
+ IF p_payload->>'financialKind' IN ('invoice_paid','refund_total','dispute') AND p_payload->>'financialObjectId' ~ '^(in|ch|dp)_[A-Za-z0-9]+$' AND p_payload->>'financialAmountCents' ~ '^[0-9]{1,12}$' AND p_payload->>'financialCurrency'='usd' THEN
  INSERT INTO public.bonus_campaign_live_financial_events(object_id,kind,amount_cents,currency,member_id,event_id) VALUES(p_payload->>'financialObjectId',p_payload->>'financialKind',(p_payload->>'financialAmountCents')::bigint,'usd',mid,p_event_id)
  ON CONFLICT(kind,object_id) DO UPDATE SET amount_cents=greatest(bonus_campaign_live_financial_events.amount_cents,excluded.amount_cents) WHERE bonus_campaign_live_financial_events.member_id=excluded.member_id;
  END IF;
