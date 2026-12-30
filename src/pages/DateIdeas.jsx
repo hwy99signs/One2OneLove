@@ -1,3 +1,4 @@
+import {campaignText} from '../components/dateideas/campaign-translations.mjs';
 import React, { useEffect, useState } from "react";
 import { Heart, Coffee, Utensils, Film, Music, MapPin, Star, Sparkles, Home, TreePine, Waves, Mountain, Plus, Filter, ArrowLeft, Bookmark, Share2, Check, X, CalendarDays, Clock, Coins, Loader2, Lock, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,12 +7,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/Layout";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import CustomDateForm from "../components/dateideas/CustomDateForm";
+import EmailListSignup from "../components/dateideas/EmailListSignup";
+import BonusDateIdeas from "../components/dateideas/BonusDateIdeas";
+import BonusCampaignSignup from "../components/dateideas/BonusCampaignSignup";
+import ChallengePassport from "../components/dateideas/ChallengePassport";
+import CampaignMembershipPreview from "../components/dateideas/CampaignMembershipPreview";
+import BonusDates2027 from "../components/dateideas/BonusDates2027";
+import CampaignPageBanner from "../components/dateideas/CampaignPageBanner";
+import CampaignReelHero from "../components/dateideas/CampaignReelHero";
+import DateListBanner from "../components/dateideas/DateListBanner";
 import { matchesDateIdeaFilter } from "../components/dateideas/dateIdeasFilters";
 import { apiRequest } from "@/lib/apiClient";
 import { DATE_IDEAS_UI } from "../components/dateideas/dateIdeasUiCopy";
@@ -104,9 +114,28 @@ function mysteryTitleFragment(title) {
   return String(title || '').trim() || '•••';
 }
 
+const CAMPAIGN_HEADER_COPY = {
+ en:{tabs:['Campaign Home','Couples Date List','I DATE ME! Date List','COUPLE Passport','I DATE ME! Passport','Membership','Subscribe','Original Date Library'],titles:['52 Dates in 52 Weeks','Couples Date List','I DATE ME! — Solo Date List','COUPLE Passport','I DATE ME! Passport','Campaign Membership','Subscribe to the Campaign','Original Date Library'],subtitle:'52 weeks • Couples dating & solo dating',nav:'Date campaign pages'},
+ es:{tabs:['Inicio de campaña','Citas en pareja','I DATE ME! — Citas individuales','Pasaporte de pareja','Pasaporte individual','Membresía','Suscribirse','Biblioteca original'],titles:['52 citas en 52 semanas','Lista de citas en pareja','I DATE ME! — Lista de citas individuales','Pasaporte de pareja','I DATE ME! — Pasaporte individual','Membresía de la campaña','Suscríbete a la campaña','Biblioteca original de citas'],subtitle:'52 semanas • Citas en pareja e individuales',nav:'Páginas de la campaña'},
+ fr:{tabs:['Accueil','Rendez-vous en couple','I DATE ME! — Rendez-vous en solo','Passeport couple','Passeport solo','Abonnement','S’inscrire','Bibliothèque originale'],titles:['52 rendez-vous en 52 semaines','Liste des rendez-vous en couple','I DATE ME! — Rendez-vous en solo','Passeport couple','I DATE ME! — Passeport solo','Abonnement à la campagne','Inscription à la campagne','Bibliothèque originale de rendez-vous'],subtitle:'52 semaines • Rendez-vous en couple et en solo',nav:'Pages de la campagne'},
+ it:{tabs:['Home campagna','Appuntamenti di coppia','I DATE ME! — Appuntamenti in solitaria','Passaporto di coppia','Passaporto individuale','Abbonamento','Iscriviti','Raccolta originale'],titles:['52 appuntamenti in 52 settimane','Lista degli appuntamenti di coppia','I DATE ME! — Appuntamenti in solitaria','Passaporto di coppia','I DATE ME! — Passaporto individuale','Abbonamento alla campagna','Iscriviti alla campagna','Raccolta originale di appuntamenti'],subtitle:'52 settimane • Appuntamenti di coppia e in solitaria',nav:'Pagine della campagna'},
+ de:{tabs:['Kampagnenstart','Dates für Paare','I DATE ME! — Solo-Dates','Paar-Pass','Solo-Pass','Mitgliedschaft','Abonnieren','Originale Date-Bibliothek'],titles:['52 Verabredungen in 52 Wochen','Liste der Dates für Paare','I DATE ME! — Solo-Dates','Paar-Pass','I DATE ME! — Solo-Pass','Kampagnenmitgliedschaft','Kampagne abonnieren','Originale Date-Bibliothek'],subtitle:'52 Wochen • Dates für Paare und Solo-Dates',nav:'Kampagnenseiten'}
+};
+const CAMPAIGN_SECTIONS=['overview','couples','solo','couple-passport','solo-passport','membership','subscribe','library'];
+
 export default function DateIdeas() {
+  const [campaignParams] = useSearchParams();
+  const sandboxReturn=['sandbox-return','sandbox-canceled'].includes(campaignParams.get('premier'))?campaignParams.get('premier'):null;
+  const requestedSection=campaignParams.get('section')||(sandboxReturn?'membership':'overview');
+  const campaignSection=CAMPAIGN_SECTIONS.includes(requestedSection)?requestedSection:'overview';
+  const quarter=/^[1-4]$/.test(campaignParams.get('quarter')||'')?Number(campaignParams.get('quarter')):1;
+  const passportView=['progress','record','album','journal','memory-book'].includes(campaignParams.get('view'))?campaignParams.get('view'):'progress';
+
   const { currentLanguage } = useLanguage();
   const t = DATE_IDEAS_UI[currentLanguage] || DATE_IDEAS_UI.en;
+  const campaignHeader=CAMPAIGN_HEADER_COPY[currentLanguage]||CAMPAIGN_HEADER_COPY.en;
+  const campaignTabs=CAMPAIGN_SECTIONS.map((key,i)=>[key,campaignHeader.tabs[i].replace("I DATE ME!",campaignText("I DATE ME!",currentLanguage))]);
+  const sectionTitle=campaignHeader.titles[CAMPAIGN_SECTIONS.indexOf(campaignSection)].replace("I DATE ME!",campaignText("I DATE ME!",currentLanguage));
   const queryClient = useQueryClient();
 
   const { data: publicIdeaCatalog } = useQuery({queryKey:['date-idea-library',currentLanguage],queryFn:()=>apiRequest('/api/date-idea-library?lang='+encodeURIComponent(currentLanguage))});
@@ -450,32 +479,28 @@ export default function DateIdeas() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-12">
-        <div className="mb-6">
-          <Link
-            to={createPageUrl("Home")}
-            className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all"
-          >
-            <ArrowLeft size={20} className="mr-2" />
-            {t.back}
-          </Link>
+    <div data-campaign-track={campaignSection} data-campaign-theme={campaignSection==='solo'||campaignSection==='solo-passport'?'solo':campaignSection==='couples'||campaignSection==='couple-passport'?'couples':'shared'} className="date-campaign-page bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+      <div className="campaign-page-inner max-w-[1400px] mx-auto px-3 sm:px-5">
+        <Link to={createPageUrl("Home")} className="campaign-back-link"><ArrowLeft size={16} aria-hidden="true"/> {t.back}</Link>
+        {campaignSection==='overview'?<div className="campaign-overview-banner"><h1 className="sr-only" data-campaign-section={campaignSection}>{sectionTitle}</h1><CampaignReelHero language={currentLanguage}/></div>:
+          ['couples','solo'].includes(campaignSection)?<DateListBanner track={campaignSection} language={currentLanguage} title={sectionTitle}/>:
+          <CampaignPageBanner section={campaignSection} view={passportView} language={currentLanguage} title={sectionTitle} subtitle={campaignHeader.subtitle}/>}
+        <nav aria-label={campaignHeader.nav} data-campaign-navigation className="mb-6 flex flex-wrap justify-center gap-2">
+          {campaignTabs.map(([key,label])=><Link key={key} to={'?section='+key} data-date-track={key==='solo'||key==='solo-passport'?'solo':key==='couples'||key==='couple-passport'?'couples':undefined} aria-current={campaignSection===key?'page':undefined} className={'rounded-xl border px-4 py-3 text-center text-sm font-semibold '+(campaignSection===key?'bg-blue-900 text-white':'bg-white text-blue-900')}>{label}</Link>)}
+        </nav>
+        {['overview','couples','solo'].includes(campaignSection) && <BonusDates2027 key={campaignSection} track={campaignSection} quarter={quarter} language={currentLanguage}/>}
+        {campaignSection==='subscribe' && <BonusCampaignSignup />}
+        {campaignSection==='couple-passport' && <ChallengePassport key="couple" view={passportView} language={currentLanguage} />}
+        {campaignSection==='solo-passport' && <ChallengePassport key="solo" solo view={passportView} language={currentLanguage} />}
+        {campaignSection==='membership' && <CampaignMembershipPreview language={currentLanguage} returnState={sandboxReturn} />}
+        {campaignSection==='library' && <>
+        <div className="date-library-promo-grid">
+          <EmailListSignup />
+          <BonusDateIdeas />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full mb-6 shadow-xl">
-            <Heart className="w-10 h-10 text-white fill-white" />
-          </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4">{t.title}</h1>
-          <p className="text-xl text-gray-600 max-w-[1400px] mx-auto">{t.subtitle}</p>
-        </motion.div>
-
-        <div className="mb-8 flex flex-wrap gap-4 justify-between items-center">
-          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+        <div className="date-library-actions flex flex-wrap gap-2 justify-center items-center">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button
               onClick={() => setViewMode('all')}
               variant={viewMode === 'all' ? 'default' : 'outline'}
@@ -797,6 +822,7 @@ export default function DateIdeas() {
             <p className="text-gray-500">{t.tryAdjusting}</p>
           </div>
         )}
+        </>}
       </div>
     </div>
   );

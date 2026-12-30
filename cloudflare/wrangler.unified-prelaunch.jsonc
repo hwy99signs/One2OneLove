@@ -1,4 +1,6 @@
-// PREVIEW ONLY: unified prelaunch settings (preview Neon branch, preview R2, no crons/outbound).
+// PREVIEW ONLY: unified prelaunch settings (preview Neon branch, preview R2, no outbound).
+// One daily cron is armed for the 52 Dates weekly email: the runner honors
+// O2OL_PRELAUNCH_NO_OUTBOUND and only records what would have been sent.
 // Use: npx wrangler versions upload -c cloudflare/wrangler.unified-prelaunch.jsonc --preview-alias prelaunch-o2ol-unified-20261030
 // NEVER use this file for a production deploy.
 {
@@ -22,6 +24,23 @@
   "vars": {
     "NEON_AUTH_BASE_URL": "https://ep-quiet-meadow-arq3q1vh.neonauth.c-4.us-west-2.aws.neon.tech/one2onelove/auth",
     "O2OL_PRELAUNCH_NO_OUTBOUND": "true",
+    "BONUS_CAMPAIGN_ENABLED": "true",
+    "BONUS_CAMPAIGN_CONNECTION_PROOF_ENABLED": "true",
+    "O2OL_CAMPAIGN_OUTBOUND_ENABLED": "false",
+    "O2OL_CAMPAIGN_PUBLICATION_ENABLED": "false",
+    "BONUS_CAMPAIGN_TEST_ACTIONS_ENABLED": "false",
+    "BONUS_CAMPAIGN_TEST_EARLY_ACCESS_ENABLED": "false",
+    "BONUS_CAMPAIGN_IDENTITY_VERIFIED": "false",
+    "BONUS_CAMPAIGN_AUTH_FLOW_ENABLED": "true",
+    "BONUS_CAMPAIGN_AUTH_QA_ENABLED": "true",
+    "BONUS_CAMPAIGN_SANDBOX_QA_ENABLED": "true",
+    "BONUS_CAMPAIGN_ADMIN_VERIFIED": "false",
+    "BONUS_CAMPAIGN_PASSPORT_VERIFIED": "false",
+    "BONUS_CAMPAIGN_PRIVATE_VERIFIED": "false",
+    "BONUS_CAMPAIGN_STRIPE_QA_ENABLED": "false",
+    "BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED": "true",
+    "BONUS_CAMPAIGN_BILLING_VERIFIED": "false",
+    "BONUS_CAMPAIGN_TEST_SIGNUP_ENABLED": "false",
     "STRIPE_PRICE_PREMIERE": "price_1UFUSDCoKDheG1AS2AgFooh0",
     "STRIPE_PRICE_EXCLUSIVE": "price_1UFUSKCoKDheG1ASG5zk97Ph",
     "SCHEDULED_SMS_ENABLED": "false",
@@ -32,12 +51,13 @@
     "PRELAUNCH_ENVIRONMENT": "true",
     "O2OL_EPSCIE_ENABLED": "false",
     "O2OL_DEPLOYMENT_ID": "o2ol-prelaunch-unified-20261030",
+
     "O2OL_EPSCIE_SITE_ENABLED": "false",
     "O2OL_EPSCIE_SITE_KEY_ID": "o2ol-site-health-20261013-v1"
   },
-  "services": [],
+  "services": [{"binding":"BONUS_IDENTITY_SERVICE","service":"one2onelove-campaign-auth-prelaunch"},{"binding":"BONUS_MEMBER_SERVICE","service":"one2onelove-campaign-member-prelaunch"},{"binding":"BONUS_PASSPORT_SERVICE","service":"one2onelove-campaign-passport-prelaunch"},{"binding":"BONUS_ADMIN_SERVICE","service":"one2onelove-campaign-admin-prelaunch"},{"binding":"BONUS_CAMPAIGN_SERVICE","service":"one2onelove-bonus-dates-2027-prelaunch"},{"binding":"BONUS_PRIVATE_SERVICE","service":"one2onelove-bonus-campaign-private-prelaunch"},{"binding":"BONUS_BILLING_SERVICE","service":"one2onelove-campaign-billing-prelaunch"}],
   "hyperdrive": [{"binding": "HYPERDRIVE","id": "0a1440e83906496eac5ff276baca17ee"}],
-  "triggers": {"crons": []},
+  "triggers": {"crons": ["0 12 * * *"]},
   "r2_buckets": [
     {"binding": "MEDIA","bucket_name": "one2onelove-prelaunch-unified-20261030"},
     {"binding": "STUDIO_MEDIA","bucket_name": "one2onelove-media"}

@@ -63,3 +63,11 @@ const launchFreeMediaSet = new Set(O2OL_LAUNCH_FREE_MEDIA_FEATURES);
 export function isO2OLLaunchFreeMediaFeature(featureCode) {
   return launchFreeMediaSet.has(String(featureCode||''));
 }
+
+// Permanently free media stays free after the Dec 31, 2026 promotion.
+// All current/future One2OneLove games have their separate permanent-free rule.
+export const O2OL_PERMANENT_FREE_MEDIA_FEATURES = Object.freeze(['studio_episode_unlock','podcast_episode_unlock']);
+const permanentFreeMediaSet = new Set(O2OL_PERMANENT_FREE_MEDIA_FEATURES);
+export function isO2OLPermanentlyFreeMediaFeature(featureCode) {
+  return permanentFreeMediaSet.has(String(featureCode||''));
+}

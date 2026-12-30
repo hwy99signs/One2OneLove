@@ -26,14 +26,17 @@ export const CREDIT_CONFIG = {
   // is a hard maximum of 3 SMS segments.
   maxSmsBodyCharacters: 201,
 
-  // First-free-send promo: monthly pot. Closes for the month when EITHER the
+  // Free-send promo: monthly pot. Closes for the month when EITHER the
   // slot cap is reached OR the pot is empty (first hit). Unspent pot balance
   // rolls into the next month on top of the new monthly amount; unused
-  // account slots NEVER roll over. One redemption per verified PHONE NUMBER
-  // and one per account, ever. No burn test on the promo send.
+  // account slots NEVER roll over. FIVE free sends per account and per
+  // verified PHONE NUMBER (owner rule, 2026-12-29 — raised from one);
+  // after the five, sends debit the Credit wallet at the regional price.
+  // No burn test on the promo sends.
   promo: {
-    monthlyPotCents: 5000,
-    monthlySlots: 100,
+    monthlyPotCents: 25000,
+    monthlySlots: 500,
+    freeSendsPerAccount: 5,
   },
 
   // Weekly free note: rolling 7-day average balance >= tier base AND

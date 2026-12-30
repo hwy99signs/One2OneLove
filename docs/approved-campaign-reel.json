@@ -1,0 +1,49 @@
+{
+  "directory": "public/assets/campaign",
+  "assets": {
+    "52_dates_hero_optimized.mp4": {
+      "format": "mp4",
+      "sha256": "4e36dcfd4705bb703929645e1c5a7668c5d68c8961d476ce0017967cfdf28981",
+      "bytes": 1296519,
+      "width": 1280,
+      "height": 720,
+      "duration_seconds": 9,
+      "audio": false
+    },
+    "52_dates_hero_poster.webp": {
+      "format": "webp",
+      "sha256": "1b32e1c15bd8f27ec5e3d25a4944aefd06aeb990ae183bc7e50143344824fce6",
+      "bytes": 127172
+    }
+  },
+  "localized_backgrounds": {
+    "52_dates_scene_1_background.webp": {
+      "format": "webp",
+      "sha256": "6c40cffe217a55c597af37af989621a229bccf337278b462ed17331d0004f8f8",
+      "bytes": 219626
+    },
+    "52_dates_scene_2_background.webp": {
+      "format": "webp",
+      "sha256": "6731119f67b369f827e980c3b9de4e0adc31524315e3c650827065800573c38e",
+      "bytes": 248032
+    },
+    "52_dates_scene_3_background.webp": {
+      "format": "webp",
+      "sha256": "82472c5f2df13d05185606a31bb8078946212c2c50e112cbd1922fad6c426641",
+      "bytes": 244756
+    }
+  },
+  "localized_note": "Original approved English MP4 and poster remain byte-identical. Three derived stills reconstruct only baked-in text areas; non-English slideshow uses live SVG translations and 3-second scenes.",
+  "date_list_photos": {
+    "couples-date-list-photo.webp": {
+      "format": "webp",
+      "sha256": "4586eb4e4a4f0343d1c42c4ac92f60c1ca8fda39899d7bb6e92194adc91d9dc9",
+      "bytes": 124564
+    },
+    "solo-date-list-photo.webp": {
+      "format": "webp",
+      "sha256": "ffb1d8314b2c5c9ef2305327736f7d1de4d33daa3ddfc77f2a737893ce08c012",
+      "bytes": 131108
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { installRuntimeLocalization } from '@/utils/runtimeLocalization'
 import { installStaticUiLocalization } from '@/utils/staticUiLocalization'
 import { installI18nFallbackLocalization } from '@/utils/i18nFallbackLocalization'
 import '@/index.css'
+import '@/site-width.css'
 import { installClickAnalytics, installPresenceHeartbeat } from '@/lib/interactionAnalytics'
 import { installChunkLoadRecovery } from '@/lib/chunkLoadRecovery'
 

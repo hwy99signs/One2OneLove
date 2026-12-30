@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React,{useEffect,useRef,useState} from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -84,7 +85,7 @@ export default function Scrabluko({gameSessionRef}) {
           <iframe ref={iframeRef} title="Scrabluko" src={`/games-src/scrabluko.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="w-full border-0" style={{ height: "min(88vh, 1150px)", minHeight: "720px" }} allow="fullscreen" />
         </div>
         <EndOfRoundInvite game="scrabluko" finished={roundFinished}/>
-        <p className="mt-4 text-center text-xs text-white/50">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+        <p className="mt-4 text-center text-xs text-white/50">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
       </div>
     </div>
   );

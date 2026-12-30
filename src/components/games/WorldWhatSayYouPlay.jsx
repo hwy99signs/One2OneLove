@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, BarChart3, Check, ChevronDown, ChevronRight, Globe2,
   MessageCircleQuestion, Search, Users, X
@@ -29,7 +29,7 @@ import { getVisitorId } from "@/lib/whatShouldTheyDo";
 // size and empty space changed. No type was shrunk to fit.
 export const WWSY_COPY = {
   en: {
-    relationshipGames: "Relationship Games", questions: "Questions",
+    relationshipGames: "Relationship Games", backGames: "Back to Relationship Games", questions: "Questions",
     titleA: "World,", titleB: "What Say You?", subtitle: "One Question. A World of Opinions.",
     chooseOne: "Choose one answer", castVote: "Vote Now", sendingVote: "Recording your vote…",
     voteError: "Your vote could not be recorded. Please check your connection and try again.",
@@ -49,7 +49,7 @@ export const WWSY_COPY = {
     footer: n => `${n} world questions • one vote each • real results from real people`
   },
   es: {
-    relationshipGames: "Juegos de Pareja", questions: "Preguntas",
+    relationshipGames: "Juegos de Pareja", backGames: "Volver a Juegos", questions: "Preguntas",
     titleA: "Mundo,", titleB: "¿Qué Opinas?", subtitle: "Una pregunta. Un mundo de opiniones.",
     chooseOne: "Elige una respuesta", castVote: "Vota Ahora", sendingVote: "Registrando tu voto…",
     voteError: "Tu voto no se pudo registrar. Revisa tu conexión e inténtalo de nuevo.",
@@ -69,7 +69,7 @@ export const WWSY_COPY = {
     footer: n => `${n} preguntas del mundo • un voto cada una • resultados reales de personas reales`
   },
   fr: {
-    relationshipGames: "Jeux de Couple", questions: "Questions",
+    relationshipGames: "Jeux de Couple", backGames: "Retour aux Jeux", questions: "Questions",
     titleA: "Monde,", titleB: "Qu'en Dis-Tu ?", subtitle: "Une question. Un monde d'opinions.",
     chooseOne: "Choisissez une réponse", castVote: "Votez Maintenant", sendingVote: "Enregistrement de votre vote…",
     voteError: "Votre vote n'a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
@@ -89,7 +89,7 @@ export const WWSY_COPY = {
     footer: n => `${n} questions du monde • un vote chacune • de vrais résultats de vraies personnes`
   },
   it: {
-    relationshipGames: "Giochi di Coppia", questions: "Domande",
+    relationshipGames: "Giochi di Coppia", backGames: "Torna ai Giochi", questions: "Domande",
     titleA: "Mondo,", titleB: "Tu Che Ne Dici?", subtitle: "Una domanda. Un mondo di opinioni.",
     chooseOne: "Scegli una risposta", castVote: "Vota Ora", sendingVote: "Registrazione del voto…",
     voteError: "Il tuo voto non è stato registrato. Controlla la connessione e riprova.",
@@ -109,7 +109,7 @@ export const WWSY_COPY = {
     footer: n => `${n} domande dal mondo • un voto ciascuna • risultati veri di persone vere`
   },
   de: {
-    relationshipGames: "Beziehungsspiele", questions: "Fragen",
+    relationshipGames: "Beziehungsspiele", backGames: "Zurück zu Spielen", questions: "Fragen",
     titleA: "Welt,", titleB: "Was Sagst Du?", subtitle: "Eine Frage. Eine Welt voller Meinungen.",
     chooseOne: "Wähle eine Antwort", castVote: "Jetzt Abstimmen", sendingVote: "Stimme wird gespeichert…",
     voteError: "Deine Stimme konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
@@ -139,6 +139,55 @@ export const WWSY_CATEGORY_META = {
   "our-planet": { icon: "🌍", a: "#15803d", b: "#4ade80" },
   "technology-future": { icon: "🚀", a: "#7c3aed", b: "#a78bfa" },
 };
+
+const WWSY_CATEGORY_LABELS = {
+  "everyday-life": [
+    "Vida cotidiana",
+    "Vie quotidienne",
+    "Vita quotidiana",
+    "Alltag"
+  ],
+  "school-learning": [
+    "Escuela y aprendizaje",
+    "École et apprentissage",
+    "Scuola e apprendimento",
+    "Schule und Lernen"
+  ],
+  "work": [
+    "Trabajo",
+    "Travail",
+    "Lavoro",
+    "Arbeit"
+  ],
+  "travel-places": [
+    "Viajes y lugares",
+    "Voyages et lieux",
+    "Viaggi e luoghi",
+    "Reisen und Orte"
+  ],
+  "food": [
+    "Comida",
+    "Alimentation",
+    "Cibo",
+    "Essen"
+  ],
+  "our-planet": [
+    "Nuestro planeta",
+    "Notre planète",
+    "Il nostro pianeta",
+    "Unser Planet"
+  ],
+  "technology-future": [
+    "Tecnología y futuro",
+    "Technologie et avenir",
+    "Tecnologia e futuro",
+    "Technologie und Zukunft"
+  ]
+};
+function categoryLabel(cat, lang) {
+  const i = ["es","fr","it","de"].indexOf(lang);
+  return WWSY_CATEGORY_LABELS[cat]?.[i] || cat.replace(/-/g, " ");
+}
 
 const COUNTRY_MINIMUM_VOTES = 5;
 const VOTES_STORAGE_KEY = "o2ol_wwsy_page_votes_v1";
@@ -172,7 +221,7 @@ function countryName(code, language) {
   }
 }
 
-function QuestionBrowser({ questions, onClose, onSelect, t }) {
+function QuestionBrowser({ questions, onClose, onSelect, t, language }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const categories = useMemo(() => [...new Set(questions.map(q => q.category))], [questions]);
@@ -207,7 +256,7 @@ function QuestionBrowser({ questions, onClose, onSelect, t }) {
               <button type="button" onClick={() => setCategory("all")} className={`rounded-full px-3 py-2 text-xs font-black ${category === "all" ? "bg-[#0b2a5b] text-white" : "bg-slate-100 text-slate-600"}`}>{t.all}</button>
               {categories.map(cat => (
                 <button key={cat} type="button" onClick={() => setCategory(cat)} className={`rounded-full px-3 py-2 text-xs font-black ${category === cat ? "bg-[#0b2a5b] text-white" : "bg-slate-100 text-slate-600"}`}>
-                  {(WWSY_CATEGORY_META[cat]?.icon || "🌍")} {cat.replace(/-/g, " ")}
+                  {(WWSY_CATEGORY_META[cat]?.icon || "🌍")} {categoryLabel(cat, language)}
                 </button>
               ))}
             </div>
@@ -259,18 +308,23 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
     return { ...country, meetsMinimum: country.totalVotes >= COUNTRY_MINIMUM_VOTES };
   }, [submitted, apiResults, region]);
 
+  const questionLoad = useRef(0);
   async function loadQuestions() {
+    const requestId = ++questionLoad.current;
+    const lang = ['en','es','fr','it','de'].includes(currentLanguage) ? currentLanguage : 'en';
     setLoadFailed(false);
     try {
-      const payload = await apiRequest("/api/world-what-say-you/questions?limit=200");
+      const payload = await apiRequest(`/api/world-what-say-you/questions?limit=200&lang=${encodeURIComponent(lang)}`);
+      if (requestId !== questionLoad.current) return;
       setQuestions(payload?.questions || []);
     } catch {
+      if (requestId !== questionLoad.current) return;
       setQuestions([]);
       setLoadFailed(true);
     }
   }
 
-  useEffect(() => { loadQuestions(); }, []);
+  useEffect(() => { loadQuestions(); return () => { ++questionLoad.current; }; }, [currentLanguage]);
 
   // The game page's header "Questions" button opens the browser here.
   useEffect(() => {
@@ -350,7 +404,7 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
   return (
     <>
       {browserOpen && questions && (
-        <QuestionBrowser questions={questions} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} />
+        <QuestionBrowser language={currentLanguage} questions={questions} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} />
       )}
 
       {questions === null ? (
@@ -375,7 +429,7 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
             <div className="absolute -bottom-14 -left-8 h-40 w-40 rounded-full bg-white/10" />
             <div className="relative flex items-start justify-between gap-3 p-4 pb-0 sm:p-5 sm:pb-0">
               <span className="rounded-full bg-black/25 px-3 py-2 text-xs font-black uppercase tracking-wide text-white backdrop-blur">
-                {theme.icon} {question.category.replace(/-/g, " ")}
+                {theme.icon} {categoryLabel(question.category, currentLanguage)}
               </span>
               <span className="rounded-full bg-black/25 px-3 py-2 text-xs font-black text-white backdrop-blur">
                 {questionIndex + 1}/{questions.length}
@@ -429,7 +483,7 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
         <div className="grid gap-5">
           <section className="mx-auto w-full max-w-[1400px] rounded-3xl bg-white p-5 shadow-lg sm:p-6">
             <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-black uppercase tracking-wide text-white" style={{ background: theme.a }}>
-              {theme.icon} {question.category.replace(/-/g, " ")}
+              {theme.icon} {categoryLabel(question.category, currentLanguage)}
             </div>
             <h2 className={`mt-4 font-black leading-tight text-[#0b2a5b] ${isCard ? "text-xl sm:text-2xl" : "text-2xl"}`}>{question.question}</h2>
             <div className={`mt-5 rounded-2xl p-4 ${selectedChoice === "yes" ? "bg-emerald-50" : "bg-red-50"}`}>

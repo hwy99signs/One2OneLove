@@ -1,0 +1,15 @@
+import {useState} from 'react';
+const root='/api/admin/bonus-campaign/stripe-sandbox';
+export default function CampaignStripeQa(){
+ const [state,setState]=useState(null),[busy,setBusy]=useState(false),[ready,setReady]=useState(false);
+ const [sessionId,setSessionId]=useState(()=>new URLSearchParams(window.location.search).get('campaignQaSession')||'');
+ async function call(action,body){
+  if(busy)return;setBusy(true);setState(null);
+  try{const r=await fetch(root+action,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',...(body?{headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok||d.ok!==true){setReady(false);throw Error(d.error||'Sandbox unavailable');}
+   if(action==='/status'){setReady(d.checkoutEnabledForQa===true);setState('Sandbox account and $5.99 monthly price verified.');}
+   else if(action==='/checkout'){const url=new URL(d.checkoutUrl);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com'||d.mode!=='sandbox')throw Error('Invalid sandbox link');setSessionId(d.sessionId);window.location.assign(url.href);}
+   else setState(d.passed?'Sandbox payment verified. Cleanup required; no membership activated.':'Sandbox payment not yet verified. Status: '+d.paymentStatus);
+  }catch(e){setState(e.message||'Sandbox QA unavailable.');}finally{setBusy(false);}
+ }
+ return <section className="rounded-2xl border border-amber-300 bg-white p-5 sm:p-6"><h3 className="text-xl font-bold">Owner-only Stripe Sandbox QA</h3><p className="mt-2 text-sm text-slate-700">Test mode only. No public checkout or membership activation. Fresh EPSCIE authentication and a dedicated sandbox are required.</p><div className="mt-4 flex flex-wrap gap-3"><button type="button" disabled={busy} onClick={()=>call('/status')} className="rounded-lg border border-slate-400 px-4 py-3 font-semibold">Verify sandbox connection</button><button type="button" disabled={busy||!ready} onClick={()=>call('/checkout',{kind:'purchase',nonce:crypto.randomUUID()})} className="rounded-lg bg-slate-800 px-4 py-3 font-semibold text-white disabled:opacity-50">Test $10 purchase</button><button type="button" disabled={busy||!ready} onClick={()=>call('/checkout',{kind:'subscription',nonce:crypto.randomUUID()})} className="rounded-lg bg-slate-800 px-4 py-3 font-semibold text-white disabled:opacity-50">Test $5.99 subscription</button></div><label className="mt-4 block text-sm font-semibold">Sandbox Checkout session ID<input value={sessionId} onChange={e=>setSessionId(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-400 p-3" /></label><button type="button" disabled={busy||!ready||!sessionId.startsWith('cs_test_')} onClick={()=>call('/verify',{sessionId})} className="mt-3 rounded-lg border border-slate-400 px-4 py-3 font-semibold disabled:opacity-50">Verify payment with Stripe</button>{state&&<p role="status" className="mt-3 rounded-lg bg-slate-100 p-3 text-sm">{state}</p>}<p className="mt-3 text-xs text-slate-600">Test refunds and cancellation are handled in the authorized sandbox. No live billing or entitlement updates occur here.</p></section>;
+}

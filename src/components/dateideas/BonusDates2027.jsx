@@ -1,0 +1,77 @@
+import {campaignText} from './campaign-translations.mjs';
+import React, { useEffect, useState } from 'react';
+import { LockKeyhole, Heart, RefreshCw } from 'lucide-react';
+
+export default function BonusDates2027({track='overview',quarter=1,language='en'}) {
+  const t=(key,values)=>campaignText(key,language,values);
+  const [state,setState] = useState({status:'loading',ideas:[]});
+  const [attempt,setAttempt] = useState(0);
+  useEffect(()=>{
+    const controller = new AbortController();
+    setState({status:'loading',ideas:[]});
+    (async()=>{
+      try {
+        const response = await fetch('/api/bonus-dates-2027',{signal:controller.signal,cache:'no-store',credentials:'omit'});
+        if (!response.ok) throw new Error('Unavailable');
+        const data = await response.json();
+        if (data.ok !== true || data.total !== 52 || !Array.isArray(data.ideas) || data.ideas.length !== data.released || data.ideas.length > 52) throw new Error('Invalid response');
+        const weeks = new Set();
+        for(const idea of data.ideas) {
+          if(!Number.isInteger(idea.week)||idea.week<1||idea.week>52||weeks.has(idea.week)||typeof idea.title!=='string'||typeof idea.solo?.title!=='string'||!idea.solo.title.trim()||typeof idea.solo?.activity!=='string'||!idea.solo.activity.trim()) throw new Error('Invalid date');
+          weeks.add(idea.week);
+        }
+        if(!controller.signal.aborted) setState({status:'ready',ideas:[...data.ideas].sort((a,b)=>a.week-b.week)});
+      } catch {
+        if(!controller.signal.aborted) setState({status:'error',ideas:[]});
+      }
+    })();
+    return ()=>controller.abort();
+  },[attempt]);
+  const ready=state.status==='ready';
+  const released=state.ideas.length;
+  const weeks=new Map(state.ideas.map(idea=>[idea.week,idea]));
+  return (
+    <section aria-label={t("2027 date challenge")} className="date-list-panel mb-0 overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg">
+      <div className="campaign-content-padding">
+        <h3 className="date-theme-heading text-2xl font-bold text-[#102454]">{t(track==='solo'?'Your 52-Week Self-Dating Journey':track==='couples'?'Your 52-Week Couples Journey':'Your year of connection')}</h3>
+        <p className="mt-2 text-slate-700">{t("Both weekly experiences are revealed together after their official social media announcement. Subscribe for the planned Sunday early-access email.")}</p>
+        {state.status==='loading' && <p role="status" className="mt-5 text-slate-700">{t("Checking the campaign calendar…")}</p>}
+        {state.status==='error' && <div role="alert" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-slate-900"><p>{t("The bonus calendar is temporarily unavailable. No unreleased dates are displayed.")}</p><button type="button" onClick={()=>setAttempt(x=>x+1)} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-slate-400 px-4 py-2 font-semibold"><RefreshCw size={16} aria-hidden="true"/> {t("Try again")}</button></div>}
+        {ready && <>
+          <div className="mt-6 flex items-center justify-between gap-3"><p className="font-semibold text-[#102454]">{t("{n} of 52 weekly pairs revealed",{n:released})}</p><span className="text-sm text-slate-600">{t("{n} upcoming",{n:52-released})}</span></div>
+          <progress aria-label={t("Dates revealed")} value={released} max={52} className="date-theme-progress mt-2 h-3 w-full accent-red-700"/>
+          {released===0 && <p className="date-theme-notice mt-4 rounded-xl bg-blue-50 p-4 text-slate-800">{t("The first public reveal is scheduled for Monday, January 4, 2027, subject to confirmed publication.")}</p>}
+          {track!=='overview' && [track].map(track=>{
+            const solo=track==='solo';
+            return <section key={track} id={solo?'solo-date-list':'couples-date-list'} aria-labelledby={track+'-date-list-heading'} className="mt-8 overflow-hidden rounded-2xl border border-blue-200">
+              <header className="date-list-heading flex justify-center text-center items-center gap-4 bg-[#102454] p-4 text-white sm:p-6">
+                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-amber-200">{solo?t("MyMatchIQ · I DATE ME!"):t("One2OneLove · Our Challenge")}</p><h3 id={track+'-date-list-heading'} className="mt-1 text-xl font-bold sm:text-2xl">{solo?t("I DATE ME! Date List"):t("COUPLES Date List")}</h3><p className="mt-1 text-sm text-blue-100">{t("{n} of 52 dates revealed",{n:released})}</p></div>
+              </header>
+              <nav aria-label={t("Date list pages")} className="date-list-week-nav flex flex-wrap gap-2 p-4">{[1,2,3,4].map(q=><a key={q} href={'?section='+track+'&quarter='+q} aria-current={q===quarter?'page':undefined} className={'rounded-lg border px-3 py-3 font-semibold '+(q===quarter?'bg-blue-900 text-white':'text-blue-900')}>{t("Weeks {a}–{b}",{a:(q-1)*13+1,b:q*13})}</a>)}</nav>
+              <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+                {Array.from({length:13},(_,i)=>(quarter-1)*13+i+1).map(week=>{
+                  const idea=weeks.get(week);
+                  return idea ? <article key={week} className="date-passport-card rounded-xl border border-blue-200 p-4">
+                    <p className="flex items-center gap-2 text-sm font-bold text-red-700"><Heart size={16} aria-hidden="true"/> {t("Week {n}",{n:week})}</p>
+                    <h4 className="mt-2 text-lg font-bold text-[#102454]">{solo?idea.solo.title:idea.title}</h4>
+                    {solo?<p className="mt-2 text-slate-700">{idea.solo.activity}</p>:<>
+                      {idea.content?.summary && <p className="mt-2 text-slate-700">{idea.content.summary}</p>}
+                      <details className="mt-3"><summary className="cursor-pointer font-semibold text-blue-800">{t("Date details")}</summary>
+                        {idea.content?.duration && <p className="mt-2">{t("Duration:")} {idea.content.duration}</p>}
+                        {idea.content?.budget && <p>{t("Budget:")} {idea.content.budget}</p>}
+                        {idea.content?.steps?.length>0 && <ol className="mt-2 list-decimal space-y-1 pl-5">{idea.content.steps.map((step,i)=><li key={i}>{step}</li>)}</ol>}
+                        {idea.content?.conversation?.length>0 && <><h5 className="mt-2 font-bold">{t("Conversation starters")}</h5><ul className="list-disc pl-5">{idea.content.conversation.map((item,i)=><li key={i}>{item}</li>)}</ul></>}
+                        {idea.content?.affordableAlternative && <p className="mt-2">{t("Affordable alternative:")} {idea.content.affordableAlternative}</p>}
+                      </details>
+                    </>}
+                  </article>:<div key={week} className="date-list-locked-card rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="flex items-center gap-2 text-sm font-semibold text-slate-700"><LockKeyhole size={16} aria-hidden="true"/> {t("Week {n}",{n:week})}</p><p className="mt-2 font-medium text-slate-600">{solo?t("Mystery solo date"):t("Mystery couples date")}</p></div>;
+                })}
+              </div>
+            </section>;
+          })}
+        </>}
+        <p className="mt-6 font-semibold text-red-700">#TwoWaysToDate &nbsp; #52Dates52Weeks &nbsp; #IDateMe</p>
+      </div>
+    </section>
+  );
+}

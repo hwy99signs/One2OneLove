@@ -1,0 +1,128 @@
+/* Reference-inspired paired campaign pages. Photos and translated text remain separate. */
+.date-list-banner{position:relative;width:100%;min-width:0;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;border-radius:0;border:0;border-bottom:5px solid #d8af58;background:#102454;color:white;text-align:center;min-height:clamp(330px,37vw,490px)}
+.date-list-banner-photo{position:absolute;z-index:-2;inset:0 auto 0 0;width:64%;height:100%;object-fit:cover;object-position:27% 38%;display:block}
+.date-list-banner:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent 30%,#10245442 44%,#071c3bea 64%,#102454 100%)}
+.date-list-banner-solo{background:#6d1239}
+.date-list-banner-solo:before{background:linear-gradient(90deg,transparent 31%,#430d2833 44%,#4b0925ed 64%,#871348 100%)}
+.date-list-banner-solo .date-list-banner-photo{width:55%;object-position:center 13%}
+.date-list-banner-copy{grid-column:2;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:20px clamp(12px,3vw,44px) 32px}
+.date-list-banner-challenge{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 9px;font-family:Georgia,serif;font-weight:900;font-size:clamp(21px,3.15vw,52px);line-height:1.05;text-align:left;text-shadow:0 2px 4px #000;max-width:100%;overflow-wrap:anywhere}
+.date-list-gold-number{font-size:1.75em;line-height:1;color:#ffdd86;font-style:italic;text-shadow:0 2px #93641b,0 4px 5px #000}
+.date-list-banner h1{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;font-family:Georgia,serif;font-weight:900;line-height:1.12;margin:18px 0 0}
+.date-list-title-ribbon{display:block;width:100%;padding:12px 10px;background:linear-gradient(110deg,#123361,#091a3a);border-top:2px solid #e1b650;border-bottom:2px solid #e1b650;color:#fff;font-size:clamp(25px,3.1vw,48px);font-style:italic;overflow-wrap:anywhere}
+.date-list-banner-solo .date-list-title-ribbon{background:linear-gradient(110deg,#a20c51,#730e38)}
+.date-list-gold-ribbon{display:block;padding:9px 20px;max-width:100%;background:linear-gradient(110deg,#b8781c,#ffe3a0 40%,#e6b449 80%,#b8781c);color:#301a18;font-size:clamp(16px,2vw,29px);letter-spacing:.05em;overflow-wrap:anywhere}
+.date-campaign-page[data-campaign-theme="solo"]{--date-accent:#8b1246;--date-accent-dark:#58112d;--date-accent-light:#f8e8ef;--date-gold:#d8af58;--date-card-border:#e6c7d4;--date-card-bg:#fffaf6;color:#431128;background:#faf3e9}
+.date-campaign-page[data-campaign-theme="couples"]{--date-accent:#102454;--date-accent-dark:#091a3a;--date-accent-light:#eaf0fa;--date-gold:#d8af58;--date-card-border:#ddd1bd;--date-card-bg:#fffaf6;background:#faf3e9}
+.date-campaign-page[data-campaign-theme="solo"] [data-campaign-navigation] [aria-current=page],.date-campaign-page[data-campaign-theme="couples"] [data-campaign-navigation] [aria-current=page]{background:var(--date-accent);color:#fff;border-color:var(--date-accent)}
+.date-campaign-page [data-campaign-header-logos]{border-radius:0;border-bottom:1px solid #ddc89f;background:#fffdf6}
+.date-campaign-page[data-campaign-theme="solo"] .date-list-panel,.date-campaign-page[data-campaign-theme="couples"] .date-list-panel{background:#fffdf8;border-color:var(--date-card-border)}
+.date-campaign-page .date-list-heading{background:var(--date-accent,#102454)}
+.date-campaign-page .date-list-week-nav{justify-content:center}
+.date-campaign-page .date-list-week-nav [aria-current=page]{background:var(--date-accent,#102454);color:white;border-color:var(--date-accent,#102454)}
+.date-campaign-page .date-list-locked-card{background:var(--date-card-bg,#f8fafc);border-color:var(--date-card-border,#e2e8f0);color:var(--date-accent,#102454)}
+@media(max-width:640px){.date-list-banner{min-height:0;display:flex;flex-direction:column}.date-list-banner-photo,.date-list-banner-solo .date-list-banner-photo{position:relative;z-index:0;width:100%;height:clamp(230px,73vw,350px);object-position:center 23%}.date-list-banner:before{display:none}.date-list-banner-copy{padding:18px 14px 24px}.date-list-banner-challenge{font-size:clamp(23px,7vw,36px)}.date-list-title-ribbon{font-size:30px}.date-list-gold-ribbon{font-size:19px}}
+
+/* One theme per campaign track, shared by list and every passport view. */
+.date-campaign-page[data-campaign-theme="solo"] h1[data-campaign-section="solo-passport"],.date-campaign-page[data-campaign-theme="couples"] h1[data-campaign-section="couple-passport"]{color:var(--date-accent)}
+.date-campaign-page[data-campaign-theme="solo"] [data-campaign-navigation] a:not([aria-current=page]),.date-campaign-page[data-campaign-theme="couples"] [data-campaign-navigation] a:not([aria-current=page]){color:var(--date-accent);border-color:var(--date-card-border);background:#fffdf8}
+.date-campaign-page .date-passport-panel{border-color:var(--date-card-border,#bfdbfe);background:#fffdf8}
+.date-campaign-page .date-passport-header{background:linear-gradient(115deg,var(--date-accent-dark,#091a3a),var(--date-accent,#102454));border-bottom:3px solid var(--date-gold,#d8af58)}
+.date-campaign-page .date-passport-header-description{color:#fff9ed}
+.date-campaign-page .date-passport-nav{justify-content:center}
+.date-campaign-page .date-passport-nav a,.date-campaign-page .date-list-week-nav a{border-color:var(--date-card-border,#bfdbfe);color:var(--date-accent,#102454);background:#fffdf8}
+.date-campaign-page .date-passport-nav [aria-current=page],.date-campaign-page .date-list-week-nav [aria-current=page]{background:var(--date-accent,#102454);border-color:var(--date-accent,#102454);color:white}
+.date-campaign-page .date-passport-card{background:var(--date-card-bg,#fffaf6);border-color:var(--date-card-border,#e2e8f0);color:var(--date-accent-dark,#091a3a)}
+.date-campaign-page .date-passport-card h3,.date-campaign-page .date-passport-card h4,.date-campaign-page .date-theme-heading{color:var(--date-accent,#102454)}
+.date-campaign-page .date-theme-progress{accent-color:var(--date-accent,#102454)}
+.date-campaign-page .date-theme-notice{background:var(--date-accent-light,#eaf0fa);color:var(--date-accent-dark,#091a3a)}
+.date-campaign-page .date-theme-achieved{color:var(--date-accent,#102454)}
+.date-campaign-page .date-passport-card button:disabled{background:#ece6e7;color:#655862;cursor:not-allowed;opacity:.85}
+
+/* Owner's campaign color identity: burgundy = solo, cream-gold = couples.
+   Navy is the couples' supporting ink and banner color, not the action color. */
+.date-campaign-page[data-campaign-theme="solo"]{--date-action:var(--o2ol-solo-button);--date-action-text:var(--o2ol-solo-button-text)}
+.date-campaign-page[data-campaign-theme="couples"]{--date-action:var(--o2ol-couples-button);--date-action-text:var(--o2ol-couples-button-text)}
+.date-campaign-page[data-campaign-theme] [data-campaign-navigation] a[data-date-track="solo"]{background:var(--o2ol-solo-button);color:var(--o2ol-solo-button-text);border-color:var(--o2ol-solo-button)}
+.date-campaign-page[data-campaign-theme] [data-campaign-navigation] a[data-date-track="couples"]{background:var(--o2ol-couples-button);color:var(--o2ol-couples-button-text);border-color:#b58c4d}
+.date-campaign-page[data-campaign-theme] [data-campaign-navigation] a[data-date-track][aria-current=page]{box-shadow:inset 0 0 0 2px currentColor,0 0 0 2px #b58c4d;text-decoration:underline;text-underline-offset:3px}
+.date-campaign-page[data-campaign-theme] .date-passport-nav [aria-current=page],.date-campaign-page[data-campaign-theme] .date-list-week-nav [aria-current=page]{background:var(--date-action,#102454);color:var(--date-action-text,#fff);border-color:var(--date-action,#102454)}
+.date-campaign-page[data-campaign-theme="couples"] .date-theme-progress{accent-color:var(--o2ol-couples-button)}
+
+/* Owner-approved compact campaign page standard: one branded banner, no duplicate logo strip. */
+.date-campaign-page{min-height:0!important}
+.campaign-page-inner{padding-top:6px;padding-bottom:12px}
+.campaign-back-link{display:inline-flex;align-items:center;gap:5px;min-height:36px;margin:0 0 4px;color:#46505d;font-size:14px}
+.date-campaign-page [data-campaign-navigation]{margin:10px 0 12px}
+.campaign-content-padding{padding:clamp(12px,1.7vw,24px)}
+.campaign-page-banner{display:grid;grid-template-columns:minmax(0,34%) minmax(0,66%);align-items:stretch;overflow:hidden;border-radius:12px;border-bottom:3px solid #d8af58;background:#f8e8c8;color:#102454}
+.campaign-page-banner-solo{background:#fae7ee;color:#8b1246;border-bottom-color:#8b1246}
+.campaign-page-photo{display:block;width:100%;height:100%;min-height:142px;max-height:220px;object-fit:cover;aspect-ratio:2/1}
+.campaign-banner-branding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);align-items:center;gap:8px;padding:12px;min-width:0;background:transparent;text-align:center}
+.campaign-banner-branding img{display:block;width:100%;max-width:104px;height:auto;aspect-ratio:1;object-fit:contain;justify-self:center;background:transparent;border:0;border-radius:0}
+.campaign-banner-title{min-width:0;text-align:center}
+.campaign-banner-title h1{font-size:clamp(22px,2.7vw,38px);font-weight:800;line-height:1.13;overflow-wrap:anywhere;margin:0}
+.campaign-banner-title p{font-size:clamp(13px,1.3vw,18px);margin:6px 0 0;line-height:1.35}
+.date-list-banner .campaign-banner-branding{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);padding:12px 4px;gap:6px;align-items:center}
+.date-list-banner .campaign-banner-branding img{max-width:92px}
+.date-list-banner .date-list-banner-copy{padding:12px 10px;background:linear-gradient(100deg,#fff2d9,#f8e8c8);color:#102454}
+.date-list-banner-solo .date-list-banner-copy{background:linear-gradient(100deg,#fcecf2,#f8dfe9);color:#8b1246}
+.date-list-banner .date-list-banner-challenge{font-size:clamp(16px,2vw,32px);text-shadow:none;margin:0;color:inherit}
+.date-list-banner .date-list-gold-number{color:#a97821;text-shadow:none}
+.date-list-banner .date-list-title-ribbon{font-size:clamp(20px,2.25vw,34px);padding:8px 6px}
+.date-list-banner .date-list-gold-ribbon{font-size:clamp(14px,1.5vw,23px);padding:6px 12px}
+.date-list-banner{min-height:clamp(230px,27vw,370px)}
+.campaign-overview-banner{margin:0}
+.date-campaign-page .date-list-panel,.date-campaign-page .date-passport-panel{margin-bottom:0}
+@media(max-width:640px){
+ .campaign-page-inner{padding-top:4px;padding-bottom:8px}
+ .campaign-page-banner{grid-template-columns:1fr}
+ .campaign-page-photo{max-height:175px;min-height:0}
+ .campaign-banner-branding{padding:8px 5px;gap:5px;grid-template-columns:64px minmax(0,1fr) 64px}
+ .campaign-banner-branding img,.date-list-banner .campaign-banner-branding img{max-width:64px}
+ .campaign-banner-title h1{font-size:clamp(19px,5vw,28px)}
+ .date-list-banner .campaign-banner-branding{grid-template-columns:64px minmax(0,1fr) 64px}
+ .date-list-banner .date-list-banner-photo{height:clamp(170px,54vw,260px)}
+ .date-list-banner .date-list-banner-copy{padding:6px}
+}
+
+/* Compact library promo cards: use the full desktop row rather than two nearly empty full-width panels. */
+.date-library-promo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:0 0 14px}
+.date-library-promo-grid>section{min-width:0;margin:0}
+.date-library-promo-grid .date-library-card-frame{height:100%;border-radius:16px;box-shadow:0 3px 12px #10245412}
+.date-library-promo-grid .date-library-card-body{height:100%;padding:clamp(12px,1.5vw,20px);border-radius:14px}
+.date-library-promo-grid .date-library-card-heading{gap:8px}
+.date-library-promo-grid .date-library-card-icon{width:40px;height:40px;box-shadow:none}
+.date-library-promo-grid .date-library-card-icon svg{width:22px;height:22px}
+.date-library-promo-grid h2{font-size:clamp(20px,1.8vw,27px);line-height:1.18;margin-bottom:6px}
+.date-library-promo-grid .date-library-card-heading p{font-size:15px;line-height:1.45}
+.date-library-promo-grid .date-library-card-heading p.uppercase{font-size:12px;line-height:1.3}
+.date-library-promo-grid .date-library-signup-form{margin-top:12px}
+.date-library-promo-grid .date-library-form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.date-library-promo-grid .date-library-form-grid>div{min-width:0}
+.date-library-promo-grid .date-library-form-grid input{width:100%;min-width:0;height:44px}
+.date-library-promo-grid .date-library-form-grid>button{grid-column:1/-1;width:100%;height:auto;min-height:44px;white-space:normal;padding:10px}
+.date-library-promo-grid .date-library-bonus-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.date-library-promo-grid .date-library-bonus-card p.mt-6{margin-top:12px}
+.date-library-promo-grid .date-library-email-card p.mt-4{margin-top:8px}
+.date-library-actions{margin:0 0 16px}
+@media(max-width:767px){.date-library-promo-grid{grid-template-columns:1fr;gap:10px;margin-bottom:12px}}
+@media(max-width:420px){.date-library-promo-grid .date-library-form-grid,.date-library-promo-grid .date-library-bonus-grid{grid-template-columns:1fr}.date-library-promo-grid .date-library-card-body{padding:12px}}
+
+/* Date-list banner alignment: reserve a distinct logo column on each side and center both headline lines. */
+.date-list-banner .campaign-banner-branding{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,3.5fr) minmax(0,1fr);gap:clamp(12px,1.5vw,24px);padding:12px 10px}
+.date-list-banner .campaign-banner-branding>img{width:100%;max-width:84px;min-width:0}
+.date-list-banner .campaign-banner-title{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;width:100%;text-align:center}
+.date-list-banner .date-list-banner-challenge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;text-align:center;font-size:clamp(24.5px,3.15vw,49px);line-height:1.15;margin:0 0 8px}
+.date-list-banner .date-list-challenge-line{display:flex;align-items:center;justify-content:center;gap:.25em;width:100%;min-width:0}
+.date-list-banner .date-list-challenge-line>span:last-child{min-width:0;overflow-wrap:anywhere}
+.date-list-banner .date-list-gold-number{flex-shrink:0;font-size:1.55em}
+.date-list-banner .campaign-banner-title h1{max-width:100%;min-width:0;margin:0;gap:6px}
+.date-list-banner .date-list-title-ribbon{box-sizing:border-box;max-width:100%;font-size:clamp(18px,2vw,32px);line-height:1.2;overflow-wrap:anywhere}
+.date-list-banner .date-list-gold-ribbon{box-sizing:border-box;max-width:100%}
+@media(max-width:640px){
+ .date-list-banner .campaign-banner-branding{grid-template-columns:minmax(0,56px) minmax(0,1fr) minmax(0,56px);gap:10px;padding:8px 5px}
+ .date-list-banner .campaign-banner-branding>img{max-width:56px}
+ .date-list-banner .date-list-banner-challenge{font-size:clamp(24.5px,6.65vw,35px)}
+ .date-list-banner .date-list-title-ribbon{font-size:clamp(18px,4.7vw,24px)}
+}

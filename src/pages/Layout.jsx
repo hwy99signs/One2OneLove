@@ -1,3 +1,5 @@
+import {campaignText} from '../components/dateideas/campaign-translations.mjs';
+import {CampaignAccountHeader} from '../components/dateideas/CampaignAccountHeader.jsx';
 
 import SaveConsentDialog from '@/components/launch/SaveConsentDialog';
 
@@ -65,9 +67,14 @@ const SHARE_COPY = {
 const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo','/games']);
 const SHARE_EXCLUDED_ROUTES = new Set([
   '/admin','/adminaccess','/profile','/dashboard','/subscription','/payment-success',
-  '/verifyphone','/signin','/login','/signup','/forgotpassword',
+  '/verifyphone','/forgotpassword',
   '/professionalsignup','/therapistsignup','/influencersignup'
 ]);
+// '/signin' and '/signup' are deliberately NOT excluded (fix 2026-12-29):
+// Fix 4 put the icon-only Share button in the header bar on every page,
+// and the account entry pages were the only public pages missing it.
+// '/login' (the legacy alias of the sign-in page) was un-excluded as the
+// follow-up to that fix, so it shows the same Share button as /SignIn.
 
 const LanguageContext = createContext();
 
@@ -106,7 +113,7 @@ const TiktokIcon = () => (<SocialDisc><svg viewBox="0 0 24 24" className="h-4 w-
 const PinterestIcon = () => (<SocialDisc><svg viewBox="0 0 24 24" className="h-4 w-4" fill="#E60023" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></SocialDisc>);
 const ThreadsIcon = () => (<SocialDisc><svg viewBox="0 0 24 24" className="h-4 w-4" fill="#000000" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></SocialDisc>);
 
-function FooterLink({children,onClick,guestPath,alignRight}) { return <button onClick={onClick} data-guest-path={guestPath || undefined} className={`block py-1 hover:text-yellow-200 ${alignRight ? 'text-left md:text-right' : 'text-left'}`}>{children}</button>; }
+function FooterLink({children,onClick,guestPath}) { return <button onClick={onClick} data-guest-path={guestPath || undefined} className="block py-1 text-left hover:text-yellow-200">{children}</button>; }
 
 function LanguageProvider({ children }) {
   const [currentLanguage, setCurrentLanguage] = useState(() => {
@@ -174,7 +181,8 @@ function LanguageContent({ children, currentPageName }) {
     if (['en','es','fr','it','de'].includes(langFromUrl) && langFromUrl !== currentLanguage) {
       changeLanguage(langFromUrl);
     }
-  }, [location.search, currentLanguage, changeLanguage]);
+  }, [location.search]);
+  useEffect(()=>{document.documentElement.lang=currentLanguage;},[currentLanguage]);
 
   const shareCurrentPage = async () => {
     const url = new URL(window.location.href);
@@ -333,7 +341,7 @@ function LanguageContent({ children, currentPageName }) {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white">
+    <div className="o2ol-site-shell min-h-screen bg-white" data-site-shell>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Kalam:wght@300;400;700&family=Comic+Neue:wght@300;400;700&display=swap');
         
@@ -427,7 +435,7 @@ function LanguageContent({ children, currentPageName }) {
 
             <div className="relative">
               <Select value={currentLanguage} onValueChange={changeLanguage}>
-                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={'w-32 rounded-xl bg-white/15 border border-white/25 px-3 py-2.5 text-yellow-300 h-auto font-bold text-base 2xl:w-36 2xl:px-4 2xl:py-3 2xl:text-lg'}>
+                <SelectTrigger data-guest-allow aria-label={t.nav.language} className={'w-auto whitespace-nowrap rounded-xl bg-white/15 border border-white/25 px-3 py-2 text-yellow-300 h-auto font-bold text-lg 2xl:px-3.5 2xl:text-xl'}>
                   <SelectValue placeholder={t.nav.language} />
                 </SelectTrigger>
                 <SelectContent data-guest-allow>
@@ -439,20 +447,20 @@ function LanguageContent({ children, currentPageName }) {
                 </SelectContent>
               </Select>
             </div>
-            {/* Share button, desktop (owner directive, 2026-12-16):
-                in line on the header bar beside the language selector
-                (on mobile it stacks above the menu button at the far
-                right edge). The floating row under the header is gone. */}
+            {/* Account entry + share, desktop (owner directive,
+                2026-12-29): Sign In / Sign Up sit where the Share This
+                Page pill used to be, and Share is now just a small
+                share icon — no words. */}
+            <CampaignAccountHeader language={currentLanguage} />
             {showPageShare && (
               <button
                 type="button"
                 onClick={shareCurrentPage}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/15 p-2.5 text-white transition hover:bg-white/25"
                 aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
                 title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
               >
                 {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-                <span>{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
               </button>
             )}
           </nav>
@@ -460,13 +468,15 @@ function LanguageContent({ children, currentPageName }) {
           {/* Mobile header controls */}
           <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden max-sm:w-full max-sm:justify-between">
             <Select value={currentLanguage} onValueChange={changeLanguage}>
-              {/* Width fits the full language label (owner fix,
-                  2026-12-17): at 76px the value span line-clamped
-                  mid-word on phones ("EN Eng" for "EN English",
-                  ~75px of text in a ~44px span). 128px/140px holds
-                  the longest label ("IT Italiano") plus the chevron
-                  at both phone text sizes — no type was shrunk. */}
-              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-[128px] sm:w-[140px] rounded-xl bg-white/15 border border-white/30 px-2.5 sm:px-3 py-2 text-yellow-300 h-auto font-black text-sm sm:text-base">
+              {/* Width fits the full language label: the trigger is
+                  content-width (w-auto + whitespace-nowrap), so the
+                  backing hugs the label + chevron exactly — the fixed
+                  128px/140px card (2026-12-17 anti-clipping fix) left
+                  dead space around the words, which the owner flagged
+                  2026-12-29 ("big card, tiny words"). Auto width
+                  cannot clip the longest label ("IT Italiano"), and
+                  the label now renders at text-base on phones. */}
+              <SelectTrigger data-guest-allow aria-label={t.nav.language} className="w-auto whitespace-nowrap rounded-xl bg-white/15 border border-white/30 px-2.5 py-2 text-yellow-300 h-auto font-black text-base">
                 <SelectValue placeholder={t.nav.language} />
               </SelectTrigger>
               <SelectContent data-guest-allow>
@@ -482,19 +492,24 @@ function LanguageContent({ children, currentPageName }) {
                 top-right corner of the header bar, with the menu
                 button directly below it. It used to float on its own
                 row under the header. */}
-            <div className="flex flex-col items-center gap-1">
+            <div className="flex flex-col items-end gap-1">
+            {/* Owner directive (2026-12-29), mobile: Sign In / Sign Up
+                sit in the share button's spot in this stack, and Share
+                is a small icon only — no words at any width. */}
+            <div className="flex items-center gap-1.5">
+            <CampaignAccountHeader language={currentLanguage} />
             {showPageShare && (
               <button
                 type="button"
                 onClick={shareCurrentPage}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/25"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/15 p-2.5 text-white transition hover:bg-white/25"
                 aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
                 title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
               >
                 {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-                <span className="hidden sm:inline">{shareCopied ? (SHARE_COPY[currentLanguage] || SHARE_COPY.en).copied : (SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}</span>
               </button>
             )}
+            </div>
             <button
               ref={mobileMenuButtonRef}
               type="button"
@@ -614,6 +629,9 @@ function LanguageContent({ children, currentPageName }) {
             entire first screen. Home.jsx now renders it below the
             hero, so the heading greets people first. The header row
             above stays locked exactly as-is. */}
+        {/* The campaign Sign In / Sign Up strip that used to render
+            here moved into the header bar itself (owner directive,
+            2026-12-29) — see CampaignAccountHeader in the nav rows. */}
       </header>
 
       {/* The floating share row that used to sit here was removed
@@ -622,7 +640,7 @@ function LanguageContent({ children, currentPageName }) {
           far right edge. */}
 
       {/* Main Content */}
-      <main>{children}</main>
+      <main className="o2ol-site-main" data-site-main>{children}</main>
 
       {/* Footer */}
         <>
@@ -632,15 +650,9 @@ function LanguageContent({ children, currentPageName }) {
               <p className="text-slate-600 w-full mx-auto mt-1">{fT.footerBody}</p>
             </div>
           </section>
-          <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white py-10">
-            {/* Footer columns (owner no-wasted-space pass, 2026-12-16):
-                a true 3-column grid across the standard width — brand
-                left, Support centered in its column, Company at the
-                right edge with its links right-aligned, so the ink
-                genuinely reaches the right edge. The earlier
-                justify-between flex still rendered an empty blue
-                flank on the right at laptop width. */}
-            <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 px-3 sm:px-5 md:grid-cols-3">
+          <footer className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white pt-10 pb-1">
+            {/* Three consistent columns; Company starts at the third column, with all labels left aligned. */}
+            <div data-site-footer-columns className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-6 px-3 sm:px-5 md:grid-cols-3 md:gap-8">
               <div>
                 <img loading="lazy" decoding="async" src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-approved-logo-display.webp' : '/assets/o2ol-approved-logo.png'} alt="One2OneLove" className="h-28 w-auto" />
                 <div className="text-lg mt-2">{fT.loveGrow}</div>
@@ -652,8 +664,8 @@ function LanguageContent({ children, currentPageName }) {
                   <a href="https://www.pinterest.com/One2onelovers" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><PinterestIcon /></a>
                 </div>
               </div>
-              <div className="md:justify-self-center"><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>Feature List</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
-              <div className="md:justify-self-end"><h4 className="text-xl font-black mb-4 md:text-right">{fT.company}</h4><FooterLink alignRight guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink alignRight guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink alignRight guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink alignRight guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink><a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="block py-1 text-left hover:text-yellow-200 md:text-right">MyMatchIQ</a></div>
+              <div className="md:justify-self-center"><h4 className="text-xl font-black mb-4">{fT.supportCol}</h4><FooterLink guestPath="/HelpCenter" onClick={() => navigate(createPageUrl("HelpCenter"))}>{fT.help}</FooterLink><FooterLink guestPath="/ContactUs" onClick={() => navigate(createPageUrl("ContactUs"))}>{fT.contact}</FooterLink><FooterLink guestPath="/PrivacyPolicy" onClick={() => navigate(createPageUrl("PrivacyPolicy"))}>{fT.privacy}</FooterLink><FooterLink guestPath="/TermsOfService" onClick={() => navigate(createPageUrl("TermsOfService"))}>{fT.terms}</FooterLink><FooterLink guestPath="/FeaturePricing" onClick={() => navigate("/FeaturePricing")}>{campaignText("Feature List",currentLanguage)}</FooterLink><a href="mailto:support@one2onelove.com" className="block break-all py-1 text-left hover:text-yellow-200">support@one2onelove.com</a></div>
+              <div data-footer-company className="min-w-0 text-left md:justify-self-start"><h4 className="text-xl font-black mb-4 text-left">{fT.company}</h4><FooterLink guestPath="/AboutUs" onClick={() => navigate(createPageUrl("AboutUs"))}>{fT.about}</FooterLink><FooterLink guestPath="/Reviews" onClick={() => navigate(createPageUrl("Reviews"))}>{fT.reviews}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate(createPageUrl("Suggestions"))}>{fT.suggestions}</FooterLink><FooterLink guestPath="/Suggestions" onClick={() => navigate('/Suggestions?mode=problem')}>{fT.reportProblem}</FooterLink><a href="https://mymatchiq.com" target="_blank" rel="noreferrer" className="block py-1 text-left hover:text-yellow-200">MyMatchIQ</a></div>
             </div>
             <div className="mx-auto w-full max-w-[1400px] px-3 sm:px-5 border-t border-white/25 mt-8 pt-4 text-center text-sm">{fT.copyright}</div>
           </footer>

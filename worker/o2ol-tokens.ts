@@ -159,13 +159,13 @@ export async function getTokenFeaturePrice(db,featureCode){
       WHERE feature_code=$1 LIMIT 1`,
     [String(featureCode||'')],
   )).rows[0];
-  if(!row||row.active!==true)throw Object.assign(new Error('This token feature is not available.'),{status:503,code:'token_feature_unavailable'});
+  if(!row||row.active!==true)throw Object.assign(new Error('This Credit feature is not available.'),{status:503,code:'token_feature_unavailable'});
   return {...row,token_cost:Number(row.token_cost||0)};
 }
 
 export async function reserveTokenCharge(db,userId,featureCode,{idempotencyKey,metadata={}}={}){
   const key=String(idempotencyKey||'').trim();
-  if(!key)throw Object.assign(new Error('A token idempotency key is required.'),{status:400,code:'idempotency_required'});
+  if(!key)throw Object.assign(new Error('A Credit request identifier is required.'),{status:400,code:'idempotency_required'});
   // The permanent games ruling takes precedence over old paid idempotency records
   // and requires no wallet, promo window or database write.
   if(isO2OLLaunchFreeMediaFeature(featureCode) || isO2OLLaunchFreeGameFeature(featureCode)){
@@ -447,10 +447,12 @@ async function createCheckout(request,db,env,auth,input){
   let pkg;
   if(requestedPackage==='custom_credit'){
     const amountCents=Math.floor(Number(input?.customAmountCents)||0);
-    // Stripe's USD minimum is below this; the $1 floor keeps the customer-facing
-    // custom Credit control simple. The upper bound limits accidental/abusive charges.
-    if(!Number.isInteger(amountCents)||amountCents<100||amountCents>100000){
-      return fail('Custom Credit amount must be between $1.00 and $1,000.00.',400,'invalid_custom_credit_amount');
+    // $5 minimum Credit purchase (owner rule, 2026-12-29): per-send wallet
+    // deductions are $0.29, so top-ups are never smaller than $5 — Stripe's
+    // fixed per-charge fee would eat small charges. The upper bound limits
+    // accidental/abusive charges.
+    if(!Number.isInteger(amountCents)||amountCents<500||amountCents>100000){
+      return fail('Custom Credit amount must be between $5.00 and $1,000.00.',400,'invalid_custom_credit_amount');
     }
     pkg={code:'custom_credit',label:'Custom Amount',tokens:amountCents,amount_cents:amountCents,calibration_only:false};
   }else{
@@ -1039,11 +1041,11 @@ export async function handleO2OLTokenRequest(request,env,url){
         )).rows;
         return json({ok:true,sessions:rows});
       }
-      return fail('Token route not found.',404,'not_found');
+      return fail('Credit route not found.',404,'not_found');
     });
   }catch(error){
     console.error('O2OL token API error',error);
-    return fail(error?.message||'Unable to process token request.',error?.status||500,error?.code||'token_error',{
+    return fail(error?.message||'Unable to process Credit request.',error?.status||500,error?.code||'token_error',{
       balance:error?.balance,required:error?.required,featureCode:error?.featureCode,featureLabel:error?.featureLabel,
     });
   }

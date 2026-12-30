@@ -1,0 +1,51 @@
+name: O2OL isolated EVG campaign identity adapter
+on:
+  push:
+    branches: [prelaunch/o2ol-unified-20261030]
+    paths:
+      - 'worker/evg-campaign-identity-prelaunch.mjs'
+      - 'tests/evg-campaign-identity.test.mjs'
+      - 'cloudflare/wrangler.campaign-auth-prelaunch.jsonc'
+      - '.github/workflows/o2ol-campaign-identity-prelaunch.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/evg-campaign-identity.test.mjs
+  deploy:
+    needs: verify
+    if: contains(github.event.head_commit.message, '[identity-prelaunch-deploy]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          CFG=cloudflare/wrangler.campaign-auth-prelaunch.jsonc
+          grep -q '"name":"one2onelove-campaign-auth-prelaunch"' "$CFG"
+          grep -q '"CAMPAIGN_ENV":"prelaunch"' "$CFG"
+          grep -q '"CENTRAL_IDENTITY_DB"' "$CFG"
+          grep -q '"CAMPAIGN_IDENTITY_ADAPTER_ENABLED":"true"' "$CFG"
+          ! grep -q '"routes"' "$CFG"
+          npx --yes wrangler@4 deploy --config "$CFG"

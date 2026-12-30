@@ -10,6 +10,7 @@ import { getAdminAnalytics, getAdminDashboard, getAdminPresence, getMemberActivi
 import { touchAdminMfa } from '../lib/adminMfaService';
 import GameEconomyPanel from '../components/admin/GameEconomyPanel';
 import InvitesPanel from '../components/admin/InvitesPanel';
+import BonusCampaignAdmin from '../components/admin/BonusCampaignAdmin';
 import MessageFeatureIntelligence from '../components/admin/MessageFeatureIntelligence';
 import {
   ADMIN_AUTH_REDIRECT,
@@ -22,6 +23,7 @@ const AUTO_REFRESH_MS = 15 * 60 * 1000;
 
 const sections = [
   { id: 'overview', label: 'Overview', icon: BarChart3 },
+  { id: 'bonus-campaign', label: '2027 Campaign', icon: CalendarDays },
   { id: 'feature-usage', label: 'Feature Usage', icon: Gauge },
   { id: 'chat-room', label: 'Chat Room', icon: MessageSquareText },
   { id: 'members', label: 'Members', icon: Users },
@@ -612,6 +614,7 @@ export default function Admin() {
 
         <div className="px-4 py-6 sm:px-6 lg:px-8">
           {refreshError && <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900"><span>Couldn&rsquo;t refresh just now &mdash; you&rsquo;re seeing the last data that loaded{lastUpdatedAt ? ` (updated ${lastUpdatedAt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})})` : ''}. The site itself is fine; the dashboard keeps retrying on its own.</span><button onClick={()=>load(true)} className="rounded-lg bg-amber-600 px-3 py-1.5 font-bold text-white hover:bg-amber-700">Retry now</button></div>}
+          {section==='bonus-campaign' && <BonusCampaignAdmin />}
           {section==='overview' && <div>
             <Heading title="Platform Overview" subtitle="A quick operating view of users, Credit, Love Notes, moderation and the features visitors and members are actually using."/>
             <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900"><strong>Analytics rules:</strong> Administrator activity is intentionally excluded from visitor, click and feature-usage totals so your own testing does not inflate audience numbers. “Today” and “this month” use America/Chicago; rolling 24-hour and 7/30-day windows remain true elapsed-time windows.</div>

@@ -108,7 +108,7 @@
   #hsLabel{ margin-top:10px; }
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#5b4a8a"><link rel="apple-touch-icon" href="./icons/icon-192.png"></head>
-<body>
+<body><!-- o2ol-gamebar 2026-12-30 --><style>.o2olgb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px}.o2olgb a{display:inline-block;font:700 15px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44506b;background:#fff;border:1.5px solid #44506b;border-radius:999px;padding:7px 14px;text-decoration:none;white-space:nowrap}.o2olgb a:hover{background:#44506b;color:#fff}.o2olgb .nm{font:900 40px/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44506b;letter-spacing:.5px}@media(max-width:560px){.o2olgb .nm{font-size:30px}}</style><div class="o2olgb"><a href="https://one2onelove.com/CooperativeGames" target="_top">&larr; <span class="o2olgb-t">Back to Relationship Games</span></a><span class="nm">SCRABLUKO</span></div>
 <img src="./card.jpg" alt="SCRABLUKO" style="display:block;width:min(280px,84%);margin:6px auto 8px;border-radius:16px;box-shadow:0 10px 28px rgba(30,40,80,.28)">
 <div class="tagline">Scrabble letters &middot; crossword clues &middot; sudoku calm</div>
 
@@ -239,6 +239,18 @@
 
 <script>
 // === CORE START ===
+// Scrabluko prelaunch localization: static in both editions, no network lookup.
+const SC_LANG = ["es","fr","it","de"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : "en";
+const SC_COPY = {"Scrabble letters · crossword clues · sudoku calm":["Letras de Scrabble · pistas de crucigrama · calma del sudoku","Lettres du Scrabble · indices de mots croisés · calme du sudoku","Lettere di Scrabble · definizioni di cruciverba · calma del sudoku","Scrabble-Buchstaben · Kreuzworträtsel · Sudoku-Ruhe"],"PLAYER NAME":["NOMBRE DEL JUGADOR","NOM DU JOUEUR","NOME DEL GIOCATORE","SPIELERNAME"],"# PLAYERS":["N.º DE JUGADORES","NOMBRE DE JOUEURS","N. GIOCATORI","SPIELERANZAHL"],"Solo":["Individual","Solo","Singolo","Solo"],"{0} players":["{0} jugadores","{0} joueurs","{0} giocatori","{0} Spieler"],"LEVEL":["NIVEL","NIVEAU","LIVELLO","STUFE"],"Easy":["Fácil","Facile","Facile","Leicht"],"Medium":["Medio","Moyen","Medio","Mittel"],"Hard":["Difícil","Difficile","Difficile","Schwer"],"# ROUNDS":["N.º DE RONDAS","NOMBRE DE MANCHES","N. TURNI","RUNDENANZAHL"],"{0} rounds":["{0} rondas","{0} manches","{0} manche","{0} Runden"],"PRESSURE":["PRESIÓN","PRESSION","PRESSIONE","ZEITDRUCK"],"Timed":["Con tiempo","Chronométré","A tempo","Mit Zeitlimit"],"Untimed":["Sin tiempo","Sans limite de temps","Senza tempo","Ohne Zeitlimit"],"WORD #":["N.º DE PALABRAS","NOMBRE DE MOTS","N. PAROLE","WORTANZAHL"],"{0} words":["{0} palabras","{0} mots","{0} parole","{0} Wörter"],"TURN TIMER":["TIEMPO POR TURNO","DURÉE DU TOUR","TEMPO PER TURNO","ZEIT PRO ZUG"],"{0} min":["{0} min","{0} min","{0} min","{0} Min."],"HIGH SCORES — SAVED BY NAME":["RÉCORDS — GUARDADOS POR NOMBRE","RECORDS — ENREGISTRÉS PAR NOM","RECORD — SALVATI PER NOME","BESTWERTE — NACH NAMEN GESPEICHERT"],"No high scores yet — be the first.":["Aún no hay récords. ¡Sé el primero!","Aucun record. Soyez le premier !","Nessun record. Sii il primo!","Noch keine Bestwerte. Sei der Erste!"],"START GAME":["EMPEZAR PARTIDA","COMMENCER","INIZIA PARTITA","SPIEL STARTEN"],"↺ New game":["↺ Nueva partida","↺ Nouvelle partie","↺ Nuova partita","↺ Neues Spiel"],"Change setup":["Cambiar ajustes","Modifier les réglages","Modifica impostazioni","Einstellungen ändern"],"Tap any letter on the board to see the word — or both words — it can make.":["Toca una letra del tablero para ver la palabra o las dos palabras que puede formar.","Touchez une lettre du plateau pour voir le ou les deux mots possibles.","Tocca una lettera sul tabellone per vedere la parola o le due parole possibili.","Tippe auf einen Buchstaben, um das mögliche Wort oder beide Wörter anzuzeigen."],"Exchange tiles":["Cambiar fichas","Échanger les lettres","Scambia tessere","Steine tauschen"],"Done ✓":["Listo ✓","Terminé ✓","Fatto ✓","Fertig ✓"],"End game":["Terminar partida","Terminer la partie","Termina partita","Spiel beenden"],"Your turn":["Tu turno","Votre tour","Il tuo turno","Du bist dran"],"Pass the device — your letters are hidden until you tap below.":["Pasa el dispositivo. Tus letras se ocultan hasta que toques el botón.","Passez l’appareil. Vos lettres restent masquées jusqu’à ce que vous touchiez le bouton.","Passa il dispositivo. Le tue lettere restano nascoste fino a quando tocchi il pulsante.","Gib das Gerät weiter. Deine Buchstaben bleiben bis zum Antippen verborgen."],"Show my letters":["Mostrar mis letras","Afficher mes lettres","Mostra le mie lettere","Meine Buchstaben anzeigen"],"Game over":["Partida terminada","Partie terminée","Partita terminata","Spiel beendet"],"Play again":["Jugar otra vez","Rejouer","Gioca ancora","Erneut spielen"],"See the revealed board":["Ver el tablero revelado","Voir le plateau révélé","Vedi il tabellone rivelato","Aufgedecktes Brett ansehen"],"Your name":["Tu nombre","Votre nom","Il tuo nome","Dein Name"],"Player {0} name":["Nombre del jugador {0}","Nom du joueur {0}","Nome del giocatore {0}","Name von Spieler {0}"],"Player {0}":["Jugador {0}","Joueur {0}","Giocatore {0}","Spieler {0}"],"{0} · {1} words on the board · {2} per turn · {3} rounds. A round = every player takes one turn; when the rounds run out, the highest score wins and the unfinished words are revealed.":["{0} · {1} palabras en el tablero · {2} por turno · {3} rondas. Cada jugador tiene un turno por ronda; al acabar, gana la puntuación más alta y se revelan las palabras pendientes.","{0} · {1} mots sur le plateau · {2} par tour · {3} manches. Chaque joueur joue une fois par manche ; à la fin, le meilleur score gagne et les mots incomplets sont révélés.","{0} · {1} parole sul tabellone · {2} per turno · {3} manche. Ogni giocatore gioca un turno per manche; alla fine vince il punteggio più alto e vengono rivelate le parole incomplete.","{0} · {1} Wörter auf dem Brett · {2} pro Zug · {3} Runden. Jeder spielt einmal pro Runde; am Ende gewinnt die höchste Punktzahl und offene Wörter werden enthüllt."],"{0} · {1} words on the board · no clock, no round limit — play at your own pace.":["{0} · {1} palabras en el tablero · sin reloj ni límite de rondas. Juega a tu ritmo.","{0} · {1} mots sur le plateau · sans chrono ni limite de manches. Jouez à votre rythme.","{0} · {1} parole sul tabellone · senza cronometro né limite di manche. Gioca al tuo ritmo.","{0} · {1} Wörter auf dem Brett · ohne Zeit- oder Rundenlimit. Spiele in deinem Tempo."],"pts":["pts","pts","pti","Pkt."],"PTS":["PTS","PTS","PTI","PKT."],"Could not build a board — tap START again.":["No se pudo crear el tablero. Pulsa EMPEZAR otra vez.","Impossible de créer le plateau. Appuyez de nouveau sur COMMENCER.","Impossibile creare il tabellone. Premi di nuovo INIZIA.","Brett konnte nicht erstellt werden. Tippe erneut auf START."],"{0} starts — tap a gold seed letter to open a word.":["Empieza {0}. Toca una letra dorada para abrir una palabra.","{0} commence. Touchez une lettre dorée pour ouvrir un mot.","Inizia {0}. Tocca una lettera dorata per aprire una parola.","{0} beginnt. Tippe auf einen goldenen Buchstaben, um ein Wort zu öffnen."],"🏆 High score to beat: {0} · {1} {2}":["🏆 Récord a superar: {0} · {1} {2}","🏆 Record à battre : {0} · {1} {2}","🏆 Record da battere: {0} · {1} {2}","🏆 Bestwert: {0} · {1} {2}"],"{0} tiles held":["{0} fichas en mano","{0} lettres en main","{0} tessere in mano","{0} Steine auf der Bank"],"Tap any letter on the board to see the word — or both words — it can make. Words left: {0}.":["Toca una letra para ver una o dos palabras posibles. Palabras restantes: {0}.","Touchez une lettre pour voir un ou deux mots possibles. Mots restants : {0}.","Tocca una lettera per vedere una o due parole possibili. Parole rimaste: {0}.","Tippe auf einen Buchstaben, um ein oder zwei mögliche Wörter zu sehen. Übrige Wörter: {0}."],"ACROSS":["HORIZONTAL","HORIZONTAL","ORIZZONTALE","WAAGERECHT"],"DOWN":["VERTICAL","VERTICAL","VERTICALE","SENKRECHT"],"{0} letters":["{0} letras","{0} lettres","{0} lettere","{0} Buchstaben"],"{0} of {1} placed":["{0} de {1} colocadas","{0} sur {1} placées","{0} di {1} posizionate","{0} von {1} platziert"],"This letter makes {0} words — tap one to play it:":["Esta letra forma {0} palabras. Toca una para jugar:","Cette lettre forme {0} mots. Touchez-en un pour jouer :","Questa lettera forma {0} parole. Toccane una per giocare:","Dieser Buchstabe bildet {0} Wörter. Tippe auf eines:"],"YOUR TRAY — 8 LETTERS":["TU BANDEJA — 8 LETRAS","VOTRE CHEVALET — 8 LETTRES","IL TUO LEGGIO — 8 LETTERE","DEINE BANK — 8 BUCHSTABEN"],"{0}'S TRAY — DRAG A TILE TO THE BOARD":["BANDEJA DE {0} — ARRASTRA UNA FICHA AL TABLERO","CHEVALET DE {0} — GLISSEZ UNE LETTRE SUR LE PLATEAU","LEGGIO DI {0} — TRASCINA UNA TESSERA SUL TABELLONE","BANK VON {0} — ZIEHE EINEN STEIN AUFS BRETT"],"Swap marked ({0}) — costs your turn":["Cambiar marcadas ({0}) — pierdes el turno","Échanger les lettres marquées ({0}) — tour perdu","Scambia le tessere segnate ({0}) — perdi il turno","Markierte ({0}) tauschen — Zug verfällt"],"Tap tiles to mark · tap here to cancel":["Toca las fichas para marcarlas · toca aquí para cancelar","Touchez les lettres pour les marquer · ici pour annuler","Tocca le tessere per segnarle · qui per annullare","Steine markieren · hier abbrechen"],"Cancel exchange":["Cancelar cambio","Annuler l’échange","Annulla scambio","Tausch abbrechen"],"End turn ✓":["Terminar turno ✓","Fin du tour ✓","Termina turno ✓","Zug beenden ✓"],"Round {0} of {1}":["Ronda {0} de {1}","Manche {0} sur {1}","Manche {0} di {1}","Runde {0} von {1}"],"Your move":["Tu jugada","À vous de jouer","Tocca a te","Dein Zug"],"{0}'s turn":["Turno de {0}","Tour de {0}","Turno di {0}","{0} ist dran"],"{0} doesn't go there — it slides back to {1}'s tray.":["{0} no va ahí. Vuelve a la bandeja de {1}.","{0} ne va pas ici. La lettre retourne au chevalet de {1}.","{0} non va lì. Torna al leggio di {1}.","{0} passt dort nicht und kehrt zur Bank von {1} zurück."],"🎉 {0} completed {1} — +{2} points!":["🎉 {0} completó {1}. ¡+{2} puntos!","🎉 {0} a terminé {1} ! +{2} points !","🎉 {0} ha completato {1}! +{2} punti!","🎉 {0} hat {1} vervollständigt! +{2} Punkte!"],"You already placed letters this turn — exchange is only before you play, and it costs the turn.":["Ya colocaste letras. Solo puedes cambiar antes de jugar y pierdes el turno.","Vous avez déjà posé des lettres. L’échange se fait avant de jouer et coûte le tour.","Hai già posato lettere. Puoi scambiare solo prima di giocare e perdi il turno.","Du hast bereits Buchstaben gelegt. Tauschen geht nur vor dem Zug und kostet den Zug."],"Tap the tiles to swap, then tap the Exchange button again. Swapping costs your turn.":["Marca las fichas y pulsa Cambiar otra vez. Perderás el turno.","Marquez les lettres puis appuyez encore sur Échanger. L’échange coûte le tour.","Segna le tessere, poi premi di nuovo Scambia. Lo scambio costa il turno.","Markiere die Steine und tippe erneut auf Tauschen. Der Tausch kostet den Zug."],"{0} exchanged {1} tile(s) — turn passes.":["{0} cambió {1} ficha(s). Pasa el turno.","{0} a échangé {1} lettre(s). Tour suivant.","{0} ha scambiato {1} tessera/e. Passa il turno.","{0} hat {1} Stein(e) getauscht. Zugwechsel."],"Tap again — reset board ↺":["Toca otra vez — reiniciar tablero ↺","Touchez encore — réinitialiser ↺","Tocca ancora — azzera tabellone ↺","Erneut tippen — Brett zurücksetzen ↺"],"Fresh board — same players, level, clock and rounds. Good luck!":["Nuevo tablero con los mismos jugadores, nivel, tiempo y rondas. ¡Suerte!","Nouveau plateau, mêmes joueurs, niveau, chrono et manches. Bonne chance !","Nuovo tabellone, stessi giocatori, livello, tempo e manche. Buona fortuna!","Neues Brett, gleiche Spieler, Stufe, Zeit und Runden. Viel Glück!"],"{0} drew {1} fresh tile(s) — back to a full tray of 8.":["{0} tomó {1} ficha(s) nueva(s). Bandeja completa de 8.","{0} a pioché {1} lettre(s). Chevalet de 8 lettres complété.","{0} ha pescato {1} tessera/e. Leggio completo di 8.","{0} hat {1} neue(n) Stein(e) gezogen. Bank wieder voll mit 8."],"New turn — tray refilled.":["Nuevo turno. Bandeja repuesta.","Nouveau tour. Chevalet rempli.","Nuovo turno. Leggio rifornito.","Neuer Zug. Bank aufgefüllt."],"⏱ Time! Turn passes.":["⏱ ¡Tiempo! Pasa el turno.","⏱ Temps écoulé ! Tour suivant.","⏱ Tempo scaduto! Passa il turno.","⏱ Zeit abgelaufen! Zugwechsel."],"Board complete!":["¡Tablero completo!","Plateau terminé !","Tabellone completo!","Brett vollständig!"],"It's a tie!":["¡Empate!","Égalité !","Pareggio!","Unentschieden!"],"🏆 {0} wins!":["🏆 ¡Gana {0}!","🏆 {0} gagne !","🏆 Vince {0}!","🏆 {0} gewinnt!"],"The rounds are done — final standings. The unfinished words are revealed on the board:":["Terminaron las rondas. Clasificación final. Se revelan las palabras pendientes:","Manches terminées. Classement final. Les mots incomplets sont révélés :","Manche terminate. Classifica finale. Le parole incomplete sono rivelate:","Runden beendet. Endstand. Offene Wörter werden aufgedeckt:"],"Game ended early — the unfinished words are revealed on the board. Final standings:":["Partida finalizada antes de tiempo. Se revelan las palabras pendientes. Clasificación final:","Partie arrêtée plus tôt. Mots incomplets révélés. Classement final :","Partita conclusa in anticipo. Parole incomplete rivelate. Classifica finale:","Spiel vorzeitig beendet. Offene Wörter enthüllt. Endstand:"],"You solved every word and banked {0} points.":["Resolviste todas las palabras y sumaste {0} puntos.","Vous avez trouvé tous les mots et marqué {0} points.","Hai risolto tutte le parole e ottenuto {0} punti.","Du hast alle Wörter gelöst und {0} Punkte erzielt."],"Every word is solved — final standings:":["Todas las palabras resueltas. Clasificación final:","Tous les mots sont trouvés. Classement final :","Tutte le parole risolte. Classifica finale:","Alle Wörter gelöst. Endstand:"],"🏆 NEW HIGH!":["🏆 ¡NUEVO RÉCORD!","🏆 NOUVEAU RECORD !","🏆 NUOVO RECORD!","🏆 NEUER REKORD!"]};
+const SC_BANKS = {"es":["MANZANA|Fruta que ayuda a mantener al médico lejos","PAN|Se corta en rebanadas para sándwiches","SILLA|Te sientas en ella","MESA|Sobre ella se sirve la cena","AGUA|La bebes cada día","RIO|Corre hacia el mar","OCEANO|La mayor extensión de agua","PLAYA|Donde la arena se encuentra con el mar","PIEDRA|Se talla o se hace rebotar sobre el agua","MUSICA|Melodías que escuchas","BAILAR|Moverse al ritmo de una canción","FELIZ|Cómo te sientes en tu cumpleaños","SONRISA|Ilumina el rostro","CORAZON|Late en el pecho","CASA|Donde vive una familia","CABALLO|Animal que puedes montar","RATON|Animal pequeño al que le gusta el queso","SERPIENTE|Reptil que se arrastra","TIGRE|Gran felino con rayas","LEON|Rey de la selva","OSO|Animal que hiberna","LOBO|Pariente salvaje del perro","RANA|Croa junto al estanque","PAJARO|Vuela y canta","PEZ|Nada en el mar","PATO|Ave que hace cuac","PASTEL|Postre de cumpleaños con velas","PIZZA|Especialidad italiana con queso","PASTA|Los espaguetis son una variedad","ENSALADA|Plato de verduras frescas","SOPA|Plato caliente para un día frío","HUEVOS|Alimento con cáscara para desayunar","LECHE|Bebida blanca de vaca","QUESO|Alimento favorito de los ratones","MIEL|La producen las abejas","LIMON|Fruta amarilla y ácida","UVAS|Frutas de las que se hace vino","DURAZNO|Fruta dulce de piel aterciopelada","PERA|Fruta con forma de campana","CIRUELA|Fruta pequeña de color morado","MELON|Fruta grande y jugosa del verano","MAIZ|Granos amarillos de una mazorca","FRIJOL|Semilla que se usa en el chili","ARROZ|Cereal que acompaña muchos platos","CAFE|Bebida que despierta por la mañana","INFUSION|Bebida caliente preparada con una bolsita","JUGO|Bebida de fruta exprimida","REFRESCO|Bebida con burbujas","LLUVIA|Cae de las nubes","NIEVE|Copos blancos del invierno","VIENTO|Sopla entre los árboles","NUBE|Forma blanca en el cielo","TORMENTA|Trae truenos y relámpagos","ARCOIRIS|Colores que aparecen después de llover","TRUENO|Ruido fuerte de una tormenta","VERANO|Estación más calurosa","INVIERNO|Estación más fría","PRIMAVERA|Estación en que florecen las plantas","OTOÑO|Estación en que caen las hojas","LIBRO|Lees sus páginas","LEER|Lo que haces con un libro","ESCRIBIR|Lo que hace un autor","CANTAR|Usar la voz para hacer melodías","CANCION|Tiene letra y melodía","JUGAR|Lo que hacen los niños en el recreo","JUEGO|El ajedrez es uno","PELOTA|Juguete que lanzas y atrapas","COMETA|Vuela sujeta a un hilo","SALTAR|Despegar los pies del suelo","CAMINAR|Desplazarse a pie","NADAR|Moverse por el agua","ARBOL|Planta con tronco","HOJA|Cae de los árboles en otoño","FLOR|Florece en un jardín","ROSA|Flor roja asociada al romance","JARDIN|Donde crecen flores","PARQUE|Lugar verde para descansar","CARRETERA|Por ella circulan los coches","CIUDAD|Población grande","PUEBLO|Población menor que una ciudad","GRANJA|Donde se cultiva y crían animales","GRANERO|Edificio rural para almacenar cosechas","PUERTA|La abres para entrar","VENTANA|Miras a través de ella","LLAVE|Abre una cerradura","RELOJ|Indica la hora","PULSERA|Accesorio que se lleva en la muñeca","TELEFONO|Con él llamas a otras personas","LUZ|Lo que emite una lámpara","LAMPARA|Ilumina una habitación","ESTRELLA|Brilla por la noche","LUNA|Brilla en el cielo nocturno","SOL|Sale por el este","CIELO|Donde flotan las nubes","MAR|Gran extensión de agua salada","ARENA|Granos pequeños de la playa","CONCHA|Cubierta dura de un molusco","BOTE|Embarcación pequeña que flota","BARCO|Embarcación de gran tamaño","TREN|Circula sobre raíles","COCHE|Vehículo de cuatro ruedas","AUTOBUS|Transporta a muchos pasajeros","BICICLETA|Tiene dos ruedas y pedales","AVION|Transporta pasajeros por el aire","REY|Hombre que lleva una corona","REINA|Mujer que lleva una corona","BEBE|Niño de muy corta edad","MADRE|Mujer que te crió","PADRE|Hombre que te crió","HERMANA|Hija de tus mismos padres","HERMANO|Hijo de tus mismos padres","AMIGO|Persona en quien confías","ESCUELA|Donde aprenden los niños","MAESTRO|Dirige una clase","MEDICO|Atiende a los enfermos","ENFERMERO|Cuida a los pacientes","COCINERO|Prepara las comidas","FUEGO|Es caliente y quema","TIERRA|Planeta donde vivimos","MUNDO|Conjunto de todos los países","DIA|Lo contrario de la noche","NOCHE|Cuando está oscuro afuera","MAÑANA|Primera parte del día","SEMANA|Tiene siete días","AÑO|Tiene doce meses","TIEMPO|Lo miden los relojes","MANO|Tiene cinco dedos","PIE|En él te pones un zapato","OJO|Sirve para ver","OIDO|Sentido que permite escuchar","NARIZ|Sirve para oler","CABELLO|Crece en la cabeza","RISA|Sonido de alegría","AMOR|Afecto profundo","SUEÑO|Lo que experimentas al dormir","DESEO|Lo que pides al ver una estrella","ESPERANZA|Confianza en que vendrá algo bueno","PAZ|Lo contrario de la guerra","VALIENTE|Que no tiene miedo","AMABLE|Que trata bien a los demás","DULCE|Como el azúcar","RAPIDO|Que se mueve con velocidad","LENTO|Que no es rápido","ORO|Metal precioso amarillo","PLATA|Metal precioso gris","DINERO|Lo gastas en las tiendas","TIENDA|Local donde compras productos","MERCADO|Donde los vendedores ofrecen sus productos","COCINA|Donde se preparan las comidas","ALMOHADA|Apoyas la cabeza en ella","MANTA|Te abriga en la cama","TOALLA|La usas para secarte","JABON|Hace espuma en el baño","ESPEJO|En él ves tu reflejo","IMAGEN|Fotografía o dibujo","CAMARA|Sirve para tomar fotografías","GUITARRA|Instrumento de seis cuerdas","PIANO|Instrumento de teclas blancas y negras","TAMBOR|Lo golpeas para marcar el ritmo","VELA|Da luz con una llama","PUENTE|Permite cruzar un río","MONTAÑA|Elevación muy alta del terreno","VALLE|Terreno bajo entre montes","BOSQUE|Lugar con muchos árboles","ISLA|Tierra rodeada de agua","DESIERTO|Tierra seca y arenosa","ALDEA|Población pequeña","CASTILLO|Residencia de un rey","TORRE|Edificio alto y estrecho","ESCALERA|Peldaños entre pisos"],"fr":["POMME|Fruit qui éloigne le médecin","PAIN|On le tranche pour les sandwichs","CHAISE|On s'y assied","TABLE|On y sert le dîner","EAU|On en boit chaque jour","FLEUVE|Cours d'eau qui rejoint la mer","OCEAN|La plus vaste étendue d'eau","PLAGE|Le sable y rencontre la mer","PIERRE|On peut la sculpter ou la faire ricocher","MUSIQUE|Des mélodies à écouter","DANSER|Bouger en rythme","HEUREUX|Ce que l'on ressent à son anniversaire","SOURIRE|Il illumine un visage","COEUR|Il bat dans la poitrine","MAISON|Lieu où vit une famille","CHEVAL|Animal que l'on peut monter","SOURIS|Petit animal amateur de fromage","SERPENT|Reptile qui rampe","TIGRE|Grand félin rayé","LION|Roi de la jungle","OURS|Animal qui hiberne","LOUP|Cousin sauvage du chien","CRAPAUD|Il coasse près de la mare","OISEAU|Il vole et chante","POISSON|Il nage dans la mer","CANARD|Oiseau qui cancane","GATEAU|Dessert d'anniversaire avec des bougies","PIZZA|Spécialité italienne au fromage","PATES|Les spaghettis en sont une variété","SALADE|Plat de légumes frais","SOUPE|Plat chaud par temps froid","OEUFS|Aliments du petit-déjeuner avec une coquille","LAIT|Boisson blanche de vache","FROMAGE|Aliment préféré des souris","MIEL|Les abeilles le fabriquent","CITRON|Fruit jaune et acide","RAISIN|Fruit avec lequel on fait le vin","PECHE|Fruit doux à peau duveteuse","POIRE|Fruit en forme de cloche","PRUNE|Petit fruit violet","MELON|Gros fruit juteux de l'été","MAIS|Grains jaunes sur un épi","HARICOT|Graine utilisée dans le chili","RIZ|Céréale qui accompagne de nombreux plats","CAFE|Boisson qui réveille le matin","THE|Boisson chaude préparée avec un sachet","JUS|Boisson obtenue en pressant un fruit","SODA|Boisson gazeuse","PLUIE|Elle tombe des nuages","NEIGE|Flocons blancs d'hiver","VENT|Il souffle dans les arbres","NUAGE|Forme blanche dans le ciel","ORAGE|Tonnerre et éclairs","ARCENCIEL|Couleurs qui apparaissent après la pluie","TONNERRE|Bruit puissant pendant un orage","ETE|Saison la plus chaude","HIVER|Saison la plus froide","SAISON|Le printemps en est une","AUTOMNE|Saison où les feuilles tombent","LIVRE|On en lit les pages","LIRE|Ce que l'on fait avec un livre","ECRIRE|Ce que fait un auteur","CHANTER|Utiliser sa voix pour produire une mélodie","CHANSON|Elle a une mélodie","JOUER|Ce que font les enfants à la récréation","JEU|Les échecs en sont un","BALLON|Jouet à lancer et à attraper","CERF|Grand animal des forêts portant des bois","SAUTER|Quitter le sol d'un bond","MARCHER|Se déplacer à pied","NAGER|Se déplacer dans l'eau","ARBRE|Plante avec un tronc","FEUILLE|Elle tombe d'un arbre en automne","FLEUR|Elle éclot dans un jardin","ROSE|Fleur rouge associée à l'amour","JARDIN|Lieu où poussent les fleurs","PARC|Espace vert pour se détendre","ROUTE|Les voitures y circulent","VILLE|Grande agglomération","BOURG|Agglomération plus petite qu'une ville","FERME|Lieu de culture et d'élevage","GRANGE|Bâtiment agricole pour stocker les récoltes","PORTE|On l'ouvre pour entrer","FENETRE|On regarde à travers","CLE|Elle ouvre une serrure","HORLOGE|Elle indique l'heure","MONTRE|Elle indique l'heure au poignet","PORTABLE|Il sert à appeler des gens","LUMIERE|Une lampe la produit","LAMPE|Elle éclaire une pièce","ETOILE|Elle scintille la nuit","LUNE|Elle brille dans le ciel nocturne","SOLEIL|Il se lève à l'est","CIEL|Les nuages y flottent","MER|Vaste étendue d'eau salée","SABLE|Petits grains sur la plage","COQUILLE|Enveloppe dure d'un mollusque","BARQUE|Petite embarcation flottante","NAVIRE|Très grand bateau","TRAIN|Il roule sur des rails","VOITURE|Véhicule à quatre roues","BUS|Il transporte de nombreux passagers","VELO|Deux roues et des pédales","AVION|Il transporte des passagers dans les airs","ROI|Homme qui porte une couronne","REINE|Femme qui porte une couronne","BEBE|Très jeune enfant","MERE|Femme qui vous a élevé","PERE|Homme qui vous a élevé","SOEUR|Fille des mêmes parents","FRERE|Garçon des mêmes parents","AMI|Personne que l'on apprécie et en qui on a confiance","ECOLE|Lieu où apprennent les enfants","PROF|Personne qui dirige la classe","MEDECIN|Personne qui soigne les malades","SOIGNANT|Personne qui s'occupe des patients","CUISINIER|Personne qui prépare les repas","FEU|Il chauffe et brûle","TERRE|Planète où nous vivons","MONDE|Ensemble de tous les pays","JOUR|Contraire de la nuit","NUIT|Quand il fait sombre dehors","MATIN|Début de la journée","SEMAINE|Elle compte sept jours","ANNEE|Elle compte douze mois","TEMPS|Les horloges le mesurent","MAIN|Elle a cinq doigts","PIED|On y met une chaussure","OEIL|On voit avec lui","OREILLE|On entend avec elle","NEZ|On sent les odeurs avec lui","CHEVEUX|Ils poussent sur la tête","RIRE|Son de la joie","AMOUR|Affection profonde","REVE|Il nous rend visite pendant le sommeil","VOEU|On en fait un en voyant une étoile","ESPOIR|Attente confiante d'un bien à venir","PAIX|Contraire de la guerre","COURAGEUX|Qui n'a pas peur","GENTIL|Qui traite bien les autres","SUCRE|Comme le goût du miel","RAPIDE|Qui va vite","LENT|Qui ne va pas vite","METAL|L'or est un exemple de cette matière","ARGENT|Métal précieux gris","MONNAIE|On la dépense dans les magasins","BOUTIQUE|Autre nom d'un magasin","MARCHE|Lieu où vendent les commerçants","CUISINE|Pièce où l'on prépare les repas","OREILLER|On y repose la tête","COUETTE|Elle tient chaud au lit","SERVIETTE|On l'utilise pour se sécher","SAVON|Il fait des bulles dans le bain","MIROIR|On y voit son reflet","IMAGE|Photographie ou dessin","CAMERA|Appareil pour enregistrer des images","GUITARE|Instrument à six cordes","PIANO|Instrument à touches blanches et noires","TAMBOUR|On le frappe pour donner le rythme","BOUGIE|Elle éclaire avec une flamme","PONT|Il permet de traverser une rivière","MONTAGNE|Relief très élevé","VALLEE|Terrain bas entre des collines","FORET|Ensemble de nombreux arbres","ILE|Terre entourée d'eau","DESERT|Terre chaude, sèche et sablonneuse","VILLAGE|Petite agglomération","CHATEAU|Demeure d'un roi","TOUR|Bâtiment haut et étroit","ESCALIER|Marches entre les étages"],"it":["MELA|Frutto che tiene lontano il medico","PANE|Lo tagli a fette per i panini","SEDIA|Ti siedi sopra","TAVOLO|Ci servi la cena","ACQUA|La bevi ogni giorno","FIUME|Scorre verso il mare","OCEANO|La più vasta distesa d'acqua","SPIAGGIA|Dove la sabbia incontra il mare","PIETRA|Si scolpisce o si fa rimbalzare sull'acqua","MUSICA|Melodie da ascoltare","BALLARE|Muoversi a ritmo","FELICE|Come ti senti al compleanno","SORRISO|Illumina il volto","CUORE|Batte nel petto","CASA|Dove vive una famiglia","CAVALLO|Animale che puoi cavalcare","TOPO|Piccolo animale goloso di formaggio","SERPENTE|Rettile che striscia","TIGRE|Grande felino a strisce","LEONE|Re della giungla","ORSO|Animale che va in letargo","LUPO|Parente selvatico del cane","RANA|Gracida vicino allo stagno","UCCELLO|Vola e canta","PESCE|Nuota nel mare","ANATRA|Uccello che fa qua qua","TORTA|Dolce di compleanno con candeline","PIZZA|Specialità italiana con formaggio","PASTA|Gli spaghetti ne sono un tipo","INSALATA|Piatto di verdure fresche","ZUPPA|Piatto caldo per una giornata fredda","UOVA|Alimenti con guscio per la colazione","LATTE|Bevanda bianca delle mucche","FORMAGGIO|Cibo preferito dei topi","MIELE|Lo producono le api","LIMONE|Frutto giallo e aspro","UVA|Frutto da cui si ricava il vino","PESCA|Frutto dalla buccia vellutata","PERA|Frutto a forma di campana","PRUGNA|Piccolo frutto violaceo","MELONE|Grosso frutto succoso estivo","MAIS|Chicchi gialli su una pannocchia","FAGIOLO|Seme usato nel chili","RISO|Cereale che accompagna molti piatti","CAFFE|Bevanda che sveglia al mattino","TISANA|Bevanda calda preparata con una bustina","SUCCO|Bevanda ricavata dalla frutta","BIBITA|Bevanda spesso gassata","PIOGGIA|Cade dalle nuvole","NEVE|Fiocchi bianchi in inverno","VENTO|Soffia tra gli alberi","NUVOLA|Forma bianca nel cielo","TEMPORALE|Porta tuoni e fulmini","IRIDE|Altro nome poetico dell'arcobaleno","TUONO|Rumore forte di un temporale","ESTATE|Stagione più calda","INVERNO|Stagione più fredda","PRIMAVERA|Stagione in cui sbocciano i fiori","AUTUNNO|Stagione in cui cadono le foglie","LIBRO|Ne leggi le pagine","LEGGERE|Ciò che fai con un libro","SCRIVERE|Ciò che fa un autore","CANTARE|Usare la voce per produrre melodie","CANZONE|Ha parole e una melodia","GIOCARE|Ciò che fanno i bambini durante la ricreazione","GIOCO|Gli scacchi ne sono uno","PALLA|Oggetto da lanciare e afferrare","AQUILONE|Vola legato a un filo","SALTARE|Staccarsi dal suolo con un balzo","CAMMINARE|Spostarsi a piedi","NUOTARE|Muoversi nell'acqua","ALBERO|Pianta con un tronco","FOGLIA|Cade dall'albero in autunno","FIORE|Sboccia in giardino","ROSA|Fiore rosso associato all'amore","GIARDINO|Luogo in cui crescono fiori","PARCO|Spazio verde per rilassarsi","STRADA|Vi circolano le auto","CITTA|Grande centro abitato","PAESE|Centro abitato più piccolo di una città","FATTORIA|Luogo di coltivazione e allevamento","FIENILE|Edificio agricolo per conservare il fieno","PORTA|La apri per entrare","FINESTRA|Guardi attraverso di essa","CHIAVE|Apre una serratura","OROLOGIO|Indica l'ora","POLSO|Parte del corpo su cui porti un orologio","TELEFONO|Serve a chiamare le persone","LUCE|La produce una lampada","LAMPADA|Illumina una stanza","STELLA|Brilla di notte","LUNA|Risplende nel cielo notturno","SOLE|Sorge a est","CIELO|Dove fluttuano le nuvole","MARE|Grande distesa d'acqua salata","SABBIA|Piccoli granelli sulla spiaggia","GUSCIO|Involucro duro che protegge alcuni animali","BARCA|Piccola imbarcazione galleggiante","NAVE|Imbarcazione di grandi dimensioni","TRENO|Viaggia sui binari","AUTO|Veicolo a quattro ruote","AUTOBUS|Trasporta molti passeggeri","BICI|Ha due ruote e pedali","AEREO|Trasporta passeggeri in volo","SOVRANO|Uomo che porta una corona","REGINA|Donna che porta una corona","NEONATO|Bambino appena nato","MADRE|Donna che ti ha cresciuto","PADRE|Uomo che ti ha cresciuto","SORELLA|Figlia degli stessi genitori","FRATELLO|Figlio degli stessi genitori","AMICO|Persona di cui ti fidi","SCUOLA|Dove imparano i bambini","MAESTRO|Dirige una classe","MEDICO|Cura i malati","BADANTE|Persona che assiste chi non è autosufficiente","CUOCO|Prepara i pasti","FUOCO|Scalda e brucia","TERRA|Pianeta su cui viviamo","MONDO|Comprende tutti i paesi","GIORNO|Il contrario della notte","NOTTE|Quando fuori è buio","MATTINA|Inizio della giornata","SETTIMANA|Ha sette giorni","ANNO|Ha dodici mesi","TEMPO|Lo misurano gli orologi","MANO|Ha cinque dita","PIEDE|Ci metti una scarpa","OCCHIO|Ti permette di vedere","ORECCHIO|Ti permette di sentire","NASO|Ti permette di annusare","CAPELLI|Crescono sulla testa","RISATA|Suono della gioia","AMORE|Affetto profondo","SOGNO|Ti visita durante il sonno","DESIDERIO|Lo esprimi vedendo una stella","SPERANZA|Fiducia in qualcosa di buono","PACE|Contrario della guerra","CORAGGIO|Qualità di chi affronta la paura","GENTILE|Tratta bene gli altri","DOLCE|Come lo zucchero","VELOCE|Che si muove rapidamente","LENTO|Che non è veloce","ORO|Metallo prezioso giallo","ARGENTO|Metallo prezioso grigio","DENARO|Lo spendi nei negozi","NEGOZIO|Locale in cui compri prodotti","MERCATO|Dove i venditori offrono merci","CUCINA|Dove si preparano i pasti","CUSCINO|Vi appoggi la testa","COPERTA|Ti tiene al caldo a letto","TELO|Lo usi per asciugarti","SAPONE|Fa le bolle nella vasca","SPECCHIO|Vi vedi il tuo riflesso","IMMAGINE|Fotografia o disegno","CAMERA|Apparecchio per riprendere immagini","CHITARRA|Strumento a sei corde","PIANO|Strumento con tasti bianchi e neri","TAMBURO|Lo percuoti per dare il ritmo","CANDELA|Fa luce con una fiamma","PONTE|Consente di attraversare un fiume","MONTAGNA|Rilievo molto alto","VALLE|Terreno basso tra colline","FORESTA|Insieme di molti alberi","ISOLA|Terra circondata dall'acqua","DESERTO|Terreno caldo, arido e sabbioso","VILLAGGIO|Piccolo centro abitato","CASTELLO|Dimora di un re","TORRE|Edificio alto e stretto","SCALA|Gradini tra i piani"],"de":["APFEL|Obst, das den Arzt fernhalten soll","BROT|Man schneidet es in Scheiben","STUHL|Darauf sitzt man","TISCH|Darauf wird das Abendessen serviert","WASSER|Das trinkt man jeden Tag","FLUSS|Er fließt ins Meer","OZEAN|Das größte Gewässer der Erde","STRAND|Hier treffen Sand und Meer aufeinander","STEIN|Man kann ihn behauen oder übers Wasser springen lassen","MUSIK|Melodien zum Anhören","TANZEN|Sich im Rhythmus bewegen","GLUECK|So nennt man das Gefühl großer Freude","LAECHELN|Es erhellt ein Gesicht","HERZ|Es schlägt in der Brust","HAUS|Darin wohnt eine Familie","PFERD|Auf diesem Tier kann man reiten","MAUS|Kleines Tier, das gern Käse frisst","SCHLANGE|Kriechendes Reptil","TIGER|Große gestreifte Raubkatze","LOEWE|König des Dschungels","BAER|Tier, das Winterruhe hält","WOLF|Wilder Verwandter des Hundes","FROSCH|Er quakt am Teich","VOGEL|Er fliegt und singt","FISCH|Er schwimmt im Meer","ENTE|Sie quakt","KUCHEN|Geburtstagsgebäck mit Kerzen","PIZZA|Italienische Spezialität mit Käse","NUDELN|Spaghetti sind ein Beispiel","SALAT|Gesunde Schüssel mit Gemüse","SUPPE|Warmes Gericht an kalten Tagen","EIER|Frühstückszutaten mit Schale","MILCH|Weißes Getränk von Kühen","KAESE|Lieblingsessen von Mäusen","HONIG|Bienen stellen ihn her","ZITRONE|Gelbe saure Frucht","TRAUBE|Frucht, aus der Wein hergestellt wird","PFIRSICH|Weiche Frucht mit flaumiger Haut","BIRNE|Frucht in Glockenform","PFLAUME|Kleine violette Frucht","MELONE|Große saftige Sommerfrucht","MAIS|Gelbe Körner an einem Kolben","BOHNE|Samen, der oft im Chili landet","REIS|Getreide als Beilage zu vielen Gerichten","KAFFEE|Getränk, das morgens wach macht","TEE|Heißes Getränk aus einem Beutel","SAFT|Getränk aus gepressten Früchten","LIMO|Getränk mit Kohlensäure","REGEN|Er fällt aus Wolken","SCHNEE|Weiße Flocken im Winter","WIND|Er weht durch die Bäume","WOLKE|Weiße Form am Himmel","GEWITTER|Donner und Blitze","BUNT|So sind die Farben eines Regenbogens","DONNER|Lautes Geräusch bei einem Gewitter","SOMMER|Die wärmste Jahreszeit","WINTER|Die kälteste Jahreszeit","FRUEHLING|Jahreszeit, in der Blumen blühen","HERBST|Jahreszeit, in der Blätter fallen","BUCH|Man liest seine Seiten","LESEN|Das macht man mit einem Buch","SCHREIBEN|Das macht ein Autor","SINGEN|Mit der Stimme Melodien erzeugen","LIED|Es hat eine Melodie","SPIELEN|Das machen Kinder in der Pause","SPIEL|Schach ist eines","BALL|Spielzeug zum Werfen und Fangen","DRACHEN|Er fliegt an einer Schnur","SPRINGEN|Sich vom Boden abstoßen","GEHEN|Sich zu Fuß fortbewegen","SCHWIMMEN|Sich im Wasser fortbewegen","BAUM|Pflanze mit einem Stamm","BLATT|Es fällt im Herbst vom Baum","BLUME|Sie blüht im Garten","ROSE|Rote Blume als Symbol der Liebe","GARTEN|Dort wachsen Blumen","PARK|Grünanlage zum Entspannen","STRASSE|Darauf fahren Autos","STADT|Große Siedlung","ORT|Kleinere Ansiedlung","BAUERNHOF|Dort werden Pflanzen angebaut und Tiere gehalten","SCHEUNE|Landwirtschaftliches Gebäude für Vorräte","TUER|Man öffnet sie, um einzutreten","FENSTER|Man schaut hindurch","SCHLOSSER|Handwerker für Schlösser","UHR|Sie zeigt die Zeit an","ARMBAND|Es wird am Handgelenk getragen","TELEFON|Damit ruft man andere an","LICHT|Eine Lampe erzeugt es","LAMPE|Sie erhellt einen Raum","STERN|Er funkelt nachts","MOND|Er leuchtet am Nachthimmel","SONNE|Sie geht im Osten auf","HIMMEL|Dort ziehen Wolken vorbei","MEER|Großes Salzwassergewässer","SAND|Kleine Körner am Strand","MUSCHEL|Harte Schale eines Meerestiers","BOOT|Kleines Wasserfahrzeug","SCHIFF|Großes Wasserfahrzeug","ZUG|Er fährt auf Schienen","AUTO|Fahrzeug mit vier Rädern","BUS|Er befördert viele Fahrgäste","FAHRRAD|Zwei Räder und Pedale","FLIEGER|Er befördert Passagiere durch die Luft","KOENIG|Mann, der eine Krone trägt","KOENIGIN|Frau, die eine Krone trägt","BABY|Sehr kleines Kind","MUTTER|Frau, die dich großgezogen hat","VATER|Mann, der dich großgezogen hat","SCHWESTER|Weibliches Geschwisterkind","BRUDER|Männliches Geschwisterkind","FREUND|Jemand, dem du vertraust","SCHULE|Dort lernen Kinder","LEHRER|Er unterrichtet eine Klasse","ARZT|Er behandelt Kranke","PFLEGER|Er betreut Patienten","KOCH|Er bereitet Mahlzeiten zu","FEUER|Es ist heiß und brennt","ERDE|Der Planet, auf dem wir leben","WELT|Alle Länder gehören dazu","TAG|Gegenteil der Nacht","NACHT|Wenn es draußen dunkel ist","MORGEN|Beginn des Tages","WOCHE|Sie hat sieben Tage","JAHR|Es hat zwölf Monate","ZEIT|Uhren messen sie","HAND|Sie hat fünf Finger","FUSS|Daran trägt man einen Schuh","AUGE|Damit sieht man","OHR|Damit hört man","NASE|Damit riecht man","HAAR|Es wächst auf dem Kopf","LACHEN|Ausdruck hörbarer Freude","LIEBE|Tiefe Zuneigung","TRAUM|Er erscheint im Schlaf","WUNSCH|Man äußert ihn beim Anblick einer Sternschnuppe","HOFFNUNG|Vertrauen auf etwas Gutes","FRIEDEN|Gegenteil von Krieg","MUTIG|Wer keine Angst hat","NETT|Freundlich zu anderen","SUESS|Wie Zucker","SCHNELL|Mit hoher Geschwindigkeit","LANGSAM|Nicht schnell","GOLD|Gelbes Edelmetall","SILBER|Graues Edelmetall","GELD|Damit bezahlt man im Geschäft","LADEN|Ein anderes Wort für Geschäft","MARKT|Dort verkaufen Händler ihre Waren","KUECHE|Dort werden Mahlzeiten gekocht","KISSEN|Darauf ruht der Kopf","DECKE|Sie hält im Bett warm","HANDTUCH|Damit trocknet man sich ab","SEIFE|Sie schäumt in der Badewanne","SPIEGEL|Darin sieht man sein Spiegelbild","BILD|Eine Fotografie oder Zeichnung","KAMERA|Damit nimmt man Bilder auf","GITARRE|Instrument mit sechs Saiten","KLAVIER|Instrument mit schwarzen und weißen Tasten","TROMMEL|Man schlägt sie für den Rhythmus","KERZE|Sie leuchtet mit einer Flamme","BRUECKE|Sie führt über einen Fluss","BERG|Sehr hohe Geländeerhebung","TAL|Tiefes Gelände zwischen Bergen","WALD|Viele Bäume an einem Ort","INSEL|Land, das von Wasser umgeben ist","WUESTE|Heiße, trockene und sandige Landschaft","DORF|Kleine Siedlung","SCHLOSS|Wohnsitz eines Königs","TURM|Hohes schmales Bauwerk","TREPPE|Stufen zwischen Stockwerken"]};
+const SC_INDEX = ["es","fr","it","de"].indexOf(SC_LANG);
+function scfmt(key,...args){ return (SC_COPY[key]?.[SC_INDEX] || key).replace(/\{(\d+)\}/g,(_,n)=>String(args[n]??"")); }
+if(SC_LANG!=="en"){
+ document.documentElement.lang=SC_LANG;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node; while((node=walker.nextNode())){if(!node.parentElement || node.parentElement.closest("script,style,#rules"))continue;const v=node.nodeValue.trim();if(SC_COPY[v])node.nodeValue=node.nodeValue.replace(v,scfmt(v));else if(node.parentElement.tagName==="OPTION"){const m=v.match(/^(\d+) (players|rounds|words|mins?)$/);if(m)node.nodeValue=scfmt("{0} "+(m[2].startsWith("min")?"min":m[2]),m[1]);}}
+}
+
 const VALUE = {A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10};
 const DIST = {E:12,A:9,I:9,O:8,N:6,R:6,T:6,L:4,S:4,U:4,D:4,G:3,B:2,C:2,M:2,P:2,F:2,H:2,V:2,W:2,Y:2,K:1,J:1,X:1,Q:1,Z:1};
 const PREM = {}; // "r,c" -> {lm, wm, tag}
@@ -293,10 +305,11 @@ const BANK_RAW = [
 "ISLAND|Land surrounded by water","DESERT|Hot, dry, sandy land","VILLAGE|A small town","CASTLE|Home of a king",
 "TOWER|A tall, narrow building","STAIRS|Steps between floors","GARDEN2|skip"
 ];
-const BANK = BANK_RAW.filter(function(s){ return s.indexOf("GARDEN2")!==0; }).map(function(s){
+const BANK = (SC_BANKS[SC_LANG] || BANK_RAW).filter(function(s){ return s.indexOf("GARDEN2")!==0; }).map(function(s){
   const i = s.indexOf("|"); return { w: s.slice(0,i), clue: s.slice(i+1) };
 }).filter(function(e){ return e.w.length>=3 && e.w.length<=9; });
 
+if(SC_LANG!=="en"){ const counts={};let total=0;for(const entry of BANK){for(const L of entry.w){counts[L]=(counts[L]||0)+1;total++;}}const tileCount=Object.values(DIST).reduce((a,b)=>a+b,0);Object.keys(DIST).forEach(k=>delete DIST[k]);if(counts["Ñ"])VALUE["Ñ"]=8;Object.keys(counts).forEach(k=>DIST[k]=Math.max(1,Math.round(tileCount*counts[k]/total)));}
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function key(r,c){ return r+","+c; }
 
@@ -414,8 +427,8 @@ function syncSetup(){
   $("#selRounds").disabled = !setupState.timed;
   $("#selTimer").disabled = !setupState.timed;
   $("#setupSummary").textContent = setupState.timed
-    ? (PRESETS[setupState.level].label + " · " + setupState.words + " words on the board · " + fmt(setupState.timerMin*60) + " per turn · " + setupState.rounds + " rounds. A round = every player takes one turn; when the rounds run out, the highest score wins and the unfinished words are revealed.")
-    : (PRESETS[setupState.level].label + " · " + setupState.words + " words on the board · no clock, no round limit — play at your own pace.");
+    ? (scfmt("{0} · {1} words on the board · {2} per turn · {3} rounds. A round = every player takes one turn; when the rounds run out, the highest score wins and the unfinished words are revealed.",scfmt(PRESETS[setupState.level].label),setupState.words,fmt(setupState.timerMin*60),setupState.rounds))
+    : (scfmt("{0} · {1} words on the board · no clock, no round limit — play at your own pace.",scfmt(PRESETS[setupState.level].label),setupState.words));
 }
 let G = null;
 /* high scores, saved by player name on this device */
@@ -430,8 +443,8 @@ function topHS(){
 function renderHS(){
   const el = document.getElementById("hsList"); if(!el) return;
   const es = Object.entries(HS).filter(function(e){ return e[1] > 0; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,5);
-  if(!es.length){ el.textContent = "No high scores yet — be the first."; return; }
-  el.innerHTML = es.map(function(e, i){ return (i+1) + ". <b>" + escapeHtml(e[0]) + "</b> — " + e[1] + " pts"; }).join("<br>");
+  if(!es.length){ el.textContent = scfmt("No high scores yet — be the first."); return; }
+  el.innerHTML = es.map(function(e, i){ return (i+1) + ". <b>" + escapeHtml(e[0]) + "</b> — " + e[1] + " " + scfmt("pts"); }).join("<br>");
 }
 
 function renderNameFields(){
@@ -439,7 +452,7 @@ function renderNameFields(){
   for(let i=0;i<setupState.count;i++){
     const inp = document.createElement("input");
     inp.className = "name-input"; inp.maxLength = 16;
-    inp.placeholder = setupState.count===1 ? "Your name" : ("Player " + (i+1) + " name");
+    inp.placeholder = setupState.count===1 ? scfmt("Your name") : scfmt("Player {0} name",i+1);
     inp.id = "name" + i;
     wrap.appendChild(inp);
   }
@@ -464,7 +477,7 @@ function startGame(){
   const names = [];
   for(let i=0;i<setupState.count;i++){
     const v = (document.getElementById("name"+i).value || "").trim();
-    names.push(v || ("Player " + (i+1)));
+    names.push(v || scfmt("Player {0}",i+1));
   }
   let puzzle = null, bestPuzzle = null;
   for(let t=0;t<30 && !puzzle;t++){
@@ -473,7 +486,7 @@ function startGame(){
     if(p.words.length === setupState.words) puzzle = p;
   }
   puzzle = puzzle || bestPuzzle;
-  if(!puzzle){ toast("Could not build a board — tap START again."); return; }
+  if(!puzzle){ toast(scfmt("Could not build a board — tap START again.")); return; }
   // cell info
   const cellInfo = new Map();
   puzzle.words.forEach(function(w, wi){
@@ -507,7 +520,7 @@ function startGame(){
   $("#game").classList.remove("hidden");
   $("#overBar").classList.add("hidden"); $("#overBar").style.display = "none";
   renderAll();
-  toast(names[0] + " starts — tap a gold seed letter to open a word.");
+  toast(scfmt("{0} starts — tap a gold seed letter to open a word.",names[0]));
   startTimer();
 }
 
@@ -524,7 +537,7 @@ function scrollClues(){
 function renderAll(){ renderScoreboard(); renderBeat(); renderClue(); renderBoard(); renderTray(); renderControls(); renderClock(); }
 function renderBeat(){
   const el = $("#beatLine"); const t = topHS();
-  if(t){ el.textContent = "🏆 High score to beat: " + t.name + " · " + t.score + " pts"; el.style.display = "block"; }
+  if(t){ el.textContent = scfmt("🏆 High score to beat: {0} · {1} {2}",t.name,t.score,scfmt("pts")); el.style.display = "block"; }
   else el.style.display = "none";
 }
 function renderScoreboard(){
@@ -534,8 +547,8 @@ function renderScoreboard(){
   G.players.forEach(function(p, i){
     const d = document.createElement("div");
     d.className = "pcard" + (i===G.current && !G.over ? " active" : "");
-    const held = G.players.length===1 ? "" : ('<div class="held">' + p.rack.length + ' tiles held</div>');
-    d.innerHTML = '<div><div class="nm">' + escapeHtml(p.name) + '</div>' + held + '</div><div class="sc">' + p.score + ' <small>PTS</small></div>';
+    const held = G.players.length===1 ? "" : ('<div class="held">' + scfmt("{0} tiles held",p.rack.length) + '</div>');
+    d.innerHTML = '<div><div class="nm">' + escapeHtml(p.name) + '</div>' + held + '</div><div class="sc">' + p.score + ' <small>' + scfmt("PTS") + '</small></div>';
     sb.appendChild(d);
   });
 }
@@ -544,8 +557,7 @@ function renderClue(){
   const bar = $("#cluebar");
   const offered = (G.offered || []).filter(function(wi){ return !G.words[wi].done; });
   if(!offered.length || G.activeWord < 0){
-    bar.innerHTML = '<span class="dim">Tap any letter on the board to see the word — or both words — it can make. Words left: ' +
-      G.words.filter(function(w){ return !w.done; }).length + '.</span>';
+    bar.innerHTML = '<span class="dim">' + scfmt("Tap any letter on the board to see the word — or both words — it can make. Words left: {0}.",G.words.filter(function(w){ return !w.done; }).length) + '</span>';
     return;
   }
   function rowHtml(wi){
@@ -553,11 +565,11 @@ function renderClue(){
     const pattern = w.cells.map(function(cell){
       return G.cellInfo.get(key(cell.r,cell.c)).filled ? cell.letter : "_";
     }).join(" ");
-    return "<b>" + (w.dir==="A" ? "ACROSS" : "DOWN") + "</b> · " + w.word.length + " letters — “" +
-      escapeHtml(w.clue) + "”" + ' <span class="dim">(' + filledCount(w) + " of " + w.word.length + " placed · " + pattern + ")</span>";
+    return "<b>" + scfmt(w.dir==="A" ? "ACROSS" : "DOWN") + "</b> · " + scfmt("{0} letters",w.word.length) + " — “" +
+      escapeHtml(w.clue) + "”" + ' <span class="dim">(' + scfmt("{0} of {1} placed",filledCount(w),w.word.length) + " · " + pattern + ")</span>";
   }
   if(offered.length === 1){ bar.innerHTML = rowHtml(offered[0]); return; }
-  bar.innerHTML = '<span class="dim">This letter makes ' + offered.length + ' words — tap one to play it:</span>' +
+  bar.innerHTML = '<span class="dim">' + scfmt("This letter makes {0} words — tap one to play it:",offered.length) + '</span>' +
     offered.map(function(wi){
       return '<div class="clue-row' + (wi===G.activeWord ? " active" : "") + '" data-wi="' + wi + '">' + rowHtml(wi) + '</div>';
     }).join("");
@@ -601,7 +613,7 @@ function renderBoard(){
   }
 }
 function renderTray(){
-  $("#traylabel").textContent = (G.players.length===1 ? "YOUR TRAY — 8 LETTERS" : (cur().name.toUpperCase() + "'S TRAY — DRAG A TILE TO THE BOARD"));
+  $("#traylabel").textContent = (G.players.length===1 ? scfmt("YOUR TRAY — 8 LETTERS") : scfmt("{0}'S TRAY — DRAG A TILE TO THE BOARD",cur().name.toUpperCase()));
   const T = $("#tray"); T.innerHTML = "";
   cur().rack.forEach(function(L, i){
     const t = document.createElement("div");
@@ -615,20 +627,20 @@ function renderTray(){
 function renderControls(){
   const ex = $("#exchangeBtn");
   if(G.exchangeMode){
-    ex.textContent = G.marked.size>0 ? ("Swap marked (" + G.marked.size + ") — costs your turn") : "Tap tiles to mark · tap here to cancel";
-    $("#doneBtn").textContent = "Cancel exchange";
+    ex.textContent = G.marked.size>0 ? scfmt("Swap marked ({0}) — costs your turn",G.marked.size) : scfmt("Tap tiles to mark · tap here to cancel");
+    $("#doneBtn").textContent = scfmt("Cancel exchange");
   } else {
-    ex.textContent = "Exchange tiles";
-    $("#doneBtn").textContent = G.players.length===1 ? "End turn ✓" : "Done ✓";
+    ex.textContent = scfmt("Exchange tiles");
+    $("#doneBtn").textContent = G.players.length===1 ? scfmt("End turn ✓") : scfmt("Done ✓");
   }
   $("#turnwho").textContent = G.over ? "" :
-    ((G.timed ? ("Round " + G.round + " of " + G.roundsMax + " · ") : "") +
-     (G.players.length===1 ? "Your move" : (cur().name + "'s turn")));
+    ((G.timed ? (scfmt("Round {0} of {1}",G.round,G.roundsMax) + " · ") : "") +
+     (G.players.length===1 ? scfmt("Your move") : scfmt("{0}'s turn",cur().name)));
 }
 function fmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
 function renderClock(){
   const ck = $("#clock");
-  if(!G.timed){ ck.textContent = "Untimed"; ck.classList.remove("low"); return; }
+  if(!G.timed){ ck.textContent = scfmt("Untimed"); ck.classList.remove("low"); return; }
   ck.textContent = "⏱ " + fmt(Math.max(0, G.timeLeft));
   ck.classList.toggle("low", G.timeLeft<=10);
 }
@@ -672,7 +684,7 @@ function attemptPlace(rackIdx, k, cellEl){
   if(!info || info.filled) return;
   if(letter !== info.letter){
     if(cellEl){ cellEl.classList.remove("shake"); void cellEl.offsetWidth; cellEl.classList.add("shake"); }
-    toast(letter + " doesn't go there — it slides back to " + cur().name + "'s tray.");
+    toast(scfmt("{0} doesn't go there — it slides back to {1}'s tray.",letter,cur().name));
     G.selectedTile = -1; renderTray(); return;
   }
   info.filled = true;
@@ -688,7 +700,7 @@ function attemptPlace(rackIdx, k, cellEl){
       w.done = true; completedAny = true;
       const pts = wordScore(w);
       cur().score += pts;
-      toast("🎉 " + cur().name + " completed " + w.word + " — +" + pts + " points!");
+      toast(scfmt("🎉 {0} completed {1} — +{2} points!",cur().name,w.word,pts));
       G.offered = (G.offered || []).filter(function(x){ return !G.words[x].done; });
       if(G.activeWord === wi) G.activeWord = G.offered.length ? G.offered[0] : -1;
     }
@@ -771,11 +783,11 @@ $("#exchangeBtn").addEventListener("click", function(){
   if(!G || G.over) return;
   if(!G.exchangeMode){
     if(G.placedThisTurn > 0){
-      toast("You already placed letters this turn — exchange is only before you play, and it costs the turn.");
+      toast(scfmt("You already placed letters this turn — exchange is only before you play, and it costs the turn."));
       return;
     }
     G.exchangeMode = true; G.marked = new Set(); G.selectedTile = -1;
-    toast("Tap the tiles to swap, then tap the Exchange button again. Swapping costs your turn.");
+    toast(scfmt("Tap the tiles to swap, then tap the Exchange button again. Swapping costs your turn."));
     renderTray(); renderControls(); return;
   }
   if(G.marked.size === 0){ G.exchangeMode = false; renderTray(); renderControls(); return; }
@@ -785,7 +797,7 @@ $("#exchangeBtn").addEventListener("click", function(){
   out.forEach(function(L){ G.discard.push(L); });
   drawUp();
   G.exchangeMode = false; G.marked = new Set();
-  toast(cur().name + " exchanged " + out.length + " tile" + (out.length>1?"s":"") + " — turn passes.");
+  toast(SC_LANG==="en" ? cur().name + " exchanged " + out.length + " tile" + (out.length>1?"s":"") + " — turn passes." : scfmt("{0} exchanged {1} tile(s) — turn passes.",cur().name,out.length));
   endTurn(true);
 });
 $("#doneBtn").addEventListener("click", function(){
@@ -803,13 +815,13 @@ let newArm = false, newArmTimer = null;
 $("#newBtn").addEventListener("click", function(){
   if(!G || G.over) return;
   if(!newArm){
-    newArm = true; this.textContent = "Tap again — reset board ↺";
-    newArmTimer = setTimeout(function(){ newArm = false; document.getElementById("newBtn").textContent = "↺ New game"; }, 3000);
+    newArm = true; this.textContent = scfmt("Tap again — reset board ↺");
+    newArmTimer = setTimeout(function(){ newArm = false; document.getElementById("newBtn").textContent = scfmt("↺ New game"); }, 3000);
     return;
   }
-  clearTimeout(newArmTimer); newArm = false; this.textContent = "↺ New game";
+  clearTimeout(newArmTimer); newArm = false; this.textContent = scfmt("↺ New game");
   startGame();
-  toast("Fresh board — same players, level, clock and rounds. Good luck!");
+  toast(scfmt("Fresh board — same players, level, clock and rounds. Good luck!"));
 });
 $("#revealBtn").addEventListener("click", function(){
   $("#overOverlay").classList.remove("show");
@@ -848,13 +860,13 @@ function endTurn(fromExchange){
   if(G.players.length > 1){
     G.current = (G.current + 1) % G.players.length;
     renderAll();
-    $("#passTitle").textContent = cur().name + "'s turn";
-    $("#passNote").textContent = drawn > 0 ? (p.name + " drew " + drawn + " fresh tile" + (drawn>1?"s":"") + " — back to a full tray of 8.") : "";
+    $("#passTitle").textContent = scfmt("{0}'s turn",cur().name);
+    $("#passNote").textContent = drawn > 0 ? (SC_LANG==="en" ? p.name + " drew " + drawn + " fresh tile" + (drawn>1?"s":"") + " — back to a full tray of 8." : scfmt("{0} drew {1} fresh tile(s) — back to a full tray of 8.",p.name,drawn)) : "";
     $("#passOverlay").classList.add("show");
   } else {
     G.timeLeft = G.secsPerTurn;
     renderAll(); startTimer();
-    if(!fromExchange) toast("New turn — tray refilled.");
+    if(!fromExchange) toast(scfmt("New turn — tray refilled."));
   }
 }
 function finishByRounds(){
@@ -875,7 +887,7 @@ function startTimer(){
   G.timerId = setInterval(function(){
     G.timeLeft -= 0.5; renderClock();
     if(G.timeLeft <= 0){
-      toast("⏱ Time! Turn passes.");
+      toast(scfmt("⏱ Time! Turn passes."));
       endTurn(false);
     }
   }, 500);
@@ -891,17 +903,17 @@ function showGameOver(manual, reason){
   saveHS(); renderHS();
   const sorted = G.players.slice().sort(function(a,b){ return b.score - a.score; });
   const top = sorted[0];
-  $("#overTitle").textContent = (manual && G.players.length===1) ? "Game over" :
-    G.players.length===1 ? "Board complete!" :
-    (sorted.length>1 && sorted[1].score === top.score ? "It's a tie!" : ("🏆 " + top.name + " wins!"));
+  $("#overTitle").textContent = (manual && G.players.length===1) ? scfmt("Game over") :
+    G.players.length===1 ? scfmt("Board complete!") :
+    (sorted.length>1 && sorted[1].score === top.score ? scfmt("It's a tie!") : scfmt("🏆 {0} wins!",top.name));
   $("#overSub").textContent =
-    reason === "rounds" ? "The rounds are done — final standings. The unfinished words are revealed on the board:" :
-    manual ? "Game ended early — the unfinished words are revealed on the board. Final standings:" :
-    (G.players.length===1 ? ("You solved every word and banked " + top.score + " points.") : "Every word is solved — final standings:");
+    reason === "rounds" ? scfmt("The rounds are done — final standings. The unfinished words are revealed on the board:") :
+    manual ? scfmt("Game ended early — the unfinished words are revealed on the board. Final standings:") :
+    (G.players.length===1 ? scfmt("You solved every word and banked {0} points.",top.score) : scfmt("Every word is solved — final standings:"));
   const st = $("#standings"); st.innerHTML = "";
   sorted.forEach(function(p){
     const row = document.createElement("div"); row.className = "srow" + (p===G.players[0] ? " me" : "");
-    row.innerHTML = "<b>" + escapeHtml(p.name) + "</b>" + (newHigh[p.name] ? ' <span style="color:var(--amber);font-weight:900">🏆 NEW HIGH!</span>' : "") + "<span class='pts'>" + p.score + "</span>";
+    row.innerHTML = "<b>" + escapeHtml(p.name) + "</b>" + (newHigh[p.name] ? ' <span style="color:var(--amber);font-weight:900">' + scfmt("🏆 NEW HIGH!") + '</span>' : "") + "<span class='pts'>" + p.score + "</span>";
     st.appendChild(row);
   });
   $("#overOverlay").classList.add("show");
@@ -917,5 +929,5 @@ $("#setupBtn").addEventListener("click", function(){
 });
 </script>
 <script src="./game-howto-i18n.js"></script>
-<script src="../o2ol-brand.js" data-game="scrabluko" data-mode="game" data-logo="../o2ol-logo.png" data-anchor="btn:#startBtn"></script></body>
+<script src="../o2ol-brand.js" data-game="scrabluko" data-mode="game" data-logo="../o2ol-logo.png" data-anchor="btn:#startBtn"></script><script>(function(){var L={es:"Volver a Juegos",fr:"Retour aux Jeux",it:"Torna ai Giochi",de:"Zur\u00fcck zu Spielen"};var q=new URLSearchParams(location.search).get("lang");if(q&&L[q]){var es=document.querySelectorAll(".o2olgb-t");for(var i=0;i<es.length;i++)es[i].textContent=L[q];}})();</script></body>
 </html>

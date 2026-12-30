@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -36,7 +37,7 @@ export default function IThoughtSo() {
             full-width panel left ~290px of dead white space on each side
             at desktop width (sweep check 2026-12-25). Game unchanged. */}
         <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ maxWidth: "642px" }}>
-          <iframe title="I Thought So!" src="/games-src/i-thought-so.html" onLoad={(event) => {
+          <iframe title="I Thought So!" src={`/games-src/i-thought-so.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} onLoad={(event) => {
             // Display-only correction for the embedded legacy footer; game logic unchanged.
             try {
               const strongs = event.currentTarget.contentDocument?.querySelectorAll('footer strong') || [];
@@ -44,7 +45,7 @@ export default function IThoughtSo() {
             } catch (_) {}
           }} className="w-full border-0" style={{ height: "min(85vh, 1000px)", minHeight: "620px" }} allow="fullscreen; clipboard-write" />
         </div>
-        <p className="mt-4 text-center text-xs text-white/50">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+        <p className="mt-4 text-center text-xs text-white/50">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
       </div>
     </div>
   );

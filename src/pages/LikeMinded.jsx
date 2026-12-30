@@ -1,3 +1,4 @@
+import {websiteText} from '@/utils/website-translations.mjs';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -240,12 +241,291 @@ const QUESTIONS = {
   }
 };
 
-const ANSWERS = {
-  en:['Strongly me','Mostly me','It depends','Not really me'],
-  es:['Totalmente yo','Bastante yo','Depende','No mucho'],
-  fr:['Tout à fait moi','Plutôt moi','Ça dépend','Pas vraiment moi'],
-  it:['Proprio io','Abbastanza io','Dipende','Non proprio io'],
-  de:['Ganz ich','Eher ich','Kommt darauf an','Eher nicht ich']
+// Q/A matching fix (owner order 2026-12-30): every question now gets the
+// answer set that actually answers its own question type. The old single
+// "Strongly me / Mostly me / It depends / Not really me" scale was served
+// for all 45 questions, so importance questions, either/or questions and
+// scenario questions all carried labels that did not answer them. Answer
+// positions 0-3 are unchanged for every question, so match scoring and
+// saved answer IDs keep their meaning; only the labels are corrected.
+const ANSWER_SCALES = {
+  importance:{
+    en:['Very important','Somewhat important','Not very important','Not important at all'],
+    es:['Muy importante','Algo importante','Poco importante','Nada importante'],
+    fr:['Très important','Assez important','Peu important','Pas important du tout'],
+    it:['Molto importante','Abbastanza importante','Poco importante','Per niente importante'],
+    de:['Sehr wichtig','Ziemlich wichtig','Nicht sehr wichtig','Überhaupt nicht wichtig']
+  },
+  yesNo:{
+    en:['Definitely yes','Probably yes','Probably not','Definitely not'],
+    es:['Definitivamente sí','Probablemente sí','Probablemente no','Definitivamente no'],
+    fr:['Oui, sans hésiter','Probablement oui','Probablement non','Non, pas du tout'],
+    it:['Sicuramente sì','Probabilmente sì','Probabilmente no','Sicuramente no'],
+    de:['Auf jeden Fall','Wahrscheinlich ja','Wahrscheinlich nicht','Auf keinen Fall']
+  },
+  amount:{
+    en:['A lot','Some','A little','Not at all'],
+    es:['Mucho','Algo','Un poco','Nada'],
+    fr:['Beaucoup','Assez','Un peu','Pas du tout'],
+    it:['Molto','Abbastanza','Poco','Per niente'],
+    de:['Sehr viel','Ziemlich viel','Ein wenig','Gar nicht']
+  },
+  weekend:{
+    en:['A cozy weekend at home','A romantic getaway','An adventure trip','Time with family and friends'],
+    es:['Un fin de semana acogedor en casa','Una escapada romántica','Un viaje de aventura','Tiempo con familia y amigos'],
+    fr:['Un week-end douillet à la maison','Une escapade romantique','Un voyage d’aventure','Du temps en famille et entre amis'],
+    it:['Un weekend accogliente a casa','Una fuga romantica','Un viaggio d’avventura','Tempo con famiglia e amici'],
+    de:['Ein gemütliches Wochenende zu Hause','Ein romantischer Kurztrip','Eine Abenteuerreise','Zeit mit Familie und Freunden']
+  },
+  loveVsPlans:{
+    en:['Love','Mostly love','Mostly our future plans','Our future plans'],
+    es:['El amor','Más el amor','Más nuestros planes de futuro','Nuestros planes de futuro'],
+    fr:['L’amour','Plutôt l’amour','Plutôt nos projets d’avenir','Nos projets d’avenir'],
+    it:['L’amore','Più l’amore','Più i nostri progetti futuri','I nostri progetti futuri'],
+    de:['Die Liebe','Eher die Liebe','Eher unsere Zukunftspläne','Unsere Zukunftspläne']
+  },
+  talkWhen:{
+    en:['Right away','After a short cool-down','When the moment feels right','I’d rather let it go'],
+    es:['Enseguida','Después de calmarme un poco','Cuando el momento se sienta adecuado','Prefiero dejarlo pasar'],
+    fr:['Tout de suite','Après un petit temps pour me calmer','Quand le moment semble juste','Je préfère laisser passer'],
+    it:['Subito','Dopo essermi calmato un po’','Quando il momento sembra giusto','Preferisco lasciar perdere'],
+    de:['Sofort','Nach einer kurzen Abkühlung','Wenn der Moment sich richtig anfühlt','Ich lasse es lieber gut sein']
+  },
+  disagreement:{
+    en:['Being heard','Staying calm','Solving the problem','Protecting the relationship'],
+    es:['Ser escuchado','Mantener la calma','Resolver el problema','Proteger la relación'],
+    fr:['Être entendu','Rester calme','Résoudre le problème','Protéger la relation'],
+    it:['Essere ascoltati','Restare calmi','Risolvere il problema','Proteggere la relazione'],
+    de:['Gehört zu werden','Ruhig zu bleiben','Das Problem zu lösen','Die Beziehung zu schützen']
+  },
+  unheard:{
+    en:['Listen more, even if I disagree','Ask what they need to hear','Take a break and revisit it','Stand by my explanation'],
+    es:['Escuchar más, aunque no esté de acuerdo','Preguntar qué necesitan escuchar','Tomar un descanso y retomarlo después','Mantener mi explicación'],
+    fr:['Écouter davantage, même si je ne suis pas d’accord','Demander ce qu’ils ont besoin d’entendre','Faire une pause et y revenir','Maintenir mon explication'],
+    it:['Ascoltare di più, anche se non sono d’accordo','Chiedere cosa hanno bisogno di sentirsi dire','Fare una pausa e riprenderlo dopo','Restare sulla mia spiegazione'],
+    de:['Mehr zuhören, auch wenn ich anderer Meinung bin','Fragen, was sie hören müssen','Eine Pause machen und es später wieder aufgreifen','Bei meiner Erklärung bleiben']
+  },
+  quality:{
+    en:['Honesty','Kindness','Loyalty','A sense of humor'],
+    es:['La honestidad','La amabilidad','La lealtad','El sentido del humor'],
+    fr:['L’honnêteté','La gentillesse','La loyauté','Le sens de l’humour'],
+    it:['L’onestà','La gentilezza','La lealtà','Il senso dell’umorismo'],
+    de:['Ehrlichkeit','Freundlichkeit','Loyalität','Sinn für Humor']
+  },
+  valuesVsInterests:{
+    en:['Values, much more','Values, a bit more','Both about the same','Interests matter more'],
+    es:['Los valores, mucho más','Los valores, un poco más','Ambos por igual','Los intereses importan más'],
+    fr:['Les valeurs, beaucoup plus','Les valeurs, un peu plus','Les deux à égalité','Les intérêts comptent plus'],
+    it:['I valori, molto di più','I valori, un po’ di più','Entrambi allo stesso modo','Gli interessi contano di più'],
+    de:['Werte, viel mehr','Werte, etwas mehr','Beides ungefähr gleich','Interessen sind wichtiger']
+  },
+  familyGatherings:{
+    en:['I love them','I enjoy them','Once in a while is enough','I’d rather skip them'],
+    es:['Me encantan','Los disfruto','De vez en cuando es suficiente','Prefiero saltármelos'],
+    fr:['Je les adore','Je les apprécie','De temps en temps suffit','Je préfère les éviter'],
+    it:['Li adoro','Mi piacciono','Ogni tanto è abbastanza','Preferisco evitarli'],
+    de:['Ich liebe sie','Ich genieße sie','Ab und zu reicht','Ich lasse sie lieber aus']
+  },
+  familyDisapproval:{
+    en:['Standing by my partner','Listening to my family','Finding a middle ground','My own judgment'],
+    es:['Apoyar a mi pareja','Escuchar a mi familia','Buscar un punto medio','Mi propio criterio'],
+    fr:['Soutenir mon partenaire','Écouter ma famille','Trouver un terrain d’entente','Mon propre jugement'],
+    it:['Stare accanto al mio partner','Ascoltare la mia famiglia','Trovare una via di mezzo','Il mio giudizio'],
+    de:['Zu meinem Partner stehen','Auf meine Familie hören','Einen Mittelweg finden','Mein eigenes Urteil']
+  },
+  pace:{
+    en:['Fast and full','Busy but balanced','Slow and relaxed','A mix of everything'],
+    es:['Rápido y lleno','Activo pero equilibrado','Lento y relajado','Una mezcla de todo'],
+    fr:['Rapide et bien rempli','Actif mais équilibré','Lent et détendu','Un mélange de tout'],
+    it:['Veloce e pieno','Attivo ma equilibrato','Lento e rilassato','Un mix di tutto'],
+    de:['Schnell und voll','Aktiv, aber ausgewogen','Langsam und entspannt','Eine Mischung aus allem']
+  },
+  thousand:{
+    en:['Save it','Spend it on something fun','Share an experience together','Pay off a bill'],
+    es:['Ahorrarlo','Gastarlo en algo divertido','Compartir una experiencia juntos','Pagar una cuenta'],
+    fr:['L’épargner','Le dépenser pour quelque chose d’amusant','Partager une expérience ensemble','Payer une facture'],
+    it:['Risparmiarlo','Spenderlo per qualcosa di divertente','Condividere un’esperienza insieme','Pagare una bolletta'],
+    de:['Es sparen','Es für etwas Schönes ausgeben','Gemeinsam etwas erleben','Eine Rechnung bezahlen']
+  },
+  moneyHandling:{
+    en:['Combine everything','Split costs by income','One shared account, plus personal accounts','Keep money fully separate'],
+    es:['Combinarlo todo','Dividir los gastos según los ingresos','Una cuenta compartida y cuentas personales','Mantener el dinero totalmente separado'],
+    fr:['Tout mettre en commun','Partager les frais selon les revenus','Un compte commun, plus des comptes personnels','Garder l’argent totalement séparé'],
+    it:['Mettere tutto in comune','Dividere le spese in base al reddito','Un conto comune, più conti personali','Tenere i soldi del tutto separati'],
+    de:['Alles zusammenlegen','Kosten nach Einkommen aufteilen','Ein gemeinsames Konto plus eigene Konten','Geld völlig getrennt halten']
+  },
+  riskSupport:{
+    en:['Without hesitation','Yes, with a solid plan','Only if the risk is small','No, I couldn’t'],
+    es:['Sin dudarlo','Sí, con un plan sólido','Solo si el riesgo es pequeño','No, no podría'],
+    fr:['Sans hésiter','Oui, avec un plan solide','Seulement si le risque est faible','Non, je ne pourrais pas'],
+    it:['Senza esitazione','Sì, con un piano solido','Solo se il rischio è piccolo','No, non potrei'],
+    de:['Ohne zu zögern','Ja, mit einem soliden Plan','Nur wenn das Risiko klein ist','Nein, das könnte ich nicht']
+  },
+  messages:{
+    en:['Never','Only with permission','Only in a real emergency','Anytime — no secrets'],
+    es:['Nunca','Solo con permiso','Solo en una emergencia real','Cuando sea — sin secretos'],
+    fr:['Jamais','Seulement avec permission','Seulement en cas d’urgence réelle','N’importe quand — pas de secrets'],
+    it:['Mai','Solo con il permesso','Solo in una vera emergenza','In qualsiasi momento — niente segreti'],
+    de:['Niemals','Nur mit Erlaubnis','Nur in einem echten Notfall','Jederzeit — keine Geheimnisse']
+  },
+  boundaryConflict:{
+    en:['Find a compromise','Respect it, even if it feels unfair','Bring in a counselor','It depends on the boundary'],
+    es:['Buscar un compromiso','Respetarlo, aunque parezca injusto','Acudir a un consejero','Depende del límite'],
+    fr:['Trouver un compromis','Le respecter, même si cela semble injuste','Faire appel à un conseiller','Cela dépend de la limite'],
+    it:['Trovare un compromesso','Rispettarlo, anche se sembra ingiusto','Rivolgersi a un consulente','Dipende dal confine'],
+    de:['Einen Kompromiss finden','Sie respektieren, auch wenn es sich unfair anfühlt','Eine Beratung hinzuziehen','Es hängt von der Grenze ab']
+  },
+  futureGoal:{
+    en:['Travel the world','Build a home','Start a family','Build a business or career'],
+    es:['Viajar por el mundo','Construir un hogar','Formar una familia','Crear un negocio o una carrera'],
+    fr:['Voyager dans le monde entier','Construire un foyer','Fonder une famille','Bâtir une entreprise ou une carrière'],
+    it:['Viaggiare per il mondo','Costruire una casa','Creare una famiglia','Costruire un’attività o una carriera'],
+    de:['Die Welt bereisen','Ein Zuhause aufbauen','Eine Familie gründen','Ein Unternehmen oder eine Karriere aufbauen']
+  },
+  planAhead:{
+    en:['Years ahead','About a year','A few months','Take life as it comes'],
+    es:['Con años de anticipación','Como un año','Unos pocos meses','Vivir el momento'],
+    fr:['Des années à l’avance','Environ un an','Quelques mois','Vivre au jour le jour'],
+    it:['Con anni di anticipo','Circa un anno','Qualche mese','Vivere alla giornata'],
+    de:['Jahre im Voraus','Etwa ein Jahr','Ein paar Monate','Das Leben auf sich zukommen lassen']
+  },
+  dreamDecide:{
+    en:['Whoever feels it most leads','Take turns','Find a way to combine both','Choose the more practical dream'],
+    es:['Que lidere quien lo sienta más','Turnarse','Buscar una forma de combinarlos','Elegir el sueño más práctico'],
+    fr:['Que celui qui le désire le plus mène','Chacun son tour','Trouver un moyen de combiner les deux','Choisir le rêve le plus pratique'],
+    it:['Guida chi lo desidera di più','Fare a turno','Trovare un modo per combinarli','Scegliere il sogno più pratico'],
+    de:['Wer es sich am meisten wünscht, geht voran','Sich abwechseln','Einen Weg finden, beide zu verbinden','Den praktischeren Traum wählen']
+  },
+  weekendTrip:{
+    en:['The beach','The mountains','A new city','A cozy staycation'],
+    es:['La playa','Las montañas','Una ciudad nueva','Un descanso en casa'],
+    fr:['La plage','La montagne','Une nouvelle ville','Un week-end douillet à la maison'],
+    it:['La spiaggia','La montagna','Una nuova città','Un weekend rilassante a casa'],
+    de:['Der Strand','Die Berge','Eine neue Stadt','Ein gemütliches Wochenende zu Hause']
+  },
+  planWrong:{
+    en:['Laugh it off','Fix it quickly','Go with the flow','Take a moment to regroup'],
+    es:['Reírme de ello','Arreglarlo rápidamente','Dejarme llevar','Tomarme un momento para recuperarme'],
+    fr:['En rire','Le réparer vite','Suivre le courant','Prendre un moment pour me ressaisir'],
+    it:['Riderci sopra','Sistemarlo in fretta','Seguire la corrente','Prendermi un momento per riprendermi'],
+    de:['Darüber lachen','Es schnell in Ordnung bringen','Mich treiben lassen','Mich kurz sammeln']
+  },
+  spontaneity:{
+    en:['I’d drop everything','Very spontaneous','Somewhat spontaneous','Not spontaneous at all'],
+    es:['Lo dejaría todo','Muy espontáneo','Algo espontáneo','Nada espontáneo'],
+    fr:['Je laisserais tout tomber','Très spontané','Assez spontané','Pas spontané du tout'],
+    it:['Lascerei tutto','Molto spontaneo','Abbastanza spontaneo','Per niente spontaneo'],
+    de:['Ich würde alles stehen und liegen lassen','Sehr spontan','Ziemlich spontan','Überhaupt nicht spontan']
+  },
+  humorKind:{
+    en:['Silly and playful','Witty and clever','Dry and sarcastic','Slapstick and physical'],
+    es:['Tonto y juguetón','Ingenioso y agudo','Seco y sarcástico','Físico y exagerado'],
+    fr:['Bête et joueur','Spirituel et malin','Sec et sarcastique','Burlesque et physique'],
+    it:['Sciocco e giocoso','Arguto e intelligente','Secco e sarcastico','Comico e fisico'],
+    de:['Albern und verspielt','Geistreich und clever','Trocken und sarkastisch','Slapstick und körperlich']
+  },
+  jokingTension:{
+    en:['It usually helps','It can help','It can make it worse','It usually makes it worse'],
+    es:['Suele ayudar','Puede ayudar','Puede empeorarlo','Suele empeorarlo'],
+    fr:['Cela aide en général','Cela peut aider','Cela peut aggraver les choses','Cela aggrave en général les choses'],
+    it:['Di solito aiuta','Può aiutare','Può peggiorare le cose','Di solito peggiora le cose'],
+    de:['Es hilft meistens','Es kann helfen','Es kann es schlimmer machen','Es macht es meistens schlimmer']
+  },
+  activity:{
+    en:['Something outdoors','Games at home','Cooking together','Relaxing and recharging'],
+    es:['Algo al aire libre','Juegos en casa','Cocinar juntos','Descansar y recargar energías'],
+    fr:['Quelque chose en plein air','Des jeux à la maison','Cuisiner ensemble','Se détendre et se ressourcer'],
+    it:['Qualcosa all’aria aperta','Giochi a casa','Cucinare insieme','Rilassarsi e ricaricarsi'],
+    de:['Etwas draußen','Spiele zu Hause','Gemeinsam kochen','Entspannen und Auftanken']
+  },
+  hobbies:{
+    en:['Definitely yes','Probably','Not necessary','No — separate hobbies are fine'],
+    es:['Definitivamente sí','Probablemente','No es necesario','No — los pasatiempos separados están bien'],
+    fr:['Oui, absolument','Probablement','Pas nécessaire','Non — les loisirs séparés sont très bien'],
+    it:['Sicuramente sì','Probabilmente','Non è necessario','No — gli hobby separati vanno bene'],
+    de:['Auf jeden Fall','Wahrscheinlich','Nicht nötig','Nein — getrennte Hobbys sind in Ordnung']
+  },
+  tripStyle:{
+    en:['Adventure','Relaxation','Culture and sights','Food and flavors'],
+    es:['Aventura','Relajación','Cultura y lugares de interés','Comida y sabores'],
+    fr:['Aventure','Détente','Culture et visites','Cuisine et saveurs'],
+    it:['Avventura','Relax','Cultura e visite','Cibo e sapori'],
+    de:['Abenteuer','Entspannung','Kultur und Sehenswürdigkeiten','Essen und Genuss']
+  },
+  travelMatters:{
+    en:['Seeing new places','The food','Rest and relaxation','Time together'],
+    es:['Conocer lugares nuevos','La comida','El descanso y la relajación','El tiempo juntos'],
+    fr:['Découvrir de nouveaux endroits','La cuisine','Le repos et la détente','Le temps passé ensemble'],
+    it:['Vedere posti nuovi','Il cibo','Riposo e relax','Il tempo insieme'],
+    de:['Neue Orte sehen','Das Essen','Ruhe und Entspannung','Die gemeinsame Zeit']
+  },
+  dateNight:{
+    en:['A movie','Live music','A game night','Dinner out'],
+    es:['Una película','Música en vivo','Una noche de juegos','Una cena fuera'],
+    fr:['Un film','De la musique en direct','Une soirée jeux','Un dîner au restaurant'],
+    it:['Un film','Musica dal vivo','Una serata di giochi','Una cena fuori'],
+    de:['Ein Film','Livemusik','Ein Spieleabend','Ein Abendessen auswärts']
+  },
+  tastesOverlap:{
+    en:['Definitely','Mostly, yes','Only with effort','Probably not'],
+    es:['Definitivamente','En su mayoría, sí','Solo con esfuerzo','Probablemente no'],
+    fr:['Certainement','En grande partie, oui','Seulement avec des efforts','Probablement pas'],
+    it:['Sicuramente','Per lo più sì','Solo con impegno','Probabilmente no'],
+    de:['Auf jeden Fall','Größtenteils ja','Nur mit Mühe','Wahrscheinlich nicht']
+  },
+  morning:{
+    en:['Up early, full of energy','Slow and quiet','Coffee before conversation','Snooze as long as possible'],
+    es:['Levantarme temprano, con energía','Despacio y en silencio','Café antes de conversar','Dormir todo lo posible'],
+    fr:['Debout tôt, plein d’énergie','Lentement et en silence','Le café avant la conversation','Dormir le plus longtemps possible'],
+    it:['Alzarmi presto, pieno di energia','Con calma e in silenzio','Il caffè prima di parlare','Dormire il più possibile'],
+    de:['Früh auf, voller Energie','Langsam und ruhig','Kaffee vor Gesprächen','So lange wie möglich weiterschlafen']
+  },
+  freeHour:{
+    en:['Rest and recharge','Get something done','Call someone I love','Do something fun'],
+    es:['Descansar y recargar energías','Adelantar algo pendiente','Llamar a alguien que quiero','Hacer algo divertido'],
+    fr:['Me reposer et me ressourcer','Avancer quelque chose','Appeler quelqu’un que j’aime','Faire quelque chose d’amusant'],
+    it:['Riposare e ricaricarmi','Portare a termine qualcosa','Chiamare qualcuno che amo','Fare qualcosa di divertente'],
+    de:['Ausruhen und Auftanken','Etwas erledigen','Jemanden anrufen, den ich liebe','Etwas Schönes unternehmen']
+  },
+  predictability:{
+    en:['Predictability','Mostly predictability','Mostly surprise','Surprise'],
+    es:['La previsibilidad','Más previsibilidad','Más sorpresa','La sorpresa'],
+    fr:['La prévisibilité','Plutôt la prévisibilité','Plutôt la surprise','La surprise'],
+    it:['La prevedibilità','Più prevedibilità','Più sorpresa','La sorpresa'],
+    de:['Verlässlichkeit','Eher Verlässlichkeit','Eher Überraschung','Überraschung']
+  },
+  truth:{
+    en:['My past','My fears','My imperfections','My dreams'],
+    es:['Mi pasado','Mis miedos','Mis imperfecciones','Mis sueños'],
+    fr:['Mon passé','Mes peurs','Mes imperfections','Mes rêves'],
+    it:['Il mio passato','Le mie paure','Le mie imperfezioni','I miei sogni'],
+    de:['Meine Vergangenheit','Meine Ängste','Meine Unvollkommenheiten','Meine Träume']
+  },
+  identity:{
+    en:['Strongly me','Mostly me','It depends','Not really me'],
+    es:['Totalmente yo','Bastante yo','Depende','No mucho'],
+    fr:['Tout à fait moi','Plutôt moi','Ça dépend','Pas vraiment moi'],
+    it:['Proprio io','Abbastanza io','Dipende','Non proprio io'],
+    de:['Ganz ich','Eher ich','Kommt darauf an','Eher nicht ich']
+  }
+};
+
+const QUESTION_ANSWER_SETS = {
+  'Relationship Goals': { easy:'weekend', real:'importance', deep:'loveVsPlans' },
+  'Communication': { easy:'talkWhen', real:'disagreement', deep:'unheard' },
+  'Values': { easy:'quality', real:'valuesVsInterests', deep:'yesNo' },
+  'Family': { easy:'familyGatherings', real:'amount', deep:'familyDisapproval' },
+  'Lifestyle': { easy:'pace', real:'importance', deep:'yesNo' },
+  'Money & Ambition': { easy:'thousand', real:'moneyHandling', deep:'riskSupport' },
+  'Boundaries': { easy:'amount', real:'messages', deep:'boundaryConflict' },
+  'Future Priorities': { easy:'futureGoal', real:'planAhead', deep:'dreamDecide' },
+  'Fun Scenarios': { easy:'weekendTrip', real:'planWrong', deep:'spontaneity' },
+  'Humor': { easy:'humorKind', real:'importance', deep:'jokingTension' },
+  'Activities': { easy:'activity', real:'hobbies', deep:'amount' },
+  'Food & Travel': { easy:'tripStyle', real:'travelMatters', deep:'yesNo' },
+  'Entertainment': { easy:'dateNight', real:'amount', deep:'tastesOverlap' },
+  'Daily Preferences': { easy:'morning', real:'amount', deep:'amount' },
+  'Wild Card': { easy:'freeHour', real:'predictability', deep:'truth' }
 };
 
 function depthKey(depth) {
@@ -329,7 +609,8 @@ export default function LikeMinded() {
   const categoryIndex = Math.max(0, CANONICAL_CATEGORIES.indexOf(category));
   const activeCanonicalCategory = CANONICAL_CATEGORIES[(categoryIndex + questionNo - 1) % CANONICAL_CATEGORIES.length];
   const questionText = QUESTIONS[activeCanonicalCategory]?.[depthKey(depth)]?.[lang] || QUESTIONS[activeCanonicalCategory]?.real?.en;
-  const answers = ANSWERS[lang] || ANSWERS.en;
+  const answerScale = ANSWER_SCALES[QUESTION_ANSWER_SETS[activeCanonicalCategory]?.[depthKey(depth)]] || ANSWER_SCALES.identity;
+  const answers = answerScale[lang] || answerScale.en;
   const displayCategory = t.categoriesList[CANONICAL_CATEGORIES.indexOf(activeCanonicalCategory)] || activeCanonicalCategory;
 
   const refreshTokenState=async()=>{
@@ -658,9 +939,11 @@ export default function LikeMinded() {
   const modeHeader = (
     <>
       <ReportProblem game="like-minded" gameLabel="Like Minded?" />
-      <div className="mx-auto mb-4 flex max-w-[1400px] items-center justify-between gap-4 px-3 sm:px-5">
-        <button onClick={goHome} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-950"><ArrowLeft className="h-4 w-4" /> {t.back}</button>
-        <div className="rounded-full bg-slate-900 px-3 py-1.5 text-xs font-black tracking-wide text-white">LIKE MINDED?</div>
+      <div className="mx-auto mb-4 max-w-[1400px] px-3 sm:px-5">
+        <div className="flex items-center justify-between gap-4">
+          <button onClick={goHome} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-950"><ArrowLeft className="h-4 w-4" /> {t.back}</button>
+        </div>
+        <h1 className="mt-3 text-center text-4xl font-black uppercase leading-none tracking-tight text-slate-950 sm:text-5xl">{t.title}</h1>
       </div>
       <div className="mx-auto mb-6 max-w-[1400px] px-3 sm:px-5"><GameLeaderboard game="like_minded"/></div>
     </>
@@ -871,9 +1154,9 @@ export default function LikeMinded() {
           <Link
             to={createPageUrl('CooperativeGames')}
             aria-label={t.back}
-            className="absolute left-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-black/50"
+            className="absolute left-4 top-4 z-20 inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm font-bold text-white backdrop-blur-md transition hover:bg-black/50"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ArrowLeft className="h-5 w-5" /> {t.back}
           </Link>
           <img src="/game-cards/card-like-minded.jpg" alt="Like Minded?" className="mx-auto block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         </div>
@@ -969,7 +1252,7 @@ export default function LikeMinded() {
           </div>
         </div>
       </section>
-      <p className="pb-8 text-center text-xs text-slate-400">Copyright © 2026 EPS Venture Group. All rights reserved.</p>
+      <p className="pb-8 text-center text-xs text-slate-400">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>
     </div>
   );
 }

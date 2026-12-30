@@ -51,6 +51,10 @@ import { handleFoundingPerksRequest } from './founding-perks';
 import { handleWhatShouldTheyDoRequest } from './what-should-they-do';
 import { handleWorldWhatSayYouRequest } from './world-what-say-you';
 import { handleReportProblemRequest } from './report-problem';
+import { handleEmailListRequest } from './email-list';
+import { handleEmailListWeeklyRequest, maybeRunWeeklyDateEmailForToday } from './email-list-weekly';
+import { handleDateIdeaBonusRequest } from './date-idea-bonus';
+import { handleCampaignGateway } from './campaign-service-gateway.js';
 import { handleSuggestQuestionRequest } from './suggest-question';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
@@ -239,7 +243,7 @@ const CONTENT_SECURITY_POLICY = [
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://checkout.stripe.com",
+  "form-action 'self' https://checkout.stripe.com https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech https://evg-user-central-prelaunch.hwy99signs.workers.dev",
   "frame-ancestors 'self'",
 ].join('; ');
 const STRICT_TRANSPORT_SECURITY = 'max-age=31536000; includeSubDomains';
@@ -483,6 +487,24 @@ async function handleFetchV2(request, env, ctx) {
       if (response) return response;
     }
 
+    // The separate campaign Worker has only a read-only Hyperdrive binding.
+    // Never pass session cookies, caller URLs or user-controlled headers into it.
+    if (url.pathname === '/api/bonus-dates-2027') {
+      const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+      if (request.method !== 'GET') return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers});
+      if (env.O2OL_DEPLOYMENT_ENV !== 'prelaunch' || env.O2OL_PRELAUNCH_NO_OUTBOUND !== 'true' || env.BONUS_CAMPAIGN_ENABLED !== 'true' || !env.BONUS_CAMPAIGN_SERVICE) {
+        return new Response(JSON.stringify({error:'Campaign unavailable'}),{status:503,headers});
+      }
+      try {
+        return await env.BONUS_CAMPAIGN_SERVICE.fetch(new Request('https://campaign.internal/api/bonus-dates-2027',{method:'GET'}));
+      } catch {
+        return new Response(JSON.stringify({error:'Campaign temporarily unavailable'}),{status:503,headers});
+      }
+    }
+
+    const campaignGateway = await handleCampaignGateway(request, env, url);
+    if (campaignGateway) return campaignGateway;
+
     if (url.pathname.startsWith('/api/date-idea-library')) return handleDateIdeaLibraryRequest(request,env,url);
 
     if (url.pathname.startsWith('/api/love-note-library')) {
@@ -590,6 +612,25 @@ async function handleFetchV2(request, env, ctx) {
 
     if (url.pathname === '/api/report-problem') {
       const response = await handleReportProblemRequest(request, env, url);
+      if (response) return response;
+    }
+
+    // Guest email-list signup for the 52 Dates in 52 Weeks Challenge
+    // (owner order 2026-12-27). Public by design — no account or session:
+    // subscribe (double opt-in), confirm and unsubscribe links.
+    if (url.pathname.startsWith('/api/email-list/')) {
+      const response = await handleEmailListRequest(request, env, url);
+      if (response) return response;
+      // Weekly date-idea send: token-gated run trigger + run records
+      // (owner approved the mailing system 2026-12-28).
+      const weeklyResponse = await handleEmailListWeeklyRequest(request, env, url);
+      if (weeklyResponse) return weeklyResponse;
+    }
+
+    // Bonus Date Ideas (owner design 2026-12-28): public list serves
+    // published bonuses only; create/publish are token-gated.
+    if (url.pathname.startsWith('/api/date-idea-bonus')) {
+      const response = await handleDateIdeaBonusRequest(request, env, url);
       if (response) return response;
     }
 
@@ -723,6 +764,14 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
+    // Weekly date-idea email (52 Dates challenge): the runner itself
+    // honors O2OL_PRELAUNCH_NO_OUTBOUND — in prelaunch it records what
+    // WOULD have been sent instead of sending — so it runs before the
+    // prelaunch early return below. It only acts on a campaign Monday.
+    ctx.waitUntil(
+      maybeRunWeeklyDateEmailForToday(env, 'https://one2onelove.com')
+        .catch(() => console.error('O2OL weekly date-email run failed')),
+    );
     if (env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true') return;
     // The separately staged aggregate telemetry pipeline is wired but remains disabled in prelaunch.
     if (String(env.O2OL_EPSCIE_ENABLED || '').toLowerCase() === 'true') {

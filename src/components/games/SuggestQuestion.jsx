@@ -1,3 +1,5 @@
+import {websiteText} from '@/utils/website-translations.mjs';
+import {useLanguage} from '@/Layout';
 import React, { useState } from "react";
 import { Check, Lightbulb, Send, X } from "lucide-react";
 import { getVisitorId } from "@/lib/whatShouldTheyDo";
@@ -11,6 +13,8 @@ import { getVisitorId } from "@/lib/whatShouldTheyDo";
 // tech support inbox for review — a suggestion never goes live in the game
 // on its own.
 export default function SuggestQuestion({ game, gameLabel }) {
+  const {currentLanguage}=useLanguage();
+  const tr=key=>websiteText(key,currentLanguage);
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [email, setEmail] = useState("");
@@ -45,7 +49,7 @@ export default function SuggestQuestion({ game, gameLabel }) {
       }
       setSent(true);
     } catch (err) {
-      setError(err?.message || "Your suggestion could not be sent. Please try again.");
+      setError("Your suggestion could not be sent. Please try again.");
     } finally {
       setSending(false);
     }
@@ -65,20 +69,20 @@ export default function SuggestQuestion({ game, gameLabel }) {
         type="button"
         onClick={() => setOpen(true)}
         className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#b8860b] px-3 text-center text-sm font-black text-white"
-        aria-label="Suggest a question"
+        aria-label={tr("Suggest a question")}
       >
-        <Lightbulb className="h-4 w-4" /> Suggest a Question
+        <Lightbulb className="h-4 w-4" /> {tr("Suggest a Question")}
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-3 sm:items-center" role="dialog" aria-modal="true" aria-label="Suggest a question">
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-3 sm:items-center" role="dialog" aria-modal="true" aria-label={tr("Suggest a question")}>
           <div className="w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-black text-[#17345f]">Suggest a question</h2>
-                <p className="mt-0.5 text-sm font-semibold text-slate-500">Game: {gameLabel}</p>
+                <h2 className="text-lg font-black text-[#17345f]">{tr("Suggest a question")}</h2>
+                <p className="mt-0.5 text-sm font-semibold text-slate-500">{tr("Game:")} {gameLabel}</p>
               </div>
-              <button type="button" onClick={close} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200" aria-label="Close">
+              <button type="button" onClick={close} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200" aria-label={tr("Close")}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -88,24 +92,24 @@ export default function SuggestQuestion({ game, gameLabel }) {
                 <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-100 text-emerald-700">
                   <Check className="h-6 w-6" />
                 </div>
-                <p className="mt-3 font-bold text-[#17345f]">Thank you — your question was sent to our team for review.</p>
+                <p className="mt-3 font-bold text-[#17345f]">{tr("Thank you — your question was sent to our team for review.")}</p>
                 <button type="button" onClick={close} className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#102f60] px-5 font-black text-white">
-                  Close
+                  {tr("Close")}
                 </button>
               </div>
             ) : (
               <>
-                <label className="mt-4 block text-sm font-bold text-[#17345f]" htmlFor={`sq-question-${game}`}>Your yes-or-no question for the world</label>
+                <label className="mt-4 block text-sm font-bold text-[#17345f]" htmlFor={`sq-question-${game}`}>{tr("Your yes-or-no question for the world")}</label>
                 <textarea
                   id={`sq-question-${game}`}
                   value={question}
                   onChange={e => setQuestion(e.target.value)}
                   rows={3}
                   maxLength={500}
-                  placeholder="Should …?"
+                  placeholder={tr("Should …?")}
                   className="mt-1.5 w-full rounded-2xl border border-slate-300 px-3 py-2.5 text-base text-slate-900 outline-none focus:border-[#102f60]"
                 />
-                <label className="mt-3 block text-sm font-bold text-[#17345f]" htmlFor={`sq-email-${game}`}>Your email (optional, if you want a reply)</label>
+                <label className="mt-3 block text-sm font-bold text-[#17345f]" htmlFor={`sq-email-${game}`}>{tr("Your email (optional, if you want a reply)")}</label>
                 <input
                   id={`sq-email-${game}`}
                   type="email"
@@ -115,15 +119,15 @@ export default function SuggestQuestion({ game, gameLabel }) {
                   placeholder="you@example.com"
                   className="mt-1.5 w-full rounded-2xl border border-slate-300 px-3 py-2.5 text-base text-slate-900 outline-none focus:border-[#102f60]"
                 />
-                <p className="mt-3 text-xs font-semibold text-slate-400">Suggestions are reviewed by our team first — they do not appear in the game automatically.</p>
-                {error && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
+                <p className="mt-3 text-xs font-semibold text-slate-400">{tr("Suggestions are reviewed by our team first — they do not appear in the game automatically.")}</p>
+                {error && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{tr(error)}</p>}
                 <button
                   type="button"
                   onClick={submit}
                   disabled={sending}
                   className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#102f60] px-5 font-black text-white disabled:opacity-60"
                 >
-                  <Send className="h-4 w-4" /> {sending ? "Sending…" : "Send suggestion"}
+                  <Send className="h-4 w-4" /> {sending ? tr("Sending…") : tr("Send suggestion")}
                 </button>
               </>
             )}
