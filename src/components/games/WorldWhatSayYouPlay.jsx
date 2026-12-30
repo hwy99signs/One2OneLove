@@ -140,6 +140,55 @@ export const WWSY_CATEGORY_META = {
   "technology-future": { icon: "🚀", a: "#7c3aed", b: "#a78bfa" },
 };
 
+const WWSY_CATEGORY_LABELS = {
+  "everyday-life": [
+    "Vida cotidiana",
+    "Vie quotidienne",
+    "Vita quotidiana",
+    "Alltag"
+  ],
+  "school-learning": [
+    "Escuela y aprendizaje",
+    "École et apprentissage",
+    "Scuola e apprendimento",
+    "Schule und Lernen"
+  ],
+  "work": [
+    "Trabajo",
+    "Travail",
+    "Lavoro",
+    "Arbeit"
+  ],
+  "travel-places": [
+    "Viajes y lugares",
+    "Voyages et lieux",
+    "Viaggi e luoghi",
+    "Reisen und Orte"
+  ],
+  "food": [
+    "Comida",
+    "Alimentation",
+    "Cibo",
+    "Essen"
+  ],
+  "our-planet": [
+    "Nuestro planeta",
+    "Notre planète",
+    "Il nostro pianeta",
+    "Unser Planet"
+  ],
+  "technology-future": [
+    "Tecnología y futuro",
+    "Technologie et avenir",
+    "Tecnologia e futuro",
+    "Technologie und Zukunft"
+  ]
+};
+function categoryLabel(cat, lang) {
+  const i = ["es","fr","it","de"].indexOf(lang);
+  return WWSY_CATEGORY_LABELS[cat]?.[i] || cat.replace(/-/g, " ");
+}
+
 const COUNTRY_MINIMUM_VOTES = 5;
 const VOTES_STORAGE_KEY = "o2ol_wwsy_page_votes_v1";
 
@@ -172,7 +221,7 @@ function countryName(code, language) {
   }
 }
 
-function QuestionBrowser({ questions, onClose, onSelect, t }) {
+function QuestionBrowser({ questions, onClose, onSelect, t, language }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const categories = useMemo(() => [...new Set(questions.map(q => q.category))], [questions]);
@@ -207,7 +256,7 @@ function QuestionBrowser({ questions, onClose, onSelect, t }) {
               <button type="button" onClick={() => setCategory("all")} className={`rounded-full px-3 py-2 text-xs font-black ${category === "all" ? "bg-[#0b2a5b] text-white" : "bg-slate-100 text-slate-600"}`}>{t.all}</button>
               {categories.map(cat => (
                 <button key={cat} type="button" onClick={() => setCategory(cat)} className={`rounded-full px-3 py-2 text-xs font-black ${category === cat ? "bg-[#0b2a5b] text-white" : "bg-slate-100 text-slate-600"}`}>
-                  {(WWSY_CATEGORY_META[cat]?.icon || "🌍")} {cat.replace(/-/g, " ")}
+                  {(WWSY_CATEGORY_META[cat]?.icon || "🌍")} {categoryLabel(cat, language)}
                 </button>
               ))}
             </div>
@@ -355,7 +404,7 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
   return (
     <>
       {browserOpen && questions && (
-        <QuestionBrowser questions={questions} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} />
+        <QuestionBrowser language={currentLanguage} questions={questions} onClose={() => setBrowserOpen(false)} onSelect={openQuestion} t={t} />
       )}
 
       {questions === null ? (
@@ -380,7 +429,7 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
             <div className="absolute -bottom-14 -left-8 h-40 w-40 rounded-full bg-white/10" />
             <div className="relative flex items-start justify-between gap-3 p-4 pb-0 sm:p-5 sm:pb-0">
               <span className="rounded-full bg-black/25 px-3 py-2 text-xs font-black uppercase tracking-wide text-white backdrop-blur">
-                {theme.icon} {question.category.replace(/-/g, " ")}
+                {theme.icon} {categoryLabel(question.category, currentLanguage)}
               </span>
               <span className="rounded-full bg-black/25 px-3 py-2 text-xs font-black text-white backdrop-blur">
                 {questionIndex + 1}/{questions.length}
@@ -434,7 +483,7 @@ export default function WorldWhatSayYouPlay({ variant = "page", openBrowserSigna
         <div className="grid gap-5">
           <section className="mx-auto w-full max-w-[1400px] rounded-3xl bg-white p-5 shadow-lg sm:p-6">
             <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-black uppercase tracking-wide text-white" style={{ background: theme.a }}>
-              {theme.icon} {question.category.replace(/-/g, " ")}
+              {theme.icon} {categoryLabel(question.category, currentLanguage)}
             </div>
             <h2 className={`mt-4 font-black leading-tight text-[#0b2a5b] ${isCard ? "text-xl sm:text-2xl" : "text-2xl"}`}>{question.question}</h2>
             <div className={`mt-5 rounded-2xl p-4 ${selectedChoice === "yes" ? "bg-emerald-50" : "bg-red-50"}`}>
