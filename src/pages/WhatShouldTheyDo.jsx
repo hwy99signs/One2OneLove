@@ -64,7 +64,7 @@ const CATEGORY_LABELS = {
 
 const COPY = {
   en: {
-    relationshipGames:"Relationship Games", questions:"Questions", suggestQuestion:"Suggest a Question",
+    relationshipGames:"Relationship Games", backGames:"Back to Relationship Games", questions:"Questions", suggestQuestion:"Suggest a Question",
     titleA:"What Should", titleB:"They Do?", subtitle:"Vote first. Then see what the world thinks.",
     realPeople:"Real People.", realDilemmas:"Real Dilemmas.", realOpinions:"Real Opinions.",
     sceneBased:"Scene-Based", categoryGraphic:"Category Graphic", textLed:"Text-Led",
@@ -81,7 +81,7 @@ const COPY = {
     search:"Search dilemmas...", all:"All", footer:(a,b)=>`${a} recovered launch questions • ${b} relationship categories • dynamic visual rotation`
   },
   es: {
-    relationshipGames:"Juegos de Pareja", questions:"Preguntas", suggestQuestion:"Sugerir una Pregunta",
+    relationshipGames:"Juegos de Pareja", backGames:"Volver a Juegos", questions:"Preguntas", suggestQuestion:"Sugerir una Pregunta",
     titleA:"¿Qué Deberían", titleB:"Hacer?", subtitle:"Vota primero. Después mira lo que piensa el mundo.",
     realPeople:"Personas Reales.", realDilemmas:"Dilemas Reales.", realOpinions:"Opiniones Reales.",
     sceneBased:"Basado en Escena", categoryGraphic:"Gráfico de Categoría", textLed:"Enfoque de Texto",
@@ -98,7 +98,7 @@ const COPY = {
     search:"Buscar dilemas...", all:"Todas", footer:(a,b)=>`${a} preguntas recuperadas para el lanzamiento • ${b} categorías de relación • rotación visual dinámica`
   },
   fr: {
-    relationshipGames:"Jeux de Couple", questions:"Questions", suggestQuestion:"Suggérer une Question",
+    relationshipGames:"Jeux de Couple", backGames:"Retour aux Jeux", questions:"Questions", suggestQuestion:"Suggérer une Question",
     titleA:"Que Devraient-Ils", titleB:"Faire ?", subtitle:"Votez d’abord. Découvrez ensuite ce que pense le monde.",
     realPeople:"Vraies Personnes.", realDilemmas:"Vrais Dilemmes.", realOpinions:"Vraies Opinions.",
     sceneBased:"Basé sur une Scène", categoryGraphic:"Visuel de Catégorie", textLed:"Axé sur le Texte",
@@ -115,7 +115,7 @@ const COPY = {
     search:"Rechercher des dilemmes...", all:"Toutes", footer:(a,b)=>`${a} questions récupérées pour le lancement • ${b} catégories relationnelles • rotation visuelle dynamique`
   },
   it: {
-    relationshipGames:"Giochi di Coppia", questions:"Domande", suggestQuestion:"Suggerisci una Domanda",
+    relationshipGames:"Giochi di Coppia", backGames:"Torna ai Giochi", questions:"Domande", suggestQuestion:"Suggerisci una Domanda",
     titleA:"Cosa Dovrebbero", titleB:"Fare?", subtitle:"Vota prima. Poi scopri cosa ne pensa il mondo.",
     realPeople:"Persone Vere.", realDilemmas:"Dilemmi Veri.", realOpinions:"Opinioni Vere.",
     sceneBased:"Basato su Scena", categoryGraphic:"Grafica di Categoria", textLed:"Guidato dal Testo",
@@ -132,7 +132,7 @@ const COPY = {
     search:"Cerca dilemmi...", all:"Tutte", footer:(a,b)=>`${a} domande recuperate per il lancio • ${b} categorie di relazione • rotazione visiva dinamica`
   },
   de: {
-    relationshipGames:"Beziehungsspiele", questions:"Fragen", suggestQuestion:"Frage Vorschlagen",
+    relationshipGames:"Beziehungsspiele", backGames:"Zurück zu Spielen", questions:"Fragen", suggestQuestion:"Frage Vorschlagen",
     titleA:"Was Sollten Sie", titleB:"Tun?", subtitle:"Stimme zuerst ab. Sieh dann, was die Welt denkt.",
     realPeople:"Echte Menschen.", realDilemmas:"Echte Dilemmata.", realOpinions:"Echte Meinungen.",
     sceneBased:"Szenenbasiert", categoryGraphic:"Kategoriegrafik", textLed:"Textbasiert",
@@ -491,7 +491,7 @@ export default function WhatShouldTheyDo() {
       <div className="border-b bg-white">
         <div className="mx-auto flex max-w-[1400px] flex-col items-stretch gap-3 px-3 sm:px-5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <Link to="/CooperativeGames" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-black text-[#17345f] hover:bg-slate-100">
-            <ArrowLeft className="h-5 w-5" /> {t.relationshipGames}
+            <ArrowLeft className="h-5 w-5" /> {t.backGames}
           </Link>
           <div className="grid w-full grid-cols-1 gap-2 min-[480px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
             <button type="button" onClick={() => setBrowserOpen(true)} className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl bg-slate-100 px-3 text-center text-sm font-black text-[#17345f]">

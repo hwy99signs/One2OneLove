@@ -29,7 +29,7 @@ import { getVisitorId } from "@/lib/whatShouldTheyDo";
 // size and empty space changed. No type was shrunk to fit.
 export const WWSY_COPY = {
   en: {
-    relationshipGames: "Relationship Games", questions: "Questions",
+    relationshipGames: "Relationship Games", backGames: "Back to Relationship Games", questions: "Questions",
     titleA: "World,", titleB: "What Say You?", subtitle: "One Question. A World of Opinions.",
     chooseOne: "Choose one answer", castVote: "Vote Now", sendingVote: "Recording your vote…",
     voteError: "Your vote could not be recorded. Please check your connection and try again.",
@@ -49,7 +49,7 @@ export const WWSY_COPY = {
     footer: n => `${n} world questions • one vote each • real results from real people`
   },
   es: {
-    relationshipGames: "Juegos de Pareja", questions: "Preguntas",
+    relationshipGames: "Juegos de Pareja", backGames: "Volver a Juegos", questions: "Preguntas",
     titleA: "Mundo,", titleB: "¿Qué Opinas?", subtitle: "Una pregunta. Un mundo de opiniones.",
     chooseOne: "Elige una respuesta", castVote: "Vota Ahora", sendingVote: "Registrando tu voto…",
     voteError: "Tu voto no se pudo registrar. Revisa tu conexión e inténtalo de nuevo.",
@@ -69,7 +69,7 @@ export const WWSY_COPY = {
     footer: n => `${n} preguntas del mundo • un voto cada una • resultados reales de personas reales`
   },
   fr: {
-    relationshipGames: "Jeux de Couple", questions: "Questions",
+    relationshipGames: "Jeux de Couple", backGames: "Retour aux Jeux", questions: "Questions",
     titleA: "Monde,", titleB: "Qu'en Dis-Tu ?", subtitle: "Une question. Un monde d'opinions.",
     chooseOne: "Choisissez une réponse", castVote: "Votez Maintenant", sendingVote: "Enregistrement de votre vote…",
     voteError: "Votre vote n'a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
@@ -89,7 +89,7 @@ export const WWSY_COPY = {
     footer: n => `${n} questions du monde • un vote chacune • de vrais résultats de vraies personnes`
   },
   it: {
-    relationshipGames: "Giochi di Coppia", questions: "Domande",
+    relationshipGames: "Giochi di Coppia", backGames: "Torna ai Giochi", questions: "Domande",
     titleA: "Mondo,", titleB: "Tu Che Ne Dici?", subtitle: "Una domanda. Un mondo di opinioni.",
     chooseOne: "Scegli una risposta", castVote: "Vota Ora", sendingVote: "Registrazione del voto…",
     voteError: "Il tuo voto non è stato registrato. Controlla la connessione e riprova.",
@@ -109,7 +109,7 @@ export const WWSY_COPY = {
     footer: n => `${n} domande dal mondo • un voto ciascuna • risultati veri di persone vere`
   },
   de: {
-    relationshipGames: "Beziehungsspiele", questions: "Fragen",
+    relationshipGames: "Beziehungsspiele", backGames: "Zurück zu Spielen", questions: "Fragen",
     titleA: "Welt,", titleB: "Was Sagst Du?", subtitle: "Eine Frage. Eine Welt voller Meinungen.",
     chooseOne: "Wähle eine Antwort", castVote: "Jetzt Abstimmen", sendingVote: "Stimme wird gespeichert…",
     voteError: "Deine Stimme konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",

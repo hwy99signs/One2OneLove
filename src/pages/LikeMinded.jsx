@@ -659,9 +659,11 @@ export default function LikeMinded() {
   const modeHeader = (
     <>
       <ReportProblem game="like-minded" gameLabel="Like Minded?" />
-      <div className="mx-auto mb-4 flex max-w-[1400px] items-center justify-between gap-4 px-3 sm:px-5">
-        <button onClick={goHome} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-950"><ArrowLeft className="h-4 w-4" /> {t.back}</button>
-        <div className="rounded-full bg-slate-900 px-3 py-1.5 text-xs font-black tracking-wide text-white">LIKE MINDED?</div>
+      <div className="mx-auto mb-4 max-w-[1400px] px-3 sm:px-5">
+        <div className="flex items-center justify-between gap-4">
+          <button onClick={goHome} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-950"><ArrowLeft className="h-4 w-4" /> {t.back}</button>
+        </div>
+        <h1 className="mt-3 text-center text-4xl font-black uppercase leading-none tracking-tight text-slate-950 sm:text-5xl">{t.title}</h1>
       </div>
       <div className="mx-auto mb-6 max-w-[1400px] px-3 sm:px-5"><GameLeaderboard game="like_minded"/></div>
     </>
@@ -872,9 +874,9 @@ export default function LikeMinded() {
           <Link
             to={createPageUrl('CooperativeGames')}
             aria-label={t.back}
-            className="absolute left-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur-md transition hover:bg-black/50"
+            className="absolute left-4 top-4 z-20 inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm font-bold text-white backdrop-blur-md transition hover:bg-black/50"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ArrowLeft className="h-5 w-5" /> {t.back}
           </Link>
           <img src="/game-cards/card-like-minded.jpg" alt="Like Minded?" className="mx-auto block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
         </div>
