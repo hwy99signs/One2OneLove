@@ -10,12 +10,22 @@ const COPY={
  de:{in:'Anmelden',up:'Registrieren',out:'Abmelden',continue:'Mit EVG ONE LOGIN fortfahren',signup:'Erstelle dein EVG-Konto, bestätige deine E-Mail-Adresse und melde dich anschließend bei One2OneLove an.',signin:'Melde dich sicher mit deinem verifizierten EVG-Konto an.',unavailable:'Die Anmeldung ist derzeit nicht verfügbar. Bitte lade die Seite neu oder versuche es in ein paar Minuten erneut.',failed:'Abmeldung fehlgeschlagen. Bitte erneut versuchen.',connected:'Du bist angemeldet.'}
 };
 export const isCampaignAccountPreview=()=>typeof window!=='undefined'&&window.location.origin===PREVIEW;
+// The header used to render its guest state (Sign In / Sign Up) from the very
+// first paint, before the status check answered — a signed-in visitor saw
+// "Sign In" for as long as that one fetch took, and forever if it failed
+// once, with no retry (owner report, 2026-12-29; sampled live: guest state
+// shown for ~4s, then Sign Out once the answer landed). Now the hook tracks
+// whether an answer has actually arrived (`loaded`), remembers the last
+// verified answer across in-app navigations, and retries a failed check
+// before settling — so the header only ever shows a state it has verified.
+let lastKnownStatus=null;
 function useAccountStatus(){
- const location=useLocation(),[state,setState]=useState({available:false,authenticated:false});
+ const location=useLocation(),[state,setState]=useState(()=>lastKnownStatus?{...lastKnownStatus,loaded:true}:{available:false,authenticated:false,loaded:false});
  useEffect(()=>{if(!isCampaignAccountPreview())return;const controller=new AbortController();
- const refresh=async()=>{try{const r=await fetch(ROOT+'/status',{credentials:'same-origin',cache:'no-store',signal:controller.signal});const d=await r.json();if(!controller.signal.aborted)setState({available:r.ok&&d.ok===true&&d.available===true,authenticated:r.ok&&d.ok===true&&d.available===true&&d.authenticated===true});}catch{if(!controller.signal.aborted)setState({available:false,authenticated:false});}};
- refresh();window.addEventListener('focus',refresh);window.addEventListener('pageshow',refresh);
- return()=>{controller.abort();window.removeEventListener('focus',refresh);window.removeEventListener('pageshow',refresh)};},[location.pathname,location.search]);
+ const settle=s=>{if(controller.signal.aborted)return;lastKnownStatus={available:s.available,authenticated:s.authenticated};setState({...s,loaded:true});};
+ const refresh=async(attempt=0)=>{try{const r=await fetch(ROOT+'/status',{credentials:'same-origin',cache:'no-store',signal:controller.signal});const d=await r.json();settle({available:r.ok&&d.ok===true&&d.available===true,authenticated:r.ok&&d.ok===true&&d.available===true&&d.authenticated===true});}catch{if(controller.signal.aborted)return;if(attempt<2)setTimeout(()=>{if(!controller.signal.aborted)refresh(attempt+1);},attempt===0?700:1600);else settle({available:false,authenticated:false});}};
+ refresh();const onRefresh=()=>refresh();window.addEventListener('focus',onRefresh);window.addEventListener('pageshow',onRefresh);
+ return()=>{controller.abort();window.removeEventListener('focus',onRefresh);window.removeEventListener('pageshow',onRefresh)};},[location.pathname,location.search]);
  return state;
 }
 export function CampaignAccountHeader({language='en'}){
@@ -28,7 +38,7 @@ export function CampaignAccountHeader({language='en'}){
  // separate strip under the header. `contents` lets the buttons join the
  // header row's flex layout directly.
  return <div data-campaign-account-header className="contents">
- {state.authenticated?<button type="button" disabled={busy} onClick={logout} className={style}>{t.out}</button>:<><Link data-guest-allow to="/SignIn" className={style}>{t.in}</Link><Link data-guest-allow to="/SignUp" className={style}>{t.up}</Link></>}
+ {state.loaded?(state.authenticated?<button type="button" disabled={busy} onClick={logout} className={style}>{t.out}</button>:<><Link data-guest-allow to="/SignIn" className={style}>{t.in}</Link><Link data-guest-allow to="/SignUp" className={style}>{t.up}</Link></>):null}
  {failed&&<span role="alert" className="text-sm font-semibold text-white">{t.failed}</span>}
  </div>
 }
