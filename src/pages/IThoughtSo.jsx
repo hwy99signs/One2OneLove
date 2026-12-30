@@ -37,7 +37,7 @@ export default function IThoughtSo() {
             full-width panel left ~290px of dead white space on each side
             at desktop width (sweep check 2026-12-25). Game unchanged. */}
         <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ maxWidth: "642px" }}>
-          <iframe title="I Thought So!" src="/games-src/i-thought-so.html" onLoad={(event) => {
+          <iframe title="I Thought So!" src={`/games-src/i-thought-so.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} onLoad={(event) => {
             // Display-only correction for the embedded legacy footer; game logic unchanged.
             try {
               const strongs = event.currentTarget.contentDocument?.querySelectorAll('footer strong') || [];
