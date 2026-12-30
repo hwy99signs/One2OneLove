@@ -67,12 +67,14 @@ const SHARE_COPY = {
 const OWN_INVITE_ROUTES = new Set(['/pests','/scrabluko','/scratchgame','/poolpingpong','/ithoughtso','/whatshouldtheydo','/games']);
 const SHARE_EXCLUDED_ROUTES = new Set([
   '/admin','/adminaccess','/profile','/dashboard','/subscription','/payment-success',
-  '/verifyphone','/login','/forgotpassword',
+  '/verifyphone','/forgotpassword',
   '/professionalsignup','/therapistsignup','/influencersignup'
 ]);
 // '/signin' and '/signup' are deliberately NOT excluded (fix 2026-12-29):
 // Fix 4 put the icon-only Share button in the header bar on every page,
 // and the account entry pages were the only public pages missing it.
+// '/login' (the legacy alias of the sign-in page) was un-excluded as the
+// follow-up to that fix, so it shows the same Share button as /SignIn.
 
 const LanguageContext = createContext();
 
