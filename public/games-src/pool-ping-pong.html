@@ -96,6 +96,22 @@
 <script>
 (function(){
 "use strict";
+// Display-only localization. Game option values, score calculations and sensor controls remain unchanged.
+var lang=new URLSearchParams(location.search).get('lang')||'en';
+var copy={"es":{"🎮 MODE":"🎮 MODO","Classic":"Clásico","60-sec challenge":"Desafío de 60 s","⏱ HOLE SPEED":"⏱ VELOCIDAD DE TRONERAS","← Slow":"← Lento","Fast →":"Rápido →","🎯 SENSITIVITY":"🎯 SENSIBILIDAD","🎯 CALIBRATE":"🎯 CALIBRAR","🎯 Set flat":"🎯 Fijar nivel","Reset":"Restablecer","😡 RED BALLS":"😡 BOLAS ROJAS","Angry reds":"Rojas furiosas","🔊 SOUND":"🔊 SONIDO","Sound & buzz":"Sonido y vibración","🏃 SPEED RAMP":"🏃 ACELERACIÓN","Faster holes":"Troneras más rápidas","✨ GOLDEN":"✨ DORADAS","Double points":"Puntos dobles","🎲 MOVING START":"🎲 INICIO VARIABLE","New spot":"Nueva posición","📳 Enable angle controls & start":"📳 Activar inclinación e iniciar","Start — play by swiping":"Iniciar — desliza para jugar","❓ HOW TO PLAY":"❓ CÓMO JUGAR","Angle the phone to roll the 8-ball — pot the <b>gold rims</b>, never the <b>red</b> ones.":"Inclina el teléfono para mover la bola 8: emboca en los <b>bordes dorados</b>, nunca en los <b>rojos</b>.","Level: the phone's true flat (not calibrated yet)":"Nivel: horizontal real del teléfono (sin calibrar)","Level: <b>calibrated to your flat surface ✓</b><br>Front/back offset {0}°, side offset {1}° — that pose is now \"flat\".":"Nivel: <b>calibrado a tu superficie plana ✓</b><br>Desfase frontal/trasero {0}°, lateral {1}° — esa posición ahora es «plana».","Angle sensor was not allowed — calibration needs it. Tap \"Enable angle controls\" first, or check the browser prompt.":"No se permitió el sensor de inclinación; es necesario para calibrar. Activa primero el control de inclinación o revisa el aviso del navegador.","Calibrating… keep the phone flat and still.":"Calibrando… mantén el teléfono plano e inmóvil.","Calibrated — that flat pose is now level. The ball will stay still there.":"Calibrado: esa posición ahora es el nivel. La bola permanecerá inmóvil allí.","No angle readings arrived — try again, keeping the phone flat.":"No se recibieron lecturas de inclinación. Inténtalo de nuevo con el teléfono plano.","A hole stays open {0} second":"Una tronera permanece abierta {0} segundo","A hole stays open {0} seconds":"Una tronera permanece abierta {0} segundos",", then closes and another opens":", luego se cierra y se abre otra","Ball rolls at {0}× sensitivity":"La bola rueda con una sensibilidad de {0}×"," — the game's normal feel":" — sensibilidad normal del juego","Calibration cleared — level is the phone's true flat again.":"Calibración borrada: se usa de nuevo el nivel real del teléfono.","Angle controls ON — angle the phone to roll the ball.":"Control de inclinación ACTIVADO: inclina el teléfono para mover la bola.","Angle controls not granted — swipe to test.":"Control de inclinación no autorizado: prueba deslizando.","Another angry red ball has joined the table!":"¡Otra bola roja furiosa se ha unido a la mesa!","Outer hole! −5 sec, streak lost":"¡Tronera exterior! −5 s, racha perdida","🏆 Best score: {0}":"🏆 Récord: {0}","🎱 Potted: {0}":"🎱 Embocadas: {0}","🎱 Potted: {0} total":"🎱 Embocadas: {0} en total","🏆 Score: {0}":"🏆 Puntuación: {0}","🎱 POTTED!  Total: {0}":"🎱 ¡EMBOCADA! Total: {0}","🎱 POTTED! +{0} pts  ·  Pots this game: {1}":"🎱 ¡EMBOCADA! +{0} pts · Embocadas en esta partida: {1}","🏆 SUNK IT! +{0}":"🏆 ¡EMBOCADA! +{0}"," ✨ GOLDEN ×2":" ✨ DORADA ×2","Streak {0} · Run score {1} · Best {2} · 🎱 Potted: {3}":"Racha {0} · Puntuación {1} · Récord {2} · 🎱 Embocadas: {3}","Next ball":"Siguiente bola","💥 YOU LOSE":"💥 HAS PERDIDO","Your 8-ball dropped into an outer hole":"Tu bola 8 cayó en una tronera exterior"," (a golden one)":" (una dorada)"," while it was open. Final score {0} · Best {1}":" mientras estaba abierta. Puntuación final {0} · Récord {1}","Play again":"Jugar de nuevo","⏱ TIME UP!":"⏱ ¡SE ACABÓ EL TIEMPO!","Challenge over. Final score {0} · Best {1} · 🎱 Potted this game: {2} · Outer sinks: {3} · Best streak: {4}":"Desafío terminado. Puntuación final {0} · Récord {1} · 🎱 Embocadas en esta partida: {2} · Faltas: {3} · Mejor racha: {4}","YOU WIN!":"¡HAS GANADO!","Copyright © 2026 EPS Venture Group. All rights reserved.":"Copyright © 2026 EPS Venture Group. Todos los derechos reservados."},"fr":{"🎮 MODE":"🎮 MODE","Classic":"Classique","60-sec challenge":"Défi de 60 s","⏱ HOLE SPEED":"⏱ VITESSE DES TROUS","← Slow":"← Lent","Fast →":"Rapide →","🎯 SENSITIVITY":"🎯 SENSIBILITÉ","🎯 CALIBRATE":"🎯 CALIBRER","🎯 Set flat":"🎯 Régler à plat","Reset":"Réinitialiser","😡 RED BALLS":"😡 BILLES ROUGES","Angry reds":"Rouges en colère","🔊 SOUND":"🔊 SON","Sound & buzz":"Son et vibration","🏃 SPEED RAMP":"🏃 ACCÉLÉRATION","Faster holes":"Trous plus rapides","✨ GOLDEN":"✨ DORÉS","Double points":"Points doubles","🎲 MOVING START":"🎲 DÉPART VARIABLE","New spot":"Nouvel emplacement","📳 Enable angle controls & start":"📳 Activer l’inclinaison et démarrer","Start — play by swiping":"Démarrer — jouer en glissant","❓ HOW TO PLAY":"❓ COMMENT JOUER","Angle the phone to roll the 8-ball — pot the <b>gold rims</b>, never the <b>red</b> ones.":"Incline le téléphone pour faire rouler la bille 8 : vise les <b>bords dorés</b>, jamais les <b>rouges</b>.","Level: the phone's true flat (not calibrated yet)":"Niveau : position horizontale réelle du téléphone (non calibrée)","Level: <b>calibrated to your flat surface ✓</b><br>Front/back offset {0}°, side offset {1}° — that pose is now \"flat\".":"Niveau : <b>calibré sur ta surface plane ✓</b><br>Décalage avant/arrière {0}°, latéral {1}° — cette position est désormais « à plat ».","Angle sensor was not allowed — calibration needs it. Tap \"Enable angle controls\" first, or check the browser prompt.":"Le capteur d’inclinaison n’a pas été autorisé. Active d’abord les commandes d’inclinaison ou vérifie la demande du navigateur.","Calibrating… keep the phone flat and still.":"Calibrage… garde le téléphone à plat et immobile.","Calibrated — that flat pose is now level. The ball will stay still there.":"Calibré : cette position est désormais à niveau. La bille y restera immobile.","No angle readings arrived — try again, keeping the phone flat.":"Aucune mesure d’inclinaison reçue. Réessaie en gardant le téléphone à plat.","A hole stays open {0} second":"Un trou reste ouvert {0} seconde","A hole stays open {0} seconds":"Un trou reste ouvert {0} secondes",", then closes and another opens":", puis se ferme et un autre s’ouvre","Ball rolls at {0}× sensitivity":"La bille roule avec une sensibilité de {0}×"," — the game's normal feel":" — sensibilité normale du jeu","Calibration cleared — level is the phone's true flat again.":"Calibrage effacé : retour à la position horizontale réelle du téléphone.","Angle controls ON — angle the phone to roll the ball.":"Commandes d’inclinaison ACTIVÉES : incline le téléphone pour faire rouler la bille.","Angle controls not granted — swipe to test.":"Commandes d’inclinaison non autorisées : essaie en glissant.","Another angry red ball has joined the table!":"Une autre bille rouge en colère a rejoint la table !","Outer hole! −5 sec, streak lost":"Trou extérieur ! −5 s, série perdue","🏆 Best score: {0}":"🏆 Meilleur score : {0}","🎱 Potted: {0}":"🎱 Empochées : {0}","🎱 Potted: {0} total":"🎱 Empochées : {0} au total","🏆 Score: {0}":"🏆 Score : {0}","🎱 POTTED!  Total: {0}":"🎱 EMPOCHÉE ! Total : {0}","🎱 POTTED! +{0} pts  ·  Pots this game: {1}":"🎱 EMPOCHÉE ! +{0} pts · Empochées cette partie : {1}","🏆 SUNK IT! +{0}":"🏆 EMPOCHÉE ! +{0}"," ✨ GOLDEN ×2":" ✨ DORÉE ×2","Streak {0} · Run score {1} · Best {2} · 🎱 Potted: {3}":"Série {0} · Score de la partie {1} · Record {2} · 🎱 Empochées : {3}","Next ball":"Bille suivante","💥 YOU LOSE":"💥 PERDU","Your 8-ball dropped into an outer hole":"Ta bille 8 est tombée dans un trou extérieur"," (a golden one)":" (un trou doré)"," while it was open. Final score {0} · Best {1}":" pendant son ouverture. Score final {0} · Record {1}","Play again":"Rejouer","⏱ TIME UP!":"⏱ TEMPS ÉCOULÉ !","Challenge over. Final score {0} · Best {1} · 🎱 Potted this game: {2} · Outer sinks: {3} · Best streak: {4}":"Défi terminé. Score final {0} · Record {1} · 🎱 Empochées cette partie : {2} · Trous extérieurs : {3} · Meilleure série : {4}","YOU WIN!":"GAGNÉ !","Copyright © 2026 EPS Venture Group. All rights reserved.":"Copyright © 2026 EPS Venture Group. Tous droits réservés."},"it":{"🎮 MODE":"🎮 MODALITÀ","Classic":"Classico","60-sec challenge":"Sfida di 60 s","⏱ HOLE SPEED":"⏱ VELOCITÀ DELLE BUCHE","← Slow":"← Lento","Fast →":"Veloce →","🎯 SENSITIVITY":"🎯 SENSIBILITÀ","🎯 CALIBRATE":"🎯 CALIBRA","🎯 Set flat":"🎯 Imposta piano","Reset":"Reimposta","😡 RED BALLS":"😡 PALLE ROSSE","Angry reds":"Rosse arrabbiate","🔊 SOUND":"🔊 SUONO","Sound & buzz":"Suono e vibrazione","🏃 SPEED RAMP":"🏃 ACCELERAZIONE","Faster holes":"Buche più veloci","✨ GOLDEN":"✨ DORATE","Double points":"Punti doppi","🎲 MOVING START":"🎲 PARTENZA VARIABILE","New spot":"Nuova posizione","📳 Enable angle controls & start":"📳 Attiva inclinazione e inizia","Start — play by swiping":"Inizia — gioca scorrendo","❓ HOW TO PLAY":"❓ COME GIOCARE","Angle the phone to roll the 8-ball — pot the <b>gold rims</b>, never the <b>red</b> ones.":"Inclina il telefono per far rotolare la palla 8: imbuca nei <b>bordi dorati</b>, mai in quelli <b>rossi</b>.","Level: the phone's true flat (not calibrated yet)":"Livello: piano reale del telefono (non calibrato)","Level: <b>calibrated to your flat surface ✓</b><br>Front/back offset {0}°, side offset {1}° — that pose is now \"flat\".":"Livello: <b>calibrato sulla tua superficie piana ✓</b><br>Scostamento avanti/indietro {0}°, laterale {1}° — questa posizione ora è «piana».","Angle sensor was not allowed — calibration needs it. Tap \"Enable angle controls\" first, or check the browser prompt.":"Il sensore di inclinazione non è autorizzato. Attiva prima i comandi di inclinazione o controlla la richiesta del browser.","Calibrating… keep the phone flat and still.":"Calibrazione… tieni il telefono piano e fermo.","Calibrated — that flat pose is now level. The ball will stay still there.":"Calibrato: questa posizione ora è il livello. La palla rimarrà ferma lì.","No angle readings arrived — try again, keeping the phone flat.":"Nessuna lettura di inclinazione ricevuta. Riprova tenendo il telefono piano.","A hole stays open {0} second":"Una buca resta aperta {0} secondo","A hole stays open {0} seconds":"Una buca resta aperta {0} secondi",", then closes and another opens":", poi si chiude e se ne apre un’altra","Ball rolls at {0}× sensitivity":"La palla rotola con sensibilità {0}×"," — the game's normal feel":" — sensibilità normale del gioco","Calibration cleared — level is the phone's true flat again.":"Calibrazione cancellata: si torna al piano reale del telefono.","Angle controls ON — angle the phone to roll the ball.":"Comandi di inclinazione ATTIVI: inclina il telefono per muovere la palla.","Angle controls not granted — swipe to test.":"Comandi di inclinazione non autorizzati: prova scorrendo.","Another angry red ball has joined the table!":"Un’altra palla rossa arrabbiata è entrata sul tavolo!","Outer hole! −5 sec, streak lost":"Buca esterna! −5 s, serie persa","🏆 Best score: {0}":"🏆 Record: {0}","🎱 Potted: {0}":"🎱 Imbucate: {0}","🎱 Potted: {0} total":"🎱 Imbucate: {0} in totale","🏆 Score: {0}":"🏆 Punteggio: {0}","🎱 POTTED!  Total: {0}":"🎱 IMBUCATA! Totale: {0}","🎱 POTTED! +{0} pts  ·  Pots this game: {1}":"🎱 IMBUCATA! +{0} pt · Imbucate in questa partita: {1}","🏆 SUNK IT! +{0}":"🏆 IMBUCATA! +{0}"," ✨ GOLDEN ×2":" ✨ DORATA ×2","Streak {0} · Run score {1} · Best {2} · 🎱 Potted: {3}":"Serie {0} · Punteggio partita {1} · Record {2} · 🎱 Imbucate: {3}","Next ball":"Prossima palla","💥 YOU LOSE":"💥 HAI PERSO","Your 8-ball dropped into an outer hole":"La tua palla 8 è caduta in una buca esterna"," (a golden one)":" (una dorata)"," while it was open. Final score {0} · Best {1}":" mentre era aperta. Punteggio finale {0} · Record {1}","Play again":"Gioca ancora","⏱ TIME UP!":"⏱ TEMPO SCADUTO!","Challenge over. Final score {0} · Best {1} · 🎱 Potted this game: {2} · Outer sinks: {3} · Best streak: {4}":"Sfida conclusa. Punteggio finale {0} · Record {1} · 🎱 Imbucate in questa partita: {2} · Buche esterne: {3} · Serie migliore: {4}","YOU WIN!":"HAI VINTO!","Copyright © 2026 EPS Venture Group. All rights reserved.":"Copyright © 2026 EPS Venture Group. Tutti i diritti riservati."},"de":{"🎮 MODE":"🎮 MODUS","Classic":"Klassisch","60-sec challenge":"60-Sekunden-Challenge","⏱ HOLE SPEED":"⏱ LOCHTEMPO","← Slow":"← Langsam","Fast →":"Schnell →","🎯 SENSITIVITY":"🎯 EMPFINDLICHKEIT","🎯 CALIBRATE":"🎯 KALIBRIEREN","🎯 Set flat":"🎯 Ebene einstellen","Reset":"Zurücksetzen","😡 RED BALLS":"😡 ROTE KUGELN","Angry reds":"Wütende Rote","🔊 SOUND":"🔊 TON","Sound & buzz":"Ton und Vibration","🏃 SPEED RAMP":"🏃 BESCHLEUNIGUNG","Faster holes":"Schnellere Löcher","✨ GOLDEN":"✨ GOLDEN","Double points":"Doppelte Punkte","🎲 MOVING START":"🎲 WECHSELNDER START","New spot":"Neue Position","📳 Enable angle controls & start":"📳 Neigungssteuerung aktivieren und starten","Start — play by swiping":"Start — per Wischen spielen","❓ HOW TO PLAY":"❓ SPIELANLEITUNG","Angle the phone to roll the 8-ball — pot the <b>gold rims</b>, never the <b>red</b> ones.":"Neige das Handy, um die 8 zu rollen: Ziele auf die <b>goldenen Ränder</b>, niemals auf die <b>roten</b>.","Level: the phone's true flat (not calibrated yet)":"Ebene: tatsächliche Waagerechte des Handys (nicht kalibriert)","Level: <b>calibrated to your flat surface ✓</b><br>Front/back offset {0}°, side offset {1}° — that pose is now \"flat\".":"Ebene: <b>auf deine Fläche kalibriert ✓</b><br>Versatz vorne/hinten {0}°, seitlich {1}° — diese Position gilt jetzt als „eben“.","Angle sensor was not allowed — calibration needs it. Tap \"Enable angle controls\" first, or check the browser prompt.":"Der Neigungssensor wurde nicht zugelassen. Aktiviere zuerst die Neigungssteuerung oder prüfe die Browserabfrage.","Calibrating… keep the phone flat and still.":"Kalibrierung… halte das Handy flach und ruhig.","Calibrated — that flat pose is now level. The ball will stay still there.":"Kalibriert: Diese Position gilt nun als eben. Die Kugel bleibt dort liegen.","No angle readings arrived — try again, keeping the phone flat.":"Keine Neigungsdaten empfangen. Versuche es erneut und halte das Handy flach.","A hole stays open {0} second":"Ein Loch bleibt {0} Sekunde offen","A hole stays open {0} seconds":"Ein Loch bleibt {0} Sekunden offen",", then closes and another opens":", dann schließt es sich und ein anderes öffnet sich","Ball rolls at {0}× sensitivity":"Die Kugel rollt mit {0}× Empfindlichkeit"," — the game's normal feel":" — normale Spielempfindlichkeit","Calibration cleared — level is the phone's true flat again.":"Kalibrierung gelöscht: Die tatsächliche Waagerechte des Handys gilt wieder.","Angle controls ON — angle the phone to roll the ball.":"Neigungssteuerung AN: Neige das Handy, um die Kugel zu rollen.","Angle controls not granted — swipe to test.":"Neigungssteuerung nicht erlaubt: Teste per Wischen.","Another angry red ball has joined the table!":"Eine weitere wütende rote Kugel ist auf dem Tisch!","Outer hole! −5 sec, streak lost":"Äußeres Loch! −5 Sek., Serie verloren","🏆 Best score: {0}":"🏆 Bestpunktzahl: {0}","🎱 Potted: {0}":"🎱 Versenkt: {0}","🎱 Potted: {0} total":"🎱 Versenkt: {0} insgesamt","🏆 Score: {0}":"🏆 Punktzahl: {0}","🎱 POTTED!  Total: {0}":"🎱 VERSENKT! Gesamt: {0}","🎱 POTTED! +{0} pts  ·  Pots this game: {1}":"🎱 VERSENKT! +{0} Pkt. · Versenkt in diesem Spiel: {1}","🏆 SUNK IT! +{0}":"🏆 VERSENKT! +{0}"," ✨ GOLDEN ×2":" ✨ GOLDEN ×2","Streak {0} · Run score {1} · Best {2} · 🎱 Potted: {3}":"Serie {0} · Spielpunkte {1} · Bestwert {2} · 🎱 Versenkt: {3}","Next ball":"Nächste Kugel","💥 YOU LOSE":"💥 VERLOREN","Your 8-ball dropped into an outer hole":"Deine 8 fiel in ein äußeres Loch"," (a golden one)":" (ein goldenes)"," while it was open. Final score {0} · Best {1}":" während es offen war. Endpunktzahl {0} · Bestwert {1}","Play again":"Erneut spielen","⏱ TIME UP!":"⏱ ZEIT ABGELAUFEN!","Challenge over. Final score {0} · Best {1} · 🎱 Potted this game: {2} · Outer sinks: {3} · Best streak: {4}":"Challenge beendet. Endpunktzahl {0} · Bestwert {1} · 🎱 Versenkt in diesem Spiel: {2} · Äußere Löcher: {3} · Beste Serie: {4}","YOU WIN!":"GEWONNEN!","Copyright © 2026 EPS Venture Group. All rights reserved.":"Copyright © 2026 EPS Venture Group. Alle Rechte vorbehalten."}};
+if(!Object.prototype.hasOwnProperty.call(copy,lang))lang='en';
+document.documentElement.lang=lang;
+function tr(s){return (copy[lang]&&copy[lang][s])||s;}
+function fmtCopy(s){var args=arguments;return tr(s).replace(/\{(\d+)\}/g,function(_,n){return args[Number(n)+1];});}
+if(lang!=='en'){
+  document.querySelectorAll('#start .feat .fl,#start .feat option,#start .fmin span,#calibBtn,#calibResetBtn,#motionStartBtn,#swipeStartBtn,#howtoBtn span:first-child,#bannerTitle,#againBtn').forEach(function(el){el.textContent=tr(el.textContent.trim());});
+  document.querySelectorAll('#start .frow').forEach(function(el){Array.from(el.childNodes).filter(function(n){return n.nodeType===3&&n.textContent.trim();}).forEach(function(n){n.textContent=tr(n.textContent.trim());});});
+  var intro=document.querySelector('#start .box > div[style*="font-size:14.5px"]');if(intro)intro.innerHTML=tr(intro.innerHTML);
+  document.querySelectorAll('#start .box > div').forEach(function(el){if(el.textContent.trim()==='Copyright © 2026 EPS Venture Group. All rights reserved.')el.textContent=tr(el.textContent.trim());});
+  document.getElementById('hudPots').textContent=fmtCopy('🎱 Potted: {0}',0);
+  document.getElementById('hudScore').textContent=fmtCopy('🏆 Score: {0}',0);
+}
+
 // ===== Approved board: the game surface IS Eisenhower's approved board image (1120x2240). Do not redraw/redesign it. =====
 var IW=1120, IH=2240;
 var boardImg=new Image();
@@ -189,15 +205,15 @@ function fallSound(win){ if(navigator.vibrate)navigator.vibrate(win?40:[70,40,70
 function onFall(h){
   fallSound(h.win);
   if(h.win){
-    streak++; pots++; sessionPots++; gamePots++; potFlash=1.15; potFlashText='\u{1F3B1} POTTED!  Total: '+pots; try{ localStorage.setItem('poolSlidePots',String(pots)); }catch(e){} var redsBefore=roamers.length; syncRoamers(); if(roamers.length>redsBefore) setStatus('\u{1F621} Another angry red ball has joined the table!'); var pts=100*streak*(goldenHole?2:1); score+=pts; fallInfo={win:true,pts:pts,golden:goldenHole}; if(streak>gameBestStreak)gameBestStreak=streak; potFlashText='\u{1F3B1} POTTED! +'+pts+' pts  ·  Pots this game: '+gamePots;
+    streak++; pots++; sessionPots++; gamePots++; potFlash=1.15; potFlashText=fmtCopy('🎱 POTTED!  Total: {0}',pots); try{ localStorage.setItem('poolSlidePots',String(pots)); }catch(e){} var redsBefore=roamers.length; syncRoamers(); if(roamers.length>redsBefore) setStatus('😡 '+tr('Another angry red ball has joined the table!')); var pts=100*streak*(goldenHole?2:1); score+=pts; fallInfo={win:true,pts:pts,golden:goldenHole}; if(streak>gameBestStreak)gameBestStreak=streak; potFlashText=fmtCopy('🎱 POTTED! +{0} pts  ·  Pots this game: {1}',pts,gamePots);
     if(opt.ramp){ var idx=SPEED_STOPS.indexOf(SWITCH_S); if(idx>-1&&idx<SPEED_STOPS.length-1){ SWITCH_S=SPEED_STOPS[idx+1]; syncSpeedUI(); } }
     if(opt.mode==='challenge')pendingNext=true;
   } else {
     fallInfo={win:false,golden:goldenHole};
-    if(opt.mode==='challenge'){ streak=0; gameOuter++; potFlash=1.0; potFlashText='Outer hole! \u22125 sec, streak lost'; challengeT=Math.max(0,challengeT-5); pendingNext=true; }
+    if(opt.mode==='challenge'){ streak=0; gameOuter++; potFlash=1.0; potFlashText=tr('Outer hole! −5 sec, streak lost'); challengeT=Math.max(0,challengeT-5); pendingNext=true; }
   }
 }
-function endRun(){ if(score>best){ best=score; try{ localStorage.setItem('poolSlideBest',String(best)); }catch(e){} } var bl=document.getElementById('bestLine'); if(bl)bl.textContent='\u{1F3C6} Best score: '+best; }
+function endRun(){ if(score>best){ best=score; try{ localStorage.setItem('poolSlideBest',String(best)); }catch(e){} } var bl=document.getElementById('bestLine'); if(bl)bl.textContent=fmtCopy('🏆 Best score: {0}',best); }
 function reset(full){
   if(full!==false){ score=0; streak=0; gamePots=0; gameOuter=0; gameBestStreak=0; SWITCH_S=playerSpeed(); syncSpeedUI(); challengeT=60; }  // the saved pot TOTAL is never reset here; the per-game figures are
   respawnBall(); syncRoamers();
@@ -223,14 +239,14 @@ function ensureSensor(done){
 }
 function calibStateUpdate(){
   var el=document.getElementById('calibState'), rb=document.getElementById('calibResetBtn');
-  if(calib){ el.innerHTML='Level: <b>calibrated to your flat surface ✓</b><br>Front/back offset '+calib.beta.toFixed(1)+'°, side offset '+calib.gamma.toFixed(1)+'° — that pose is now "flat".'; rb.style.display='block'; }
-  else { el.textContent="Level: the phone's true flat (not calibrated yet)"; rb.style.display='none'; }
+  if(calib){ el.innerHTML=fmtCopy('Level: <b>calibrated to your flat surface ✓</b><br>Front/back offset {0}°, side offset {1}° — that pose is now "flat".',calib.beta.toFixed(1),calib.gamma.toFixed(1)); rb.style.display='block'; }
+  else { el.textContent=tr("Level: the phone's true flat (not calibrated yet)"); rb.style.display='none'; }
 }
 document.getElementById('calibBtn').addEventListener('click', function(){
   var el=document.getElementById('calibState');
   ensureSensor(function(ok){
-    if(!ok){ el.textContent='Angle sensor was not allowed — calibration needs it. Tap "Enable angle controls" first, or check the browser prompt.'; return; }
-    el.textContent='Calibrating… keep the phone flat and still.';
+    if(!ok){ el.textContent=tr('Angle sensor was not allowed — calibration needs it. Tap "Enable angle controls" first, or check the browser prompt.'); return; }
+    el.textContent=tr('Calibrating… keep the phone flat and still.');
     var samples=[], tries=0;
     var iv=setInterval(function(){
       tries++;
@@ -242,8 +258,8 @@ document.getElementById('calibBtn').addEventListener('click', function(){
           calib={beta:sb/samples.length, gamma:sg/samples.length};
           try{ localStorage.setItem('poolSlideCalib', JSON.stringify(calib)); }catch(e){}
           if(navigator.vibrate) navigator.vibrate(30);
-          calibStateUpdate(); setStatus('Calibrated — that flat pose is now level. The ball will stay still there.');
-        } else { el.textContent='No angle readings arrived — try again, keeping the phone flat.'; }
+          calibStateUpdate(); setStatus(tr('Calibrated — that flat pose is now level. The ball will stay still there.'));
+        } else { el.textContent=tr('No angle readings arrived — try again, keeping the phone flat.'); }
       }
     },140);
   });
@@ -251,14 +267,14 @@ document.getElementById('calibBtn').addEventListener('click', function(){
 var SPEED_STOPS=[10,8,6,5,4,3,2.5,2,1.5,1,0.5,0.25];  // closing-speed stops, left (slowest) to right (fastest); top speed 0.5s = 2x faster than before
 try{ var savedSp=parseFloat(localStorage.getItem('poolSlideSwitch')); if(savedSp>=0.25&&savedSp<=10) SWITCH_S=savedSp; }catch(e){}
 var speedRange=document.getElementById('speedRange'), speedState=document.getElementById('speedState');
-function speedLabel(){ speedState.textContent='A hole stays open '+SWITCH_S+' second'+(SWITCH_S===1?'':'s')+', then closes and another opens'; }
+function speedLabel(){ speedState.textContent=fmtCopy(SWITCH_S===1?'A hole stays open {0} second':'A hole stays open {0} seconds',SWITCH_S)+tr(', then closes and another opens'); }
 (function(){ var bi=0,bd=1e9; for(var i=0;i<SPEED_STOPS.length;i++){ var d=Math.abs(SPEED_STOPS[i]-SWITCH_S); if(d<bd){bd=d;bi=i;} } speedRange.value=bi; SWITCH_S=SPEED_STOPS[bi]; speedLabel(); })();
 speedRange.addEventListener('input', function(){
   SWITCH_S=SPEED_STOPS[parseInt(speedRange.value,10)]; speedLabel();
   try{ localStorage.setItem('poolSlideSwitch', String(SWITCH_S)); }catch(e){}
 });
 var sensRange=document.getElementById('sensRange'), sensState=document.getElementById('sensState');
-function sensLabel(){ var v=Math.round(sens*100)/100; sensState.textContent='Ball rolls at '+v+'× sensitivity'+(sens===1?' — the game\'s normal feel':''); }
+function sensLabel(){ var v=Math.round(sens*100)/100; sensState.textContent=fmtCopy('Ball rolls at {0}× sensitivity',v)+(sens===1?tr(' — the game\'s normal feel'):''); }
 sensRange.value=sens; sensLabel();
 sensRange.addEventListener('input', function(){ sens=parseFloat(sensRange.value); sensLabel(); try{ localStorage.setItem('poolSlideSens', String(sens)); }catch(e){} });
 var modeSel=document.getElementById('modeSel'); modeSel.value=opt.mode;
@@ -273,10 +289,10 @@ document.getElementById('howtoBtn').addEventListener('click', function(){
   this.setAttribute('aria-expanded', String(!open));
   this.style.background=open?'#f7faf7':'#e9f7ee';
 });
-document.getElementById('bestLine').textContent='🏆 Best score: '+best+(pots>0?'  ·  🎱 Potted: '+pots+' total':'');
+document.getElementById('bestLine').textContent=fmtCopy('🏆 Best score: {0}',best)+(pots>0?'  ·  '+fmtCopy('🎱 Potted: {0} total',pots):'');
 document.getElementById('calibResetBtn').addEventListener('click', function(){
   calib=null; try{ localStorage.removeItem('poolSlideCalib'); }catch(e){}
-  calibStateUpdate(); setStatus('Calibration cleared — level is the phone\'s true flat again.');
+  calibStateUpdate(); setStatus(tr('Calibration cleared — level is the phone\'s true flat again.'));
 });
 calibStateUpdate();
 var calibrationPromptSeen=false;
@@ -294,7 +310,7 @@ document.getElementById('motionStartBtn').addEventListener('click', function(){
   confirmCalibrationBeforeStart(function(){
     ensureSensor(function(ok){
       beginPlay();
-      setStatus(ok?'Angle controls ON — angle the phone to roll the ball.':'Angle controls not granted — swipe to test.');
+      setStatus(ok?tr('Angle controls ON — angle the phone to roll the ball.'):tr('Angle controls not granted — swipe to test.'));
     });
   });
 });
@@ -383,20 +399,20 @@ function step(dt, clockDt){
 function showBanner(){
   var t=document.getElementById('bannerTitle'), s=document.getElementById('bannerSub'), b=document.getElementById('againBtn');
   if(fallInfo&&fallInfo.win){
-    t.textContent='🏆 SUNK IT! +'+fallInfo.pts+(fallInfo.golden?' ✨ GOLDEN ×2':'');
+    t.textContent=fmtCopy('🏆 SUNK IT! +{0}',fallInfo.pts)+(fallInfo.golden?tr(' ✨ GOLDEN ×2'):'');
     t.style.color='#1c7a3d';
-    s.textContent='Streak '+streak+' · Run score '+score+' · Best '+Math.max(best,score)+' · \u{1F3B1} Potted: '+pots;
-    b.textContent='Next ball'; bannerMode='continue';
+    s.textContent=fmtCopy('Streak {0} · Run score {1} · Best {2} · 🎱 Potted: {3}',streak,score,Math.max(best,score),pots);
+    b.textContent=tr('Next ball'); bannerMode='continue';
   } else if(fallInfo){
     endRun();
-    t.textContent='💥 YOU LOSE'; t.style.color='#b32318';
-    s.textContent='Your 8-ball dropped into an outer hole'+(fallInfo.golden?' (a golden one)':'')+' while it was open. Final score '+score+' · Best '+best;
-    b.textContent='Play again'; bannerMode='restart';
+    t.textContent=tr('💥 YOU LOSE'); t.style.color='#b32318';
+    s.textContent=tr('Your 8-ball dropped into an outer hole')+(fallInfo.golden?tr(' (a golden one)'):'')+fmtCopy(' while it was open. Final score {0} · Best {1}',score,best);
+    b.textContent=tr('Play again'); bannerMode='restart';
   } else {
     endRun();
-    t.textContent='⏱ TIME UP!'; t.style.color='#b45f06';
-    s.textContent='Challenge over. Final score '+score+' · Best '+best+' · \u{1F3B1} Potted this game: '+gamePots+' · Outer sinks: '+gameOuter+' · Best streak: '+gameBestStreak;
-    b.textContent='Play again'; bannerMode='restart';
+    t.textContent=tr('⏱ TIME UP!'); t.style.color='#b45f06';
+    s.textContent=fmtCopy('Challenge over. Final score {0} · Best {1} · 🎱 Potted this game: {2} · Outer sinks: {3} · Best streak: {4}',score,best,gamePots,gameOuter,gameBestStreak);
+    b.textContent=tr('Play again'); bannerMode='restart';
   }
   document.getElementById('banner').style.display='flex';
 }
@@ -457,7 +473,7 @@ function draw(){
     if(ctx.roundRect) ctx.roundRect(565-138,104,276,88,40); else ctx.rect(565-138,104,276,88);
     ctx.fill();
     ctx.fillStyle='#ffe066'; ctx.font='bold 46px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('\u{1F3B1} Potted: '+pots,565,150);
+    ctx.fillText(fmtCopy('🎱 Potted: {0}',pots),565,150);
   }
   if(potFlash>0 && started){
     ctx.save(); ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -484,11 +500,11 @@ function updateHud(){
   if(!hudScore) hudScore=document.getElementById('hudScore');
   if(!started){ if(hudBox.style.display!=='none')hudBox.style.display='none'; return; }
   if(hudBox.style.display==='none'){ hudBox.style.display='flex'; layoutHud(); }
-  var tp='\u{1F3B1} Potted: '+pots;
+  var tp=fmtCopy('🎱 Potted: {0}',pots);
   if(tp!==hudLastP){ hudLastP=tp; hudPots.textContent=tp; }
   if(opt.mode==='challenge'){ hudTimer.style.display='block'; var tt='\u{23F1} '+fmtT(challengeT); if(tt!==hudLastT){ hudLastT=tt; hudTimer.textContent=tt; } }
   else hudTimer.style.display='none';
-  hudScore.style.display='block'; var ts2='\u{1F3C6} Score: '+score; if(ts2!==hudLastS){ hudLastS=ts2; hudScore.textContent=ts2; }
+  hudScore.style.display='block'; var ts2=fmtCopy('🏆 Score: {0}',score); if(ts2!==hudLastS){ hudLastS=ts2; hudScore.textContent=ts2; }
   if(hudBox.offsetWidth!==hudLastW){ hudLastW=hudBox.offsetWidth; layoutHud(); }  // re-dock after the timer pill shows/hides (container width changes)
 }
 function layoutHud(){
