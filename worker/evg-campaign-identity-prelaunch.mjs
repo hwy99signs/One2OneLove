@@ -1,4 +1,4 @@
-import {workerFetch} from './campaign-worker-fetch.mjs';
+import {evgWorkerFetch} from './campaign-evg-transport.mjs';
 // Isolated EVG ONE LOGIN campaign verifier. Central registry verification is required.
 import {Client} from 'pg';
 const ISSUER='https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech/evg_user_central/auth';
@@ -12,7 +12,7 @@ const unb64=s=>{if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Invalid encoding');r
 class IdentityRejection extends Error{constructor(code){super('Identity rejected');this.code=code}}
 const reject=code=>{throw new IdentityRejection(code)};
 const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-export function createCampaignIdentityHandler(fetcher=workerFetch,clock=()=>Math.floor(Date.now()/1000),makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
+export function createCampaignIdentityHandler(fetcher=evgWorkerFetch,clock=()=>Math.floor(Date.now()/1000),makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  async function verify(token,env){
   const parts=token.split('.');if(parts.length!==3)reject('token_format');
   const header=JSON.parse(dec.decode(unb64(parts[0])));if(header.alg!=='EdDSA'||typeof header.kid!=='string'||header.kid.length>255||header.crit!==undefined)reject('token_header');
