@@ -1,3 +1,4 @@
+import {workerFetch} from './campaign-worker-fetch.mjs';
 // Isolated EVG ONE LOGIN campaign verifier. Central registry verification is required.
 import {Client} from 'pg';
 const ISSUER='https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech/evg_user_central/auth';
@@ -9,11 +10,11 @@ const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const unb64=s=>{if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Invalid encoding');return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))};
 const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor(Date.now()/1000),makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
+export function createCampaignIdentityHandler(fetcher=workerFetch,clock=()=>Math.floor(Date.now()/1000),makeClient=connectionString=>new Client({connectionString,connectionTimeoutMillis:5000,query_timeout:5000})){
  async function verify(token,env){
   const parts=token.split('.');if(parts.length!==3)throw Error('Invalid token');
   const header=JSON.parse(dec.decode(unb64(parts[0])));if(header.alg!=='EdDSA'||typeof header.kid!=='string'||header.kid.length>255||header.crit!==undefined)throw Error('Invalid header');
-  const r=await fetcher(ISSUER+'/.well-known/jwks.json',{redirect:'error',signal:AbortSignal.timeout(8000)});
+  const r=await fetcher(ISSUER+'/.well-known/jwks.json',{redirect:'error',timeoutMs:8000});
   if(!r.ok)throw Error('Key service unavailable');
   const j=await r.json();const keys=Array.isArray(j.keys)?j.keys.filter(k=>k.kid===header.kid&&k.kty==='OKP'&&k.crv==='Ed25519'&&(!k.alg||k.alg==='EdDSA')&&(!k.use||k.use==='sig')):[];
   if(keys.length!==1)throw Error('Invalid signing key');
@@ -21,7 +22,7 @@ export function createCampaignIdentityHandler(fetcher=fetch,clock=()=>Math.floor
   if(!await crypto.subtle.verify({name:'Ed25519'},key,unb64(parts[2]),enc.encode(parts[0]+'.'+parts[1])))throw Error('Invalid signature');
   const c=JSON.parse(dec.decode(unb64(parts[1]))),now=clock();
   if(c.iss!==ISSUER||!(Array.isArray(c.aud)?c.aud:[c.aud]).includes(RESOURCE)||c.client_id!==CLIENT||!uuid(c.sub)||!Number.isSafeInteger(c.exp)||c.exp<=now||!Number.isSafeInteger(c.iat)||c.iat>now+60||(c.nbf!==undefined&&(!Number.isSafeInteger(c.nbf)||c.nbf>now))||!String(c.scope||'').split(' ').includes('openid'))throw Error('Invalid claims');
-  const u=await fetcher(ISSUER+'/oauth2/userinfo',{headers:{authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(8000)});
+  const u=await fetcher(ISSUER+'/oauth2/userinfo',{headers:{authorization:'Bearer '+token},redirect:'error',timeoutMs:8000});
   if(!u.ok)throw Error('Identity not active');const user=await u.json();
   if(user.sub!==c.sub||user.email_verified!==true||typeof user.email!=='string'||user.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)||c.exp<=clock()||!env.CENTRAL_IDENTITY_DB?.connectionString)throw Error('Identity not verified');
   const email=user.email.trim().toLowerCase();let db;

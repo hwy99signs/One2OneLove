@@ -1,3 +1,4 @@
+import {workerFetch} from './campaign-worker-fetch.mjs';
 // Owner-only QA, never a public purchase or membership fulfillment endpoint.
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers});
@@ -14,7 +15,7 @@ async function bodyOf(request){
  try{while(true){const {done,value}=await reader.read();if(done)break;if(n+value.length>out.length){await reader.cancel();throw Error();}out.set(value,n);n+=value.length;}}finally{reader.releaseLock();}
  const b=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(out.subarray(0,n)));if(!b||Array.isArray(b)||typeof b!=='object')throw Error();return b;
 }
-export async function handleCampaignStripeQa(request,env,url=new URL(request.url),fetcher=fetch){
+export async function handleCampaignStripeQa(request,env,url=new URL(request.url),fetcher=workerFetch){
  if(url.pathname!==root&&!url.pathname.startsWith(root+'/'))return null;
  const action=url.pathname.slice(root.length);
  const methods={'/status':'GET','/checkout':'POST','/verify':'POST'};
@@ -31,7 +32,7 @@ export async function handleCampaignStripeQa(request,env,url=new URL(request.url
   const h={authorization:'Bearer '+key,'Stripe-Version':'2026-12-16.endive'};let body;
   if(params){h['content-type']='application/x-www-form-urlencoded';body=new URLSearchParams(params);}
   if(idempotency)h['Idempotency-Key']=idempotency;
-  const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers:h,...(body?{body}:{}),redirect:'error',signal:AbortSignal.timeout(20000)});
+  const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers:h,...(body?{body}:{}),redirect:'error',timeoutMs:20000});
   if(!r.ok)throw Error('Stripe request failed');return r.json();
  };
  let auditId,owner;

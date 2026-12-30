@@ -1,3 +1,4 @@
+import {workerFetch} from './campaign-worker-fetch.mjs';
 import {Client} from 'pg';
 import {connectionProof} from './campaign-connection-proof.js';
 const ROOT='/api/bonus-campaign/billing',BASE='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev';
@@ -25,14 +26,14 @@ export function subscriptionState(sub,price,now=Math.floor(Date.now()/1000)){
  const paid=inv?.livemode===false&&inv.status==='paid'&&inv.currency==='usd'&&inv.amount_paid===599&&oid(inv.customer)===oid(sub.customer)&&Number.isSafeInteger(until)&&until>now;
  return {livemode:false,customerId:oid(sub.customer),subscriptionId:sub.id,state:sub.status==='canceled'||sub.status==='incomplete_expired'?'canceled':sub.status==='active'&&paid?'active':'suspended',paidUntil:paid?until:null};
 }
-export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=fetch){
+export function createBillingHandler(makeClient=s=>new Client({connectionString:s,connectionTimeoutMillis:5000,query_timeout:8000}),fetcher=workerFetch){
  return async(request,env)=>{
   const proof=await connectionProof(request,env,'billing',makeClient,fetcher);if(proof)return proof;
   const u=new URL(request.url),a=u.pathname.slice(ROOT.length);if(!u.pathname.startsWith(ROOT+'/')||!['/status','/checkout','/portal','/webhook'].includes(a))return res(404,{ok:false,error:'Not found'});
   if(request.method!==(a==='/status'?'GET':'POST'))return res(405,{ok:false,error:'Method not allowed'});
   const key=env.STRIPE_CAMPAIGN_SANDBOX_SECRET_KEY||'',account=env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID||'',price=env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID||'';
   if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||env.CAMPAIGN_BILLING_VERIFIED!=='true'||!env.BILLING_DB?.connectionString||!/^(sk|rk)_test_[A-Za-z0-9_]+$/.test(key)||!id(account,'acct_')||!id(price,'price_')||!env.STRIPE_CAMPAIGN_SANDBOX_WEBHOOK_SECRET?.startsWith('whsec_'))return res(503,{ok:false,error:'Sandbox billing not connected'});
-  const api=async(method,path,params,idem)=>{const headers={authorization:'Bearer '+key,'Stripe-Version':'2026-12-16.endive'};if(params)headers['content-type']='application/x-www-form-urlencoded';if(idem)headers['Idempotency-Key']=idem;const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers,...(params?{body:new URLSearchParams(params)}:{}),redirect:'error',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Stripe request failed');return r.json();};
+  const api=async(method,path,params,idem)=>{const headers={authorization:'Bearer '+key,'Stripe-Version':'2026-12-16.endive'};if(params)headers['content-type']='application/x-www-form-urlencoded';if(idem)headers['Idempotency-Key']=idem;const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers,...(params?{body:new URLSearchParams(params)}:{}),redirect:'error',timeoutMs:15000});if(!r.ok)throw Error('Stripe request failed');return r.json();};
   let db;
   try{
    let subject,event;
