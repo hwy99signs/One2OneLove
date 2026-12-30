@@ -31,8 +31,9 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
   const proof=await connectionProof(request,env,'billing',makeClient,fetcher);if(proof)return proof;
   const u=new URL(request.url),a=u.pathname.slice(ROOT.length);if(!u.pathname.startsWith(ROOT+'/')||!['/status','/checkout','/portal','/webhook'].includes(a))return res(404,{ok:false,error:'Not found'});
   if(request.method!==(a==='/status'?'GET':'POST'))return res(405,{ok:false,error:'Method not allowed'});
+  const qa=env.CAMPAIGN_SANDBOX_QA_ENABLED==='true'&&u.origin==='https://billing.internal'&&env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID==='acct_1Us6EzCp3TjH4wZy'&&env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID==='price_1Us6f6Cp3TjH4wZykT8iOOkR';
   const key=env.STRIPE_CAMPAIGN_SANDBOX_SECRET_KEY||'',account=env.STRIPE_CAMPAIGN_SANDBOX_ACCOUNT_ID||'',price=env.STRIPE_CAMPAIGN_SANDBOX_PRICE_ID||'';
-  if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||env.CAMPAIGN_BILLING_VERIFIED!=='true'||!env.BILLING_DB?.connectionString||!/^(sk|rk)_test_[A-Za-z0-9_]+$/.test(key)||!id(account,'acct_')||!id(price,'price_')||!env.STRIPE_CAMPAIGN_SANDBOX_WEBHOOK_SECRET?.startsWith('whsec_'))return res(503,{ok:false,error:'Sandbox billing not connected'});
+  if(env.CAMPAIGN_ENV!=='prelaunch'||env.CAMPAIGN_OUTBOUND_DISABLED!=='true'||env.CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||(env.CAMPAIGN_BILLING_VERIFIED!=='true'&&!qa)||!env.BILLING_DB?.connectionString||!/^(sk|rk)_test_[A-Za-z0-9_]+$/.test(key)||!id(account,'acct_')||!id(price,'price_')||!env.STRIPE_CAMPAIGN_SANDBOX_WEBHOOK_SECRET?.startsWith('whsec_'))return res(503,{ok:false,error:'Sandbox billing not connected'});
   const api=async(method,path,params,idem)=>{const headers={authorization:'Bearer '+key,'Stripe-Version':'2026-12-16.endive'};if(params)headers['content-type']='application/x-www-form-urlencoded';if(idem)headers['Idempotency-Key']=idem;const r=await fetcher('https://api.stripe.com/v1'+path,{method,headers,...(params?{body:new URLSearchParams(params)}:{}),redirect:'error',timeoutMs:15000});if(!r.ok)throw Error('Stripe request failed');return r.json();};
   let db;
   try{
@@ -42,7 +43,7 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
     event=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(event.livemode!==false||!id(event.id,'evt_')||!Number.isSafeInteger(event.created)||(event.account&&event.account!==account))return res(400,{ok:false,error:'Invalid sandbox event'});
     if(!events.has(event.type))return res(200,{ok:true,ignored:true});
    }else{
-    if(env.CAMPAIGN_IDENTITY_VERIFIED!=='true'||!env.EVG_IDENTITY_SERVICE||!env.EVG_EXPECTED_ISSUER)return res(503,{ok:false,error:'Identity not connected'});
+    if((env.CAMPAIGN_IDENTITY_VERIFIED!=='true'&&!qa)||!env.EVG_IDENTITY_SERVICE||!env.EVG_EXPECTED_ISSUER)return res(503,{ok:false,error:'Identity not connected'});
     if(a!=='/status'&&request.headers.get('origin')!==BASE)return res(403,{ok:false,error:'Invalid origin'});
     const authorization=request.headers.get('authorization')||'';if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(authorization))return res(401,{ok:false,error:'Authentication required'});
     const auth=await env.EVG_IDENTITY_SERVICE.fetch(new Request('https://identity.internal/v1/member/session',{headers:{authorization}}));if(!auth.ok)return res(401,{ok:false,error:'Authentication required'});
@@ -81,6 +82,7 @@ export function createBillingHandler(makeClient=s=>new Client({connectionString:
    }
    if(a==='/status'){const r=await op('status');if(!r)return res(403,{ok:false,error:'Verified campaign member required'});return res(200,{ok:true,mode:'sandbox',state:r.state,sandboxPremier:r.sandboxPremier===true,paidUntil:r.paidUntil??null,liveEntitlement:false});}
    if(a==='/portal'){
+    if(qa&&env.CAMPAIGN_BILLING_VERIFIED!=='true')return res(503,{ok:false,error:'Sandbox customer portal not certified'});
     const r=await op('status');if(!r||!id(r.customerId,'cus_'))return res(403,{ok:false,error:'No sandbox subscription'});
     const portal=await api('POST','/billing_portal/sessions',{customer:r.customerId,return_url:BASE+'/DateIdeas?section=membership'});const l=new URL(portal.url);if(l.protocol!=='https:'||l.hostname!=='billing.stripe.com')throw Error();return res(200,{ok:true,url:l.href,mode:'sandbox'});
    }
