@@ -1,0 +1,16 @@
+{
+  "compatibility_date": "2026-09-11",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "name": "one2onelove-campaign-auth-production",
+  "main": "../worker/evg-campaign-identity-production.mjs",
+  "vars": {
+    "CAMPAIGN_ENV": "production",
+    "CAMPAIGN_PLATFORM": "one2onelove",
+    "CAMPAIGN_AUTH_ORIGIN": "https://one2onelove-campaign-auth-production.hwy99signs.workers.dev",
+    "CAMPAIGN_IDENTITY_ADAPTER_ENABLED": "false"
+  }
+}
