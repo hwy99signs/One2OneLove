@@ -243,7 +243,7 @@ const CONTENT_SECURITY_POLICY = [
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://checkout.stripe.com",
+  "form-action 'self' https://checkout.stripe.com https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech https://evg-user-central-prelaunch.hwy99signs.workers.dev",
   "frame-ancestors 'self'",
 ].join('; ');
 const STRICT_TRANSPORT_SECURITY = 'max-age=31536000; includeSubDomains';
