@@ -160,3 +160,6 @@ requested_by_owner=2026-12-25
 promotion=o2ol-prelaunch-full-set-20261230
 source_commit=c945296cd7ab
 requested_by_owner=2026-12-30
+promotion=o2ol-membership-coming-soon-20261230
+source_commit=ddac1ecf
+requested_by_owner=2026-12-30
