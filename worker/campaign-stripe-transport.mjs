@@ -1,18 +1,15 @@
-// Dedicated Stripe transport. Construct a standard Request before invoking the
-// Worker-native fetch, rather than passing a separate init through the service
-// binding runtime. No retries of payment mutations and no credential logging.
+// Stripe's fixed-origin native Workers transport. Do not pass an AbortSignal
+// across the service-binding runtime; a timed-out mutation is never retried here.
 export async function stripeWorkerFetch(url,options={}){
- const {timeoutMs=15000,...init}=options;
- if(new URL(url).origin!=='https://api.stripe.com')throw Error('Unexpected Stripe origin');
- const controller=new AbortController();
- const parent=init.signal;
- const abort=()=>controller.abort();
- if(parent?.aborted)abort();else parent?.addEventListener('abort',abort,{once:true});
- const timer=setTimeout(abort,timeoutMs);
+ const {timeoutMs=15000,signal,...init}=options;
+ const u=new URL(url);
+ if(u.origin!=='https://api.stripe.com'||u.username||u.password||!u.pathname.startsWith('/v1/'))throw Error('Unexpected Stripe origin');
+ if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+ let timer;
  try{
-  let request;
-  try{request=new Request(url,{...init,redirect:'error',signal:controller.signal});}
-  catch{const e=new Error('Stripe request construction failed');e.name='StripeRequestConstructionError';throw e;}
-  return await globalThis.fetch(request);
- }finally{clearTimeout(timer);parent?.removeEventListener('abort',abort);}
+  return await Promise.race([
+   fetch(u.href,{...init,redirect:'manual'}),
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(new DOMException('Provider request timed out','TimeoutError')),timeoutMs);})
+  ]);
+ }finally{clearTimeout(timer)}
 }
