@@ -1,4 +1,4 @@
-var CACHE = 'o2ol-i-thought-so-v4';
+var CACHE = 'o2ol-i-thought-so-v5';
 var ASSETS = [
   "./",
   "./game",
