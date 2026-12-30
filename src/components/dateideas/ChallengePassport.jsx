@@ -1,5 +1,6 @@
 import {campaignText} from './campaign-translations.mjs';
 import { useEffect,useState } from 'react';
+import CampaignMemoryBook from './CampaignMemoryBook';
 import {ExperienceForm,JournalForm,PhotoForm,validatePassport} from './CampaignPassportActions';
 import { LockKeyhole,Trophy,Compass,HeartHandshake,Mountain } from 'lucide-react';
 const coupleAchievements=[{count:13,title:'Love Explorers',Icon:Compass},{count:26,title:'Connection Champions',Icon:HeartHandshake},{count:39,title:'Relationship Adventurers',Icon:Mountain},{count:52,title:'2027 Challenge Champions',Icon:Trophy}];
@@ -36,7 +37,7 @@ export default function ChallengePassport({solo=false,view='progress',language='
 </>}
    {view==='journal' && <>    <article className="date-passport-card rounded-xl border border-slate-200 p-4"><h3 className="text-xl font-bold">{solo?t("My Private Journal"):t("Our Private Journal")}</h3><p className="mt-2 text-slate-700">{t("Record reflections and meaningful memories independently of the date completion count.")}</p><JournalForm solo={solo} enabled={ready} language={language} lockedLabel={t("Journal access not activated")}/></article>
 </>}
-   {view==='memory-book' && <>    <article className="date-passport-card rounded-xl border border-amber-300 p-4 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wider text-amber-800">{t("Premier · Planned benefit")}</p><h3 className="mt-2 text-xl font-bold">{solo?t("My Year in Memories"):t("Our Year in Memories")}</h3><p className="mt-2 text-slate-700">{t("Build a private annual memory book. Photos and journal entries are excluded unless you choose to include them.")}</p><button type="button" disabled className="mt-4 rounded-lg bg-slate-200 px-4 py-3 font-semibold text-slate-600">{t("Memory book not activated")}</button></article>
+   {view==='memory-book' && <>    <article className="date-passport-card rounded-xl border border-amber-300 p-4 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wider text-amber-800">{t("Premier · Planned benefit")}</p><h3 className="mt-2 text-xl font-bold">{solo?t("My Year in Memories"):t("Our Year in Memories")}</h3><p className="mt-2 text-slate-700">{t("Build a private annual memory book. Photos and journal entries are excluded unless you choose to include them.")}</p><CampaignMemoryBook solo={solo} passport={ready?state.passport:null} language={language} lockedLabel={t("Memory book not activated")}/></article>
 </>}
   </div>
  </section>;
