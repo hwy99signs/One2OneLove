@@ -55,6 +55,7 @@ import { handleEmailListRequest } from './email-list';
 import { handleEmailListWeeklyRequest, maybeRunWeeklyDateEmailForToday } from './email-list-weekly';
 import { handleDateIdeaBonusRequest } from './date-idea-bonus';
 import { handleCampaignGateway } from './campaign-service-gateway.js';
+import { handleCampaignGateway as handleProductionCampaignGateway } from './campaign-service-gateway-production.js';
 import { handleSuggestQuestionRequest } from './suggest-question';
 import { epscieTelemetryConfigured, buildO2OLTelemetry } from './epscie-telemetry';
 import { handleLikeMindedRequest } from './like-minded';
@@ -243,7 +244,7 @@ const CONTENT_SECURITY_POLICY = [
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://checkout.stripe.com https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech https://evg-user-central-prelaunch.hwy99signs.workers.dev",
+  "form-action 'self' https://checkout.stripe.com https://ep-restless-surf-bdhuw1kw.neonauth.c-8.us-east-2.aws.neon.tech https://evg-user-central-prelaunch.hwy99signs.workers.dev https://evg-user-central-production.hwy99signs.workers.dev https://ep-hidden-cake-bdxhkhkc.neonauth.c-8.us-east-2.aws.neon.tech",
   "frame-ancestors 'self'",
 ].join('; ');
 const STRICT_TRANSPORT_SECURITY = 'max-age=31536000; includeSubDomains';
@@ -492,7 +493,7 @@ async function handleFetchV2(request, env, ctx) {
     if (url.pathname === '/api/bonus-dates-2027') {
       const headers = {'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
       if (request.method !== 'GET') return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers});
-      if (env.O2OL_DEPLOYMENT_ENV !== 'prelaunch' || env.O2OL_PRELAUNCH_NO_OUTBOUND !== 'true' || env.BONUS_CAMPAIGN_ENABLED !== 'true' || !env.BONUS_CAMPAIGN_SERVICE) {
+      if (!((env.O2OL_DEPLOYMENT_ENV === 'prelaunch' && env.O2OL_PRELAUNCH_NO_OUTBOUND === 'true') || (env.O2OL_DEPLOYMENT_ENV === 'production' && url.origin === 'https://one2onelove.com' && env.BONUS_CAMPAIGN_PUBLICATION_VERIFIED === 'true')) || env.BONUS_CAMPAIGN_ENABLED !== 'true' || !env.BONUS_CAMPAIGN_SERVICE) {
         return new Response(JSON.stringify({error:'Campaign unavailable'}),{status:503,headers});
       }
       try {
@@ -502,7 +503,7 @@ async function handleFetchV2(request, env, ctx) {
       }
     }
 
-    const campaignGateway = await handleCampaignGateway(request, env, url);
+    const campaignGateway = env.O2OL_DEPLOYMENT_ENV === 'production' ? await handleProductionCampaignGateway(request, env, url) : await handleCampaignGateway(request, env, url);
     if (campaignGateway) return campaignGateway;
 
     if (url.pathname.startsWith('/api/date-idea-library')) return handleDateIdeaLibraryRequest(request,env,url);
