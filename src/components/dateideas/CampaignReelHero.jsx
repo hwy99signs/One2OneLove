@@ -12,7 +12,6 @@ function EnglishCampaignReelHero({compact=false,language='en'}){
  const [available,setAvailable] = useState(false);
  const [failed,setFailed] = useState(false);
  const [posterFailed,setPosterFailed] = useState(false);
- const [paused,setPaused] = useState(true);
  const [reduceMotion,setReduceMotion] = useState(true);
  const es=language==='es';
  useEffect(()=>{
@@ -29,11 +28,6 @@ function EnglishCampaignReelHero({compact=false,language='en'}){
   }).catch(()=>{});
   return()=>c.abort();
  },[]);
- const toggle=async()=>{
-  const el=video.current;if(!el)return;
-  if(!el.paused){el.pause();return;}
-  try{await el.play();}catch{setPaused(true);}
- };
  const showVideo=available&&!failed;
  return <section aria-label={es?'Reto de 52 citas en 52 semanas':'52 Dates in 52 Weeks campaign'} className="overflow-hidden rounded-2xl bg-[#102454] text-white">
   <div className="px-3 py-2 text-center">
@@ -42,8 +36,9 @@ function EnglishCampaignReelHero({compact=false,language='en'}){
    <p className="mt-2 text-lg text-blue-100">{es?'Dos maneras de disfrutar una cita':'Two Ways to Date This Week'}</p>
   </div>
   {showVideo?<div className="relative mx-auto w-full max-w-[1400px] bg-[#102454]">
-   <video ref={video} autoPlay={!reduceMotion} muted loop playsInline preload="metadata" src={VIDEO} poster={posterFailed?undefined:POSTER} className="block aspect-video w-full object-contain" aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ" onError={()=>{setFailed(true);setPaused(true);}} onPlay={()=>setPaused(false)} onPause={()=>setPaused(true)}/>
-   <button type="button" onClick={toggle} className="absolute bottom-3 right-3 min-h-[44px] rounded-xl bg-slate-950/90 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={paused?(es?'Reproducir video':'Play campaign video'):(es?'Pausar video':'Pause campaign video')}>{paused?(es?'Reproducir':'Play'):(es?'Pausar':'Pause')}</button>
+   <video ref={video} autoPlay={!reduceMotion} muted loop playsInline preload="metadata" src={VIDEO} poster={posterFailed?undefined:POSTER} className="block aspect-video w-full object-contain" aria-label="52 Dates in 52 Weeks — One2OneLove and MyMatchIQ" onError={()=>setFailed(true)}/>
+   {/* Owner directive (2026-12-29): no Play/Pause control on this video
+       either — it plays on its own, same as the homepage hero. */}
   </div>:!posterFailed?<img src={POSTER} alt="52 Dates in 52 Weeks campaign artwork" className="mx-auto block w-full max-w-[1400px] object-contain" onError={()=>setPosterFailed(true)}/>:null}
   <div className="px-3 py-3 text-center">
    <nav aria-label={es?'Elige tu experiencia':'Choose your date experience'} className="mx-auto grid max-w-[780px] grid-cols-1 gap-3 sm:grid-cols-2">
