@@ -52,6 +52,7 @@ export default function LocalizedHomeCampaignHero({language}){
   <nav aria-label={copy.nav} className="approved-home-campaign-actions">
    <Link className="approved-home-campaign-couple" to="/DateIdeas?section=couples">♡ {copy.couple}</Link>
    <Link className="approved-home-campaign-solo" aria-label={copy.soloLabel+' — '+copy.solo} to="/DateIdeas?section=solo">✦ {copy.solo}</Link>
+   <Link className="approved-home-campaign-mailing" to="/DateIdeas?section=library">✉ {copy.mailing}</Link>
   </nav>
  </section>;
 }
