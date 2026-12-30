@@ -44,6 +44,8 @@ jobs:
       - run: |
           CFG=cloudflare/wrangler.campaign-auth-prelaunch.jsonc
           grep -q '"name":"one2onelove-campaign-auth-prelaunch"' "$CFG"
-          grep -q '"CAMPAIGN_IDENTITY_ADAPTER_ENABLED":"false"' "$CFG"
+          grep -q '"CAMPAIGN_ENV":"prelaunch"' "$CFG"
+          grep -q '"CENTRAL_IDENTITY_DB"' "$CFG"
+          grep -q '"CAMPAIGN_IDENTITY_ADAPTER_ENABLED":"true"' "$CFG"
           ! grep -q '"routes"' "$CFG"
           npx --yes wrangler@4 deploy --config "$CFG"
