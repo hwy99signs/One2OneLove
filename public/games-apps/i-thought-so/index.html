@@ -42,5 +42,6 @@
  <div class="brand">One2OneLove — free during our launch period. No account needed.</div>
 </div>
 <script src="../o2ol-brand.js" data-game="i-thought-so" data-mode="landing" data-logo="../o2ol-logo.png"></script>
+<script>(function(){var N={es:"¡Lo Sabía!",fr:"Je Le Savais !",it:"Lo Sapevo!",de:"Hab Ich's Doch Gewusst!"};var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}if(!q){try{q=localStorage.getItem("preferredLanguage")}catch(e){}}if(q&&N[q]){var h=document.querySelector("h1");if(h)h.textContent=N[q];document.title=document.title.replace(/^I Thought So!/,N[q]);var m=document.querySelector("meta[name=\"apple-mobile-web-app-title\"]");if(m)m.setAttribute("content",N[q]);var walk=function(el){for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3){n.textContent=n.textContent.split("I Thought So!").join(N[q]);}else if(n.nodeType===1){walk(n);}}};"iosHelp,androidHelp".split(",").forEach(function(id){var d=document.getElementById(id);if(d)walk(d);});var pl=document.querySelector("a.btn.play");if(pl)pl.setAttribute("href","./game.html?lang="+q);}})();</script>
 </body>
 </html>

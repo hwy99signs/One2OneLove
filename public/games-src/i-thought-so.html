@@ -198,4 +198,4 @@ renderPlayers();</script>
   else boot();
 })();
 </script>
-<script>(function(){var L={es:"Volver a Juegos",fr:"Retour aux Jeux",it:"Torna ai Giochi",de:"Zur\u00fcck zu Spielen"};var q=new URLSearchParams(location.search).get("lang");if(q&&L[q]){var es=document.querySelectorAll(".o2olgb-t");for(var i=0;i<es.length;i++)es[i].textContent=L[q];}})();</script></body></html>
+<script>(function(){var L={es:"Volver a Juegos",fr:"Retour aux Jeux",it:"Torna ai Giochi",de:"Zur\u00fcck zu Spielen"};var N={es:"¡LO SABÍA!",fr:"JE LE SAVAIS !",it:"LO SAPEVO!",de:"HAB ICH'S DOCH GEWUSST!"};var q=new URLSearchParams(location.search).get("lang");if(q&&L[q]){var es=document.querySelectorAll(".o2olgb-t");for(var i=0;i<es.length;i++)es[i].textContent=L[q];}if(q&&N[q]){var nm=document.querySelector(".o2olgb .nm");if(nm)nm.textContent=N[q];document.title=document.title.replace(/^I THOUGHT SO!/,N[q]);}})();</script></body></html>

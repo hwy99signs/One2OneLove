@@ -65,13 +65,13 @@ const HOME_GAME_TRIO = [
     fr:'Déchiffrez les codes du clavier téléphonique, résolvez des énigmes de mots et battez le chrono sur trois niveaux. Jouez en solo ou installez le jeu.',
     it:'Decifra i codici del tastierino telefonico, risolvi enigmi di parole e batti il tempo su tre livelli. Gioca da solo o installa il gioco.',
     de:'Entschlüssle Telefontastatur-Codes, löse Worträtsel und schlage die Uhr auf drei Schwierigkeitsstufen. Spiele allein oder installiere das Spiel.' } },
-  { id:'love-scratch', name:'LOVE SCRATCH GAME', image:'/game-cards/card-love-scratch.jpg', href:'https://play.one2onelove.com', external:true, desc:{
+  { id:'love-scratch', name:{en:'LOVE SCRATCH GAME', es:'JUEGO DE AMOR PARA RASCAR', fr:'JEU D’AMOUR À GRATTER', it:'GIOCO D’AMORE DA GRATTARE', de:'LIEBES-RUBBELSPIEL'}, image:'/game-cards/card-love-scratch.jpg', href:'https://play.one2onelove.com', external:true, desc:{
     en:'Scratch, reveal, and talk through meaningful questions together.',
     es:'Rasquen, revelen y conversen juntos sobre preguntas significativas.',
     fr:'Grattez, révélez et échangez ensemble autour de questions significatives.',
     it:'Grattate, scoprite e parlate insieme di domande significative.',
     de:'Rubbeln, aufdecken und gemeinsam über bedeutungsvolle Fragen sprechen.' } },
-  { id:'pests', name:"PEST'S", image:'/game-cards/card-pests.jpg', href:'/Pests', external:false, desc:{
+  { id:'pests', name:{en:"PEST'S", es:'¡Caza Bichos!', fr:'Chasse aux Bestioles !', it:'Caccia agli Insetti!', de:'Ungeziefer-Jagd!'}, image:'/game-cards/card-pests.jpg', href:'/Pests', external:false, desc:{
     en:'The tiny pest is loose! Chase the ant, the fly and the mosquito through kitchens, porches and bedrooms — in Speeds up mode, it gets faster with every catch.',
     es:'¡La pequeña plaga anda suelta! Persigue a la hormiga, la mosca y el mosquito por cocinas, porches y dormitorios: en el modo «Speeds up» se acelera con cada captura.',
     fr:'Le petit nuisible est en liberté ! Poursuivez la fourmi, la mouche et le moustique dans les cuisines, les vérandas et les chambres — en mode « Speeds up », il accélère à chaque prise.',
@@ -275,9 +275,9 @@ export default function Home() {
               data-analytics-destination={game.href}
               className="group flex flex-col overflow-hidden rounded-3xl border-2 border-amber-300/80 bg-slate-950 text-white shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl"
             >
-              <img loading="lazy" decoding="async" src={game.image} alt={game.name} className="block h-auto w-full" />
+              <img loading="lazy" decoding="async" src={game.image} alt={typeof game.name === 'object' ? (game.name[currentLanguage] || game.name.en) : game.name} className="block h-auto w-full" />
               <span className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                <span className="text-xl font-black leading-tight">{game.name}</span>
+                <span className="text-xl font-black leading-tight">{typeof game.name === 'object' ? (game.name[currentLanguage] || game.name.en) : game.name}</span>
                 <span className="mt-2 flex-1 text-sm leading-6 text-white/80">{game.desc[currentLanguage] || game.desc.en}</span>
                 <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 px-4 py-2 text-sm font-black text-white shadow-md">{HOME_GAME_TRIO_PLAY[currentLanguage] || HOME_GAME_TRIO_PLAY.en}<span aria-hidden="true">▶</span></span>
               </span>

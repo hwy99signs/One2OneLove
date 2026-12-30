@@ -123,5 +123,6 @@
   });
 })();
 </script>
+<script>(function(){var N={"I Thought So!":{es:"¡Lo Sabía!",fr:"Je Le Savais !",it:"Lo Sapevo!",de:"Hab Ich's Doch Gewusst!"},"PEST'S":{es:"¡Caza Bichos!",fr:"Chasse aux Bestioles !",it:"Caccia agli Insetti!",de:"Ungeziefer-Jagd!"},"Love Scratch Game":{es:"JUEGO DE AMOR PARA RASCAR",fr:"JEU D'AMOUR À GRATTER",it:"GIOCO D'AMORE DA GRATTARE",de:"LIEBES-RUBBELSPIEL"}};var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}if(!q){try{q=localStorage.getItem("preferredLanguage")}catch(e){}}if(q&&q!=="en"){var hs=document.querySelectorAll("h2");for(var i=0;i<hs.length;i++){var t=(hs[i].textContent||"").trim();if(N[t]&&N[t][q]){for(var j=0;j<hs[i].childNodes.length;j++){var n=hs[i].childNodes[j];if(n.nodeType===3&&n.textContent.indexOf(t)>=0){n.textContent=n.textContent.replace(t,N[t][q]);}}}}var as=document.querySelectorAll("a.btn.install");for(var k=0;k<as.length;k++){var href=as[k].getAttribute("href");if(href&&(href==="./i-thought-so/"||href==="./pests/")){as[k].setAttribute("href",href+"?lang="+q);}}}})();</script>
 </body>
 </html>

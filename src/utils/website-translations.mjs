@@ -329,6 +329,18 @@ export const websiteTranslations = {
     "it": "GIOCO D’AMORE DA GRATTARE",
     "de": "LIEBES-RUBBELSPIEL"
   },
+  "I Thought So!": {
+    "es": "¡Lo Sabía!",
+    "fr": "Je Le Savais !",
+    "it": "Lo Sapevo!",
+    "de": "Hab Ich's Doch Gewusst!"
+  },
+  "PEST'S": {
+    "es": "¡Caza Bichos!",
+    "fr": "Chasse aux Bestioles !",
+    "it": "Caccia agli Insetti!",
+    "de": "Ungeziefer-Jagd!"
+  },
   "Other O2OL Games": {
     "es": "Otros juegos de O2OL",
     "fr": "Autres jeux O2OL",
