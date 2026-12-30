@@ -62,9 +62,9 @@ async function handlePrivateRoute(request,env,url){
 async function handleBillingRoute(request,env,url){
  const root='/api/bonus-campaign/billing';if(url.pathname!==root&&!url.pathname.startsWith(root+'/'))return null;
  const action=url.pathname.slice(root.length),method=action==='/status'?'GET':'POST';
- const browserCheckout=action==='/checkout'&&url.searchParams.get('navigate')==='1';
+ const browserCheckout=action==='/checkout'&&url.searchParams.get('navigate')==='1',browserCancel=action==='/cancel'&&url.searchParams.get('navigate')==='1',browserAction=browserCheckout||browserCancel;
  const returnToMembership=reason=>new Response(null,{status:303,headers:{...headers,location:PREVIEW_ORIGIN+'/DateIdeas?section=membership&billing_result='+reason}});
- const billingFailure=(status,error,reason)=>browserCheckout&&url.origin===PREVIEW_ORIGIN?returnToMembership(reason):reply(status,error);
+ const billingFailure=(status,error,reason)=>browserAction&&url.origin===PREVIEW_ORIGIN?returnToMembership(browserCancel&&reason==='unavailable'?'cancel_unavailable':reason):reply(status,error);
  if(!['/status','/checkout','/portal','/cancel','/webhook'].includes(action))return reply(404,'Not found');
  if(request.method!==method)return reply(405,'Method not allowed');
  if(url.origin!=='https://prelaunch-o2ol-unified-20261030-one2onelove-launch.hwy99signs.workers.dev'||!isolated(env)||env.BONUS_CAMPAIGN_PREMIER_OWNER_APPROVED!=='true'||(env.BONUS_CAMPAIGN_BILLING_VERIFIED!=='true'&&!sandboxQa(env,url))||typeof env.BONUS_BILLING_SERVICE?.fetch!=='function')return billingFailure(503,'Premier sandbox billing not connected','unavailable');
@@ -77,9 +77,10 @@ async function handleBillingRoute(request,env,url){
   if(env.BONUS_CAMPAIGN_IDENTITY_VERIFIED!=='true'&&!sandboxQa(env,url))return billingFailure(503,'Identity not connected','unavailable');
   if(method==='POST'&&request.headers.get('origin')!==url.origin)return reply(403,'Invalid origin');
   const a=campaignAuthorization(request,env);if(!/^Bearer [A-Za-z0-9._~-]{20,8192}$/.test(a))return billingFailure(401,'Authentication required','sign_in');
-  h.set('authorization',a);if(method==='POST'){if(request.body!==null){if(!browserCheckout)return reply(400,'Unexpected request body');try{if((await boundedBody(request,1)).length!==0)return returnToMembership('invalid_request')}catch{return returnToMembership('invalid_request')}}h.set('origin',url.origin);}
+  h.set('authorization',a);if(method==='POST'){if(request.body!==null){if(!browserAction)return reply(400,'Unexpected request body');try{if((await boundedBody(request,1)).length!==0)return returnToMembership('invalid_request')}catch{return returnToMembership('invalid_request')}}h.set('origin',url.origin);}
  }
  try{const r=await env.BONUS_BILLING_SERVICE.fetch(new Request('https://billing.internal'+url.pathname,{method,headers:h,...(body===undefined?{}:{body})}));if(!r.headers.get('content-type')?.toLowerCase().includes('application/json'))return billingFailure(503,'Billing service unavailable','unavailable');
+  if(browserCancel){const d=await r.json();if(!r.ok||d.ok!==true||d.mode!=='sandbox'||d.liveEntitlement!==false||d.cancelAtPeriodEnd!==true||d.cancellationRequested!==true)return returnToMembership(r.status===401?'sign_in':r.status===409?'cancel_conflict':'cancel_unavailable');return returnToMembership('cancel_scheduled')}
   if(browserCheckout){const d=await r.json();if(!r.ok||d.ok!==true||d.mode!=='sandbox'||d.liveEntitlement!==false||typeof d.url!=='string')return returnToMembership(r.status===401?'sign_in':r.status===403?'enroll':r.status===409?'existing':r.status===503?'unavailable':'failed');const destination=new URL(d.url);if(destination.protocol!=='https:'||destination.hostname!=='checkout.stripe.com'||destination.username||destination.password||destination.port)return returnToMembership('failed');return new Response(null,{status:303,headers:{...headers,location:destination.href}})}
   return new Response(r.body,{status:r.status,headers});}catch{return billingFailure(503,'Billing service unavailable','unavailable');}
 }
