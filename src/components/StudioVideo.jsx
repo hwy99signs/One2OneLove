@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 // Keep exact media instances, including ones being removed from the DOM.
 const players = new Set();
+// Elements the navigation stop muted; restored if the element is
+// legitimately played again afterwards (see claimPlayback).
+const navMuted = new WeakSet();
 let activePlayer = null;
 
 function pausePlayer(media) {
@@ -11,7 +14,16 @@ function pausePlayer(media) {
 }
 
 function stopAllPlayers() {
-  for (const media of players) pausePlayer(media);
+  for (const media of players) {
+    // Mute as well as pause: pausing alone can leave a short tail of
+    // already-decoded audio draining through the output pipeline after
+    // the page has changed — the brief bleed heard on the next page.
+    // Muting silences that tail the instant navigation starts.
+    try {
+      if (!media.muted) { media.muted = true; navMuted.add(media); }
+    } catch { /* element already gone */ }
+    pausePlayer(media);
+  }
 }
 
 // Stop every Studio player the moment the URL changes — before React
@@ -39,16 +51,26 @@ if (typeof window !== 'undefined' && !window.__o2olStudioNavGuard) {
   // Stop playback the instant a navigation link is pressed — before the
   // click completes or the route changes — so no audio can trail into
   // the next page or into a measurement window that straddles the click.
-  document.addEventListener('pointerdown', (event) => {
+  // Runs on pointerdown for mouse/touch and on click for keyboard
+  // activation (Enter fires click with no pointerdown). Links that do
+  // not navigate this tab (new tab, download, modified click) are left
+  // alone so playback is never stopped for a page the visitor stays on.
+  const stopForLink = (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const target = event.target;
     const link = target && target.closest ? target.closest('a[href]') : null;
     if (!link) return;
+    if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('download')) return;
     let url;
     try { url = new URL(link.href, window.location.href); } catch { return; }
     if (url.origin === window.location.origin && url.pathname !== window.location.pathname) {
       stopAllPlayers();
     }
-  }, true);
+  };
+  document.addEventListener('pointerdown', stopForLink, true);
+  document.addEventListener('click', stopForLink, true);
 }
 
 export default function StudioVideo({ onPlay, ...props }) {
@@ -63,6 +85,12 @@ export default function StudioVideo({ onPlay, ...props }) {
     const claimPlayback = () => {
       // Ignore stale queued events from a video already paused by a newer one.
       if (media.paused || !players.has(media)) return;
+      // If the navigation stop muted this element and it is now being
+      // played again on purpose, hand its sound back.
+      if (navMuted.has(media)) {
+        try { media.muted = false; } catch { /* element already gone */ }
+        navMuted.delete(media);
+      }
       activePlayer = media;
       for (const other of players) {
         if (other !== activePlayer) pausePlayer(other);

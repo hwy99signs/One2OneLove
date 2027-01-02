@@ -33,10 +33,11 @@ export default function IThoughtSo() {
           <InviteButton game="i_thought_so" className="w-full sm:w-auto"/>
         </div>
         {/* Panel fitted to the game column: the game's own content column
-            (.app) is capped at 642px inside i-thought-so.html, so a
-            full-width panel left ~290px of dead white space on each side
-            at desktop width (sweep check 2026-12-25). Game unchanged. */}
-        <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ maxWidth: "642px" }}>
+            (.app) inside i-thought-so.html is capped at 1080px (widened
+            2027-01-02 from 642px, which left the game stranded in a
+            narrow strip of the 1400px frame with dead space on both
+            sides — sweep finding). Panel matches the game column. */}
+        <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ maxWidth: "1080px" }}>
           <iframe title="I Thought So!" src={`/games-src/i-thought-so.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} onLoad={(event) => {
             // Display-only correction for the embedded legacy footer; game logic unchanged.
             try {

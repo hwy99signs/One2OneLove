@@ -221,6 +221,13 @@ export async function resolvePodcastEpisode(podcast, episode) {
       metadata?.artworkUrl ||
       null,
     sourceUrl: match.trackViewUrl || metadata?.collectionViewUrl || podcast.sourceUrl || null,
+    // Apple's embedded player will not play explicit episodes inline —
+    // its play control is an external link that sends the listener to
+    // Apple Podcasts, which demands an Apple sign-in. The publisher's
+    // direct audio file (episodeUrl from the same lookup) plays on this
+    // site with no sign-in, so explicit episodes use it instead.
+    audioUrl: match.episodeUrl || match.previewUrl || null,
+    explicit: match.contentAdvisoryRating === "Explicit",
     embedUrl: makeEmbedUrl(
       metadata?.country || podcast.appleCountry || "us",
       metadata?.collectionViewUrl || match.collectionViewUrl,

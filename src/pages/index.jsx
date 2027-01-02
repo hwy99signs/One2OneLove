@@ -84,6 +84,22 @@ function PublicAlias({ to }) {
   return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
+// Alpha-Numeric lives on its own game host (the games hub links there
+// directly). The legacy /AlphaNumericGame and /alpha-numeric addresses
+// land on that same host instead of "Page Not Found".
+const ALPHA_NUMERIC_GAME_URL = 'https://alpha-numeric.hwy99signs.workers.dev/';
+function AlphaNumericRedirect() {
+  useEffect(() => { window.location.replace(ALPHA_NUMERIC_GAME_URL); }, []);
+  return (
+    <main className="min-h-[60vh] grid place-items-center p-6 text-center">
+      <div>
+        <h1 className="text-2xl font-bold">Opening Alpha-Numeric</h1>
+        <p className="mt-3"><a href={ALPHA_NUMERIC_GAME_URL} className="underline font-semibold">Continue to Alpha-Numeric</a></p>
+      </div>
+    </main>
+  );
+}
+
 function AccountEntry({signup=false}) {
   const {currentLanguage}=useLanguage();
   return isCampaignAccountPreview()?<CampaignAccountPage language={currentLanguage} signup={signup}/>:<RetiredFeature variant="accounts"/>;
@@ -263,6 +279,27 @@ function PagesContent() {
           <Route path="/MyMatchIQ/SignIn" element={<ExternalMyMatchIQRedirect />} />
           <Route path="/MyMatchIQ/SignUp" element={<ExternalMyMatchIQRedirect />} />
           <Route path="/MyMatchIQ/*" element={<ExternalMyMatchIQRedirect />} />
+
+          {/* Legacy game addresses (owner order 2027-01-02): the old
+              *Game and kebab-case game addresses shared outside the site
+              cold-loaded "Page Not Found". Each one now routes to its
+              working game page so no visitor ever lands on the not-found
+              page from a game link. */}
+          <Route path="/LikeMindedGame" element={<PublicAlias to="/LikeMinded" />} />
+          <Route path="/ScrablukoGame" element={<PublicAlias to="/Scrabluko" />} />
+          <Route path="/AlphaNumericGame" element={<AlphaNumericRedirect />} />
+          <Route path="/WhatShouldTheyDoGame" element={<PublicAlias to="/WhatShouldTheyDo" />} />
+          <Route path="/WorldWhatSayYouGame" element={<PublicAlias to="/WorldWhatSayYou" />} />
+          <Route path="/IThoughtSoGame" element={<PublicAlias to="/IThoughtSo" />} />
+          <Route path="/PestsGame" element={<PublicAlias to="/Pests" />} />
+          <Route path="/PoolPingPongGame" element={<PublicAlias to="/PoolPingPong" />} />
+          <Route path="/what-should-they-do" element={<PublicAlias to="/WhatShouldTheyDo" />} />
+          <Route path="/world-what-say-you" element={<PublicAlias to="/WorldWhatSayYou" />} />
+          <Route path="/i-thought-so" element={<PublicAlias to="/IThoughtSo" />} />
+          <Route path="/alpha-numeric" element={<AlphaNumericRedirect />} />
+          <Route path="/pool-ping-pong" element={<PublicAlias to="/PoolPingPong" />} />
+          <Route path="/scratch-game" element={<PublicAlias to="/ScratchGame" />} />
+          <Route path="/like-minded" element={<PublicAlias to="/LikeMinded" />} />
 
           {/* Launch-deferred surfaces stay preserved in source but are not customer-facing. */}
           <Route path="/CounselingSupport" element={<FeatureUnavailable feature="Counseling Support" />} />
