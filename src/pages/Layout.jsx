@@ -369,10 +369,13 @@ function LanguageContent({ children, currentPageName }) {
 
       `}</style>
 
-      {/* Header */}
-      <header className={`${'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'} text-white shadow-md sticky top-0 z-50`}>
-        <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative min-h-[120px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
-          <Link to={createPageUrl("Home")} className="h-28 w-auto shrink-0 hover:opacity-90 transition-opacity flex items-center">
+      {/* Header. Owner directive (2026-12-30): the blue bar is NOT
+          sticky or fixed — it scrolls away with the page. On phones it
+          used to stay pinned at ~202px tall, permanently eating about
+          a quarter of the screen while scrolling. */}
+      <header className={`${'bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500'} text-white shadow-md`}>
+        <div className={`${'max-w-[1400px] mx-auto px-3 sm:px-5'} relative lg:min-h-[120px] max-lg:py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3 2xl:gap-5`}>
+          <Link to={createPageUrl("Home")} className="h-28 max-lg:h-20 w-auto shrink-0 hover:opacity-90 transition-opacity flex items-center">
             <img 
               src={import.meta.env.VITE_O2OL_OPTIMIZED_IMAGES === '1' ? '/assets/o2ol-header-logo-display.webp' : '/assets/o2ol-header-logo.png'}
               fetchPriority="high"
@@ -380,7 +383,7 @@ function LanguageContent({ children, currentPageName }) {
               alt={'One2One Love Logo'}
               width="299"
               height="112"
-              className={'h-28 w-auto object-contain object-left'}
+              className={'h-28 max-lg:h-20 w-auto object-contain object-left'}
               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
             />
           </Link>
@@ -465,8 +468,31 @@ function LanguageContent({ children, currentPageName }) {
             )}
           </nav>
           
-          {/* Mobile header controls */}
-          <div className="relative flex items-center gap-1.5 sm:gap-2 lg:hidden max-sm:w-full max-sm:justify-between">
+          {/* Mobile header controls (owner directive, 2026-12-30):
+              the controls no longer form a full-width second band with
+              the menu button stacked in a column under the share
+              button — that stack is what made the blue bar ~202px tall
+              on phones. Now the Share icon sits at the extreme
+              top-right corner of the bar, and the Sign In / Sign Up
+              buttons, the language toggle and the menu button sit
+              side by side, right-justified, in one compact row under
+              the logo (language toggle + menu button adjacent at the
+              right end). */}
+          <div className="ml-auto flex items-start gap-1.5 self-start lg:hidden">
+            {showPageShare && (
+              <button
+                type="button"
+                onClick={shareCurrentPage}
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/15 p-2.5 text-white transition hover:bg-white/25"
+                aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+                title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
+              >
+                {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+              </button>
+            )}
+          </div>
+          <div className="relative flex w-full flex-wrap items-center justify-end gap-1.5 lg:hidden">
+            <CampaignAccountHeader language={currentLanguage} />
             <Select value={currentLanguage} onValueChange={changeLanguage}>
               {/* Width fits the full language label: the trigger is
                   content-width (w-auto + whitespace-nowrap), so the
@@ -487,29 +513,6 @@ function LanguageContent({ children, currentPageName }) {
                 <SelectItem value="de">DE Deutsch</SelectItem>
               </SelectContent>
             </Select>
-            {/* Far-right stack (owner directive, 2026-12-16, final
-                placement): the share button sits in the absolute
-                top-right corner of the header bar, with the menu
-                button directly below it. It used to float on its own
-                row under the header. */}
-            <div className="flex flex-col items-end gap-1">
-            {/* Owner directive (2026-12-29), mobile: Sign In / Sign Up
-                sit in the share button's spot in this stack, and Share
-                is a small icon only — no words at any width. */}
-            <div className="flex items-center gap-1.5">
-            <CampaignAccountHeader language={currentLanguage} />
-            {showPageShare && (
-              <button
-                type="button"
-                onClick={shareCurrentPage}
-                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/15 p-2.5 text-white transition hover:bg-white/25"
-                aria-label={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
-                title={(SHARE_COPY[currentLanguage] || SHARE_COPY.en).share}
-              >
-                {shareCopied ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-              </button>
-            )}
-            </div>
             <button
               ref={mobileMenuButtonRef}
               type="button"
@@ -531,7 +534,6 @@ function LanguageContent({ children, currentPageName }) {
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
-            </div>
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
@@ -539,7 +541,7 @@ function LanguageContent({ children, currentPageName }) {
               id="responsive-navigation-menu"
               ref={mobileMenuRef}
               onMouseLeave={closeResponsiveMenuOnHoverAway}
-              className={`lg:hidden absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-[240px] sm:w-[260px] max-w-[calc(100vw-1rem)] rounded-2xl border border-white/25 ${'bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600'} px-2.5 py-2.5 shadow-2xl max-h-[calc(100dvh-8rem)] max-sm:max-h-[calc(100dvh-13.5rem)] overflow-y-auto overscroll-contain`}
+              className={`lg:hidden absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-[240px] sm:w-[260px] max-w-[calc(100vw-1rem)] rounded-2xl border border-white/25 ${'bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600'} px-2.5 py-2.5 shadow-2xl max-h-[calc(100dvh-8rem)] max-sm:max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain`}
             >
               <nav className="flex flex-col gap-1 text-[15px] leading-5">
                 <Link
@@ -627,17 +629,16 @@ function LanguageContent({ children, currentPageName }) {
         {/* Click-to-Vote no longer renders in the header (owner
             directive, 2026-12-16): on a phone the card filled the
             entire first screen. Home.jsx now renders it below the
-            hero, so the heading greets people first. The header row
-            above stays locked exactly as-is. */}
+            hero, so the heading greets people first. */}
         {/* The campaign Sign In / Sign Up strip that used to render
             here moved into the header bar itself (owner directive,
             2026-12-29) — see CampaignAccountHeader in the nav rows. */}
       </header>
 
       {/* The floating share row that used to sit here was removed
-          (owner directive, 2026-12-16): the share button now lives on
-          the header bar itself, stacked above the menu button at the
-          far right edge. */}
+          (owner directive, 2026-12-16): the share button lives on the
+          header bar itself, at the extreme top-right corner (owner
+          directive, 2026-12-30). */}
 
       {/* Main Content */}
       <main className="o2ol-site-main" data-site-main>{children}</main>
