@@ -79,16 +79,23 @@ export default function PoolPingPong({gameSessionRef}) {
           </Link>
           <InviteButton game="pool_ping_pong" className="w-full sm:w-auto"/>
         </div>
-        <img src="/game-cards/card-pool-ping-pong.jpg" alt="game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
-        <GameLeaderboard game="pool_ping_pong" className="mb-4"/>
-        {/* Panel fitted to the game: the Pool Ping Pong world is a 1120x2240
-            (1:2 portrait) canvas, so a full-width panel left ~500px of dead
-            white space on each side of the board (sweep finding 2026-12-25
-            07:39 CT). Width is locked to height/2 so the board fills the
-            panel exactly; the 340px floor is the narrowest width at which
-            the game's start screen renders unclipped (measured). */}
-        <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15" style={{ height: "max(680px, min(85vh, 1000px))", width: "min(100%, max(340px, min(42.5vh, 500px)))" }}>
-          <iframe ref={iframeRef} title="Pool Ping Pong" src={`/games-src/pool-ping-pong.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="block h-full w-full border-0" allow="fullscreen; accelerometer; gyroscope" />
+        {/* Desktop layout (2027-01-02): the game board is a 1120x2240
+            (1:2 portrait) canvas, so on its own it can only ever occupy a
+            narrow strip of the 1400px frame — the sweep kept flagging the
+            dead space on both sides of it. The game panel keeps its exact
+            board-fitted geometry (width locked to height/2 so the board
+            fills the panel, 340px floor = narrowest unclipped width), and
+            the game card + leaderboard now sit beside it in the rest of
+            the frame instead of stacked above it. On phones everything
+            stacks in the same order as before. */}
+        <div className="flex flex-col lg:flex-row-reverse lg:items-start lg:gap-6">
+          <div className="min-w-0 lg:flex-1">
+            <img src="/game-cards/card-pool-ping-pong.jpg" alt="game card" className="mx-auto mb-6 block w-full max-w-3xl rounded-[24px] shadow-2xl ring-1 ring-white/15" />
+            <GameLeaderboard game="pool_ping_pong" className="mb-4"/>
+          </div>
+          <div className="mx-auto overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 lg:mx-0 lg:flex-none" style={{ height: "max(680px, min(85vh, 1000px))", width: "min(100%, max(340px, min(42.5vh, 500px)))" }}>
+            <iframe ref={iframeRef} title="Pool Ping Pong" src={`/games-src/pool-ping-pong.html?lang=${encodeURIComponent(currentLanguage || 'en')}`} className="block h-full w-full border-0" allow="fullscreen; accelerometer; gyroscope" />
+          </div>
         </div>
         <EndOfRoundInvite game="pool_ping_pong" finished={roundFinished}/>
         <p className="mt-4 text-center text-xs text-white/50">{websiteText("Copyright © 2026 EPS Venture Group. All rights reserved.",currentLanguage)}</p>

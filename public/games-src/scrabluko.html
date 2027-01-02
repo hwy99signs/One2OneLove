@@ -14,7 +14,7 @@
     --score:#7a9422;
   }
   html,body{ background:#eef1e6; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  body{ max-width:560px; margin:0 auto; padding:24px 12px 40px; }
+  body{ max-width:1024px; margin:0 auto; padding:24px 12px 40px; }
   h1.logo{ text-align:center; font-size:31px; letter-spacing:4px; font-weight:900; color:var(--ink); }
   h1.logo span{ color:var(--amber); }
   .tagline{ text-align:center; font-size:12.5px; color:var(--ink-soft); margin:2px 0 14px; letter-spacing:.4px; }
@@ -106,6 +106,20 @@
   #nameFields .name-input{ flex:1; min-width:0; margin-bottom:0; }
   #setup .big-btn{ margin-top:14px; }
   #hsLabel{ margin-top:10px; }
+  /* Wide screens (desktop embed): the board grid is fluid, so in the
+     wider column the cells grow — scale the cell letters/marks and the
+     tray tiles up with them so nothing looks lost inside a big cell.
+     Phone widths are unchanged. (Widened 2027-01-02: the game sat in a
+     ~540px strip in the middle of the desktop page — sweep finding.) */
+  @media (min-width:761px){
+    .cell .ltr{ font-size:24px; }
+    .cell .prem{ font-size:11px; }
+    .cell .val{ font-size:10px; right:3px; bottom:2px; }
+    .cell .ptag{ font-size:9px; }
+    .tile{ width:56px; height:64px; font-size:26px; }
+    .tile .val{ font-size:11px; }
+    .drag-ghost{ width:60px; height:68px; margin:-30px 0 0 -34px; font-size:28px; }
+  }
 </style>
 </head>
 <body><!-- o2ol-gamebar 2026-12-30 --><style>.o2olgb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px}.o2olgb a{display:inline-block;font:700 15px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44506b;background:#fff;border:1.5px solid #44506b;border-radius:999px;padding:7px 14px;text-decoration:none;white-space:nowrap}.o2olgb a:hover{background:#44506b;color:#fff}.o2olgb .nm{font:900 40px/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44506b;letter-spacing:.5px}@media(max-width:560px){.o2olgb .nm{font-size:30px}}</style><div class="o2olgb"><a href="https://one2onelove.com/CooperativeGames" target="_top">&larr; <span class="o2olgb-t">Back to Relationship Games</span></a><span class="nm">SCRABLUKO</span></div>

@@ -62,7 +62,7 @@ export default function PodcastPlayerDialog({ podcast, onClose, t, locale }) {
     try {
       const resolved = await resolvePodcastEpisode(podcast, selectedEpisode);
       setResolvedEpisode(resolved);
-      if (!resolved?.resolved || !resolved?.embedUrl) setResolveError(t.unavailable);
+      if (!resolved?.resolved || (!resolved?.embedUrl && !resolved?.audioUrl)) setResolveError(t.unavailable);
     } catch (error) {
       console.error("Podcast episode resolution failed:", error);
       setResolveError(t.unavailable);
@@ -157,7 +157,7 @@ export default function PodcastPlayerDialog({ podcast, onClose, t, locale }) {
             </Button>
           )}
 
-          {resolvedEpisode?.resolved && resolvedEpisode?.embedUrl && (
+          {resolvedEpisode?.resolved && (resolvedEpisode?.embedUrl || resolvedEpisode?.audioUrl) && (
             <div className="rounded-2xl border border-purple-100 bg-purple-50/50 p-4">
               <h3 className="font-semibold text-gray-900">{resolvedEpisode.title || selectedEpisode.title}</h3>
               {(resolvedDate || resolvedDuration) && (
@@ -165,17 +165,31 @@ export default function PodcastPlayerDialog({ podcast, onClose, t, locale }) {
                   {[resolvedDate ? formatEpisodeDate(resolvedDate, locale) : null, resolvedDuration].filter(Boolean).join(" · ")}
                 </p>
               )}
-              <iframe
-                key={resolvedEpisode.trackId || selectedEpisode.id}
-                src={resolvedEpisode.embedUrl}
-                title={`${podcast.title} — ${resolvedEpisode.title || selectedEpisode.title}`}
-                className="w-full rounded-xl bg-white"
-                height="175"
-                frameBorder="0"
-                scrolling="no"
-                allow="autoplay; clipboard-write"
-                loading="lazy"
-              />
+              {resolvedEpisode.explicit && resolvedEpisode.audioUrl ? (
+                // Explicit episode: Apple's embed refuses inline playback
+                // and routes listeners off-site to an Apple sign-in, so
+                // play the publisher's direct audio file here instead —
+                // free for a guest, no sign-in.
+                <audio
+                  key={resolvedEpisode.trackId || selectedEpisode.id}
+                  src={resolvedEpisode.audioUrl}
+                  controls
+                  preload="metadata"
+                  className="w-full"
+                />
+              ) : (
+                <iframe
+                  key={resolvedEpisode.trackId || selectedEpisode.id}
+                  src={resolvedEpisode.embedUrl}
+                  title={`${podcast.title} — ${resolvedEpisode.title || selectedEpisode.title}`}
+                  className="w-full rounded-xl bg-white"
+                  height="175"
+                  frameBorder="0"
+                  scrolling="no"
+                  allow="autoplay; clipboard-write"
+                  loading="lazy"
+                />
+              )}
               <p className="mt-3 text-center text-xs leading-5 text-gray-500">{t.officialAudio}</p>
             </div>
           )}
